@@ -30,6 +30,7 @@ internal static class Scenarios
     private static readonly long[] RepeatChorusTimes = [2_600_000, 5_600_000, 8_600_000, 11_600_000, 14_600_000];
     private static readonly long[] NoteBurstTimes = [2_120_000, 2_620_000, 3_180_000, 4_650_000, 6_150_000];
     private static readonly long[] FadeTransitionTimes = [2_120_000, 2_260_000, 3_250_000, 5_140_000, 5_260_000, 6_400_000];
+    private static readonly long[] BondSweepTimes = [2_120_000, 2_380_000, 3_250_000, 5_160_000, 5_380_000, 6_400_000];
 
     internal static IReadOnlyList<Scenario> All { get; } =
     [
@@ -292,6 +293,38 @@ internal static class Scenarios
             (project, package) => WithInstance(WithSampleRuby(project), package, "directional-fade-transition",
                 """{"enterDirection":"none","exitDirection":"none"}"""),
             FadeTransitionTimes),
+
+        new("AmayuiBondSweep", "default",
+            (project, package) => WithInstance(project, package, "amayui-bond-sweep"),
+            BondSweepTimes),
+        new("AmayuiBondSweep", "twin-bond-ruby",
+            (project, package) => WithInstance(WithSampleRuby(project), package, "amayui-bond-sweep",
+                """{"paletteMode":"twinBond"}"""),
+            BondSweepTimes),
+        new("AmayuiBondSweep", "celestial",
+            (project, package) => WithInstance(project, package, "amayui-bond-sweep",
+                """{"paletteMode":"celestial"}"""),
+            BondSweepTimes),
+
+        new("TwinWispTrail", "default",
+            (project, package) => WithInstance(project, package, "twin-wisp-trail"),
+            TrailTimes),
+        new("TwinWispTrail", "analyzed-audio",
+            (project, package) => WithInstance(project, package, "twin-wisp-trail",
+                """{"fallbackBpm":0}"""),
+            TrailTimes,
+            WithAudioAnalysis: true),
+        new("TwinWispTrail", "behind-with-ruby",
+            (project, package) => WithInstance(WithSampleRuby(project), package, "twin-wisp-trail",
+                """{"wispLayer":"behind"}"""),
+            TrailTimes),
+
+        new("StarlightSweepBloom", "default",
+            (project, package) => WithInstance(project, package, "starlight-sweep-bloom"),
+            DefaultTimes),
+        new("StarlightSweepBloom", "with-ruby",
+            (project, package) => WithInstance(WithSampleRuby(project), package, "starlight-sweep-bloom"),
+            RubySwellTimes),
     ];
 
     internal static ProjectAudioAnalysis CreateSyntheticAudioAnalysis(long durationUs)

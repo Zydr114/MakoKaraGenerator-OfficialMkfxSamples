@@ -1,0 +1,273 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.sample.amayui-bond-sweep",
+  "name": "天结微光扫字",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AmayuiBondSweep.cs",
+      "role": "csharp",
+      "sha256": "b170ef39af53995be551463c390bfc27bc1efba2fc1469414d650862d611e92c"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "eda6b1b95f153e864a8b839a9eddbd5fe1f897f5b96a4ddf6c0e5caf3249175c"
+    }
+  ],
+  "parameters": [
+    {
+      "default": "preserve",
+      "id": "paletteMode",
+      "label": "配色模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "保留原工程配色",
+          "value": "preserve"
+        },
+        {
+          "label": "天结冰蓝珠白",
+          "value": "celestial"
+        },
+        {
+          "label": "苍绯双星渐变",
+          "value": "twinBond"
+        }
+      ]
+    },
+    {
+      "default": 0.24,
+      "id": "wipeFeatherRatio",
+      "label": "扫字边界羽化",
+      "max": 1.5,
+      "min": 0,
+      "type": "number",
+      "unit": "em"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.86,
+        "r": 0.56
+      },
+      "id": "wipeHighlightColor",
+      "label": "扫字前沿高光色",
+      "type": "color"
+    },
+    {
+      "default": 0.28,
+      "id": "wipeHighlightWidth",
+      "label": "扫字前沿高光宽度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number",
+      "unit": "em"
+    },
+    {
+      "default": 0.62,
+      "id": "wipeHighlightOpacity",
+      "label": "扫字前沿高光不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.055,
+      "id": "breathScale",
+      "label": "唱字微呼吸缩放",
+      "max": 1.25,
+      "min": 1,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": -2.5,
+      "id": "breathLiftPx",
+      "label": "唱字微浮偏移",
+      "max": 20,
+      "min": -20,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 260000,
+      "id": "breathTailUs",
+      "label": "呼吸回落时长",
+      "max": 800000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": true,
+      "id": "rubyIndependentBreath",
+      "label": "注音独立微呼吸",
+      "type": "boolean"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.84,
+        "r": 0.52
+      },
+      "id": "glowColor",
+      "label": "已唱余晖颜色",
+      "type": "color"
+    },
+    {
+      "default": 9,
+      "id": "glowBlurPx",
+      "label": "余晖模糊半径",
+      "max": 28,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.36,
+      "id": "glowPeakOpacity",
+      "label": "唱字峰值辉光",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.16,
+      "id": "glowSustainOpacity",
+      "label": "已唱常驻余晖",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 420000,
+      "id": "enterUs",
+      "label": "入场淡入时长",
+      "max": 1200000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 28000,
+      "id": "enterStaggerUs",
+      "label": "逐字入场错峰",
+      "max": 120000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 10,
+      "id": "enterDriftPx",
+      "label": "入场轻浮位移",
+      "max": 60,
+      "min": -60,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 480000,
+      "id": "exitUs",
+      "label": "退场淡出时长",
+      "max": 1200000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": -10,
+      "id": "exitDriftPx",
+      "label": "退场漂移位移",
+      "max": 60,
+      "min": -60,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "entryType": "AmayuiBondSweep",
+      "id": "amayui-bond-sweep",
+      "kind": "controller",
+      "name": "天结微光扫字",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "family-transform",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "base-transform",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "baseToken"
+        },
+        {
+          "dependsOn": [],
+          "id": "ruby-transform",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "cluster"
+        },
+        {
+          "dependsOn": [],
+          "id": "sweep-style",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        }
+      ],
+      "parameters": [
+        "paletteMode",
+        "wipeFeatherRatio",
+        "wipeHighlightColor",
+        "wipeHighlightWidth",
+        "wipeHighlightOpacity",
+        "breathScale",
+        "breathLiftPx",
+        "breathTailUs",
+        "rubyIndependentBreath",
+        "glowColor",
+        "glowBlurPx",
+        "glowPeakOpacity",
+        "glowSustainOpacity",
+        "enterUs",
+        "enterStaggerUs",
+        "enterDriftPx",
+        "exitUs",
+        "exitDriftPx"
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "cluster.affine",
+    "token.opacity",
+    "style.wipe",
+    "style.glow",
+    "style.fill",
+    "style.shadow",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1200000
+  },
+  "emitters": []
+}

@@ -1,15 +1,16 @@
 # SDK v2 API 与示例包对照索引
 
-本文档将 [SDK v2 完整 API 参考](script-sdk-v2.md) 中的核心能力、清单字段、C# 入口与纯资源图/着色器写法，逐一映射到 [`packages/`](../packages/) 下的 28 个官方示例包，方便按 API 查用法或按示例查规范。
+本文档将 [SDK v2 完整 API 参考](script-sdk-v2.md) 中的核心能力、清单字段、C# 入口与纯资源图/着色器写法，逐一映射到 [`packages/`](../packages/) 下的 31 个官方示例包，方便按 API 查用法或按示例查规范。
 
 ---
 
-## 1. 二十八个示例包总览
+## 1. 三十一个示例包总览
 
 | 目录 | `packageId` | 导出种类与目标 | 声明能力（`requires`） | 核心示范点 |
 | --- | --- | --- | --- | --- |
 | [`AcousticRippleRain`](../packages/AcousticRippleRain) | `makokara.sample.acoustic-ripple-rain` | `controller` → `tokenFamily` + `canvas` | `token.warp`、`particles.burst`、`visuals.segments`、`visuals.dots`、`timeline.index` | `TokenStarted` 踩点斜落雨丝、音频调制透视椭圆涟漪、`BurstAnchor.SourceToken` 水花 `DrawDots` 与单字 `4×2` `GridWarp` 微震 |
 | [`AdaptiveChromeFoil`](../packages/AdaptiveChromeFoil) | `makokara.sample.adaptive-chrome-foil` | `controller` + `material` → `tokenFamily` + `region` (`fill`, `stroke`) | `style.fill`、`style.stroke`、`material.uniform`、`media.features` | `media.features` 时域平滑窗口采样上下背景天光/地反色彩、经 `SetMaterialUniform` 实时写入液态镀铬材质（含金属渐变 `fallback`） |
+| [`AmayuiBondSweep`](../packages/AmayuiBondSweep) | `makokara.sample.amayui-bond-sweep` | `controller` → `tokenFamily` + `baseToken` + `cluster` | `token.affine`、`cluster.affine`、`token.opacity`、`style.wipe`、`style.glow`、`style.fill`、`style.shadow`、`line.exit` | `SetWipe` 柔羽扫字前沿高光、可选苍绯/冰蓝配色、`BaseOnly`/`TextClusterTarget` 主字注音克制微呼吸与 `ExitReplica` 淡出 |
 | [`BeatEmberStorm`](../packages/BeatEmberStorm) | `makokara.sample.beat-ember-storm` | `controller` → `canvas` (`Overlay`) | `particles.continuous`、`particles.burst`、`visuals.sprites`、`visuals.trails`、`resources.svg.atlas`、`timeline.index` | `Declare` 阶段 `source.Audio.GetRange` 构建动态变速 `RateTrack`、双事件音频加权爆发、`mode: "atlas"` SVG 图集 + `DrawAtlasSprites` 与 `GetTrail` |
 | [`BeatKineticEcho`](../packages/BeatKineticEcho) | `makokara.sample.beat-kinetic-echo` | `controller` + `graph` → `line` | `image.graph` | 音频驱动 3 路并行动态 `Transform` + `Blur` + `Blend(plus/sourceOver)` 发光残影（`radialZoom`/`horizontalShear`/`orbitalSplit`，支持 `sungOnly`） |
 | [`BeatPulseNeon`](../packages/BeatPulseNeon) | `makokara.sample.beat-pulse-neon` | `controller` → `tokenFamily` + `canvas` | `token.affine`、`style.glow`、`visuals.segments` | `AudioFeatures`（含备用 BPM 退化）、`OverlayLayer.BehindText` 线段频谱条、`integer` 参数 |
@@ -31,6 +32,8 @@
 | [`SceneWaterReflection`](../packages/SceneWaterReflection) | `makokara.sample.scene-water-reflection` | `controller` + `graph` → `line` | `image.graph`、`media.features` | 动态基线垂直镜像 `Transform` 矩阵注入、`Blur` + 水波 SkSL 扭曲 + `Blend`，结合 250ms `media.features` 水面明暗与波纹调制 |
 | [`SparkleWake`](../packages/SparkleWake) | `makokara.sample.sparkle-wake` | `controller` → `canvas` (`Overlay`) | `particles.continuous`、`visuals.paths`、`resources.svg.vector` | 播放头双色四角星芒尾迹、真实字形墨迹高度均匀分布与像素长度衰减控制 |
 | [`StarTrail`](../packages/StarTrail) | `makokara.sample.star-trail` | `controller` → `canvas` (`Overlay`) | `particles.continuous`、`visuals.trails`、`visuals.paths`、`resources.svg.vector` | 双连续发射器（`cursor`）、`BridgePolicy`、粒子 `GetTrail`、SVG 矢量、`DrawTrails` + `DrawPaths` |
+| [`StarlightSweepBloom`](../packages/StarlightSweepBloom) | `makokara.sample.starlight-sweep-bloom` | `graph` → `line` | `image.graph` | 零 C# `TargetColor` + `SungCoverage` 扫字前沿星辉流光、已唱轮廓苍绯柔光晕与珠光微闪 |
+| [`TwinWispTrail`](../packages/TwinWispTrail) | `makokara.sample.twin-wisp-trail` | `controller` → `canvas` (`Overlay`) | `timeline.index`、`particles.continuous`、`particles.burst`、`visuals.trails`、`visuals.paths`、`visuals.dots`、`resources.svg.vector` | 苍蓝/桜绯双螺旋播放头丝带、`BehindText` 基线架桥微光丝线、`TokenStarted` 星尘与音频呼吸 |
 | [`UtopiaEmphasis`](../packages/UtopiaEmphasis) | `makokara.sample.utopia-emphasis` | `controller` → `tokenFamily` | `token.affine`、`style.glow` | `number` / `duration` / `enum` / `curve` / `boolean` / `color` 参数、瞬间突放回落、`SetGlow` |
 | [`WindParticleTransition`](../packages/WindParticleTransition) | `makokara.sample.wind-particle-transition` | `controller` + `graph` → `tokenFamily` + `canvas` | `token.affine`、`token.opacity`、`style.glow`、`image.graph`、`line.exit`、`timeline.index`、`particles.burst`、`visuals.trails`、`visuals.sprites`、`visuals.dots`、`resources.svg.atlas` | 行显现左侧风丝与自选色粒子刮入聚合入场；唱完词素经 Voronoi 尘粒 SkSL + `TokenCompleted` 爆发碎散向后飘远（含 `line.exit` 句尾解析续播） |
 | [`WordFlipTransition`](../packages/WordFlipTransition) | `makokara.sample.word-flip-transition` | `controller` → `tokenFamily` | `token.affine`、`token.opacity`、`line.exit` | 逐字三轴投影翻转出入场、`line.exit`（2.0s）对称翻折退场、长短行等比压缩与连字安全检查 |
@@ -45,7 +48,7 @@
 
 ### 2.1 清单根合同
 
-除 `WordFlipTransition`（`2000000`）、`OpticalInkErosion`（`1800000`）、`WindParticleTransition`（`1800000`）、`DirectionalFadeTransition`（`1500000`）、`WordScatterExit`（`1500000`）、`EmberIgniteBurn`（`1200000`）、`RefractivePrismCrystal`（`900000`）与 `CyberCrtGlitch`（`600000`）声明非零 `"lineExit": {"durationUs": ...}` 与 `"line.exit"` 能力外，其余 20 个包均为零行退场；所有包均遵循 SDK v2 包格式 3 固定头部：
+除 `WordFlipTransition`（`2000000`）、`OpticalInkErosion`（`1800000`）、`WindParticleTransition`（`1800000`）、`DirectionalFadeTransition`（`1500000`）、`WordScatterExit`（`1500000`）、`AmayuiBondSweep`（`1200000`）、`EmberIgniteBurn`（`1200000`）、`RefractivePrismCrystal`（`900000`）与 `CyberCrtGlitch`（`600000`）声明非零 `"lineExit": {"durationUs": ...}` 与 `"line.exit"` 能力外，其余 22 个包均为零行退场；所有包均遵循 SDK v2 包格式 3 固定头部：
 
 - `"packageVersion": 3`
 - `"sdkVersion": "2.0.0"`
@@ -57,13 +60,13 @@
 
 | `role` | 含义 | 本仓库实际示例 |
 | --- | --- | --- |
-| `csharp` | C# 14 控制器源码 | 除纯图/纯材质包（`FrostedGlassMaterial`、`HoloPrismGlow`、`LiquidGlassMaterial`、`MangaHalftonePop`）外的 24 个控制器/混合包各自的 `src/*.cs` |
-| `asset` | 随包分发的 `README.md` 等一般文件 | 全部 28 个包的 `README.md` |
-| `svg` | 静态 SVG 源文件 | `BeatEmberStorm`、`ChromaFireflyBokeh`、`NoteBurst`、`PetalFall`、`SparkleWake`、`StarTrail`、`WindParticleTransition` 各自的 `assets/*.svg` |
-| `svgResource` | SVG 使用描述 JSON（`mako-svg-static-1` 矢量或 `mode: "atlas"` 图集） | 矢量：`NoteBurst`、`PetalFall`、`SparkleWake`、`StarTrail`；图集：`BeatEmberStorm`、`ChromaFireflyBokeh`、`WindParticleTransition` 各自的 `resources/*.json` |
-| `graph` | 图像图定义 JSON（`graphVersion: 1`） | `AdaptiveChromeFoil`、`BeatKineticEcho`、`CyberCrtGlitch`、`EmberIgniteBurn`、`FrostedGlassMaterial`、`HoloPrismGlow`、`LiquidGlassMaterial`、`MangaHalftonePop`、`OpticalInkErosion`、`RefractivePrismCrystal`、`SceneLitCastShadow`、`SceneWaterReflection`、`WindParticleTransition`、`WordScatterExit` 各自的 `graphs/*.graph.json` |
-| `shaderProgram` | SkSL 程序描述 JSON（`programVersion: 1`、`profile: "skia-raster-3.119.4-v1"`） | 上述除 `WordScatterExit` 外的 13 个含自定义着色器包各自的 `shaders/*.program.json` |
-| `shader` | SkSL 着色器源码 | 上述 13 个含自定义着色器包各自的 `shaders/*.sksl` |
+| `csharp` | C# 14 控制器源码 | 除纯图/纯材质包（`FrostedGlassMaterial`、`HoloPrismGlow`、`LiquidGlassMaterial`、`MangaHalftonePop`、`StarlightSweepBloom`）外的 26 个控制器/混合包各自的 `src/*.cs` |
+| `asset` | 随包分发的 `README.md` 等一般文件 | 全部 31 个包的 `README.md` |
+| `svg` | 静态 SVG 源文件 | `BeatEmberStorm`、`ChromaFireflyBokeh`、`NoteBurst`、`PetalFall`、`SparkleWake`、`StarTrail`、`TwinWispTrail`、`WindParticleTransition` 各自的 `assets/*.svg` |
+| `svgResource` | SVG 使用描述 JSON（`mako-svg-static-1` 矢量或 `mode: "atlas"` 图集） | 矢量：`NoteBurst`、`PetalFall`、`SparkleWake`、`StarTrail`、`TwinWispTrail`；图集：`BeatEmberStorm`、`ChromaFireflyBokeh`、`WindParticleTransition` 各自的 `resources/*.json` |
+| `graph` | 图像图定义 JSON（`graphVersion: 1`） | `AdaptiveChromeFoil`、`BeatKineticEcho`、`CyberCrtGlitch`、`EmberIgniteBurn`、`FrostedGlassMaterial`、`HoloPrismGlow`、`LiquidGlassMaterial`、`MangaHalftonePop`、`OpticalInkErosion`、`RefractivePrismCrystal`、`SceneLitCastShadow`、`SceneWaterReflection`、`StarlightSweepBloom`、`WindParticleTransition`、`WordScatterExit` 各自的 `graphs/*.graph.json` |
+| `shaderProgram` | SkSL 程序描述 JSON（`programVersion: 1`、`profile: "skia-raster-3.119.4-v1"`） | 上述除 `WordScatterExit` 外的 14 个含自定义着色器包各自的 `shaders/*.program.json` |
+| `shader` | SkSL 着色器源码 | 上述 14 个含自定义着色器包各自的 `shaders/*.sksl` |
 
 ### 2.3 参数类型（`parameters[].type`）对照
 
@@ -96,7 +99,8 @@
 | `token.BaseOnly` & `cluster.Target`（`TextClusterTarget`） | 主字与注音单字簇独立缩放、旋转与散落（含 `Affine2(a, b, c, d, tx, ty)`） | [`RubySplitEmphasis.cs`](../packages/RubySplitEmphasis/src/RubySplitEmphasis.cs)、[`WordScatterExit.cs`](../packages/WordScatterExit/src/WordScatterExit.cs) |
 | `source.Content.Ruby`（`SourceRubySegment`） | 读取注音分段时间并在 `Declare` 预建 UTF-16 映射表（含未分段宽度切片兜底） | [`RubySplitEmphasis.cs`](../packages/RubySplitEmphasis/src/RubySplitEmphasis.cs) |
 | `output.MultiplyOpacity` / `frame.LineLoads`（`ExitReplica`） | 逐字淡出保持隐身及行退场副本接续动画 | `WordScatterExit`、`WordFlipTransition`、`CyberCrtGlitch`、`EmberIgniteBurn`、`OpticalInkErosion`、`RefractivePrismCrystal` |
-| `output.SetFill` / `output.SetStrokes` / `output.SetGlow` | 逐帧覆盖填充材质、自适应反差描边与脉冲辉光 | `AdaptiveChromeFoil`、`OpticalInkErosion`、`RefractivePrismCrystal`、`UtopiaEmphasis`、`BeatPulseNeon` |
+| `output.SetFill` / `output.SetStrokes` / `output.SetGlow` | 逐帧覆盖填充材质、自适应反差描边与脉冲辉光 | `AdaptiveChromeFoil`、`AmayuiBondSweep`、`OpticalInkErosion`、`RefractivePrismCrystal`、`UtopiaEmphasis`、`BeatPulseNeon` |
+| `output.SetWipe` | 配置扫字边界羽化与前沿高光（`WipeValue` / `WipeHighlightValue`） | [`AmayuiBondSweep.cs`](../packages/AmayuiBondSweep/src/AmayuiBondSweep.cs) |
 | `output.SetMaterialUniform(...)` | 控制器在 `Evaluate` 逐帧向挂载材质节点写入自定义 uniform（`UniformValue`） | [`AdaptiveChromeFoil.cs`](../packages/AdaptiveChromeFoil/src/AdaptiveChromeFoil.cs) |
 | `output.BindGraph(...)` + `GraphTransformValues` / `GraphUniformValues` | 绑定包内 `graph` 导出，动态注入节点 `Transform` 矩阵/`outputBounds` 与着色器 uniform | `BeatKineticEcho`、`SceneWaterReflection`、`SceneLitCastShadow`、`CyberCrtGlitch`、`EmberIgniteBurn`、`OpticalInkErosion`、`RefractivePrismCrystal`、`WordScatterExit` |
 | `mediaQueries` + `frame.Media.Sample(...)` | 声明时域平滑窗口（固定或参数驱动 `envSmoothUs`）并在帧内采样 `Mean`/`MeanPremulY`/`PremulYVariance`（含 `Pending`/`Unavailable`/`NoMedia` 退化） | `AdaptiveChromeFoil`、`ChromaFireflyBokeh`、`OpticalInkErosion`、`SceneLitCastShadow`、`SceneWaterReflection` |
@@ -132,6 +136,7 @@
 - **纯图包（零 C# 控制器，`kind = "graph"`, `target: "line"`）**：
   - **`HoloPrismGlow`**：捕获 `TargetColor` + `SungCoverage`，经 `Mask` → `Blur` → `RuntimeShader` 合成原始清晰字形、已唱 RGB 色散、全息流光 sheen 与 Bloom 光晕。
   - **`MangaHalftonePop`**：捕获 `TargetColor`、`SungCoverage` 与 `GlyphCoverage`，全部输入 `backgroundRequirement: "none"`；单节点 `RuntimeShader` 结合 `host:timeSeconds` 输出 45°/15° 半调网点、Risograph 双色错版套印与 45° 斜线漫画硬阴影。
+  - **`StarlightSweepBloom`**：捕获 `TargetColor` + `SungCoverage`（`backgroundRequirement: "none"`），经 `Mask` → `Blur` → `RuntimeShader` 提取扫字边界水平梯度，叠出苍蓝↔桜绯前沿光晕与静谧低饱和珠光掠影。
 - **动态 `Transform` + `Blend` 混合图包（`controller` + `graph`）**：
   - **`BeatKineticEcho`**：`echoSource` 经三路并行 `Transform`（实时接收 `GraphTransformValues` 做放射放大/水平斜切/轨道旋转）→ `Blur` → 极简双色 `RuntimeShader` 后，通过两级 `Blend(mode: "plus")` 叠加发光残影，末级以 `Blend(mode: "sourceOver")` 将清晰原字覆盖顶层。
   - **`SceneWaterReflection`**：`mirror`（`Transform`）实时接收按每行 `Baseline` 构造的垂直镜像斜切矩阵与受控 `outputBounds`，经 `Blur` 与水波扭曲 `RuntimeShader` 后通过 `Blend(mode: "sourceOver")` 与原字合成。
@@ -145,7 +150,7 @@
 
 ## 5. 主文档中尚未在本批 28 例演示的进阶能力
 
-本仓库 28 个示例包已覆盖绝大部分 SDK v2 能力；如需查阅少数尚未收录的高阶特性，可直接定位到 [script-sdk-v2.md](script-sdk-v2.md) 对应章节与主仓库参考包：
+本仓库 31 个示例包已覆盖绝大部分 SDK v2 能力；如需查阅少数尚未收录的高阶特性，可直接定位到 [script-sdk-v2.md](script-sdk-v2.md) 对应章节与主仓库参考包：
 
 - **PNG 位图精灵（`DrawSprites`、`Sprite`）**：见 [script-sdk-v2.md §14.2 图元与方法](script-sdk-v2.md#142-图元与方法)（主仓库对照：`SpriteTrail`；SVG 图集 `mode: "atlas"` + `DrawAtlasSprites` 已有 `BeatEmberStorm`、`ChromaFireflyBokeh`、`WindParticleTransition` 演示）。
 - **独立标点/分组目标（`TextMarkTarget`、`TextTarget.Group`）**：见 [script-sdk-v2.md §7.3 行、标记和组](script-sdk-v2.md#73-行标记和组) 与 [§8.1 选择目标](script-sdk-v2.md#81-选择目标)。

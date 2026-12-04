@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="moteGlow" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="34" fill="url(#moteGlow)" opacity="0.55"/>
+  <path d="M50.00 8.00 C52.20 42.00 58.00 47.80 92.00 50.00 C58.00 52.20 52.20 58.00 50.00 92.00 C47.80 58.00 42.00 52.20 8.00 50.00 C42.00 47.80 47.80 42.00 50.00 8.00 Z" fill="#ffffff" fill-opacity="0.95"/>
+</svg>

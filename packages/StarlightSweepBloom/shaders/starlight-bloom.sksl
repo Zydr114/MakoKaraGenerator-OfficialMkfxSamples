@@ -1,0 +1,61 @@
+uniform float timeSeconds;
+uniform float bloomStrength;
+uniform float frontierGlow;
+uniform float sheenStrength;
+layout(color) uniform float4 azureColor;
+layout(color) uniform float4 roseColor;
+
+uniform shader original;
+uniform shader sungBloom;
+uniform shader sungCov;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    half4 bloomSample = sungBloom.eval(p);
+    float sCov = clamp(float(sungCov.eval(p).a), 0.0, 1.0);
+
+    // 对 SungCoverage 进行邻域平滑采样并提取左右扫字梯度
+    float cL2 = clamp(float(sungCov.eval(p - float2(2.5, 0.0)).a), 0.0, 1.0);
+    float cR2 = clamp(float(sungCov.eval(p + float2(2.5, 0.0)).a), 0.0, 1.0);
+    float cL5 = clamp(float(sungCov.eval(p - float2(5.5, 0.0)).a), 0.0, 1.0);
+    float cR5 = clamp(float(sungCov.eval(p + float2(5.5, 0.0)).a), 0.0, 1.0);
+    float cU2 = clamp(float(sungCov.eval(p - float2(0.0, 2.5)).a), 0.0, 1.0);
+    float cD2 = clamp(float(sungCov.eval(p + float2(0.0, 2.5)).a), 0.0, 1.0);
+
+    float fCov = clamp((sCov * 2.0 + cL2 + cR2 + 0.65 * (cL5 + cR5) + 0.75 * (cU2 + cD2)) / 6.8, 0.0, 1.0);
+    float gradX = clamp(abs((cL2 + cL5) - (cR2 + cR5)) * 1.4, 0.0, 1.0);
+
+    float frontierBand = clamp(4.0 * fCov * (1.0 - fCov), 0.0, 1.0);
+    float frontierWeight = frontierBand * (0.35 + 0.65 * gradX);
+
+    // 苍蓝与桜绯缓慢流动的双色光韵
+    float bondT = 0.5 + 0.5 * sin(0.011 * p.x + 0.008 * p.y - 0.85 * timeSeconds);
+    float3 bondRgb = mix(azureColor.rgb, roseColor.rgb, bondT);
+
+    // 基于已唱轮廓的纯洁苍绯柔光晕（避免深色描边拉暗外晕）
+    float bloomA = clamp(float(bloomSample.a), 0.0, 1.0);
+    float bAmt = max(0.0, bloomStrength) * 0.72;
+    float3 pureBloomColor = mix(bondRgb, float3(1.0), 0.22);
+    float3 bloomTint = mix(float3(bloomSample.rgb), pureBloomColor * bloomA, 0.78);
+    float3 haloRgb = bloomTint * bAmt;
+    float haloAlpha = bloomA * bAmt;
+
+    // 扫字前沿星辉流光
+    float fAmt = max(0.0, frontierGlow) * frontierWeight;
+    float3 frontierColor = mix(bondRgb, float3(1.0), 0.30);
+    float3 frontierRgb = frontierColor * fAmt * (0.55 + 0.45 * float(orig.a));
+    float frontierAlpha = fAmt * 0.54;
+
+    // 已唱字面静谧丝绸微光（克制低饱和）
+    float wave = 0.5 + 0.5 * cos(0.018 * p.x - 0.014 * p.y - 1.55 * timeSeconds);
+    float sheenMask = pow(wave, 3.0) * clamp(sheenStrength, 0.0, 1.0) * 0.28 * sCov * float(orig.a);
+    float3 sheenRgb = mix(bondRgb, float3(1.0), 0.58) * sheenMask;
+
+    float origA = clamp(float(orig.a), 0.0, 1.0);
+    float outAlpha = clamp(origA + (haloAlpha + frontierAlpha) * (1.0 - origA), 0.0, 1.0);
+    float3 outRgb = clamp(
+        float3(orig.rgb) + sheenRgb + (haloRgb + frontierRgb * 0.85) * (1.0 - origA * 0.62),
+        float3(0.0),
+        float3(outAlpha));
+    return half4(outRgb, outAlpha);
+}

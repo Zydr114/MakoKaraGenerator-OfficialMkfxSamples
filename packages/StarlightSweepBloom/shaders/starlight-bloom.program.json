@@ -1,0 +1,45 @@
+{
+  "programVersion": 1,
+  "source": "shaders/starlight-bloom.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "timeSeconds",
+      "type": "float"
+    },
+    {
+      "name": "bloomStrength",
+      "type": "float"
+    },
+    {
+      "name": "frontierGlow",
+      "type": "float"
+    },
+    {
+      "name": "sheenStrength",
+      "type": "float"
+    },
+    {
+      "name": "azureColor",
+      "type": "color"
+    },
+    {
+      "name": "roseColor",
+      "type": "color"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    },
+    {
+      "name": "sungBloom",
+      "type": "color"
+    },
+    {
+      "name": "sungCov",
+      "type": "coverage"
+    }
+  ]
+}

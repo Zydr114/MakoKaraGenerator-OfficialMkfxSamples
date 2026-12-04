@@ -1,0 +1,274 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.sample.twin-wisp-trail",
+  "name": "双星结缕轨迹",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/TwinWispTrail.cs",
+      "role": "csharp",
+      "sha256": "b490f3e726f353fce545da898b3c87f79e532bfc30387dd2742661a6251ef4ee"
+    },
+    {
+      "path": "assets/starlight-mote.svg",
+      "role": "svg",
+      "sha256": "12cda4d71f670890939a0ab434a433289ddb8dc9aac60eb8351aa5c4b8bd3854"
+    },
+    {
+      "path": "resources/starlight-mote.json",
+      "role": "svgResource",
+      "sha256": "18dd78e1734b6066fe80e4078ae533ee1a28862c2a2b98d05e2997aa553e002a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8bb0d1beb1ce26cbb7bce0c70812c78d73fad7be06d2e236342545297c1ab9c1"
+    }
+  ],
+  "parameters": [
+    {
+      "default": 2.6,
+      "id": "ribbonWidthPx",
+      "label": "光带核心线宽",
+      "max": 6,
+      "min": 0.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 5.4,
+      "id": "orbSizePx",
+      "label": "光灵核心半径",
+      "max": 10,
+      "min": 1.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 15,
+      "id": "orbitRadiusPx",
+      "label": "双星交织半径",
+      "max": 32,
+      "min": 2,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.95,
+      "id": "weaveHz",
+      "label": "交织旋转频率",
+      "max": 3,
+      "min": 0.2,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": 750000,
+      "id": "trailUs",
+      "label": "丝缕拖尾时长",
+      "max": 2000000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1,
+        "g": 0.78,
+        "r": 0.37
+      },
+      "id": "azureColor",
+      "label": "苍蓝光灵颜色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.65,
+        "g": 0.48,
+        "r": 1
+      },
+      "id": "roseColor",
+      "label": "桜绯光灵颜色",
+      "type": "color"
+    },
+    {
+      "default": true,
+      "id": "bridgeLines",
+      "label": "跨行柔和飞渡",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "showBondBridge",
+      "label": "行底架桥微光丝线",
+      "type": "boolean"
+    },
+    {
+      "default": 3,
+      "id": "moteCount",
+      "label": "起唱星尘数量",
+      "max": 6,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 14,
+      "id": "moteSizePx",
+      "label": "星尘基准尺寸",
+      "max": 24,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": "above",
+      "id": "wispLayer",
+      "label": "双星绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字上方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        }
+      ]
+    },
+    {
+      "default": 105,
+      "id": "fallbackBpm",
+      "label": "备用节拍速度",
+      "max": 200,
+      "min": 0,
+      "type": "number",
+      "unit": "BPM"
+    }
+  ],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "entryType": "TwinWispTrail",
+      "id": "twin-wisp-trail",
+      "kind": "controller",
+      "name": "双星结缕轨迹",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "spine",
+          "kind": "Overlay",
+          "requires": [
+            "particles.continuous"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "motes",
+          "kind": "Overlay",
+          "requires": [
+            "particles.burst"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "bond-bridge",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.trails"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "mote-paths",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "mote-dots",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.dots"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "wisp-ribbons",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.trails"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "wisp-orbs",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.dots"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "ribbonWidthPx",
+        "orbSizePx",
+        "orbitRadiusPx",
+        "weaveHz",
+        "trailUs",
+        "azureColor",
+        "roseColor",
+        "bridgeLines",
+        "showBondBridge",
+        "moteCount",
+        "moteSizePx",
+        "wispLayer",
+        "fallbackBpm"
+      ]
+    }
+  ],
+  "requires": [
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.trails",
+    "visuals.paths",
+    "visuals.dots",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "spine",
+      "kind": "cursor",
+      "maxLifetimeUs": 2500000
+    },
+    {
+      "id": "motes",
+      "kind": "burst",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

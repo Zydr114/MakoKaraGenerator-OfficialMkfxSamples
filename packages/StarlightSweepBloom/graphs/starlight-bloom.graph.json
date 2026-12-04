@@ -1,0 +1,109 @@
+{
+  "graphVersion": 1,
+  "id": "starlight-bloom",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "bloomSigmaPx",
+    "bloomStrength",
+    "frontierGlow",
+    "sheenStrength",
+    "azureColor",
+    "roseColor"
+  ],
+  "nodes": [
+    {
+      "id": "sungMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:sung",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "sungBloom",
+      "op": "Blur",
+      "input": "node:sungMask",
+      "sigmaPx": "parameter:bloomSigmaPx",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:bloomSigmaPx)",
+        "maxExpandPx": 48,
+        "maxSampleOffsetPx": 48
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "veil",
+      "op": "RuntimeShader",
+      "program": "shaders/starlight-bloom.program.json",
+      "children": {
+        "original": "input:original",
+        "sungBloom": "node:sungBloom",
+        "sungCov": "input:sung"
+      },
+      "uniforms": {
+        "timeSeconds": "host:timeSeconds",
+        "bloomStrength": "parameter:bloomStrength",
+        "frontierGlow": "parameter:frontierGlow",
+        "sheenStrength": "parameter:sheenStrength",
+        "azureColor": "parameter:azureColor",
+        "roseColor": "parameter:roseColor"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 6,
+        "maxExpandPx": 8,
+        "maxSampleOffsetPx": 8
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:veil",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 64
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.sample.starlight-sweep-bloom",
+  "name": "星辉扫字柔光",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/starlight-bloom.graph.json",
+      "role": "graph",
+      "sha256": "88ad2d2e87fec95f5cd82bf987a410836a9242805cdbbae1a5a2ecec91a944d6"
+    },
+    {
+      "path": "shaders/starlight-bloom.program.json",
+      "role": "shaderProgram",
+      "sha256": "f1b752000bb173261508acc6367d631738e934ca4533847c6d45bcaf242e05ed"
+    },
+    {
+      "path": "shaders/starlight-bloom.sksl",
+      "role": "shader",
+      "sha256": "ff1673f72932664e5cb0121feb3d9c36dce3c86bdbcdd0a03776f71be7b8f38a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a83230113cdf5f0eb7bea599123db59093d99e091bb962fd7d52d524a50e70e9"
+    }
+  ],
+  "parameters": [
+    {
+      "default": 7,
+      "id": "bloomSigmaPx",
+      "label": "柔光扩散半径",
+      "max": 16,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.52,
+      "id": "bloomStrength",
+      "label": "已唱柔光强度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "frontierGlow",
+      "label": "扫字前沿流光强度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "sheenStrength",
+      "label": "丝光掠影浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.78,
+        "r": 0.37
+      },
+      "id": "azureColor",
+      "label": "苍蓝光韵颜色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.65,
+        "g": 0.48,
+        "r": 1
+      },
+      "id": "roseColor",
+      "label": "桜绯光韵颜色",
+      "type": "color"
+    }
+  ],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/starlight-bloom.graph.json",
+      "id": "starlight-sweep-bloom",
+      "kind": "graph",
+      "name": "星辉扫字柔光",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        }
+      ],
+      "parameters": [
+        "bloomSigmaPx",
+        "bloomStrength",
+        "frontierGlow",
+        "sheenStrength",
+        "azureColor",
+        "roseColor"
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

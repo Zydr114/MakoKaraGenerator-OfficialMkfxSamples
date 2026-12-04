@@ -14,8 +14,8 @@ MakoKaraGenerator 官方 MKFX 效果包示例仓库（SDK `2.0.x` / 包格式 `p
 ```text
 .
 ├── .agents/skills/        # Agent 工作区 Skill（mkfx-v2-authoring）
-├── dist/                  # 28 个已打包的 .mkfx 效果包归档（可直接导入应用）
-├── packages/              # 28 个展开后的 SDK v2 示例效果包目录
+├── dist/                  # 31 个已打包的 .mkfx 效果包归档（可直接导入应用）
+├── packages/              # 31 个展开后的 SDK v2 示例效果包目录
 ├── docs/                  # SDK v2 API 完整参考与示例对照文档
 │   ├── script-sdk-v2.md
 │   └── api-sample-mapping.md
@@ -28,12 +28,13 @@ MakoKaraGenerator 官方 MKFX 效果包示例仓库（SDK `2.0.x` / 包格式 `p
 
 ---
 
-## 示例效果包索引（`packages/` / `dist/`，共 28 个）
+## 示例效果包索引（`packages/` / `dist/`，共 31 个）
 
 | 目录 | `packageId` | 类型 | 核心特性 |
 | --- | --- | --- | --- |
 | [`packages/AcousticRippleRain`](packages/AcousticRippleRain) | `makokara.sample.acoustic-ripple-rain` | 控制器 (`controller`) | 精准踩点斜落雨丝、音频调制透视椭圆涟漪、抛物线水花飞溅与单字 `4×2` `GridWarp` 水面微震 |
 | [`packages/AdaptiveChromeFoil`](packages/AdaptiveChromeFoil) | `makokara.sample.adaptive-chrome-foil` | 控制器 + 材质 (`controller` + `material`) | `media.features` 时域平滑采样天光/地反色彩并经 `SetMaterialUniform` 注入镀铬材质（含渐变兜底） |
+| [`packages/AmayuiBondSweep`](packages/AmayuiBondSweep) | `makokara.sample.amayui-bond-sweep` | 控制器 (`controller`) | 保留卡拉OK扫字与可选苍绯/冰蓝配色、`SetWipe` 柔羽扫字前沿高光、克制微呼吸与独立注音跟随（含 `line.exit` 1.2s 退场） |
 | [`packages/BeatEmberStorm`](packages/BeatEmberStorm) | `makokara.sample.beat-ember-storm` | 控制器 (`controller`) | `Declare` 阶段 `Audio.GetRange` 构建变速 `RateTrack`、双事件爆发、SVG 图集热烟/火星与流光火丝 |
 | [`packages/BeatKineticEcho`](packages/BeatKineticEcho) | `makokara.sample.beat-kinetic-echo` | 控制器 + 图 (`controller` + `graph`) | 音频驱动 3 路并行 `Transform` + `Blur` + `Blend(plus)` 放射/斜切/轨道残影（支持 `sungOnly`） |
 | [`packages/BeatPulseNeon`](packages/BeatPulseNeon) | `makokara.sample.beat-pulse-neon` | 控制器 (`controller`) | 音频特征（含备用 BPM）驱动脉冲缩放、霓虹辉光与字后频谱条 |
@@ -55,6 +56,8 @@ MakoKaraGenerator 官方 MKFX 效果包示例仓库（SDK `2.0.x` / 包格式 `p
 | [`packages/SceneWaterReflection`](packages/SceneWaterReflection) | `makokara.sample.scene-water-reflection` | 控制器 + 图 (`controller` + `graph`) | 动态基线垂直镜像 `Transform` 矩阵注入与水波 SkSL 扭曲，结合 `media.features` 水面明暗与波纹调制 |
 | [`packages/SparkleWake`](packages/SparkleWake) | `makokara.sample.sparkle-wake` | 控制器 (`controller`) | 播放头双色四角星芒尾迹、真实字形墨迹高度均匀分布与像素长度衰减控制 |
 | [`packages/StarTrail`](packages/StarTrail) | `makokara.sample.star-trail` | 控制器 (`controller`) | 播放头双层旋转 SVG 主星、连续粒子、彗星拖尾与跨行飞行衔接 |
+| [`packages/StarlightSweepBloom`](packages/StarlightSweepBloom) | `makokara.sample.starlight-sweep-bloom` | 图效果 (`graph`) | 零 C# `SungCoverage` 扫字前沿星辉流光、克制已唱苍绯柔光晕与静谧珠光掠影 |
+| [`packages/TwinWispTrail`](packages/TwinWispTrail) | `makokara.sample.twin-wisp-trail` | 控制器 (`controller`) | 苍蓝与桜绯双星播放头螺旋交织丝带、行底架桥微光丝线、静谧星尘与音乐呼吸（`105 BPM` 回退） |
 | [`packages/UtopiaEmphasis`](packages/UtopiaEmphasis) | `makokara.sample.utopia-emphasis` | 控制器 (`controller`) | 仿 Utopia 逐字爆发缩放、可配置衰减曲线与闪耀辉光 |
 | [`packages/WindParticleTransition`](packages/WindParticleTransition) | `makokara.sample.wind-particle-transition` | 控制器 + 图 (`controller` + `graph`) | 左侧风流与自选色粒子刮入聚合成句入场，已唱词素经 Voronoi 风蚀 SkSL 与 `TokenCompleted` 爆发碎裂成粒子和流线风丝向后飘散（含 `line.exit` 句尾续播） |
 | [`packages/WordFlipTransition`](packages/WordFlipTransition) | `makokara.sample.word-flip-transition` | 控制器 (`controller`) | 逐字三轴投影翻转出入场（含 `line.exit` 2.0s 对称翻折与左右顺序切换） |
