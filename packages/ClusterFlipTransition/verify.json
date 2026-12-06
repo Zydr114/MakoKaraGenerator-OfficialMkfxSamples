@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-ruby",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": true
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cluster-flip-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "timesMs": [2080, 2220, 2380, 2560, 5140, 5340, 5580],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4200,
+        "coverMs": 2260,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "rtl-card-flip",
+      "exportId": "cluster-flip-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "enterOrder": "rtl",
+        "exitOrder": "rtl",
+        "rotateXDeg": 0,
+        "rotateYDeg": 90,
+        "rotateZDeg": 0,
+        "edgeScale": 0.75,
+        "anchor": "bottom"
+      },
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "dark-stage",
+      "timesMs": [2100, 2280, 2480, 5180, 5400]
+    },
+    {
+      "name": "transparent-check",
+      "exportId": "cluster-flip-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-standard",
+      "background": "checkerboard",
+      "timesMs": [2150, 2350, 5200, 5450]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.cluster-flip-transition",
+  "name": "逐字簇翻转出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ClusterFlipTransition.cs",
+      "role": "csharp",
+      "sha256": "3462d324e8cdc9e479f21c274c4d821a488c8a71973bf10636d73e463593d5d4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1685b3548b71f9c611accf116a3d337cb0efe4f3745fe2e1e9827c65c68b1403"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterCharUs",
+      "type": "duration",
+      "label": "单字簇入场时长",
+      "default": 420000,
+      "min": 50000,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "enterStaggerUs",
+      "type": "duration",
+      "label": "入场字簇间隔",
+      "default": 65000,
+      "min": 0,
+      "max": 500000,
+      "unit": "us"
+    },
+    {
+      "id": "enterOrder",
+      "type": "enum",
+      "label": "入场翻转顺序",
+      "default": "ltr",
+      "values": [
+        {
+          "value": "ltr",
+          "label": "从左往右"
+        },
+        {
+          "value": "rtl",
+          "label": "从右往左"
+        }
+      ]
+    },
+    {
+      "id": "enterCurve",
+      "type": "curve",
+      "label": "入场翻转曲线",
+      "default": {
+        "kind": "cubicBezier",
+        "first": [
+          0.22,
+          0.55
+        ],
+        "second": [
+          0.35,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "enterOpacityCurve",
+      "type": "curve",
+      "label": "入场淡入曲线",
+      "default": {
+        "kind": "cubicBezier",
+        "first": [
+          0.05,
+          0.65
+        ],
+        "second": [
+          0.25,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "exitCharUs",
+      "type": "duration",
+      "label": "单字簇出场时长",
+      "default": 380000,
+      "min": 50000,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "exitStaggerUs",
+      "type": "duration",
+      "label": "出场字簇间隔",
+      "default": 55000,
+      "min": 0,
+      "max": 500000,
+      "unit": "us"
+    },
+    {
+      "id": "exitOrder",
+      "type": "enum",
+      "label": "出场翻转顺序",
+      "default": "ltr",
+      "values": [
+        {
+          "value": "ltr",
+          "label": "从左往右"
+        },
+        {
+          "value": "rtl",
+          "label": "从右往左"
+        }
+      ]
+    },
+    {
+      "id": "exitCurve",
+      "type": "curve",
+      "label": "出场翻转曲线",
+      "default": {
+        "kind": "cubicBezier",
+        "first": [
+          0.55,
+          0.0
+        ],
+        "second": [
+          0.78,
+          0.45
+        ]
+      }
+    },
+    {
+      "id": "exitOpacityCurve",
+      "type": "curve",
+      "label": "出场淡出曲线",
+      "default": {
+        "kind": "cubicBezier",
+        "first": [
+          0.75,
+          0.0
+        ],
+        "second": [
+          0.95,
+          0.35
+        ]
+      }
+    },
+    {
+      "id": "exitMirrorAngles",
+      "type": "boolean",
+      "label": "出场对称反向翻转",
+      "default": true
+    },
+    {
+      "id": "rotateXDeg",
+      "type": "number",
+      "label": "起始 X 轴倾角",
+      "default": -75,
+      "min": -180,
+      "max": 180,
+      "unit": "deg"
+    },
+    {
+      "id": "rotateYDeg",
+      "type": "number",
+      "label": "起始 Y 轴翻折角",
+      "default": 90,
+      "min": -180,
+      "max": 180,
+      "unit": "deg"
+    },
+    {
+      "id": "rotateZDeg",
+      "type": "number",
+      "label": "起始 Z 轴旋转角",
+      "default": 30,
+      "min": -180,
+      "max": 180,
+      "unit": "deg"
+    },
+    {
+      "id": "edgeScale",
+      "type": "number",
+      "label": "边缘态缩放比例",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 2.0,
+      "unit": "倍"
+    },
+    {
+      "id": "anchor",
+      "type": "enum",
+      "label": "翻转支点",
+      "default": "center",
+      "values": [
+        {
+          "value": "center",
+          "label": "字框中心"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "cluster-flip-transition",
+      "kind": "controller",
+      "name": "逐字簇翻转出入场",
+      "entryType": "ClusterFlipTransition",
+      "parameters": [
+        "enterCharUs",
+        "enterStaggerUs",
+        "enterOrder",
+        "enterCurve",
+        "enterOpacityCurve",
+        "exitCharUs",
+        "exitStaggerUs",
+        "exitOrder",
+        "exitCurve",
+        "exitOpacityCurve",
+        "exitMirrorAngles",
+        "rotateXDeg",
+        "rotateYDeg",
+        "rotateZDeg",
+        "edgeScale",
+        "anchor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cluster-flip",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 2000000
+  },
+  "emitters": []
+}

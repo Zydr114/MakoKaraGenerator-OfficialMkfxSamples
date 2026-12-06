@@ -1,0 +1,186 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.directional-fade-transition",
+  "name": "方向与直接淡入淡出",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:464dea0ef0a87e44552a2ef90ef54f3023ebe0805f81d74d0c488623ade02c5c",
+  "archiveSizeBytes": 4188,
+  "archiveSha256": "4e59b9c64b732d4b80a6464d116bd4c01afbe4359d1f8855517dba48554f0d51",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "directional-fade-transition",
+      "kind": "controller",
+      "name": "方向与直接淡入淡出",
+      "entryType": "DirectionalFadeTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterDurationUs",
+        "enterDirection",
+        "enterDistancePx",
+        "enterCurve",
+        "exitDurationUs",
+        "exitDirection",
+        "exitDistancePx",
+        "exitCurve"
+      ],
+      "outputs": [
+        {
+          "id": "fade-transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "fade-opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 360000,
+      "id": "enterDurationUs",
+      "label": "入场淡入时长",
+      "max": 1500000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": "none",
+      "id": "enterDirection",
+      "label": "入场方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "原地直接淡入",
+          "value": "none"
+        },
+        {
+          "label": "从左滑入",
+          "value": "fromLeft"
+        },
+        {
+          "label": "从右滑入",
+          "value": "fromRight"
+        },
+        {
+          "label": "从上滑入",
+          "value": "fromTop"
+        },
+        {
+          "label": "从下滑入",
+          "value": "fromBottom"
+        }
+      ]
+    },
+    {
+      "default": 32,
+      "id": "enterDistancePx",
+      "label": "入场滑动距离",
+      "max": 240,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "enterCurve",
+      "label": "入场缓动曲线",
+      "type": "curve"
+    },
+    {
+      "default": 360000,
+      "id": "exitDurationUs",
+      "label": "出场淡出时长",
+      "max": 1500000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": "none",
+      "id": "exitDirection",
+      "label": "出场方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "原地直接淡出",
+          "value": "none"
+        },
+        {
+          "label": "向左滑出",
+          "value": "toLeft"
+        },
+        {
+          "label": "向右滑出",
+          "value": "toRight"
+        },
+        {
+          "label": "向上滑出",
+          "value": "toTop"
+        },
+        {
+          "label": "向下滑出",
+          "value": "toBottom"
+        }
+      ]
+    },
+    {
+      "default": 32,
+      "id": "exitDistancePx",
+      "label": "出场滑动距离",
+      "max": 240,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "exitCurve",
+      "label": "出场缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1013,
+      "sha256": "d05278b4da9bf9c440bd1316347f20244b15a4bc9f470235760bff0535ee96e0"
+    },
+    {
+      "path": "src/DirectionalFadeTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 7766,
+      "sha256": "d9ca67e21f0b5d4e1f88adbb6f5746e6023444726a6080893a4129d757bb7948"
+    }
+  ],
+  "readme": "# 方向与直接淡入淡出\n\n面向 MakoKaraGenerator SDK v2 的极简通用整行出入场过渡控制器，将「原地直接淡入淡出」与「四向（上/下/左/右）方向滑入滑出」整合于同一个效果包中。\n\n## 核心特性\n\n- **默认原地直接淡入淡出**：开箱即为干净柔和的纯原地淡入与淡出，零视觉干扰，适配任意风格卡拉 OK 模板。\n- **独立四向滑动切换**：随时可将 `enterDirection` / `exitDirection` 切换为从左/从右/从上/从下滑入或向左/向右/向上/向下滑出，入场与出场各自独立设置距离（默认 `32px`）、时长（默认 `360ms`）与缓动曲线。\n- **退场副本平滑衔接**：内置 `1.5s` `line.exit` 退场副本支持，旧句退场与新句入场互不冲突，退场完成后持续写入零透明杜绝闪回；关联注音随主字整体自然过渡。\n- **零分配且透明安全**：纯仿射与透明度变换，零每帧堆分配，普通与透明通道导出均稳定可靠。\n"
+}

@@ -1,0 +1,278 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.cluster-flip-transition",
+  "name": "逐字簇翻转出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:59e6a8117d06455c5a63c7972cd6b85773c2473d182382a1320becf5d3b0c65c",
+  "archiveSizeBytes": 6632,
+  "archiveSha256": "3b217a2c163f9599b1ce0d281bbb891c119629f1cc7a4ac929ad3c9ff5bd18db",
+  "lineExitDurationUs": 2000000,
+  "requires": [
+    "cluster.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cluster-flip-transition",
+      "kind": "controller",
+      "name": "逐字簇翻转出入场",
+      "entryType": "ClusterFlipTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterCharUs",
+        "enterStaggerUs",
+        "enterOrder",
+        "enterCurve",
+        "enterOpacityCurve",
+        "exitCharUs",
+        "exitStaggerUs",
+        "exitOrder",
+        "exitCurve",
+        "exitOpacityCurve",
+        "exitMirrorAngles",
+        "rotateXDeg",
+        "rotateYDeg",
+        "rotateZDeg",
+        "edgeScale",
+        "anchor"
+      ],
+      "outputs": [
+        {
+          "id": "cluster-flip",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        },
+        {
+          "id": "token-opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 420000,
+      "id": "enterCharUs",
+      "label": "单字簇入场时长",
+      "max": 2000000,
+      "min": 50000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 65000,
+      "id": "enterStaggerUs",
+      "label": "入场字簇间隔",
+      "max": 500000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": "ltr",
+      "id": "enterOrder",
+      "label": "入场翻转顺序",
+      "type": "enum",
+      "values": [
+        {
+          "label": "从左往右",
+          "value": "ltr"
+        },
+        {
+          "label": "从右往左",
+          "value": "rtl"
+        }
+      ]
+    },
+    {
+      "default": {
+        "first": [
+          0.22,
+          0.55
+        ],
+        "kind": "cubicBezier",
+        "second": [
+          0.35,
+          1
+        ]
+      },
+      "id": "enterCurve",
+      "label": "入场翻转曲线",
+      "type": "curve"
+    },
+    {
+      "default": {
+        "first": [
+          0.05,
+          0.65
+        ],
+        "kind": "cubicBezier",
+        "second": [
+          0.25,
+          1
+        ]
+      },
+      "id": "enterOpacityCurve",
+      "label": "入场淡入曲线",
+      "type": "curve"
+    },
+    {
+      "default": 380000,
+      "id": "exitCharUs",
+      "label": "单字簇出场时长",
+      "max": 2000000,
+      "min": 50000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 55000,
+      "id": "exitStaggerUs",
+      "label": "出场字簇间隔",
+      "max": 500000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": "ltr",
+      "id": "exitOrder",
+      "label": "出场翻转顺序",
+      "type": "enum",
+      "values": [
+        {
+          "label": "从左往右",
+          "value": "ltr"
+        },
+        {
+          "label": "从右往左",
+          "value": "rtl"
+        }
+      ]
+    },
+    {
+      "default": {
+        "first": [
+          0.55,
+          0
+        ],
+        "kind": "cubicBezier",
+        "second": [
+          0.78,
+          0.45
+        ]
+      },
+      "id": "exitCurve",
+      "label": "出场翻转曲线",
+      "type": "curve"
+    },
+    {
+      "default": {
+        "first": [
+          0.75,
+          0
+        ],
+        "kind": "cubicBezier",
+        "second": [
+          0.95,
+          0.35
+        ]
+      },
+      "id": "exitOpacityCurve",
+      "label": "出场淡出曲线",
+      "type": "curve"
+    },
+    {
+      "default": true,
+      "id": "exitMirrorAngles",
+      "label": "出场对称反向翻转",
+      "type": "boolean"
+    },
+    {
+      "default": -75,
+      "id": "rotateXDeg",
+      "label": "起始 X 轴倾角",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 90,
+      "id": "rotateYDeg",
+      "label": "起始 Y 轴翻折角",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 30,
+      "id": "rotateZDeg",
+      "label": "起始 Z 轴旋转角",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 1,
+      "id": "edgeScale",
+      "label": "边缘态缩放比例",
+      "max": 2,
+      "min": 0.2,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": "center",
+      "id": "anchor",
+      "label": "翻转支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框中心",
+          "value": "center"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框底部",
+          "value": "bottom"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1184,
+      "sha256": "1685b3548b71f9c611accf116a3d337cb0efe4f3745fe2e1e9827c65c68b1403"
+    },
+    {
+      "path": "src/ClusterFlipTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 17945,
+      "sha256": "3462d324e8cdc9e479f21c274c4d821a488c8a71973bf10636d73e463593d5d4"
+    }
+  ],
+  "readme": "# 逐字簇翻转出入场\n\n面向 MakoKaraGenerator SDK v2 的**字簇级（`TextClusterTarget`）**三维翻折出入场控制器，让整行歌词中的每一个独立字符与上方注音都如卡片般依次翻平归位与对称翻折退场。\n\n## 核心特性\n\n- **真正的字簇级 3D 翻折**：直接作用于 `TextClusterTarget`，即使单个词元包含多个字符（如英文单词或多字词语），每个独立字簇也会按水平顺序依次执行三轴正交投影翻转（默认 `X=-75°`、`Y=90°`、`Z=30°`）。\n- **注音融入整行翻折波浪**：上方注音（Ruby）字簇按自身水平坐标连续映射到整行翻转波浪中，各自绕独立支点翻转，既与主字连贯呼应又不拉长整行入场耗时。\n- **对称退场副本与防闪回**：内置 `2.0s` `line.exit` 退场副本支持，支持 `exitMirrorAngles` 对称反向翻转与 `ltr`/`rtl` 独立顺序；已退场词元持续保持零透明。\n- **超长行自适应与连字安全**：行可见时长或退场窗口不足时自动等比压缩单字时长与间隔；严格校验 `CanTransformIndependently` 并保留投影余弦安全下限，零分配、透明安全。\n"
+}

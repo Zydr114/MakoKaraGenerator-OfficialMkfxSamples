@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "wind-particle-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-standard",
+      "background": "dark-stage",
+      "timesMs": [2140, 2360, 2800, 3850, 5250, 5600],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4400,
+        "coverMs": 2360,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "golden-right-wind",
+      "exportId": "wind-particle-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "exitWindDirection": "right",
+        "particleColor": { "r": 1.0, "g": 0.72, "b": 0.28, "a": 0.96 },
+        "accentColor": { "r": 1.0, "g": 0.96, "b": 0.80, "a": 0.94 },
+        "windSpeedPx": 320,
+        "particlesPerToken": 32
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "timesMs": [2200, 2900, 3900, 5300]
+    },
+    {
+      "name": "transparent-check",
+      "exportId": "wind-particle-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "zh-workshop",
+      "background": "checkerboard",
+      "timesMs": [2200, 3200, 4200, 5300]
+    }
+  ]
+}

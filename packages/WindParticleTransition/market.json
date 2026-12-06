@@ -1,0 +1,31 @@
+{
+  "slug": "wind-particle-transition",
+  "packageId": "makokara.official.wind-particle-transition",
+  "title": "风粒子聚散出入场",
+  "subtitle": "Wind Particle Transition",
+  "summary": "风沙流线刮入凝聚入场、唱完逐字晶格风蚀碎裂飘散的混合出入场效果，支持自定义双色与完整风场参数。",
+  "description": "融合 Voronoi 晶格风蚀 SkSL 着色器、TokenCompleted 爆发晶粒精灵、微尘与流线风丝的官方旗舰混合出入场效果包。行显现时风流席卷聚合成字，每字唱完后迎风碎散成流光尘粒随风飘远，全程零分配且兼容透明导出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "风沙粒子",
+    "晶格风蚀",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 7,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "古风与抒情大气曲目",
+    "奇幻动画 OP/ED",
+    "逐字碎散高表现力转场"
+  ],
+  "previewNotes": "预览展示冰青与暖白风尘从左刮入聚合成句，以及已唱完字符逐字风蚀碎散飘远的全过程。"
+}

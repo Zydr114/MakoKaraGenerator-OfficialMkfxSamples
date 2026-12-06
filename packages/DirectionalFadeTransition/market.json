@@ -1,0 +1,30 @@
+{
+  "slug": "directional-fade-transition",
+  "packageId": "makokara.official.directional-fade-transition",
+  "title": "方向与直接淡入淡出",
+  "subtitle": "Directional & Direct Fade Transition",
+  "summary": "整合原地直接淡入淡出与四向滑入滑出的简洁整行过渡效果，入出场方向、距离、时长与曲线各自独立可调。",
+  "description": "百搭轻盈的官方整行出入场控制器。默认呈现纯粹的原地直接淡入淡出，随时可独立切换左/右/上/下滑动方向并微调滑动距离、时长与缓动曲线，支持 1.5s 退场副本与注音整体同步。",
+  "category": "controller",
+  "tags": [
+    "出入场过渡",
+    "淡入淡出",
+    "方向滑动",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 5,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情与通用卡拉 OK",
+    "简洁字幕模板基底",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示默认原地直接淡入淡出过渡；切换方向参数后即可开启四向滑入滑出。"
+}

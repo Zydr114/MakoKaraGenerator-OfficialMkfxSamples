@@ -1,0 +1,31 @@
+{
+  "slug": "cluster-flip-transition",
+  "packageId": "makokara.official.cluster-flip-transition",
+  "title": "逐字簇翻转出入场",
+  "subtitle": "Cluster Flip Transition",
+  "summary": "以真实字簇为最小单位的三轴投影 3D 翻转出入场动画，注音字簇按水平坐标连贯融入整行翻折波浪。",
+  "description": "立体流畅的官方字簇级翻转出入场控制器。行显现时，无论单字还是多字词元均按单个字簇依次从侧立态翻平归位，上方注音字簇按自身水平坐标同步起伏；行退场时支持 2.0s 退出副本对称反向翻折淡出。",
+  "category": "controller",
+  "tags": [
+    "出入场过渡",
+    "3D翻转",
+    "字簇级",
+    "注音波浪",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 6,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "动感流行与动画 OP",
+    "立体卡片感歌词转场",
+    "日语带注音与多字英文词"
+  ],
+  "previewNotes": "预览展示日语带注音歌词的字簇级三轴 3D 翻转入场与退场波浪效果。"
+}

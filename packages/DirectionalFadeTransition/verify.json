@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "directional-fade-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-standard",
+      "background": "dark-stage",
+      "timesMs": [2060, 2180, 2400, 5120, 5240, 5500],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4200,
+        "coverMs": 5140,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "vertical-slide",
+      "exportId": "directional-fade-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "enterDirection": "fromBottom",
+        "exitDirection": "toTop",
+        "enterDistancePx": 46,
+        "exitDistancePx": 46,
+        "enterDurationUs": 420000,
+        "exitDurationUs": 420000
+      },
+      "preset": "ja-standard",
+      "background": "dark-stage",
+      "timesMs": [2080, 2220, 5120, 5280, 5550]
+    },
+    {
+      "name": "horizontal-slide-ruby",
+      "exportId": "directional-fade-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "enterDirection": "fromLeft",
+        "exitDirection": "toRight",
+        "enterDistancePx": 56,
+        "exitDistancePx": 56
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "checkerboard",
+      "timesMs": [2080, 2220, 5120, 5260]
+    }
+  ]
+}

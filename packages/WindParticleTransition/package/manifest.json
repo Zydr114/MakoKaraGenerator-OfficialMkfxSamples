@@ -1,0 +1,338 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.wind-particle-transition",
+  "name": "风粒子聚散出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/WindParticleTransition.cs",
+      "role": "csharp",
+      "sha256": "fe8188b5f38eed9d78ab990cad6075653956fb584ea6990ae7468d60f1f2325d"
+    },
+    {
+      "path": "graphs/wind-token.graph.json",
+      "role": "graph",
+      "sha256": "c6de0481effb04ba23f15c05f847852fa87b0bfbc6cc591db77bb48206745e53"
+    },
+    {
+      "path": "shaders/wind-token.program.json",
+      "role": "shaderProgram",
+      "sha256": "1c4887e205c947820a60ac32e57bd3820d98bc5732103ac6867847f354079d7f"
+    },
+    {
+      "path": "shaders/wind-token.sksl",
+      "role": "shader",
+      "sha256": "0614f8436a75733e514ded267dcfcd2b26d41c1474981867572b204684a4fdaf"
+    },
+    {
+      "path": "assets/wind-grain.svg",
+      "role": "svg",
+      "sha256": "1976a9defb21077019ca0a5c17ee500e0fe6336626c71db5960b6e18da8d4da2"
+    },
+    {
+      "path": "resources/wind-grain.json",
+      "role": "svgResource",
+      "sha256": "0a9be0548a09cb50223974df26f66431f2923bea0a12a25d8f25f054094f64a1"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f0cb42bdbb9a6601d7a598056a073edbb57bd034f380c1b8b5f8f874124e2162"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterCharUs",
+      "type": "duration",
+      "label": "单字聚合入场时长",
+      "default": 440000,
+      "min": 80000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "enterStaggerUs",
+      "type": "duration",
+      "label": "入场字间错峰延迟",
+      "default": 70000,
+      "min": 0,
+      "max": 400000,
+      "unit": "us"
+    },
+    {
+      "id": "enterReachPx",
+      "type": "number",
+      "label": "入场风沙刮入距离",
+      "default": 240,
+      "min": 40,
+      "max": 520,
+      "unit": "px"
+    },
+    {
+      "id": "exitUs",
+      "type": "duration",
+      "label": "单字碎裂退场时长",
+      "default": 720000,
+      "min": 120000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "particleLifeUs",
+      "type": "duration",
+      "label": "碎裂粒子飘散寿命",
+      "default": 1050000,
+      "min": 250000,
+      "max": 3500000,
+      "unit": "us"
+    },
+    {
+      "id": "exitWindDirection",
+      "type": "enum",
+      "label": "退场风向",
+      "default": "left",
+      "values": [
+        {
+          "value": "left",
+          "label": "向后（向左飘散）"
+        },
+        {
+          "value": "right",
+          "label": "向前（向右飘散）"
+        }
+      ]
+    },
+    {
+      "id": "windSpeedPx",
+      "type": "number",
+      "label": "退场风速",
+      "default": 260,
+      "min": 40,
+      "max": 680,
+      "unit": "px/s"
+    },
+    {
+      "id": "windLiftPx",
+      "type": "number",
+      "label": "气流抬升速度",
+      "default": 34,
+      "min": -120,
+      "max": 160,
+      "unit": "px/s"
+    },
+    {
+      "id": "turbulencePx",
+      "type": "number",
+      "label": "风涡扰动幅度",
+      "default": 22,
+      "min": 0,
+      "max": 80,
+      "unit": "px"
+    },
+    {
+      "id": "grainSizePx",
+      "type": "number",
+      "label": "字形碎裂晶格尺度",
+      "default": 5.5,
+      "min": 2.5,
+      "max": 14,
+      "unit": "px"
+    },
+    {
+      "id": "particleSizePx",
+      "type": "number",
+      "label": "风尘粒子大小",
+      "default": 14,
+      "min": 4,
+      "max": 36,
+      "unit": "px"
+    },
+    {
+      "id": "particlesPerToken",
+      "type": "integer",
+      "label": "单字碎散粒子数",
+      "default": 26,
+      "min": 4,
+      "max": 60
+    },
+    {
+      "id": "windRibbonOpacity",
+      "type": "number",
+      "label": "风丝流线不透明度",
+      "default": 0.72,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "particleColor",
+      "type": "color",
+      "label": "粒子主色",
+      "default": {
+        "r": 0.45,
+        "g": 0.86,
+        "b": 1.0,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "粒子高光辅色",
+      "default": {
+        "r": 1.0,
+        "g": 0.98,
+        "b": 0.92,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "dissolveGlow",
+      "type": "boolean",
+      "label": "聚散边缘微光",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "wind-particle-transition",
+      "kind": "controller",
+      "name": "风粒子聚散出入场",
+      "entryType": "WindParticleTransition",
+      "parameters": [
+        "enterCharUs",
+        "enterStaggerUs",
+        "enterReachPx",
+        "exitUs",
+        "particleLifeUs",
+        "exitWindDirection",
+        "windSpeedPx",
+        "windLiftPx",
+        "turbulencePx",
+        "grainSizePx",
+        "particleSizePx",
+        "particlesPerToken",
+        "windRibbonOpacity",
+        "particleColor",
+        "accentColor",
+        "dissolveGlow"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "token-transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-shatter",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "exit-dust-burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wind-streams",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wind-shards",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wind-motes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "wind-token",
+      "kind": "graph",
+      "name": "单字风蚀碎裂图",
+      "graph": "graphs/wind-token.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "image.graph",
+    "line.exit",
+    "timeline.index",
+    "particles.burst",
+    "visuals.segments",
+    "visuals.sprites",
+    "visuals.dots",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 1800000
+  },
+  "emitters": [
+    {
+      "id": "exit-dust-burst",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    }
+  ]
+}
