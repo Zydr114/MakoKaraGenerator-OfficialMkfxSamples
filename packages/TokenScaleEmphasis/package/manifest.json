@@ -1,0 +1,173 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.token-scale-emphasis",
+  "name": "逐词缩放强调（词元级）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/TokenScaleEmphasis.cs",
+      "role": "csharp",
+      "sha256": "30d3bf5db21321fd883227a7976e482a28e76837c8fa86df510198b458ec490a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f156cd9573bac20a3d808a6a0802f99c0f5d0d0045292aaac20536d2c8945b3d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "basePeakScale",
+      "type": "number",
+      "label": "主字峰值缩放",
+      "default": 1.35,
+      "min": 1.0,
+      "max": 3.0,
+      "unit": "倍"
+    },
+    {
+      "id": "rubyPeakScale",
+      "type": "number",
+      "label": "注音峰值缩放",
+      "default": 1.35,
+      "min": 1.0,
+      "max": 3.0,
+      "unit": "倍"
+    },
+    {
+      "id": "growUs",
+      "type": "duration",
+      "label": "放大时长",
+      "default": 120000,
+      "min": 0,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "shrinkUs",
+      "type": "duration",
+      "label": "缩小时长",
+      "default": 200000,
+      "min": 0,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "growCurve",
+      "type": "curve",
+      "label": "放大缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    },
+    {
+      "id": "shrinkCurve",
+      "type": "curve",
+      "label": "缩小缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    },
+    {
+      "id": "baseAnchor",
+      "type": "enum",
+      "label": "主字缩放支点",
+      "default": "center",
+      "values": [
+        {
+          "value": "center",
+          "label": "字框中心"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部"
+        }
+      ]
+    },
+    {
+      "id": "rubyAnchor",
+      "type": "enum",
+      "label": "注音缩放支点",
+      "default": "center",
+      "values": [
+        {
+          "value": "center",
+          "label": "字框中心"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部"
+        }
+      ]
+    },
+    {
+      "id": "sliceRubyClusters",
+      "type": "boolean",
+      "label": "注音按字簇逐个切片",
+      "default": false
+    }
+  ],
+  "exports": [
+    {
+      "id": "token-scale-emphasis",
+      "kind": "controller",
+      "name": "逐词缩放强调（词元级）",
+      "entryType": "TokenScaleEmphasis",
+      "parameters": [
+        "basePeakScale",
+        "rubyPeakScale",
+        "growUs",
+        "shrinkUs",
+        "growCurve",
+        "shrinkCurve",
+        "baseAnchor",
+        "rubyAnchor",
+        "sliceRubyClusters"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "base-scale",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "ruby-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "cluster.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-ruby",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": true
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "token-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "timesMs": [2060, 2200, 2380, 3080, 3260, 3440, 3600],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3260,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "sliced-ruby",
+      "exportId": "token-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "sliceRubyClusters": true,
+        "basePeakScale": 1.4,
+        "rubyPeakScale": 1.45
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "timesMs": [3080, 3260, 3440, 3600]
+    },
+    {
+      "name": "pinyin-whole-ruby",
+      "exportId": "token-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "basePeakScale": 1.45,
+        "rubyPeakScale": 1.45,
+        "growUs": 180000,
+        "shrinkUs": 260000,
+        "baseAnchor": "bottom",
+        "rubyAnchor": "baseline"
+      },
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "checkerboard",
+      "timesMs": [2100, 2300, 2580, 2750, 3200]
+    }
+  ]
+}

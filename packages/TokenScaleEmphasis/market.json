@@ -1,0 +1,32 @@
+{
+  "slug": "token-scale-emphasis",
+  "packageId": "makokara.official.token-scale-emphasis",
+  "title": "逐词缩放强调（词元级）",
+  "subtitle": "Token Scale Emphasis",
+  "summary": "以词元（Token）为基本单位的纯粹缩放强调，主字与注音彻底解耦，支持分段与整块注音独立缩放及可选字簇切片。",
+  "description": "面向清晰词组节拍设计的官方词元级强调控制器。主字按 Token 整体放大回落，绝不带动上方注音变形；注音优先遵循分段定时独立缩放，未分段注音默认作为整体绕自身中心缩放，也可一键切换为按字簇逐个切片。",
+  "category": "controller",
+  "tags": [
+    "逐词强调",
+    "词元级",
+    "缩放",
+    "注音分离",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 2,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "流行主歌",
+    "英文单词与词组卡拉 OK",
+    "日语带注音歌词",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示主字按词元缩放、分段注音（あ/さ）独立缩放、未分段注音（ひかり）整块绕自身中心独立缩放的效果。"
+}

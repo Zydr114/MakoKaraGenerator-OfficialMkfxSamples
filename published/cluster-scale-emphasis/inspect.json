@@ -1,0 +1,162 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.cluster-scale-emphasis",
+  "name": "逐字缩放强调（字簇级）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:91f54007df116680016d246d73596cc8d5adf523ae68de159a781aed4301dd1f",
+  "archiveSizeBytes": 5408,
+  "archiveSha256": "f7d68dcc596064464e95c22931f2a529a60f7e9ca60d58d853a68b4361b5d73a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "cluster.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cluster-scale-emphasis",
+      "kind": "controller",
+      "name": "逐字缩放强调（字簇级）",
+      "entryType": "ClusterScaleEmphasis",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "basePeakScale",
+        "rubyPeakScale",
+        "growUs",
+        "shrinkUs",
+        "growCurve",
+        "shrinkCurve",
+        "baseAnchor",
+        "rubyAnchor"
+      ],
+      "outputs": [
+        {
+          "id": "cluster-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.35,
+      "id": "basePeakScale",
+      "label": "主字峰值缩放",
+      "max": 3,
+      "min": 1,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 1.35,
+      "id": "rubyPeakScale",
+      "label": "注音峰值缩放",
+      "max": 3,
+      "min": 1,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 120000,
+      "id": "growUs",
+      "label": "放大时长",
+      "max": 2000000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 200000,
+      "id": "shrinkUs",
+      "label": "缩小时长",
+      "max": 2000000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "growCurve",
+      "label": "放大缓动曲线",
+      "type": "curve"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "shrinkCurve",
+      "label": "缩小缓动曲线",
+      "type": "curve"
+    },
+    {
+      "default": "center",
+      "id": "baseAnchor",
+      "label": "主字缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框中心",
+          "value": "center"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框底部",
+          "value": "bottom"
+        }
+      ]
+    },
+    {
+      "default": "center",
+      "id": "rubyAnchor",
+      "label": "注音缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框中心",
+          "value": "center"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框底部",
+          "value": "bottom"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1463,
+      "sha256": "685e9ebd9aa8c6eedd079f7d76dabf152580a17f84ece48c2300ee72e6f532b6"
+    },
+    {
+      "path": "src/ClusterScaleEmphasis.cs",
+      "role": "csharp",
+      "sizeBytes": 13809,
+      "sha256": "505287c4a1bede76d48f02469cd4a75552c3294914bdab4024025ec850af38c3"
+    }
+  ],
+  "readme": "# 逐字缩放强调（字簇级）\n\n面向 MakoKaraGenerator SDK v2 的纯粹缩放型逐字强调控制器，以**真实字簇（`TextClusterTarget`）**为最小驱动单位，确保无论词元包含单个还是多个字符，每一个单独的字与注音字簇都能依次强调。\n\n## 核心特性\n\n- **真正的逐字簇强调**：直接作用于基础字簇（`TextClusterTarget`）。当单个词元包含多个字（如双字词、英文单词）时，按各字簇排版宽度占比自动切分演唱时间区间，实现逐个字符依次放大与回落。\n- **主字与注音完全解耦**：不使用会连带注音整体变形的 `TokenFamilyTarget`，主字与注音均在字簇层各自绕独立支点缩放，并可分别设置峰值比例与缩放支点。\n- **注音细粒度同步**：优先读取 `SourceRuby.Segments` 分段定时；对含多字簇的分段或未分段注音，按注音字簇宽度占比自动切片，保证每个假名/拼音字符依次缩放。\n- **平滑连续的开唱放大 / 唱完缩小包络**：支持独立调节 `growUs`（放大时长）、`shrinkUs`（缩小时长）、`growCurve` 与 `shrinkCurve`。若单字演唱时长短于 `growUs`，在唱完瞬间会从当时实际比例无缝衔接缩小回 `1.0`，避免跳变。\n- **纯粹可叠加**：不包含辉光、位移或强制行退场（`lineExit = 0`），透明通道完全安全，可与任意入场/退场、材质及粒子效果自由组合。\n"
+}
