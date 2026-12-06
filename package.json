@@ -1,0 +1,28 @@
+{
+  "name": "makokara-official-mkfx-market",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MakoKaraGenerator 官方 MKFX 效果市场：在线静态展示站与 App 市场静态数据源",
+  "scripts": {
+    "sync:assets": "node scripts/sync-published-assets.mjs",
+    "publish:pkg": "node scripts/publish-package.mjs",
+    "dev": "pnpm run sync:assets && astro dev",
+    "start": "pnpm run dev",
+    "check": "pnpm run sync:assets && astro check",
+    "build": "pnpm run sync:assets && astro build",
+    "build:gh-pages": "SITE_URL=https://zydr114.github.io BASE_PATH=/MakoKaraGenerator-OfficialMkfxSamples pnpm run build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "astro": "^7.3.6",
+    "marked": "^15.0.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  }
+}

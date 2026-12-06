@@ -1,0 +1,397 @@
+---
+import { marked } from 'marked';
+import Icon from '../../components/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	CATEGORY_MAP,
+	MARKET_INFO,
+	formatBytes,
+	formatDurationUs,
+	formatRequireLabel,
+	loadPublishedPackages,
+} from '../../lib/catalog';
+import { toAbsoluteUrl, withBase } from '../../lib/paths';
+import { buildAppInstallUri } from '../../lib/protocol';
+import type { LoadedMarketPackage, MkfxInspectParameter } from '../../lib/types';
+
+export function getStaticPaths() {
+	return loadPublishedPackages().map((pkg) => ({
+		params: { slug: pkg.slug },
+		props: { pkg },
+	}));
+}
+
+interface Props {
+	pkg: LoadedMarketPackage;
+}
+
+const { pkg } = Astro.props;
+const categoryMeta = CATEGORY_MAP.get(pkg.category);
+const downloadHref = withBase(`files/${pkg.slug}/${pkg.archiveFileName}`);
+const detailApiHref = withBase(`api/v1/packages/${pkg.slug}.json`);
+const catalogRelPath = withBase('api/v1/catalog.json');
+const catalogAbsUrl = toAbsoluteUrl('api/v1/catalog.json', Astro.site);
+const installUri = buildAppInstallUri({
+	catalogUrl: catalogAbsUrl,
+	packageId: pkg.packageId,
+	slug: pkg.slug,
+});
+
+const coverSrc = pkg.hasCover ? withBase(`files/${pkg.slug}/cover.webp`) : null;
+const previewSrc = pkg.hasPreviewVideo ? withBase(`files/${pkg.slug}/preview.webm`) : null;
+const transparentPreviewSrc = pkg.hasTransparentPreviewVideo
+	? withBase(`files/${pkg.slug}/preview-transparent.webm`)
+	: null;
+
+const readmeHtml = pkg.readmeMarkdown ? await marked.parse(pkg.readmeMarkdown) : null;
+
+function formatParamDefault(param: MkfxInspectParameter): string {
+	const value = param.default;
+	if (value === undefined || value === null) return '—';
+	if (param.type === 'duration' && typeof value === 'number') {
+		return formatDurationUs(value);
+	}
+	if (param.type === 'boolean' && typeof value === 'boolean') {
+		return value ? '开启 (true)' : '关闭 (false)';
+	}
+	if (param.type === 'enum' && typeof value === 'string') {
+		const matched = param.values?.find((item) => item.value === value);
+		return matched ? `${matched.label} (${value})` : value;
+	}
+	if (param.type === 'color' && typeof value === 'object') {
+		const c = value as { r?: number; g?: number; b?: number; a?: number };
+		const toByte = (n: number | undefined) => Math.round(Math.max(0, Math.min(1, n ?? 0)) * 255);
+		const hex = `#${[toByte(c.r), toByte(c.g), toByte(c.b)]
+			.map((n) => n.toString(16).padStart(2, '0'))
+			.join('')
+			.toUpperCase()}`;
+		return c.a !== undefined && c.a < 1 ? `${hex} (${Math.round(c.a * 100)}%)` : hex;
+	}
+	if (param.type === 'curve' && typeof value === 'object') {
+		const curve = value as { kind?: string; easing?: string };
+		return curve.easing ? `${curve.kind ?? 'easing'}: ${curve.easing}` : JSON.stringify(value);
+	}
+	if (typeof value === 'number') {
+		return param.unit ? `${value} ${param.unit}` : String(value);
+	}
+	if (typeof value === 'string') return value;
+	return JSON.stringify(value);
+}
+
+function formatParamRange(param: MkfxInspectParameter): string {
+	if (param.type === 'enum' && param.values?.length) {
+		return param.values.map((v) => v.label).join(' / ');
+	}
+	if (param.min !== undefined || param.max !== undefined) {
+		const minText =
+			param.type === 'duration' && param.min !== undefined
+				? formatDurationUs(param.min)
+				: (param.min ?? '−∞');
+		const maxText =
+			param.type === 'duration' && param.max !== undefined
+				? formatDurationUs(param.max)
+				: (param.max ?? '+∞');
+		const unit = param.type === 'duration' || !param.unit ? '' : ` ${param.unit}`;
+		return `${minText} ~ ${maxText}${unit}`;
+	}
+	return '—';
+}
+---
+
+<BaseLayout title={`${pkg.name} · ${MARKET_INFO.name}`} description={pkg.summary}>
+	<main class="container detail-wrap">
+		<a class="breadcrumb" href={withBase('')}>
+			<Icon name="arrow_back" size={16} />
+			<span>返回官方效果市场</span>
+		</a>
+
+		<div class="detail-top-grid">
+			<section class="stage-panel" aria-label="效果预览舞台">
+				<div class="stage-viewport" id="detail-stage-viewport">
+					{previewSrc ? (
+						<video
+							id="detail-preview-video"
+							src={previewSrc}
+							poster={coverSrc ?? undefined}
+							controls
+							autoplay
+							muted
+							loop
+							playsinline
+							data-dark-src={previewSrc}
+							data-transparent-src={transparentPreviewSrc ?? ''}
+						/>
+					) : coverSrc ? (
+						<img src={coverSrc} alt={`${pkg.name} 静态预览图`} />
+					) : (
+						<div class="card-media-placeholder">
+							<Icon name="sparkle" size={32} />
+							<span>暂未附带预览媒体</span>
+						</div>
+					)}
+				</div>
+
+				<div class="stage-bar">
+					<span>
+						{pkg.previewNotes || '预览素材由 MakoKaraGenerator-MkfxDevKit Vulkan 真机渲染生成'}
+					</span>
+
+					{transparentPreviewSrc && (
+						<div class="chip-row" role="group" aria-label="切换预览背景">
+							<button
+								type="button"
+								class="md-chip"
+								data-stage-mode="dark"
+								aria-pressed="true"
+							>
+								深色舞台
+							</button>
+							<button
+								type="button"
+								class="md-chip"
+								data-stage-mode="transparent"
+								aria-pressed="false"
+							>
+								透明通道
+							</button>
+						</div>
+					)}
+				</div>
+			</section>
+
+			<aside class="detail-sidebar">
+				<div>
+					<div class="tag-list" style="margin-bottom: 10px;">
+						<span class="md-tag md-tag-primary">{categoryMeta?.label ?? pkg.category}</span>
+						{pkg.transparentSafe && (
+							<span class="md-tag md-tag-ok">
+								<Icon name="verified" size={13} />
+								透明导出安全
+							</span>
+						)}
+						{pkg.verified && <span class="md-tag">官方已验收</span>}
+					</div>
+
+					<h1 class="detail-title">{pkg.name}</h1>
+					{pkg.subtitle && <p class="detail-subtitle">{pkg.subtitle}</p>}
+					<p class="detail-summary">{pkg.description || pkg.summary}</p>
+				</div>
+
+				<div class="action-stack">
+					<div class="action-row">
+						<a
+							class="md-btn md-btn-filled"
+							href={downloadHref}
+							download={pkg.archiveFileName}
+						>
+							<Icon name="download" size={18} />
+							<span>下载 .mkfx（{formatBytes(pkg.archiveSizeBytes)}）</span>
+						</a>
+					</div>
+
+					<div class="action-row">
+						<a
+							class="md-btn md-btn-tonal"
+							id="app-install-link"
+							href={installUri}
+							data-catalog-rel={catalogRelPath}
+							data-package-id={pkg.packageId}
+							data-slug={pkg.slug}
+						>
+							<Icon name="install" size={18} />
+							<span>在 App 中安装</span>
+						</a>
+
+						<a
+							class="md-btn md-btn-outlined"
+							href={pkg.sourceUrl}
+							target="_blank"
+							rel="noreferrer"
+						>
+							<Icon name="code" size={17} />
+							<span>查看源码</span>
+						</a>
+					</div>
+
+					<p class="protocol-hint" id="protocol-fallback-hint" hidden>
+						已尝试唤起 <code>makokara://</code> 协议。若当前安装的 App 尚未注册该协议，请直接点击上方「下载 .mkfx」并在样式库中导入。
+					</p>
+				</div>
+
+				<div class="spec-card">
+					<h3>包体与技术规格</h3>
+					<dl class="spec-list">
+						<div class="spec-row">
+							<dt>Package ID</dt>
+							<dd class="mono">{pkg.packageId}</dd>
+						</div>
+						<div class="spec-row">
+							<dt>版本 / SDK</dt>
+							<dd class="mono">v{pkg.version} · SDK {pkg.sdkVersion}</dd>
+						</div>
+						<div class="spec-row">
+							<dt>包格式 / 协议</dt>
+							<dd class="mono">packageVersion {pkg.packageVersion} · {pkg.license}</dd>
+						</div>
+						<div class="spec-row">
+							<dt>作者</dt>
+							<dd>
+								{pkg.author.url ? (
+									<a href={pkg.author.url} target="_blank" rel="noreferrer" style="color: var(--md-sys-color-primary);">
+										{pkg.author.name}
+									</a>
+								) : (
+									pkg.author.name
+								)}
+							</dd>
+						</div>
+						{pkg.lineExitDurationUs > 0 && (
+							<div class="spec-row">
+								<dt>行退场续播</dt>
+								<dd class="mono">{formatDurationUs(pkg.lineExitDurationUs)}</dd>
+							</div>
+						)}
+						<div class="spec-row">
+							<dt>运行能力依赖</dt>
+							<dd>
+								{pkg.requires.length > 0
+									? pkg.requires.map(formatRequireLabel).join('、')
+									: '无额外依赖'}
+							</dd>
+						</div>
+						<div class="spec-row">
+							<dt>SHA-256</dt>
+							<dd class="mono" title={pkg.archiveSha256}>
+								{pkg.archiveSha256.slice(0, 16)}…
+							</dd>
+						</div>
+						<div class="spec-row">
+							<dt>JSON 接口</dt>
+							<dd>
+								<a href={detailApiHref} target="_blank" rel="noreferrer" style="color: var(--md-sys-color-primary);">
+									packages/{pkg.slug}.json
+								</a>
+							</dd>
+						</div>
+					</dl>
+				</div>
+			</aside>
+		</div>
+
+		{pkg.parameters.length > 0 && (
+			<section class="detail-section" aria-label="可调参数列表">
+				<h2>
+					<Icon name="tune" size={20} />
+					<span>可调参数（{pkg.parameters.length} 项）</span>
+				</h2>
+				<div class="table-scroll">
+					<table class="md-table">
+						<thead>
+							<tr>
+								<th>参数名</th>
+								<th>标识 (id)</th>
+								<th>类型</th>
+								<th>默认值</th>
+								<th>范围 / 可选项</th>
+							</tr>
+						</thead>
+						<tbody>
+							{pkg.parameters.map((param) => (
+								<tr>
+									<td><strong>{param.label}</strong></td>
+									<td class="mono">{param.id}</td>
+									<td class="mono">{param.type}</td>
+									<td class="mono">{formatParamDefault(param)}</td>
+									<td>{formatParamRange(param)}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+		)}
+
+		{pkg.exports.length > 0 && (
+			<section class="detail-section" aria-label="导出项声明">
+				<h2>
+					<Icon name="layers" size={20} />
+					<span>导出项与绑定角色（{pkg.exports.length} 项）</span>
+				</h2>
+				<div class="table-scroll">
+					<table class="md-table">
+						<thead>
+							<tr>
+								<th>名称</th>
+								<th>导出 ID</th>
+								<th>类型</th>
+								<th>绑定目标 / 作用区域</th>
+							</tr>
+						</thead>
+						<tbody>
+							{pkg.exports.map((exp) => (
+								<tr>
+									<td><strong>{exp.name}</strong></td>
+									<td class="mono">{exp.id}</td>
+									<td class="mono">{exp.kind}</td>
+									<td class="mono">
+										{[...(exp.bindingKinds ?? []), ...(exp.regions ?? [])].join(', ') || '—'}
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</section>
+		)}
+
+		{readmeHtml && (
+			<section class="detail-section" aria-label="效果包说明文档">
+				<h2>说明与使用建议</h2>
+				<div class="prose" set:html={readmeHtml}></div>
+			</section>
+		)}
+	</main>
+
+	<script>
+		const installLink = document.getElementById('app-install-link') as HTMLAnchorElement | null;
+		const fallbackHint = document.getElementById('protocol-fallback-hint');
+
+		if (installLink) {
+			const rel = installLink.dataset.catalogRel;
+			const packageId = installLink.dataset.packageId;
+			const slug = installLink.dataset.slug;
+			if (rel && packageId && slug) {
+				const liveCatalog = new URL(rel, window.location.origin).toString();
+				const query = new URLSearchParams({ catalog: liveCatalog, packageId, slug });
+				installLink.href = `makokara://market/install?${query.toString()}`;
+			}
+			installLink.addEventListener('click', () => {
+				if (fallbackHint) fallbackHint.hidden = false;
+			});
+		}
+
+		const stageViewport = document.getElementById('detail-stage-viewport');
+		const videoEl = document.getElementById('detail-preview-video') as HTMLVideoElement | null;
+		const stageModeBtns = Array.from(
+			document.querySelectorAll<HTMLButtonElement>('[data-stage-mode]'),
+		);
+
+		for (const btn of stageModeBtns) {
+			btn.addEventListener('click', () => {
+				if (!videoEl || !stageViewport) return;
+				const mode = btn.dataset.stageMode;
+				const targetSrc = mode === 'transparent' ? videoEl.dataset.transparentSrc : videoEl.dataset.darkSrc;
+				if (!targetSrc) return;
+
+				stageViewport.classList.toggle('is-checkerboard', mode === 'transparent');
+				for (const item of stageModeBtns) {
+					item.setAttribute('aria-pressed', String(item === btn));
+				}
+				if (videoEl.src !== new URL(targetSrc, window.location.origin).toString()) {
+					videoEl.src = targetSrc;
+					videoEl.play().catch(() => {});
+				}
+			});
+		}
+	</script>
+</BaseLayout>

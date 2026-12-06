@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { DEVKIT_REPOSITORY_URL, DOCS_SITE_URL } from '../lib/catalog';
+import { withBase } from '../lib/paths';
+---
+
+<section class="empty-state" aria-label="官方效果包筹备中">
+	<div class="empty-state-head">
+		<div class="empty-icon-wrap">
+			<Icon name="sparkle" size={26} />
+		</div>
+		<h2>新版官方核心效果包正在逐一打磨与验收</h2>
+		<p>
+			官方 MKFX 市场站点与 App 静态目录接口（<code>/api/v1/catalog.json</code>）已就绪。首批 8 个核心高质量官方效果包将基于
+			<code>MakoKaraGenerator-MkfxDevKit</code> 全新编写，并在通过 Vulkan 真机渲染与人工验收后陆续上架至此。
+		</p>
+	</div>
+
+	<div class="empty-cards">
+		<div class="empty-info-card">
+			<h3><Icon name="verified" size={18} /> 严格真机验收</h3>
+			<p>每个上架包均需通过 <code>mkfx verify --workshop --strict</code> 与人工预览确认，确保默认观感与透明通道导出稳定可靠。</p>
+		</div>
+		<div class="empty-info-card">
+			<h3><Icon name="hub" size={18} /> 面向 App 的静态源</h3>
+			<p>站点与 <code>/api/v1/catalog.json</code> 同源构建，提供 SHA-256 校验、完整参数规格与 <code>makokara://</code> 深链预留。</p>
+		</div>
+		<div class="empty-info-card">
+			<h3><Icon name="code" size={18} /> 开放 DevKit 工具链</h3>
+			<p>想自己创作 <code>.mkfx</code> 特效包？直接安装官方单文件 <code>mkfx</code> CLI 与 AI Agent Skill 即可快速上手。</p>
+		</div>
+	</div>
+
+	<div class="empty-actions">
+		<button type="button" class="md-btn md-btn-filled" data-open-connect-dialog>
+			<Icon name="hub" size={18} />
+			<span>查看 App 市场接入方式</span>
+		</button>
+		<a class="md-btn md-btn-tonal" href={withBase('api/v1/catalog.json')} target="_blank" rel="noreferrer">
+			<Icon name="code" size={18} />
+			<span>预览 catalog.json</span>
+		</a>
+		<a class="md-btn md-btn-outlined" href={DEVKIT_REPOSITORY_URL} target="_blank" rel="noreferrer">
+			<span>前往 MkfxDevKit</span>
+			<Icon name="open_in_new" size={16} />
+		</a>
+		<a class="md-btn md-btn-text" href={DOCS_SITE_URL} target="_blank" rel="noreferrer">
+			<span>阅读官方文档</span>
+			<Icon name="open_in_new" size={16} />
+		</a>
+	</div>
+</section>

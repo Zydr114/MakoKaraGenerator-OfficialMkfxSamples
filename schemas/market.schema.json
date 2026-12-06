@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Zydr114/MakoKaraGenerator-OfficialMkfxSamples/schemas/market.schema.json",
+  "title": "MakoKara MKFX Market Package Metadata",
+  "description": "位于 packages/<PackageDir>/market.json，用于描述面向市场展示与检索的补充元数据；技术字段由 mkfx inspect --json 自动合并。",
+  "type": "object",
+  "required": ["slug", "packageId", "summary", "category", "tags", "author", "verified"],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "站内 URL 与 API 唯一标识（小写 kebab-case）"
+    },
+    "packageId": {
+      "type": "string",
+      "minLength": 3,
+      "description": "必须与 manifest.json 中的 packageId 完全一致"
+    },
+    "title": {
+      "type": "string",
+      "description": "展示主标题（可选，默认取 manifest.name）"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "副标题或英文名（可选）"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 140,
+      "description": "一句话亮点介绍，用于首页卡片与 App 列表展示"
+    },
+    "description": {
+      "type": "string",
+      "description": "详情页顶部补充说明（可选）"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["controller", "graph", "material", "hybrid"],
+      "description": "效果包主分类"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "license": {
+      "type": "string",
+      "default": "MIT"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "featuredOrder": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 999
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "是否已完成人工真机验证，仅 true 才会进入公开市场索引"
+    },
+    "verifiedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "验收通过日期（YYYY-MM-DD）"
+    },
+    "transparentSafe": {
+      "type": "boolean",
+      "default": true,
+      "description": "是否验证兼容透明通道渲染导出"
+    },
+    "recommendedFor": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "推荐适用曲风或场景"
+    },
+    "previewNotes": {
+      "type": "string",
+      "description": "预览画面说明或参数演示备注"
+    }
+  }
+}

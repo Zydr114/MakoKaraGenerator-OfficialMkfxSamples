@@ -1,0 +1,26 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MARKET_INFO } from '../lib/catalog';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout title={`页面未找到 · ${MARKET_INFO.name}`}>
+	<main class="container detail-wrap">
+		<section class="empty-state">
+			<div class="empty-state-head">
+				<div class="empty-icon-wrap">
+					<Icon name="search" size={26} />
+				</div>
+				<h2>404 · 未找到对应页面或效果包</h2>
+				<p>该效果包可能尚未上架、已更名，或链接路径有误。</p>
+			</div>
+			<div class="empty-actions">
+				<a class="md-btn md-btn-filled" href={withBase('')}>
+					<Icon name="arrow_back" size={18} />
+					<span>返回市场首页</span>
+				</a>
+			</div>
+		</section>
+	</main>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { DEVKIT_REPOSITORY_URL, DOCS_SITE_URL, REPOSITORY_URL } from '../lib/catalog';
+import { withBase } from '../lib/paths';
+---
+
+<header class="md-topbar">
+	<div class="container md-topbar-inner">
+		<a class="brand-link" href={withBase('')}>
+			<img src={withBase('favicon.png')} alt="MakoKara Generator" width="30" height="30" />
+			<span>MakoKara MKFX</span>
+			<span class="brand-badge">官方市场</span>
+		</a>
+
+		<nav class="topbar-nav" aria-label="主导航">
+			<a class="topbar-link" href={DOCS_SITE_URL} target="_blank" rel="noreferrer">
+				<span class="topbar-link-label">文档站</span>
+				<Icon name="open_in_new" size={15} />
+			</a>
+			<a class="topbar-link" href={DEVKIT_REPOSITORY_URL} target="_blank" rel="noreferrer">
+				<span class="topbar-link-label">DevKit</span>
+				<Icon name="code" size={16} />
+			</a>
+			<a class="topbar-link" href={REPOSITORY_URL} target="_blank" rel="noreferrer">
+				<span class="topbar-link-label">GitHub</span>
+				<Icon name="open_in_new" size={15} />
+			</a>
+
+			<button type="button" class="md-btn md-btn-tonal md-btn-sm" data-open-connect-dialog>
+				<Icon name="hub" size={16} />
+				<span>App 接入</span>
+			</button>
+
+			<button
+				type="button"
+				class="md-icon-btn"
+				id="theme-toggle-btn"
+				aria-label="切换浅色或深色主题"
+				title="切换浅色/深色主题"
+			>
+				<span data-theme-icon="light"><Icon name="dark_mode" size={20} /></span>
+				<span data-theme-icon="dark" hidden><Icon name="light_mode" size={20} /></span>
+			</button>
+		</nav>
+	</div>
+</header>

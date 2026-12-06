@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Zydr114/MakoKaraGenerator-OfficialMkfxSamples/schemas/catalog-v1.schema.json",
+  "title": "MakoKara Official MKFX Market Catalog v1",
+  "description": "面向 MakoKaraGenerator-App 的只读静态市场总索引接口（/api/v1/catalog.json）。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "marketId",
+    "name",
+    "description",
+    "generatedAt",
+    "siteUrl",
+    "apiBaseUrl",
+    "repositoryUrl",
+    "sdkCompatibility",
+    "categories",
+    "totalCount",
+    "packages"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "marketId": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "siteUrl": { "type": "string", "format": "uri" },
+    "apiBaseUrl": { "type": "string", "format": "uri" },
+    "repositoryUrl": { "type": "string", "format": "uri" },
+    "sdkCompatibility": {
+      "type": "object",
+      "required": ["packageVersion", "minSdkVersion"],
+      "properties": {
+        "packageVersion": { "type": "integer" },
+        "minSdkVersion": { "type": "string" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "shortLabel", "description"],
+        "properties": {
+          "id": { "enum": ["controller", "graph", "material", "hybrid"] },
+          "label": { "type": "string" },
+          "shortLabel": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "totalCount": { "type": "integer", "minimum": 0 },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "packageId",
+          "name",
+          "summary",
+          "version",
+          "revision",
+          "packageVersion",
+          "sdkVersion",
+          "shaderProfile",
+          "category",
+          "tags",
+          "author",
+          "license",
+          "verified",
+          "transparentSafe",
+          "requires",
+          "exportKinds",
+          "parameterCount",
+          "media",
+          "archive",
+          "links"
+        ],
+        "properties": {
+          "slug": { "type": "string" },
+          "packageId": { "type": "string" },
+          "name": { "type": "string" },
+          "subtitle": { "type": ["string", "null"] },
+          "summary": { "type": "string" },
+          "version": { "type": "string" },
+          "revision": { "type": "string" },
+          "packageVersion": { "type": "integer" },
+          "sdkVersion": { "type": "string" },
+          "shaderProfile": { "type": "string" },
+          "category": { "enum": ["controller", "graph", "material", "hybrid"] },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "author": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          },
+          "license": { "type": "string" },
+          "featured": { "type": "boolean" },
+          "featuredOrder": { "type": "integer" },
+          "verified": { "type": "boolean" },
+          "verifiedAt": { "type": ["string", "null"] },
+          "transparentSafe": { "type": "boolean" },
+          "requires": { "type": "array", "items": { "type": "string" } },
+          "exportKinds": { "type": "array", "items": { "type": "string" } },
+          "parameterCount": { "type": "integer" },
+          "lineExitDurationUs": { "type": "integer" },
+          "recommendedFor": { "type": "array", "items": { "type": "string" } },
+          "media": {
+            "type": "object",
+            "required": ["coverUrl", "previewVideoUrl", "transparentPreviewVideoUrl"],
+            "properties": {
+              "coverUrl": { "type": ["string", "null"] },
+              "previewVideoUrl": { "type": ["string", "null"] },
+              "transparentPreviewVideoUrl": { "type": ["string", "null"] }
+            }
+          },
+          "archive": {
+            "type": "object",
+            "required": ["fileName", "url", "sizeBytes", "sha256"],
+            "properties": {
+              "fileName": { "type": "string" },
+              "url": { "type": "string", "format": "uri" },
+              "sizeBytes": { "type": "integer", "minimum": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          },
+          "links": {
+            "type": "object",
+            "required": ["detailPageUrl", "detailApiUrl", "sourceUrl", "installUri"],
+            "properties": {
+              "detailPageUrl": { "type": "string", "format": "uri" },
+              "detailApiUrl": { "type": "string", "format": "uri" },
+              "sourceUrl": { "type": "string", "format": "uri" },
+              "installUri": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

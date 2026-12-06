@@ -1,0 +1,10 @@
+/api/v1/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  Content-Type: application/json; charset=utf-8
+
+/files/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800

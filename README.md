@@ -1,23 +1,91 @@
 # MakoKaraGenerator-OfficialMkfxSamples
 
+**MakoKaraGenerator 官方 MKFX 效果市场仓库**：同时提供面向浏览器的**在线静态展示站**（Astro 7 + 主程序同源 Material Design 3）与面向桌面客户端 `MakoKaraGenerator-App` 的**静态只读市场 API**（`/api/v1/catalog.json`）。
+
 > [!NOTE]
-> 本仓库目前正在进行全面重构，将转型为 **MakoKaraGenerator 官方 MKFX 效果市场仓库**（面向浏览器的在线静态展示页 + 面向主程序 App 的静态市场索引与分发源）。
+> 市场基础骨架与静态 API 契约已搭建完成；首批 8 个官方核心效果包将基于 [`MakoKaraGenerator-MkfxDevKit`](https://github.com/Zydr114/MakoKaraGenerator-MkfxDevKit) 逐一全新重写并通过人工验收后陆续上架。旧版 31 个早期示例源码暂存于 [`archive/legacy-packages/`](archive/legacy-packages/) 供重写对照。
 
-## 重构说明
+---
 
-- **开发者工具链与 Skill 已独立拆分**：`.mkfx` 编译检查、Vulkan 真机渲染验收、预览视频生成、确定性打包及 AI Agent 编写 Skill 均已迁至 [`MakoKaraGenerator-MkfxDevKit`](https://github.com/Zydr114/MakoKaraGenerator-MkfxDevKit)，本仓库不再维护独立脚本与验证器。
-- **旧版示例包已临时归档**：原 31 个早期试验性示例源码暂存于 [`archive/legacy-packages/`](archive/legacy-packages/) 供重写阶段对照参考，旧版预打包 `.mkfx` 已清空；首批 8 个核心官方效果包将基于 `mkfx` 工具链全新重写并逐一完成人工验证。
-- **新版市场站点技术选型**：采用纯 **Astro 7**（无 Starlight）静态站点 + 主程序同源 **Material Design 3**（`@material/material-color-utilities`，种子色 `#019BFE`）+ 轻量原生 TypeScript 交互，构建期结合 `mkfx inspect --json` 与 `mkfx preview` 同步产出展示网页与版本化静态 JSON 目录，供 `MakoKaraGenerator-App` 直接接入。
-
-## 当前目录结构
+## 仓库结构
 
 ```text
 .
-├── archive/
-│   └── legacy-packages/   # 旧版 31 个示例包源码临时归档（待新版完成后清理）
-├── LICENSE
-└── README.md
+├── packages/<PackageDir>/         # 官方效果包源码（manifest.json、market.json、脚本/图/着色器、可选 verify.json）
+├── published/<slug>/              # 本地 mkfx 真机验收后产出的可分发产物
+│   ├── <slug>.mkfx                # 确定性打包归档
+│   ├── inspect.json               # mkfx inspect --json 导出的技术元数据
+│   ├── cover.webp                 # 静态封面图
+│   ├── preview.webm               # 循环预览视频（深色舞台）
+│   └── preview-transparent.webm   # 可选透明通道循环预览视频
+├── schemas/
+│   ├── market.schema.json         # packages/<Dir>/market.json 规范
+│   └── catalog-v1.schema.json     # /api/v1/catalog.json 响应契约
+├── scripts/
+│   ├── publish-package.mjs        # 封装本地 mkfx CLI 的一键验收/打包/预览导出脚本
+│   └── sync-published-assets.mjs  # 构建前同步已验收产物至 public/files/
+├── src/                           # Astro 7 + MD3 静态站点与 /api/v1/ 端点源码
+├── public/                        # 站点静态图标与 Cloudflare Pages CORS 头（_headers）
+└── archive/legacy-packages/       # 旧版示例临时归档（待首批核心包完成后移除）
 ```
+
+---
+
+## 本地开发与构建
+
+需要 Node.js 22+ 与 pnpm：
+
+```bash
+pnpm install
+pnpm run dev            # 本地启动静态展示站（自动同步 published/ 产物）
+pnpm run check          # Astro + TypeScript 严格类型检查
+pnpm run build          # 默认构建（根路径 /，适用于 Cloudflare Pages 与自定义域名）
+pnpm run build:gh-pages # 按 GitHub Pages 项目子路径构建
+```
+
+### 多站点部署
+
+- **Cloudflare Pages**：直接运行 `pnpm run build`，输出目录为 `dist`；按需配置环境变量 `SITE_URL=https://<你的域名>`（默认 `BASE_PATH=/`），[`public/_headers`](public/_headers) 会自动为 `/api/v1/*` 与 `/files/*` 附加 CORS 响应头。
+- **GitHub Pages**：推送至 `main` 时由 [`.github/workflows/deploy-github-pages.yml`](.github/workflows/deploy-github-pages.yml) 自动构建部署，可通过仓库 Variables `GH_PAGES_SITE_URL` / `GH_PAGES_BASE_PATH` 覆写域名与路径。
+
+---
+
+## 新效果包上架流程
+
+开发者工具链（`mkfx` CLI）与 AI Agent Skill 由 [`MakoKaraGenerator-MkfxDevKit`](https://github.com/Zydr114/MakoKaraGenerator-MkfxDevKit) 独立维护。向本市场新增效果包的标准流程如下：
+
+1. 在 `packages/<PackageDir>/` 下编写效果包源码，并补充符合 [`schemas/market.schema.json`](schemas/market.schema.json) 的 `market.json`（初期可将 `"verified": false`）。
+2. 运行本地发布流水线（自动执行 `mkfx verify --workshop --strict`、`mkfx pack --refresh --strict`、`mkfx inspect --json`、`mkfx preview`）：
+   ```bash
+   pnpm run publish:pkg <PackageDir>
+   # 若需同时生成透明通道预览视频：
+   pnpm run publish:pkg <PackageDir> --with-transparent
+   ```
+3. 人工检查 `published/<slug>/cover.webp` 与 `preview.webm` 并在主程序中验证效果满意后，将 `packages/<PackageDir>/market.json` 的 `"verified"` 设为 `true` 并填写 `verifiedAt`。
+4. 运行 `pnpm run check && pnpm run build`，确认首页卡片、详情页与 `dist/api/v1/catalog.json` 正常生成后提交推送。
+
+---
+
+## App 市场接入契约（API v1）
+
+静态站每次构建都会基于同一份数据源产出以下只读 JSON 接口（完整 Schema 见 [`schemas/catalog-v1.schema.json`](schemas/catalog-v1.schema.json)）：
+
+| 端点 | 用途 |
+| --- | --- |
+| `GET /api/v1/catalog.json` | 官方市场总索引：含市场元信息、分类定义、所有已验收包的摘要、预览媒体 URL、`.mkfx` 下载地址与 `archive.sha256` 校验值 |
+| `GET /api/v1/packages/<slug>.json` | 单包完整详情：除摘要字段外，额外包含完整 `parameters`、`exports`、`emitters`、`files` 与 `readmeMarkdown` |
+
+### 预留深链协议（`makokara://`）
+
+网页端详情页预留「在 App 中安装」按钮，唤起如下自定义协议：
+
+```text
+makokara://market/install?catalog=<encodedCatalogUrl>&packageId=<encodedPackageId>&slug=<encodedSlug>
+```
+
+App 端注册该协议后，可根据 `catalog` 参数拉取权威索引、比对 `archive.sha256` 并安全完成下载导入。
+
+---
 
 ## 相关仓库
 

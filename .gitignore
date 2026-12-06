@@ -3,9 +3,11 @@
 .script-cache/
 out/
 
-# 前端与静态站本地依赖/缓存
+# 前端依赖与静态站构建产物
 node_modules/
 .astro/
+dist/
+public/files/
 *.log
 
 # Python / 系统 / 本地协作规则

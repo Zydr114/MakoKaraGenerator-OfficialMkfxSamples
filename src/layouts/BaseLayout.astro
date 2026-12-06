@@ -1,0 +1,140 @@
+---
+import '../styles/md3.css';
+import AppConnectDialog from '../components/AppConnectDialog.astro';
+import TopAppBar from '../components/TopAppBar.astro';
+import {
+	APP_REPOSITORY_URL,
+	DEVKIT_REPOSITORY_URL,
+	DOCS_SITE_URL,
+	MARKET_INFO,
+	REPOSITORY_URL,
+} from '../lib/catalog';
+import { withBase } from '../lib/paths';
+import { generateMd3ThemeCss } from '../theme/md3';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = MARKET_INFO.name,
+	description = MARKET_INFO.description,
+} = Astro.props;
+
+const md3Css = generateMd3ThemeCss();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/png" href={withBase('favicon.png')} />
+		<title>{title}</title>
+		<style is:inline set:html={md3Css}></style>
+		<script is:inline>
+			(() => {
+				try {
+					const stored = localStorage.getItem('mkfx-market-theme');
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					const mode = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+					document.documentElement.dataset.theme = mode;
+				} catch {
+					// ignore storage access errors
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<TopAppBar />
+
+		<slot />
+
+		<footer class="site-footer">
+			<div class="container footer-inner">
+				<div>
+					<strong>{MARKET_INFO.name}</strong> · SDK v{MARKET_INFO.sdkCompatibility.minSdkVersion}+ (packageVersion {MARKET_INFO.sdkCompatibility.packageVersion})
+				</div>
+				<div class="footer-links">
+					<a href={withBase('api/v1/catalog.json')} target="_blank" rel="noreferrer">Catalog API v1</a>
+					<a href={DOCS_SITE_URL} target="_blank" rel="noreferrer">文档中心</a>
+					<a href={APP_REPOSITORY_URL} target="_blank" rel="noreferrer">MakoKaraGenerator-App</a>
+					<a href={DEVKIT_REPOSITORY_URL} target="_blank" rel="noreferrer">MkfxDevKit</a>
+					<a href={REPOSITORY_URL} target="_blank" rel="noreferrer">市场源码</a>
+				</div>
+			</div>
+		</footer>
+
+		<AppConnectDialog />
+
+		<script>
+			const STORAGE_KEY = 'mkfx-market-theme';
+			const root = document.documentElement;
+			const themeBtn = document.getElementById('theme-toggle-btn');
+
+			function syncThemeIcon() {
+				const isDark = root.dataset.theme === 'dark';
+				const lightIcon = themeBtn?.querySelector('[data-theme-icon="light"]');
+				const darkIcon = themeBtn?.querySelector('[data-theme-icon="dark"]');
+				if (lightIcon) lightIcon.toggleAttribute('hidden', isDark);
+				if (darkIcon) darkIcon.toggleAttribute('hidden', !isDark);
+			}
+
+			syncThemeIcon();
+
+			themeBtn?.addEventListener('click', () => {
+				const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+				root.dataset.theme = next;
+				try {
+					localStorage.setItem(STORAGE_KEY, next);
+				} catch {
+					// ignore
+				}
+				syncThemeIcon();
+			});
+
+			const dialog = document.getElementById('app-connect-dialog') as HTMLDialogElement | null;
+			const catalogCode = document.getElementById('catalog-url-code');
+			const copyBtn = document.getElementById('copy-catalog-url-btn');
+
+			if (catalogCode) {
+				const rel = catalogCode.getAttribute('data-catalog-rel');
+				if (rel) {
+					catalogCode.textContent = new URL(rel, window.location.origin).toString();
+				}
+			}
+
+			document.querySelectorAll('[data-open-connect-dialog]').forEach((btn) => {
+				btn.addEventListener('click', () => dialog?.showModal());
+			});
+
+			document.querySelectorAll('[data-close-connect-dialog]').forEach((btn) => {
+				btn.addEventListener('click', () => dialog?.close());
+			});
+
+			dialog?.addEventListener('click', (event) => {
+				if (event.target === dialog) dialog.close();
+			});
+
+			copyBtn?.addEventListener('click', async () => {
+				const text = catalogCode?.textContent?.trim();
+				if (!text) return;
+				const label = copyBtn.querySelector('span');
+				try {
+					await navigator.clipboard.writeText(text);
+					if (label) {
+						const prev = label.textContent;
+						label.textContent = '已复制';
+						setTimeout(() => {
+							label.textContent = prev;
+						}, 1600);
+					}
+				} catch {
+					window.prompt('复制市场源地址：', text);
+				}
+			});
+		</script>
+	</body>
+</html>
