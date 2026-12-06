@@ -1,7 +1,14 @@
-# 本地构建与验证产物（dist/ 保留全部 .mkfx 归档随仓库分发）
+# 本地缓存与渲染验证临时输出
 .artifacts/
 .script-cache/
 out/
+
+# 前端与静态站本地依赖/缓存
+node_modules/
+.astro/
+*.log
+
+# Python / 系统 / 本地协作规则
 __pycache__/
 *.pyc
 .DS_Store
