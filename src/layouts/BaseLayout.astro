@@ -4,7 +4,6 @@ import AppConnectDialog from '../components/AppConnectDialog.astro';
 import TopAppBar from '../components/TopAppBar.astro';
 import {
 	APP_REPOSITORY_URL,
-	DEVKIT_REPOSITORY_URL,
 	DOCS_SITE_URL,
 	MARKET_INFO,
 	REPOSITORY_URL,
@@ -54,15 +53,14 @@ const md3Css = generateMd3ThemeCss();
 
 		<footer class="site-footer">
 			<div class="container footer-inner">
-				<div>
-					<strong>{MARKET_INFO.name}</strong> · SDK v{MARKET_INFO.sdkCompatibility.minSdkVersion}+ (packageVersion {MARKET_INFO.sdkCompatibility.packageVersion})
-				</div>
+				<div class="footer-brand">{MARKET_INFO.name}</div>
 				<div class="footer-links">
-					<a href={withBase('api/v1/catalog.json')} target="_blank" rel="noreferrer">Catalog API v1</a>
-					<a href={DOCS_SITE_URL} target="_blank" rel="noreferrer">文档中心</a>
-					<a href={APP_REPOSITORY_URL} target="_blank" rel="noreferrer">MakoKaraGenerator-App</a>
-					<a href={DEVKIT_REPOSITORY_URL} target="_blank" rel="noreferrer">MkfxDevKit</a>
-					<a href={REPOSITORY_URL} target="_blank" rel="noreferrer">市场源码</a>
+					<a href={DOCS_SITE_URL} target="_blank" rel="noreferrer">文档</a>
+					<a href={APP_REPOSITORY_URL} target="_blank" rel="noreferrer">MakoKaraGenerator</a>
+					<a href={REPOSITORY_URL} target="_blank" rel="noreferrer">GitHub</a>
+					<button type="button" class="footer-link-btn" data-open-connect-dialog>
+						App 市场源
+					</button>
 				</div>
 			</div>
 		</footer>

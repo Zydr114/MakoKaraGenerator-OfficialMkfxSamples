@@ -44,6 +44,15 @@ const transparentPreviewSrc = pkg.hasTransparentPreviewVideo
 	: null;
 
 const readmeHtml = pkg.readmeMarkdown ? await marked.parse(pkg.readmeMarkdown) : null;
+const showStageBar = Boolean(transparentPreviewSrc || pkg.previewNotes);
+
+function getColorSwatch(param: MkfxInspectParameter): string | null {
+	if (param.type !== 'color' || !param.default || typeof param.default !== 'object') return null;
+	const c = param.default as { r?: number; g?: number; b?: number; a?: number };
+	const toByte = (n: number | undefined) => Math.round(Math.max(0, Math.min(1, n ?? 0)) * 255);
+	const alpha = c.a !== undefined ? Math.max(0, Math.min(1, c.a)) : 1;
+	return `rgba(${toByte(c.r)}, ${toByte(c.g)}, ${toByte(c.b)}, ${alpha})`;
+}
 
 function formatParamDefault(param: MkfxInspectParameter): string {
 	const value = param.default;
@@ -52,11 +61,11 @@ function formatParamDefault(param: MkfxInspectParameter): string {
 		return formatDurationUs(value);
 	}
 	if (param.type === 'boolean' && typeof value === 'boolean') {
-		return value ? '开启 (true)' : '关闭 (false)';
+		return value ? '开启' : '关闭';
 	}
 	if (param.type === 'enum' && typeof value === 'string') {
 		const matched = param.values?.find((item) => item.value === value);
-		return matched ? `${matched.label} (${value})` : value;
+		return matched ? matched.label : value;
 	}
 	if (param.type === 'color' && typeof value === 'object') {
 		const c = value as { r?: number; g?: number; b?: number; a?: number };
@@ -69,7 +78,7 @@ function formatParamDefault(param: MkfxInspectParameter): string {
 	}
 	if (param.type === 'curve' && typeof value === 'object') {
 		const curve = value as { kind?: string; easing?: string };
-		return curve.easing ? `${curve.kind ?? 'easing'}: ${curve.easing}` : JSON.stringify(value);
+		return curve.easing || curve.kind || JSON.stringify(value);
 	}
 	if (typeof value === 'number') {
 		return param.unit ? `${value} ${param.unit}` : String(value);
@@ -102,7 +111,7 @@ function formatParamRange(param: MkfxInspectParameter): string {
 	<main class="container detail-wrap">
 		<a class="breadcrumb" href={withBase('')}>
 			<Icon name="arrow_back" size={16} />
-			<span>返回官方效果市场</span>
+			<span>返回全部效果</span>
 		</a>
 
 		<div class="detail-top-grid">
@@ -131,32 +140,34 @@ function formatParamRange(param: MkfxInspectParameter): string {
 					)}
 				</div>
 
-				<div class="stage-bar">
-					<span>
-						{pkg.previewNotes || '预览素材由 MakoKaraGenerator-MkfxDevKit Vulkan 真机渲染生成'}
-					</span>
+				{showStageBar && (
+					<div class="stage-bar">
+						<span class="stage-note">
+							{pkg.previewNotes || '预览背景'}
+						</span>
 
-					{transparentPreviewSrc && (
-						<div class="chip-row" role="group" aria-label="切换预览背景">
-							<button
-								type="button"
-								class="md-chip"
-								data-stage-mode="dark"
-								aria-pressed="true"
-							>
-								深色舞台
-							</button>
-							<button
-								type="button"
-								class="md-chip"
-								data-stage-mode="transparent"
-								aria-pressed="false"
-							>
-								透明通道
-							</button>
-						</div>
-					)}
-				</div>
+						{transparentPreviewSrc && (
+							<div class="stage-switcher" role="group" aria-label="切换预览背景">
+								<button
+									type="button"
+									class="stage-switch-btn"
+									data-stage-mode="dark"
+									aria-pressed="true"
+								>
+									深色舞台
+								</button>
+								<button
+									type="button"
+									class="stage-switch-btn"
+									data-stage-mode="transparent"
+									aria-pressed="false"
+								>
+									透明通道
+								</button>
+							</div>
+						)}
+					</div>
+				)}
 			</section>
 
 			<aside class="detail-sidebar">
@@ -169,81 +180,140 @@ function formatParamRange(param: MkfxInspectParameter): string {
 								透明导出安全
 							</span>
 						)}
-						{pkg.verified && <span class="md-tag">官方已验收</span>}
 					</div>
 
 					<h1 class="detail-title">{pkg.name}</h1>
-					{pkg.subtitle && <p class="detail-subtitle">{pkg.subtitle}</p>}
 					<p class="detail-summary">{pkg.description || pkg.summary}</p>
 				</div>
 
 				<div class="action-stack">
-					<div class="action-row">
-						<a
-							class="md-btn md-btn-filled"
-							href={downloadHref}
-							download={pkg.archiveFileName}
-						>
-							<Icon name="download" size={18} />
-							<span>下载 .mkfx（{formatBytes(pkg.archiveSizeBytes)}）</span>
-						</a>
-					</div>
+					<a
+						class="md-btn md-btn-filled"
+						href={downloadHref}
+						download={pkg.archiveFileName}
+					>
+						<Icon name="download" size={18} />
+						<span>下载 .mkfx（{formatBytes(pkg.archiveSizeBytes)}）</span>
+					</a>
 
-					<div class="action-row">
-						<a
-							class="md-btn md-btn-tonal"
-							id="app-install-link"
-							href={installUri}
-							data-catalog-rel={catalogRelPath}
-							data-package-id={pkg.packageId}
-							data-slug={pkg.slug}
-						>
-							<Icon name="install" size={18} />
-							<span>在 App 中安装</span>
-						</a>
-
-						<a
-							class="md-btn md-btn-outlined"
-							href={pkg.sourceUrl}
-							target="_blank"
-							rel="noreferrer"
-						>
-							<Icon name="code" size={17} />
-							<span>查看源码</span>
-						</a>
-					</div>
+					<a
+						class="md-btn md-btn-tonal"
+						id="app-install-link"
+						href={installUri}
+						data-catalog-rel={catalogRelPath}
+						data-package-id={pkg.packageId}
+						data-slug={pkg.slug}
+					>
+						<Icon name="install" size={18} />
+						<span>在 App 中安装</span>
+					</a>
 
 					<p class="protocol-hint" id="protocol-fallback-hint" hidden>
-						已尝试唤起 <code>makokara://</code> 协议。若当前安装的 App 尚未注册该协议，请直接点击上方「下载 .mkfx」并在样式库中导入。
+						已尝试唤起 MakoKaraGenerator。若未自动打开，可直接点击上方「下载 .mkfx」并在样式库中导入。
 					</p>
 				</div>
 
 				<div class="spec-card">
-					<h3>包体与技术规格</h3>
 					<dl class="spec-list">
 						<div class="spec-row">
-							<dt>Package ID</dt>
-							<dd class="mono">{pkg.packageId}</dd>
-						</div>
-						<div class="spec-row">
-							<dt>版本 / SDK</dt>
-							<dd class="mono">v{pkg.version} · SDK {pkg.sdkVersion}</dd>
-						</div>
-						<div class="spec-row">
-							<dt>包格式 / 协议</dt>
-							<dd class="mono">packageVersion {pkg.packageVersion} · {pkg.license}</dd>
+							<dt>版本</dt>
+							<dd class="mono">v{pkg.version}</dd>
 						</div>
 						<div class="spec-row">
 							<dt>作者</dt>
 							<dd>
 								{pkg.author.url ? (
-									<a href={pkg.author.url} target="_blank" rel="noreferrer" style="color: var(--md-sys-color-primary);">
+									<a href={pkg.author.url} target="_blank" rel="noreferrer" class="inline-link">
 										{pkg.author.name}
 									</a>
 								) : (
 									pkg.author.name
 								)}
 							</dd>
+						</div>
+						{pkg.recommendedFor.length > 0 && (
+							<div class="spec-row">
+								<dt>适用场景</dt>
+								<dd>{pkg.recommendedFor.join('、')}</dd>
+							</div>
+						)}
+						<div class="spec-row">
+							<dt>许可协议</dt>
+							<dd>{pkg.license}</dd>
+						</div>
+					</dl>
+				</div>
+			</aside>
+		</div>
+
+		{pkg.parameters.length > 0 && (
+			<section class="detail-section" aria-label="可调参数列表">
+				<h2>
+					<Icon name="tune" size={19} />
+					<span>可调参数（{pkg.parameters.length}）</span>
+				</h2>
+				<div class="table-scroll">
+					<table class="md-table">
+						<thead>
+							<tr>
+								<th>参数</th>
+								<th>默认值</th>
+								<th>可调范围 / 选项</th>
+							</tr>
+						</thead>
+						<tbody>
+							{pkg.parameters.map((param) => {
+								const swatch = getColorSwatch(param);
+								return (
+									<tr>
+										<td><strong>{param.label}</strong></td>
+										<td class="mono">
+											<span class="param-default-cell">
+												{swatch && (
+													<span class="color-swatch" style={`background:${swatch};`} aria-hidden="true"></span>
+												)}
+												<span>{formatParamDefault(param)}</span>
+											</span>
+										</td>
+										<td>{formatParamRange(param)}</td>
+									</tr>
+								);
+							})}
+						</tbody>
+					</table>
+				</div>
+			</section>
+		)}
+
+		{readmeHtml && (
+			<section class="detail-section" aria-label="效果说明">
+				<h2>效果说明</h2>
+				<div class="prose" set:html={readmeHtml}></div>
+			</section>
+		)}
+
+		<details class="dev-details">
+			<summary class="dev-details-summary">
+				<span class="dev-details-title">
+					<Icon name="code" size={18} />
+					<span>开发者与技术信息</span>
+				</span>
+				<span class="dev-details-chevron" aria-hidden="true">
+					<Icon name="expand_more" size={20} />
+				</span>
+			</summary>
+
+			<div class="dev-details-body">
+				<div class="dev-block">
+					<h3>包体规格</h3>
+					<dl class="spec-list dev-spec-grid">
+						<div class="spec-row">
+							<dt>Package ID</dt>
+							<dd class="mono">{pkg.packageId}</dd>
+						</div>
+						<div class="spec-row">
+							<dt>SDK / 包格式</dt>
+							<dd class="mono">SDK {pkg.sdkVersion} · packageVersion {pkg.packageVersion}</dd>
 						</div>
 						{pkg.lineExitDurationUs > 0 && (
 							<div class="spec-row">
@@ -262,94 +332,81 @@ function formatParamRange(param: MkfxInspectParameter): string {
 						<div class="spec-row">
 							<dt>SHA-256</dt>
 							<dd class="mono" title={pkg.archiveSha256}>
-								{pkg.archiveSha256.slice(0, 16)}…
+								{pkg.archiveSha256}
 							</dd>
 						</div>
 						<div class="spec-row">
-							<dt>JSON 接口</dt>
-							<dd>
-								<a href={detailApiHref} target="_blank" rel="noreferrer" style="color: var(--md-sys-color-primary);">
-									packages/{pkg.slug}.json
+							<dt>开发者链接</dt>
+							<dd class="dev-links-inline">
+								<a href={pkg.sourceUrl} target="_blank" rel="noreferrer" class="inline-link">
+									GitHub 源码
+								</a>
+								<span aria-hidden="true">·</span>
+								<a href={detailApiHref} target="_blank" rel="noreferrer" class="inline-link">
+									JSON 接口
 								</a>
 							</dd>
 						</div>
 					</dl>
 				</div>
-			</aside>
-		</div>
 
-		{pkg.parameters.length > 0 && (
-			<section class="detail-section" aria-label="可调参数列表">
-				<h2>
-					<Icon name="tune" size={20} />
-					<span>可调参数（{pkg.parameters.length} 项）</span>
-				</h2>
-				<div class="table-scroll">
-					<table class="md-table">
-						<thead>
-							<tr>
-								<th>参数名</th>
-								<th>标识 (id)</th>
-								<th>类型</th>
-								<th>默认值</th>
-								<th>范围 / 可选项</th>
-							</tr>
-						</thead>
-						<tbody>
-							{pkg.parameters.map((param) => (
-								<tr>
-									<td><strong>{param.label}</strong></td>
-									<td class="mono">{param.id}</td>
-									<td class="mono">{param.type}</td>
-									<td class="mono">{formatParamDefault(param)}</td>
-									<td>{formatParamRange(param)}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			</section>
-		)}
+				{pkg.exports.length > 0 && (
+					<div class="dev-block">
+						<h3>导出项与绑定角色（{pkg.exports.length}）</h3>
+						<div class="table-scroll">
+							<table class="md-table">
+								<thead>
+									<tr>
+										<th>名称</th>
+										<th>导出 ID</th>
+										<th>类型</th>
+										<th>绑定目标 / 作用区域</th>
+									</tr>
+								</thead>
+								<tbody>
+									{pkg.exports.map((exp) => (
+										<tr>
+											<td><strong>{exp.name}</strong></td>
+											<td class="mono">{exp.id}</td>
+											<td class="mono">{exp.kind}</td>
+											<td class="mono">
+												{[...(exp.bindingKinds ?? []), ...(exp.regions ?? [])].join(', ') || '—'}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				)}
 
-		{pkg.exports.length > 0 && (
-			<section class="detail-section" aria-label="导出项声明">
-				<h2>
-					<Icon name="layers" size={20} />
-					<span>导出项与绑定角色（{pkg.exports.length} 项）</span>
-				</h2>
-				<div class="table-scroll">
-					<table class="md-table">
-						<thead>
-							<tr>
-								<th>名称</th>
-								<th>导出 ID</th>
-								<th>类型</th>
-								<th>绑定目标 / 作用区域</th>
-							</tr>
-						</thead>
-						<tbody>
-							{pkg.exports.map((exp) => (
-								<tr>
-									<td><strong>{exp.name}</strong></td>
-									<td class="mono">{exp.id}</td>
-									<td class="mono">{exp.kind}</td>
-									<td class="mono">
-										{[...(exp.bindingKinds ?? []), ...(exp.regions ?? [])].join(', ') || '—'}
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			</section>
-		)}
-
-		{readmeHtml && (
-			<section class="detail-section" aria-label="效果包说明文档">
-				<h2>说明与使用建议</h2>
-				<div class="prose" set:html={readmeHtml}></div>
-			</section>
-		)}
+				{pkg.parameters.length > 0 && (
+					<div class="dev-block">
+						<h3>参数标识对照</h3>
+						<div class="table-scroll">
+							<table class="md-table">
+								<thead>
+									<tr>
+										<th>参数名</th>
+										<th>标识 (id)</th>
+										<th>类型</th>
+									</tr>
+								</thead>
+								<tbody>
+									{pkg.parameters.map((param) => (
+										<tr>
+											<td>{param.label}</td>
+											<td class="mono">{param.id}</td>
+											<td class="mono">{param.type}</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				)}
+			</div>
+		</details>
 	</main>
 
 	<script>

@@ -16,13 +16,11 @@ const catalogRelPath = withBase('api/v1/catalog.json');
 
 	<div class="dialog-body">
 		<p style="margin: 0">
-			本站点在构建期同步生成版本化静态 JSON 目录，供 <strong>MakoKaraGenerator-App</strong> 直接拉取官方效果包列表、元数据与 SHA-256 校验值。
+			在 <strong>MakoKaraGenerator</strong> 中配置以下静态索引地址，即可同步获取官方效果包列表与校验信息。
 		</p>
 
 		<div>
-			<div style="font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--md-sys-color-on-surface);">
-				官方市场索引地址（Catalog API v1）
-			</div>
+			<div class="dialog-field-label">市场索引地址（Catalog API v1）</div>
 			<div class="endpoint-box">
 				<code id="catalog-url-code" data-catalog-rel={catalogRelPath}>{buildCatalogUrl}</code>
 				<button type="button" class="md-btn md-btn-tonal md-btn-sm" id="copy-catalog-url-btn">
@@ -33,24 +31,19 @@ const catalogRelPath = withBase('api/v1/catalog.json');
 		</div>
 
 		<div>
-			<div style="font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--md-sys-color-on-surface);">
-				预留深链协议（一键安装）
-			</div>
+			<div class="dialog-field-label">一键安装深链协议</div>
 			<div class="endpoint-box">
 				<code>makokara://market/install?catalog=&lt;url&gt;&amp;packageId=&lt;id&gt;&amp;slug=&lt;slug&gt;</code>
 			</div>
-			<p style="margin: 8px 0 0; font-size: 12.5px;">
-				详情页的「在 App 中安装」按钮将唤起上述协议；若当前版本的 App 尚未注册自定义协议，可直接点击「下载 .mkfx」并在样式库中导入。
-			</p>
 		</div>
 
-		<div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;">
+		<div class="dialog-actions">
 			<a class="md-btn md-btn-outlined md-btn-sm" href={catalogRelPath} target="_blank" rel="noreferrer">
 				<Icon name="code" size={15} />
-				<span>查看原始 JSON</span>
+				<span>查看 JSON</span>
 			</a>
 			<button type="button" class="md-btn md-btn-filled md-btn-sm" data-close-connect-dialog>
-				知道了
+				完成
 			</button>
 		</div>
 	</div>

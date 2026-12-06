@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { CATEGORY_MAP, formatBytes } from '../lib/catalog';
 import { withBase } from '../lib/paths';
-import type { LoadedMarketPackage } from '../lib/types';
+import type { LoadedMarketPackage, MarketCategoryId } from '../lib/types';
 
 interface Props {
 	pkg: LoadedMarketPackage;
@@ -15,6 +15,15 @@ const downloadHref = withBase(`files/${pkg.slug}/${pkg.archiveFileName}`);
 const coverSrc = pkg.hasCover ? withBase(`files/${pkg.slug}/cover.webp`) : null;
 const previewSrc = pkg.hasPreviewVideo ? withBase(`files/${pkg.slug}/preview.webm`) : null;
 
+const COMPACT_CATEGORY_LABELS: Record<MarketCategoryId, string> = {
+	controller: '控制器',
+	graph: '后处理',
+	material: '材质',
+	hybrid: '混合',
+};
+
+const categoryBadge = COMPACT_CATEGORY_LABELS[pkg.category] ?? categoryMeta?.label ?? pkg.category;
+
 const searchHaystack = [
 	pkg.name,
 	pkg.subtitle ?? '',
@@ -22,6 +31,7 @@ const searchHaystack = [
 	pkg.packageId,
 	pkg.slug,
 	categoryMeta?.label ?? pkg.category,
+	categoryBadge,
 	...pkg.tags,
 	...pkg.requires,
 	...pkg.recommendedFor,
@@ -49,62 +59,46 @@ const searchHaystack = [
 		)}
 
 		{previewSrc && (
-			<video
-				data-hover-video
-				data-src={previewSrc}
-				muted
-				loop
-				playsinline
-				preload="none"
-				aria-hidden="true"
-			/>
-		)}
-
-		<div class="card-media-badges">
-			<span class="media-pill">{categoryMeta?.shortLabel ?? pkg.category}</span>
-			{pkg.transparentSafe && (
-				<span class="media-pill media-pill-ok">
-					<Icon name="verified" size={13} />
-					透明安全
+			<>
+				<video
+					data-hover-video
+					data-src={previewSrc}
+					muted
+					loop
+					playsinline
+					preload="none"
+					aria-hidden="true"
+				/>
+				<span class="card-play-indicator" aria-hidden="true">
+					<Icon name="play" size={14} />
 				</span>
-			)}
-		</div>
+			</>
+		)}
 	</a>
 
 	<div class="card-body">
 		<div class="card-header-row">
-			<div>
-				<h3 class="card-title">
-					<a href={detailHref}>{pkg.name}</a>
-				</h3>
-				{pkg.subtitle && <p class="card-subtitle">{pkg.subtitle}</p>}
-			</div>
+			<h3 class="card-title">
+				<a href={detailHref}>{pkg.name}</a>
+			</h3>
+			<span class="card-category">{categoryBadge}</span>
 		</div>
 
 		<p class="card-summary">{pkg.summary}</p>
-
-		<div class="tag-list">
-			{pkg.tags.slice(0, 4).map((tag) => (
-				<span class="md-tag">{tag}</span>
-			))}
-		</div>
 
 		<div class="card-footer">
 			<span class="card-meta mono">
 				v{pkg.version} · {formatBytes(pkg.archiveSizeBytes)}
 			</span>
-			<div class="card-actions">
-				<a class="md-btn md-btn-text md-btn-sm" href={detailHref}>详情</a>
-				<a
-					class="md-btn md-btn-tonal md-btn-sm"
-					href={downloadHref}
-					download={pkg.archiveFileName}
-					aria-label={`下载 ${pkg.name}`}
-				>
-					<Icon name="download" size={15} />
-					<span>.mkfx</span>
-				</a>
-			</div>
+			<a
+				class="md-btn md-btn-tonal md-btn-sm"
+				href={downloadHref}
+				download={pkg.archiveFileName}
+				aria-label={`下载 ${pkg.name}`}
+			>
+				<Icon name="download" size={15} />
+				<span>下载</span>
+			</a>
 		</div>
 	</div>
 </article>
