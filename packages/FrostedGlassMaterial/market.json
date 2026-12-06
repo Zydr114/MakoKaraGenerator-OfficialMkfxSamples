@@ -1,0 +1,31 @@
+{
+  "slug": "frosted-glass-material",
+  "packageId": "makokara.official.frosted-glass-material",
+  "title": "毛玻璃材质",
+  "subtitle": "Frosted Glass Material",
+  "summary": "丝滑亚克力柔焦与细腻喷砂微晶粒结合的毛玻璃材质，自带底层通透增艳与磨砂立体倒角亮边。",
+  "description": "面向高级极简与氛围感 MV 设计的官方毛玻璃材质包。对底层背景施加柔和宽半径高斯模糊与通透增艳，叠加无雪花噪点感的交错梯度喷砂微晶粒与柔润内倒角高光，兼顾朦胧透光质感与字幕可读性；透明导出自动回退柔雾渐变。",
+  "category": "material",
+  "tags": [
+    "毛玻璃",
+    "亚克力磨砂",
+    "背景模糊",
+    "纯材质",
+    "SkSL着色器"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 9,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "氛围感抒情与 R&B 曲目",
+    "极简现代设计风 MV",
+    "色彩丰富但需要降噪可读的背景视频"
+  ],
+  "previewNotes": "预览在零色偏棱镜棚背景上展示毛玻璃的柔焦透光、细腻喷砂颗粒与立体磨砂倒角。"
+}

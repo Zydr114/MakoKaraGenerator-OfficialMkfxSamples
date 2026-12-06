@@ -21,13 +21,13 @@
       "binding": "project",
       "overrides": {},
       "preset": "ja-standard",
-      "background": "dark-stage",
+      "background": "daylight-paper",
       "timesMs": [2060, 2180, 2400, 5120, 5240, 5500],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 5140,
-        "background": "dark-stage"
+        "background": "daylight-paper"
       }
     },
     {

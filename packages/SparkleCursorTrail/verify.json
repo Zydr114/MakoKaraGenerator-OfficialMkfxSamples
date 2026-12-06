@@ -21,13 +21,13 @@
       "binding": "project",
       "overrides": {},
       "preset": "ja-standard",
-      "background": "dark-stage",
+      "background": "aurora-stage",
       "timesMs": [2350, 3050, 3750, 4450, 5600, 6400],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 3750,
-        "background": "dark-stage"
+        "background": "aurora-stage"
       }
     },
     {

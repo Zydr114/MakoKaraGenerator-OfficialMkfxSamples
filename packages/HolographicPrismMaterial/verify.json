@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "fontSizePx": 116,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "holographic-prism-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3250, 4400, 6400],
+      "preview": {
+        "startMs": 2000,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "sakura-stage"
+      }
+    },
+    {
+      "name": "pearl-holo-ruby",
+      "exportId": "holographic-prism-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {
+        "baseColor": { "r": 0.86, "g": 0.90, "b": 0.98, "a": 1.0 },
+        "iridescence": 1.0
+      },
+      "timesMs": [2200, 3250, 4400]
+    }
+  ]
+}

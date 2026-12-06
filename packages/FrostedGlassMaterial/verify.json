@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 116,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "frosted-glass-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3250, 4400, 6400],
+      "preview": {
+        "startMs": 2000,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "prism-studio"
+      }
+    },
+    {
+      "name": "daylight-paper-check",
+      "exportId": "frosted-glass-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "background": "daylight-paper",
+      "overrides": {},
+      "timesMs": [2200, 3250, 4400]
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "frosted-glass-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [2200, 3250, 4400]
+    }
+  ]
+}

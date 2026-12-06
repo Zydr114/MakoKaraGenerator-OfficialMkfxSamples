@@ -1,0 +1,24 @@
+{
+  "programVersion": 1,
+  "source": "shaders/halftone-dots-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" },
+    { "name": "dotPitchPx", "type": "float" },
+    { "name": "angleDeg", "type": "float" },
+    { "name": "dotShape", "type": "int" },
+    { "name": "dotDensity", "type": "float" },
+    { "name": "gradientContrast", "type": "float" },
+    { "name": "chromaticOffsetPx", "type": "float" },
+    { "name": "pulseSpeed", "type": "float" },
+    { "name": "baseColor", "type": "color" },
+    { "name": "dotColor", "type": "color" },
+    { "name": "accentColor", "type": "color" },
+    { "name": "edgeRim", "type": "float" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

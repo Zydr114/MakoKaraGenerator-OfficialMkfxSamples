@@ -1,0 +1,81 @@
+uniform float timeSeconds;
+uniform float grainScatterPx;
+uniform float grainAmount;
+uniform float vibrancy;
+uniform float highlight;
+layout(color) uniform float4 tintColor;
+uniform float tintStrength;
+uniform float opacity;
+uniform shader background;
+uniform shader coverage;
+uniform shader bevel;
+
+float igNoise(float2 p) {
+    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));
+}
+
+float3 toStraightRgb(half4 c) {
+    return c.a > 0.0001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.0);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    // 平滑覆盖场构建细腻亚克力磨砂倒角法线
+    float bL = float(bevel.eval(p - float2(2.2, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(2.2, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 2.2)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 2.2)).a);
+
+    float2 grad = float2(bL - bR, bU - bD);
+    float gradLen = length(grad);
+    float2 normal = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+    float rimMask = clamp(gradLen * 2.5, 0.0, 1.0);
+
+    // 交错蓝噪声风格双采样微晶散射（细密柔雾，避免粗糙雪花噪点）
+    float2 cell = floor(p);
+    float a1 = igNoise(cell) * 6.2831853;
+    float r1 = sqrt(igNoise(cell + float2(17.3, 31.7)));
+    float2 j1 = float2(cos(a1), sin(a1)) * (r1 * grainScatterPx);
+    float2 j2 = float2(-j1.y, j1.x) * 0.72;
+
+    half4 s1 = background.eval(p + j1);
+    half4 s2 = background.eval(p + j2);
+    float3 bgRgb = 0.5 * (toStraightRgb(s1) + toStraightRgb(s2));
+    float bgAlpha = 0.5 * (float(s1.a) + float(s2.a));
+
+    // 亚克力通透增艳（Vibrancy：避免大半径模糊后发灰发闷）
+    float luma = dot(bgRgb, float3(0.2126, 0.7152, 0.0722));
+    float vib = clamp(vibrancy, 0.0, 1.0);
+    float3 vibrantBg = clamp(mix(float3(luma), bgRgb, 1.0 + 0.55 * vib) + float3(0.04 * vib), 0.0, 1.0);
+
+    // 混入乳白磨砂玻璃底色，并叠加双尺度喷砂微晶粒
+    float3 frosted = mix(vibrantBg, tintColor.rgb, clamp(tintStrength, 0.0, 1.0));
+    float gFine = igNoise(cell + float2(5.1, 13.7)) - 0.5;
+    float gCoarse = igNoise(floor(p * 0.5) + float2(29.3, 11.9)) - 0.5;
+    float frostGrain = (gFine * 0.65 + gCoarse * 0.35) * grainAmount * 1.45;
+    frosted = clamp(frosted + float3(frostGrain), 0.0, 1.0);
+
+    // 立体磨砂内倒角：左上柔亮光边 + 右下浅阴影边，提升复杂背景下的字形辨识度
+    float2 lightDir = normalize(float2(-0.62, -0.78));
+    float ndl = dot(normal, lightDir);
+    float bevelLight = smoothstep(-0.15, 1.0, ndl) * rimMask;
+    float bevelShade = smoothstep(0.10, 1.0, -ndl) * rimMask;
+
+    // 缓慢柔润缎面光泽带
+    float satinPhase = 0.011 * p.x + 0.015 * p.y - 0.35 * timeSeconds;
+    float satin = pow(0.5 + 0.5 * sin(satinPhase), 2.6) * 0.24;
+
+    // 微晶粒轻度受光闪烁（仅在高光倒角与缎面处微微闪亮）
+    float microSpark = smoothstep(0.42, 0.50, gFine) * (0.35 + 0.65 * bevelLight) * grainAmount * 1.8;
+
+    float hl = clamp(highlight, 0.0, 1.5);
+    float3 shaded = frosted * (1.0 - 0.14 * bevelShade * min(hl, 1.0));
+    float3 lit = clamp(shaded + float3(hl * (bevelLight * 0.48 + satin * 0.65 + rimMask * 0.12) + microSpark), 0.0, 1.0);
+
+    float alpha = clamp(cov * clamp(opacity, 0.2, 1.0) * clamp(bgAlpha, 0.0, 1.0), 0.0, 1.0);
+    return half4(lit * alpha, alpha);
+}

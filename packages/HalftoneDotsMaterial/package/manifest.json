@@ -1,0 +1,215 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.halftone-dots-material",
+  "name": "半色调点材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/halftone-dots-material.graph.json",
+      "role": "graph",
+      "sha256": "7b97dd08b378daa18e58d55daf291873456b4cf0df43bd124209574d874bd442"
+    },
+    {
+      "path": "shaders/halftone-dots-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "b89a6c510ac588be2865dd7ce109f9b41d4ea87f21ecfee442245e16437b5cc0"
+    },
+    {
+      "path": "shaders/halftone-dots-material.sksl",
+      "role": "shader",
+      "sha256": "639a886cb829aaf8e00b63e448ffaa2a2348dab6f9763ff97b2b4fe491f2751d"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8b7731b32db12a003ce954657d54774d1e800ac67641b57fee52da13be124da6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "dotPitchPx",
+      "type": "number",
+      "label": "网点间距（720p基准）",
+      "default": 5.6,
+      "min": 3.0,
+      "max": 18.0,
+      "unit": "px"
+    },
+    {
+      "id": "angleDeg",
+      "type": "number",
+      "label": "网屏旋转角度",
+      "default": 32.0,
+      "min": -90.0,
+      "max": 90.0,
+      "unit": "deg"
+    },
+    {
+      "id": "dotShape",
+      "type": "integer",
+      "label": "网点形状（0圆/1菱/2星）",
+      "default": 0,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "id": "dotDensity",
+      "type": "number",
+      "label": "网点覆盖密度",
+      "default": 0.56,
+      "min": 0.15,
+      "max": 0.95
+    },
+    {
+      "id": "gradientContrast",
+      "type": "number",
+      "label": "网点疏密反差",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "chromaticOffsetPx",
+      "type": "number",
+      "label": "错色双网屏偏移",
+      "default": 1.6,
+      "min": 0.0,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "pulseSpeed",
+      "type": "number",
+      "label": "波浪律动速度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 4.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "纸面基底色",
+      "default": {
+        "r": 1.0,
+        "g": 0.97,
+        "b": 0.88,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "dotColor",
+      "type": "color",
+      "label": "主网点油墨色",
+      "default": {
+        "r": 0.98,
+        "g": 0.15,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "错色副网点色",
+      "default": {
+        "r": 0.05,
+        "g": 0.74,
+        "b": 0.98,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "edgeRim",
+      "type": "number",
+      "label": "字形边缘墨线补强",
+      "default": 0.22,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "halftone-dots-material",
+      "kind": "material",
+      "name": "半色调点材质",
+      "graph": "graphs/halftone-dots-material.graph.json",
+      "parameters": [
+        "dotPitchPx",
+        "angleDeg",
+        "dotShape",
+        "dotDensity",
+        "gradientContrast",
+        "chromaticOffsetPx",
+        "pulseSpeed",
+        "baseColor",
+        "dotColor",
+        "accentColor",
+        "edgeRim"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 120,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFF7E0FF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#FA267AFF"
+            },
+            {
+              "offset": 1,
+              "color": "#0DBDFAFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

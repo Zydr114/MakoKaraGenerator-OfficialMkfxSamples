@@ -22,13 +22,13 @@
       "overrides": {},
       "preset": "ja-ruby",
       "ruby": true,
-      "background": "dark-stage",
+      "background": "sunset-stage",
       "timesMs": [2080, 2220, 2380, 2560, 5140, 5340, 5580],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 2260,
-        "background": "dark-stage"
+        "background": "sunset-stage"
       }
     },
     {

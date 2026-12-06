@@ -1,0 +1,197 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.frosted-glass-material",
+  "name": "毛玻璃材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/frosted-glass-material.graph.json",
+      "role": "graph",
+      "sha256": "585e54986355f4720d57ab0195f02394dab607cf8ba725accdbafa02b0b1ad36"
+    },
+    {
+      "path": "shaders/frosted-glass-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "521af1af61c190a521a1a75c9308a7303eedd35da6f439d1a2a34724f5cbe57f"
+    },
+    {
+      "path": "shaders/frosted-glass-material.sksl",
+      "role": "shader",
+      "sha256": "dad69632b9c2e61de46f28de261c26445398e5f63bfcfb214b9f9a176e8ecf9b"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "44c46c8c3709fe6c3d45559b10a8f825a652f0fd5a6b2735af015d35bc51845b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "采样来源",
+      "default": "media",
+      "values": [
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        },
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        }
+      ]
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "磨砂柔焦半径",
+      "default": 18.0,
+      "min": 0.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "grainScatterPx",
+      "type": "number",
+      "label": "磨砂散射半径",
+      "default": 2.4,
+      "min": 0.0,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "grainAmount",
+      "type": "number",
+      "label": "微晶颗粒质感",
+      "default": 0.065,
+      "min": 0.0,
+      "max": 0.22
+    },
+    {
+      "id": "vibrancy",
+      "type": "number",
+      "label": "底层通透增艳",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "highlight",
+      "type": "number",
+      "label": "倒角与缎面高光",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "tintColor",
+      "type": "color",
+      "label": "雾面玻璃底色",
+      "default": {
+        "r": 0.93,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "tintStrength",
+      "type": "number",
+      "label": "雾面覆盖浓度",
+      "default": 0.42,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "材质不透明度",
+      "default": 0.95,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "frosted-glass-material",
+      "kind": "material",
+      "name": "毛玻璃材质",
+      "graph": "graphs/frosted-glass-material.graph.json",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "grainScatterPx",
+        "grainAmount",
+        "vibrancy",
+        "highlight",
+        "tintColor",
+        "tintStrength",
+        "opacity"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F5F8FFE8"
+            },
+            {
+              "offset": 0.55,
+              "color": "#DDE6F2DC"
+            },
+            {
+              "offset": 1,
+              "color": "#CEDAE8D4"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

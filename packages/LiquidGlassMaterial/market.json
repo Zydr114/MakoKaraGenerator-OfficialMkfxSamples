@@ -1,0 +1,31 @@
+{
+  "slug": "liquid-glass-material",
+  "packageId": "makokara.official.liquid-glass-material",
+  "title": "液态玻璃材质",
+  "subtitle": "Liquid Glass Material",
+  "summary": "基于 3D 弯月面凸透镜法线的液态玻璃折射材质，呈现真实流动波纹、棱镜 RGB 色散、镜面高光与焦散反光。",
+  "description": "面向现代通透视觉风格设计的官方液态玻璃材质包。通过平滑覆盖场生成立体凸面法线，实时折射并色散底层背景画面，叠加柔润液面波纹、菲涅尔亮边与底部焦散光晕；可直接用于歌词填充或描边，透明导出自动回退晶透渐变。",
+  "category": "material",
+  "tags": [
+    "液态玻璃",
+    "折射色散",
+    "背景透射",
+    "纯材质",
+    "SkSL着色器"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 8,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "现代流行与都市夜景 MV",
+    "清新通透抒情曲",
+    "高色彩饱和度视频背景歌词"
+  ],
+  "previewNotes": "预览在高反差彩色舞台背景上展示液态玻璃的弯月面折射、棱镜色散与流动高光质感。"
+}

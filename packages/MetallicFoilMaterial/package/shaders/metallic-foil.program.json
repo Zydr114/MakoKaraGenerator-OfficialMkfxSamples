@@ -1,0 +1,21 @@
+{
+  "programVersion": 1,
+  "source": "shaders/metallic-foil.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" },
+    { "name": "metalTint", "type": "color" },
+    { "name": "foilWarp", "type": "float" },
+    { "name": "brushedGrain", "type": "float" },
+    { "name": "metallicContrast", "type": "float" },
+    { "name": "sheenSpeed", "type": "float" },
+    { "name": "uSkyColor", "type": "color" },
+    { "name": "fallbackGroundColor", "type": "color" },
+    { "name": "uGroundAndState", "type": "float4" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

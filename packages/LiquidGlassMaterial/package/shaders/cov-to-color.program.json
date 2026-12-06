@@ -1,0 +1,9 @@
+{
+  "programVersion": 1,
+  "source": "shaders/cov-to-color.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [],
+  "children": [
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

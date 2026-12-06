@@ -1,0 +1,109 @@
+uniform float timeSeconds;
+uniform float2 canvasSize;
+uniform float dotPitchPx;
+uniform float angleDeg;
+uniform int dotShape;
+uniform float dotDensity;
+uniform float gradientContrast;
+uniform float chromaticOffsetPx;
+uniform float pulseSpeed;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 dotColor;
+layout(color) uniform float4 accentColor;
+uniform float edgeRim;
+uniform shader coverage;
+uniform shader bevel;
+
+float2 rot2(float2 v, float rad) {
+    float c = cos(rad);
+    float s = sin(rad);
+    return float2(v.x * c - v.y * s, v.x * s + v.y * c);
+}
+
+float evalDotSdf(float2 local, float radius, int shape) {
+    if (shape == 1) {
+        // 菱形网点
+        float d = (abs(local.x) + abs(local.y)) * 0.78;
+        return d - radius;
+    } else if (shape == 2) {
+        // 四角星芒网点
+        float2 a = abs(local);
+        float d = pow(pow(a.x + 1e-4, 0.72) + pow(a.y + 1e-4, 0.72), 1.0 / 0.72) * 0.62;
+        return d - radius;
+    }
+    // 经典圆点
+    return length(local) - radius;
+}
+
+float sampleHalftoneScreen(float2 p, float pitch, float rad, float tone, int shape) {
+    float2 rp = rot2(p, rad) / pitch;
+    float2 cellUv = fract(rp) - 0.5;
+    // 以半径 0.08..0.64 对应明暗阶调，最大时相邻圆点自然融合形成经典印刷暗部
+    float radius = clamp(tone, 0.0, 1.0) * 0.64;
+    float sdf = evalDotSdf(cellUv, radius, shape);
+    float aa = max(0.06, 1.15 / pitch);
+    return 1.0 - smoothstep(-aa, aa, sdf);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    // 分辨率自适应缩放（以 720p 为基准，360p/720p/1080p/4K 下视觉密度一致）
+    float resScale = max(canvasSize.y, 180.0) / 720.0;
+    float pitch = max(2.4, dotPitchPx * resScale);
+    float tap = max(1.5, 2.5 * resScale);
+
+    // 由平滑覆盖场提取局部上下坡度与笔画厚度，构建与字位置无关的立体网点阶调
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL = float(bevel.eval(p - float2(tap, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(tap, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, tap)).a);
+    float bD = float(bevel.eval(p + float2(0.0, tap)).a);
+
+    float2 grad = float2(bL - bR, bU - bD);
+    float gradLen = length(grad);
+    float2 normal = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+
+    // 漫反射印刷明暗：左上受光网点细腻，右下背光与笔画暗部网点饱满
+    float shadeDir = clamp(dot(normal, normalize(float2(0.42, 0.91))) * 0.5 + 0.5, 0.0, 1.0);
+    float strokeCore = clamp((bC - 0.38) * 1.45, 0.0, 1.0);
+
+    // 随时间轻盈流动的斜向波普阶调波纹（幅度更宽广，清晰呈现小点到饱满大点的过渡）
+    float wavePhase = 6.2831853 * pulseSpeed * timeSeconds;
+    float2 np = p / max(canvasSize.y, 180.0);
+    float spatialWave = 0.5 + 0.5 * sin(np.x * 8.5 - np.y * 6.0 - wavePhase);
+
+    float contrast = clamp(gradientContrast, 0.0, 1.0);
+    float rawTone = 0.42 * shadeDir + 0.46 * spatialWave + 0.12 * (1.0 - strokeCore * 0.4);
+    float toneA = clamp(dotDensity + (rawTone - 0.5) * (0.98 * contrast), 0.10, 0.94);
+
+    float radA = angleDeg * 0.017453292;
+    float maskA = sampleHalftoneScreen(p, pitch, radA, toneA, dotShape);
+
+    // 孔版错色副网屏（当 chromaticOffsetPx > 0 时激活，保留明快通透的波普双色层次）
+    float splitPx = max(0.0, chromaticOffsetPx) * resScale;
+    float splitWeight = smoothstep(0.0, 0.5, chromaticOffsetPx);
+    float2 offsetVec = rot2(float2(splitPx, splitPx * 0.35), radA);
+    float toneB = clamp(dotDensity * 0.78 + (0.5 - rawTone) * (0.82 * contrast), 0.08, 0.84);
+    float maskB = sampleHalftoneScreen(p + offsetVec, pitch * 1.02, radA + 0.48, toneB, dotShape) * splitWeight;
+
+    // 明亮底纸 -> 清晰副网点 -> 饱满主网点（重叠区呈现明亮紫蓝波普叠墨，避免暗底发脏）
+    float3 paper = baseColor.rgb;
+    float3 inkA = dotColor.rgb;
+    float3 inkB = accentColor.rgb;
+
+    float3 withB = mix(paper, mix(paper * 0.35 + inkB * 0.65, inkB, 0.65), maskB * 0.85);
+    float3 overlapInk = clamp(mix(inkA, inkB, 0.42) * 0.85 + float3(0.08, 0.02, 0.14), 0.0, 1.0);
+    float3 overprint = mix(inkA, overlapInk, maskB * 0.55);
+    float3 color = mix(withB, overprint, maskA);
+
+    // 笔画边缘轻补强，确保纤细笔画与小注音清晰锐利
+    float rim = clamp(gradLen * 2.1, 0.0, 1.0) * clamp(edgeRim, 0.0, 1.0);
+    color = mix(color, mix(paper, inkA, 0.55), rim * 0.42);
+
+    color = clamp(color, 0.0, 1.0);
+    return half4(color * cov, cov);
+}

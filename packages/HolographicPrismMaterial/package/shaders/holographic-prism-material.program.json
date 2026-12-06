@@ -1,0 +1,20 @@
+{
+  "programVersion": 1,
+  "source": "shaders/holographic-prism-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" },
+    { "name": "baseColor", "type": "color" },
+    { "name": "iridescence", "type": "float" },
+    { "name": "prismScale", "type": "float" },
+    { "name": "sweepSpeed", "type": "float" },
+    { "name": "gratingStrength", "type": "float" },
+    { "name": "glitterAmount", "type": "float" },
+    { "name": "bevelGloss", "type": "float" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "halftone-dots-material",
+  "packageId": "makokara.official.halftone-dots-material",
+  "title": "半色调点材质",
+  "subtitle": "Halftone Dots Material",
+  "summary": "解析抗锯齿的波普漫画与孔版错色半色调网点材质，支持圆/菱/星三形态、疏密渐变与透明通道完整渲染。",
+  "description": "面向元气流行、动漫 OP 与街头波普风格设计的官方半色调网点纯材质包。基于字形平滑覆盖场驱动位置无关的网点疏密阶调，融合双网屏孔版错色叠印与律动波浪，分辨率自适应防摩尔纹，普通与透明导出均可完整呈现。",
+  "category": "material",
+  "tags": [
+    "半色调网点",
+    "漫画波普",
+    "孔版错印",
+    "纯材质",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 10,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "元气动画 OP 与二次元快歌",
+    "波普流行、Funk 与街头电子",
+    "需要透明通道导出的风格化字幕"
+  ],
+  "previewNotes": "预览在浅色晨光纸感背景上展示双网屏波普错色半色调网点与疏密渐变律动效果。"
+}

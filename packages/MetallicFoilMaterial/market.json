@@ -1,0 +1,31 @@
+{
+  "slug": "metallic-foil-material",
+  "packageId": "makokara.official.metallic-foil-material",
+  "title": "金属箔反射材质",
+  "subtitle": "Metallic Foil Reflection Material",
+  "summary": "融合媒体背景环境光感知与 3D 烫金浮雕拉丝的混合金属箔效果包，实时反射 MV 色调且透明通道完整运行。",
+  "description": "提供「背景感知控制器」与「独立金属箔纯材质」双导出的官方金属质感效果包。控制器通过 media.features 逐字采样背景天光与地面反光并联动扫字流光，着色器融合 3D 平滑浮雕法线、压花微皱与各向异性金属拉丝，轻松切换鎏金、镀铬与玫瑰金。",
+  "category": "hybrid",
+  "tags": [
+    "金属箔",
+    "背景感知",
+    "烫金镀铬",
+    "混合双导出",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 11,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "华丽流行、史诗与古风鎏金曲目",
+    "金属电音与液态镀铬视觉 MV",
+    "需要与背景视频色调实时呼应的高级字幕"
+  ],
+  "previewNotes": "预览在霓虹舞台背景上展示金属箔随背景色调实时染彩的天地反射、浮雕倒角与扫字流光。"
+}

@@ -1,0 +1,125 @@
+{
+  "graphVersion": 1,
+  "id": "frosted-glass-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "background",
+      "source": "parameter:backdropSource",
+      "choices": {
+        "media": "BackgroundMedia",
+        "below": "BackdropBelow"
+      },
+      "type": "color",
+      "availability": "optional",
+      "backgroundRequirement": "media",
+      "space": "canvas"
+    }
+  ],
+  "parameters": [
+    "backdropSource",
+    "blurPx",
+    "grainScatterPx",
+    "grainAmount",
+    "vibrancy",
+    "highlight",
+    "tintColor",
+    "tintStrength",
+    "opacity"
+  ],
+  "nodes": [
+    {
+      "id": "blur",
+      "op": "Blur",
+      "input": "input:background",
+      "sigmaPx": "parameter:blurPx",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:blurPx)",
+        "maxExpandPx": 96,
+        "maxSampleOffsetPx": 96
+      },
+      "edge": "clamp"
+    },
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 4.0,
+      "bounds": {
+        "expandPx": 14,
+        "maxExpandPx": 14,
+        "maxSampleOffsetPx": 14
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "frosted",
+      "op": "RuntimeShader",
+      "program": "shaders/frosted-glass-material.program.json",
+      "children": {
+        "background": "node:blur",
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "timeSeconds": "host:timeSeconds",
+        "grainScatterPx": "parameter:grainScatterPx",
+        "grainAmount": "parameter:grainAmount",
+        "vibrancy": "parameter:vibrancy",
+        "highlight": "parameter:highlight",
+        "tintColor": "parameter:tintColor",
+        "tintStrength": "parameter:tintStrength",
+        "opacity": "parameter:opacity"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": "ceil(1 * parameter:grainScatterPx)",
+        "maxExpandPx": 10,
+        "maxSampleOffsetPx": 12
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:frosted",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 112
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

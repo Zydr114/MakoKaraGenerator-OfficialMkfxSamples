@@ -1,0 +1,191 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.halftone-dots-material",
+  "name": "半色调点材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:9868f007a87ba687a54a1fab8884d33d3677789f39bf93d495124484c234823e",
+  "archiveSizeBytes": 7056,
+  "archiveSha256": "f6e25fb83ada66e51e02d580c2140f93530734d757daa450ff9c65b5d8a72a5d",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "halftone-dots-material",
+      "kind": "material",
+      "name": "半色调点材质",
+      "graph": "graphs/halftone-dots-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "dotPitchPx",
+        "angleDeg",
+        "dotShape",
+        "dotDensity",
+        "gradientContrast",
+        "chromaticOffsetPx",
+        "pulseSpeed",
+        "baseColor",
+        "dotColor",
+        "accentColor",
+        "edgeRim"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 5.6,
+      "id": "dotPitchPx",
+      "label": "网点间距（720p基准）",
+      "max": 18,
+      "min": 3,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 32,
+      "id": "angleDeg",
+      "label": "网屏旋转角度",
+      "max": 90,
+      "min": -90,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0,
+      "id": "dotShape",
+      "label": "网点形状（0圆/1菱/2星）",
+      "max": 2,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 0.56,
+      "id": "dotDensity",
+      "label": "网点覆盖密度",
+      "max": 0.95,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "gradientContrast",
+      "label": "网点疏密反差",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.6,
+      "id": "chromaticOffsetPx",
+      "label": "错色双网屏偏移",
+      "max": 10,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "pulseSpeed",
+      "label": "波浪律动速度",
+      "max": 4,
+      "min": 0,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.88,
+        "g": 0.97,
+        "r": 1
+      },
+      "id": "baseColor",
+      "label": "纸面基底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.48,
+        "g": 0.15,
+        "r": 0.98
+      },
+      "id": "dotColor",
+      "label": "主网点油墨色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.98,
+        "g": 0.74,
+        "r": 0.05
+      },
+      "id": "accentColor",
+      "label": "错色副网点色",
+      "type": "color"
+    },
+    {
+      "default": 0.22,
+      "id": "edgeRim",
+      "label": "字形边缘墨线补强",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 2202,
+      "sha256": "8b7731b32db12a003ce954657d54774d1e800ac67641b57fee52da13be124da6"
+    },
+    {
+      "path": "graphs/halftone-dots-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2616,
+      "sha256": "7b97dd08b378daa18e58d55daf291873456b4cf0df43bd124209574d874bd442"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/halftone-dots-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 861,
+      "sha256": "b89a6c510ac588be2865dd7ce109f9b41d4ea87f21ecfee442245e16437b5cc0"
+    },
+    {
+      "path": "shaders/halftone-dots-material.sksl",
+      "role": "shader",
+      "sizeBytes": 4665,
+      "sha256": "639a886cb829aaf8e00b63e448ffaa2a2348dab6f9763ff97b2b4fe491f2751d"
+    }
+  ],
+  "readme": "# 半色调点材质（Halftone Dots Material）\n\n一款解析抗锯齿的波普漫画与孔版印刷风格半色调网点纯材质包，零背景依赖、**普通与透明通道下均可完整呈现锐利网点**，可直接挂载到歌词填充或描边槽位。\n\n## 效果特点\n\n- **位置无关的立体网点阶调**：基于平滑覆盖场提取笔画明暗坡度并叠加斜向律动波纹，左上受光区网点纤细、右下暗部网点饱满融合，字幕移动至任意画布位置都保持一致质感。\n- **孔版双网屏错色叠印**：支持开启第二组旋角错位副网屏，重叠区呈现真实 Risograph / 漫画叠墨混色效果；将 `chromaticOffsetPx` 设为 `0` 即可一键切换为经典双色漫画网点。\n- **三种解析抗锯齿网点形态**：内置圆点（`0`）、菱形（`1`）与四角星芒（`2`），并按画布高度自适应缩放，在 360p 预览至 4K 成片下均保持统一视觉密度、零摩尔纹。\n- **100% 透明通道安全**：不依赖背景媒体，透明导出同样完整运行半色调着色器。\n\n## 参数说明\n\n| 参数 | 默认值 | 说明 |\n| :--- | :--- | :--- |\n| 网点间距 (`dotPitchPx`) | `5.6 px` | 以 720p 为基准的网点矩阵周期 |\n| 网屏旋转角度 (`angleDeg`) | `32.0°` | 主网屏旋转倾角（经典印刷常用 15°～45°） |\n| 网点形状 (`dotShape`) | `0`（圆点） | `0` 圆点、`1` 菱形、`2` 四角星芒 |\n| 网点覆盖密度 (`dotDensity`) | `0.56` | 基准网点大小与油墨覆盖率 |\n| 网点疏密反差 (`gradientContrast`) | `0.72` | 明暗阶调对网点半径的调制幅度 |\n| 错色双网屏偏移 (`chromaticOffsetPx`) | `1.6 px` | 副网屏错印距离，设为 `0` 关闭错色双网屏 |\n| 波浪律动速度 (`pulseSpeed`) | `0.85 Hz` | 网点明暗波浪动态流转速度，设为 `0` 静止 |\n| 纸面基底色 (`baseColor`) | 暖米白 | 网点间隙露出的底纸色 |\n| 主网点油墨色 (`dotColor`) | 波普玫红 | 主半色调网点油墨色 |\n| 错色副网点色 (`accentColor`) | 电光青 | 错色副网屏叠印油墨色 |\n| 字形边缘墨线补强 (`edgeRim`) | `0.22` | 沿笔画轮廓适度补强墨色，提升细笔画可读性 |\n"
+}

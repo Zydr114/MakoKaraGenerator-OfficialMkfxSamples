@@ -1,0 +1,282 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.metallic-foil-material",
+  "name": "金属箔反射材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MetallicFoilMaterial.cs",
+      "role": "csharp",
+      "sha256": "52680e8e5a7e44c28058e57021ef3882869bb5da32c76faa7450836f27bb898a"
+    },
+    {
+      "path": "graphs/metallic-foil.graph.json",
+      "role": "graph",
+      "sha256": "dceb8dff8cad19fb0b02df6950ea1fc81cf5f8bd7a21f2c17a7f27ecb071231e"
+    },
+    {
+      "path": "shaders/metallic-foil.program.json",
+      "role": "shaderProgram",
+      "sha256": "6232c419425f79bf48a22ea1146ea73f2dfcbb88f74ecdbd2093ad17e51a3b08"
+    },
+    {
+      "path": "shaders/metallic-foil.sksl",
+      "role": "shader",
+      "sha256": "0134429e723642bc34ac34ddbebb745e2340f84da8c947c0007069a8929783e8"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "91079ed3a1cba314316d4cd287c7e9c9b9dcc3f2070d628805b57132d4fbbec0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "envSmoothUs",
+      "type": "duration",
+      "label": "环境采样平滑窗口",
+      "default": 300000,
+      "min": 0,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "envBlend",
+      "type": "number",
+      "label": "背景环境色融合权重",
+      "default": 0.82,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "metalTint",
+      "type": "color",
+      "label": "金属箔基底色",
+      "default": {
+        "r": 0.98,
+        "g": 0.86,
+        "b": 0.56,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "foilWarp",
+      "type": "number",
+      "label": "箔面起伏与微皱强度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "brushedGrain",
+      "type": "number",
+      "label": "金属拉丝微纹强度",
+      "default": 0.36,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "metallicContrast",
+      "type": "number",
+      "label": "金属反差锐度",
+      "default": 1.25,
+      "min": 0.5,
+      "max": 2.0
+    },
+    {
+      "id": "sheenSpeed",
+      "type": "number",
+      "label": "扫掠流光速度",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 4.0
+    },
+    {
+      "id": "adaptiveGlow",
+      "type": "boolean",
+      "label": "环境自适应金属辉光",
+      "default": true
+    },
+    {
+      "id": "fallbackSkyColor",
+      "type": "color",
+      "label": "备用天光反射色",
+      "default": {
+        "r": 0.62,
+        "g": 0.86,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "fallbackGroundColor",
+      "type": "color",
+      "label": "备用地面反光色",
+      "default": {
+        "r": 0.96,
+        "g": 0.58,
+        "b": 0.3,
+        "a": 1.0
+      }
+    }
+  ],
+  "mediaQueries": [
+    {
+      "id": "env",
+      "space": "canvasPixels",
+      "window": {
+        "kind": "parameter",
+        "parameter": "envSmoothUs"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "metallic-foil-adaptive",
+      "kind": "controller",
+      "name": "背景感知金属箔反射",
+      "entryType": "MetallicFoilAdaptiveController",
+      "parameters": [
+        "envSmoothUs",
+        "envBlend",
+        "metalTint",
+        "foilWarp",
+        "brushedGrain",
+        "metallicContrast",
+        "sheenSpeed",
+        "adaptiveGlow",
+        "fallbackSkyColor",
+        "fallbackGroundColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "foil-style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ],
+      "mediaQueries": [
+        {
+          "query": "env",
+          "fallback": {
+            "pending": {
+              "kind": "authorBranch",
+              "outputs": [
+                "foil-style"
+              ]
+            },
+            "unavailable": {
+              "kind": "authorBranch",
+              "outputs": [
+                "foil-style"
+              ]
+            },
+            "noMedia": {
+              "kind": "authorBranch",
+              "outputs": [
+                "foil-style"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "metallic-foil-material",
+      "kind": "material",
+      "name": "金属箔反射纯材质",
+      "graph": "graphs/metallic-foil.graph.json",
+      "parameters": [
+        "metalTint",
+        "foilWarp",
+        "brushedGrain",
+        "metallicContrast",
+        "sheenSpeed",
+        "fallbackSkyColor",
+        "fallbackGroundColor"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 95,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFF6DCFF"
+            },
+            {
+              "offset": 0.42,
+              "color": "#E6BE68FF"
+            },
+            {
+              "offset": 0.52,
+              "color": "#382A18FF"
+            },
+            {
+              "offset": 1,
+              "color": "#F2C472FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "style.fill",
+    "style.glow",
+    "material.uniform",
+    "media.features"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

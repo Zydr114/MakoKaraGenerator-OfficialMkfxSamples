@@ -1,0 +1,173 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.frosted-glass-material",
+  "name": "毛玻璃材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:be393e8a917e70e20e120ca33cbbaca29e13c8f253531c64109c056fe626bd7c",
+  "archiveSizeBytes": 6316,
+  "archiveSha256": "0cfd8887b8c3eaf48feadc772362c46f126c4c1046d1b7540096cd552c72d794",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "frosted-glass-material",
+      "kind": "material",
+      "name": "毛玻璃材质",
+      "graph": "graphs/frosted-glass-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "grainScatterPx",
+        "grainAmount",
+        "vibrancy",
+        "highlight",
+        "tintColor",
+        "tintStrength",
+        "opacity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "media",
+      "id": "backdropSource",
+      "label": "采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        },
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        }
+      ]
+    },
+    {
+      "default": 18,
+      "id": "blurPx",
+      "label": "磨砂柔焦半径",
+      "max": 32,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.4,
+      "id": "grainScatterPx",
+      "label": "磨砂散射半径",
+      "max": 8,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.065,
+      "id": "grainAmount",
+      "label": "微晶颗粒质感",
+      "max": 0.22,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.35,
+      "id": "vibrancy",
+      "label": "底层通透增艳",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "highlight",
+      "label": "倒角与缎面高光",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.96,
+        "r": 0.93
+      },
+      "id": "tintColor",
+      "label": "雾面玻璃底色",
+      "type": "color"
+    },
+    {
+      "default": 0.42,
+      "id": "tintStrength",
+      "label": "雾面覆盖浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.95,
+      "id": "opacity",
+      "label": "材质不透明度",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1868,
+      "sha256": "44c46c8c3709fe6c3d45559b10a8f825a652f0fd5a6b2735af015d35bc51845b"
+    },
+    {
+      "path": "graphs/frosted-glass-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2998,
+      "sha256": "585e54986355f4720d57ab0195f02394dab607cf8ba725accdbafa02b0b1ad36"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/frosted-glass-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 670,
+      "sha256": "521af1af61c190a521a1a75c9308a7303eedd35da6f439d1a2a34724f5cbe57f"
+    },
+    {
+      "path": "shaders/frosted-glass-material.sksl",
+      "role": "shader",
+      "sizeBytes": 3483,
+      "sha256": "dad69632b9c2e61de46f28de261c26445398e5f63bfcfb214b9f9a176e8ecf9b"
+    }
+  ],
+  "readme": "# 毛玻璃材质（Frosted Glass Material）\n\n一款模拟现代亚克力与喷砂磨砂玻璃质感的官方纯材质包，结合大半径柔焦模糊、通透增艳（Vibrancy）、双尺度微晶散射与柔和内倒角亮边，可直接应用于歌词填充或描边。\n\n## 效果特点\n\n- **丝滑亚克力柔焦**：通过图级高斯模糊平滑散射底层视频画面，避免生硬像素锯齿。\n- **底层通透增艳（Vibrancy）**：在混入乳白雾面层前对底层透射色进行轻度饱和度与亮度补偿，防止磨砂文字在深色或杂色背景上发灰发闷。\n- **细腻喷砂微晶粒**：采用交错梯度噪声（IGN）进行双点微散射与双尺度细腻晶粒叠加，远近观看均自然柔润。\n- **磨砂倒角明暗边**：利用平滑覆盖场生成左上柔亮边与右下浅影边，大幅增强文字在复杂视频背景上的清晰度；透明导出自动切换至柔雾珍珠渐变 `fallback`。\n\n## 参数说明\n\n| 参数 | 默认值 | 说明 |\n| :--- | :--- | :--- |\n| 采样来源 (`backdropSource`) | 底层背景媒体 | 选择采样底层背景媒体或真实下层合成画面 |\n| 磨砂柔焦半径 (`blurPx`) | `18.0 px` | 背景高斯模糊半径，越大雾面越厚重 |\n| 磨砂散射半径 (`grainScatterPx`) | `2.4 px` | 微晶磨砂像素散射偏移距离 |\n| 微晶颗粒质感 (`grainAmount`) | `0.065` | 喷砂磨砂颗粒与微晶反光强度 |\n| 底层通透增艳 (`vibrancy`) | `0.35` | 底层透射色彩鲜艳度与通透感增益 |\n| 倒角与缎面高光 (`highlight`) | `0.72` | 磨砂立体倒角亮边与缓慢缎面光泽强度 |\n| 雾面玻璃底色 (`tintColor`) | 乳白雾蓝 | 磨砂玻璃本体雾面色调 |\n| 雾面覆盖浓度 (`tintStrength`) | `0.42` | 雾面底色与透射背景的混合比例 |\n| 材质不透明度 (`opacity`) | `0.95` | 材质整体不透明度 |\n"
+}

@@ -1,0 +1,121 @@
+uniform float timeSeconds;
+uniform float refractionPx;
+uniform float dispersion;
+uniform float flowHz;
+uniform float highlight;
+layout(color) uniform float4 tintColor;
+uniform float tintStrength;
+uniform float opacity;
+uniform shader background;
+uniform shader coverage;
+uniform shader bevel;
+
+float3 toStraightRgb(half4 c) {
+    return c.a > 0.0001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.0);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    // 多尺度平滑覆盖场构建丰满的 3D 液态弯月面凸透镜法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL1 = float(bevel.eval(p - float2(2.0, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(2.0, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 2.0)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 2.0)).a);
+
+    float bL2 = float(bevel.eval(p - float2(4.5, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(4.5, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 4.5)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 4.5)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.65 + float2(bL2 - bR2, bU2 - bD2) * 0.35;
+    float gradLen = length(grad);
+    float2 bevelNormal = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+
+    // 凸起曲面坡度（边缘曲率最大，笔画中心平缓隆起）
+    float slope = clamp(gradLen * 2.4, 0.0, 1.0);
+    float rimCurve = pow(slope, 0.78);
+    float domeDepth = clamp((bC - 0.35) * 1.55, 0.0, 1.0);
+
+    // 轻柔双频有机液面波纹（避免机械正弦网格感）
+    float phase = 6.2831853 * flowHz * timeSeconds;
+    float w1 = sin(0.036 * p.x + 0.024 * p.y + phase);
+    float w2 = cos(0.029 * p.y - 0.041 * p.x - phase * 0.73 + 0.6 * w1);
+    float2 fluidRipple = float2(
+        w1 + 0.45 * cos(0.068 * p.y + 0.031 * p.x - phase * 0.55),
+        w2 + 0.45 * sin(0.062 * p.x - 0.035 * p.y + phase * 0.62)
+    ) * 0.28;
+
+    // 合成 3D 表面法线 (nx, ny, nz)
+    float2 nXY = bevelNormal * (0.86 * rimCurve) + fluidRipple * (0.35 + 0.25 * domeDepth);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.92) {
+        nXY *= inversesqrt(nLenSq / 0.92);
+        nLenSq = 0.92;
+    }
+    float3 N = float3(nXY, sqrt(max(0.08, 1.0 - nLenSq)));
+
+    // 斯涅尔透镜折射 + 边缘棱镜色散（R/G/B 不同折射率偏移）
+    float dispAmt = clamp(dispersion, 0.0, 1.0);
+    float dispRatio = 0.26 * dispAmt * (0.35 + 0.65 * rimCurve);
+    float2 refractDir = nXY;
+    float2 baseOffset = refractDir * (refractionPx / (1.0 + dispRatio));
+
+    half4 sR = background.eval(p + baseOffset * (1.0 + dispRatio));
+    half4 sG = background.eval(p + baseOffset);
+    half4 sB = background.eval(p + baseOffset * (1.0 - dispRatio));
+
+    float3 rgbR = toStraightRgb(sR);
+    float3 rgbG = toStraightRgb(sG);
+    float3 rgbB = toStraightRgb(sB);
+    float3 refracted = float3(rgbR.r, rgbG.g, rgbB.b);
+
+    // 透明水珠般的轻度鲜艳度增益 + 内部厚度染色吸收
+    float luma = dot(refracted, float3(0.2126, 0.7152, 0.0722));
+    float3 vivid = clamp(mix(float3(luma), refracted, 1.16), 0.0, 1.0);
+    float tintMix = clamp(tintStrength, 0.0, 1.0) * (0.55 + 0.45 * domeDepth);
+    float3 body = mix(vivid, tintColor.rgb, tintMix);
+
+    // 物理菲涅尔反射 + 左上主光源高光弧 + 右下焦散内反光 + 流光带
+    float fresnel = pow(clamp(1.0 - N.z, 0.0, 1.0), 2.2);
+    float3 lightMain = normalize(float3(-0.62, -0.72, 0.31));
+    float3 lightBounce = normalize(float3(0.58, 0.74, 0.34));
+    float3 viewDir = float3(0.0, 0.0, 1.0);
+
+    float3 halfMain = normalize(lightMain + viewDir);
+    float3 halfBounce = normalize(lightBounce + viewDir);
+
+    float specSharp = pow(clamp(dot(N, halfMain), 0.0, 1.0), 28.0) * (0.55 + 0.95 * rimCurve);
+    float specBroad = pow(clamp(dot(N, halfMain), 0.0, 1.0), 6.0) * 0.28 * rimCurve;
+    float causticRim = pow(clamp(dot(N, halfBounce), 0.0, 1.0), 10.0) * 0.52 * rimCurve;
+
+    // 玻璃内缘暗线（增强轮廓立体感，浅色背景也能看清边缘）
+    float edgeCrease = smoothstep(0.45, 0.95, rimCurve) * (1.0 - clamp(dot(N.xy, lightMain.xy) * 0.5 + 0.5, 0.0, 1.0));
+    body *= (1.0 - 0.16 * edgeCrease);
+
+    // 柔和斜向液面流动光泽带
+    float glossWave = 0.5 + 0.5 * sin(0.022 * p.x - 0.036 * p.y + phase * 0.75 + 0.8 * w2);
+    float glossBand = pow(glossWave, 6.0) * 0.30 * (0.4 + 0.6 * domeDepth);
+
+    // 边缘微微虹彩棱镜边光（与色散强度联动）
+    float3 prismTint = float3(
+        0.5 + 0.5 * sin(3.8 * N.x + 2.4 * N.y + 0.0),
+        0.5 + 0.5 * sin(3.8 * N.x + 2.4 * N.y + 2.094),
+        0.5 + 0.5 * sin(3.8 * N.x + 2.4 * N.y + 4.188)
+    );
+    float3 rimColor = mix(float3(1.0), mix(float3(1.0), prismTint, 0.55), dispAmt);
+
+    float hl = clamp(highlight, 0.0, 1.5);
+    float3 specLight = float3(1.0) * (specSharp * 1.15 + specBroad + glossBand)
+        + rimColor * (fresnel * 0.42 + causticRim * 0.65);
+
+    float3 lit = clamp(body + specLight * hl, 0.0, 1.0);
+
+    float bgAlpha = clamp((float(sR.a) + float(sG.a) + float(sB.a)) / 3.0, 0.0, 1.0);
+    float alpha = clamp(cov * clamp(opacity, 0.2, 1.0) * bgAlpha, 0.0, 1.0);
+    return half4(lit * alpha, alpha);
+}

@@ -1,0 +1,169 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.holographic-prism-material",
+  "name": "全息镭射棱镜材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/holographic-prism-material.graph.json",
+      "role": "graph",
+      "sha256": "f24d20a33a26f8abcf34b8e26fbd608c27ac3df9a6b0fec51e93eda738e38b4a"
+    },
+    {
+      "path": "shaders/holographic-prism-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "158192580dbf0e688041e6f0f37863300aa05f350ba669d88fbdd68578334445"
+    },
+    {
+      "path": "shaders/holographic-prism-material.sksl",
+      "role": "shader",
+      "sha256": "938774c3bb3e984d20a107b4e778713e77d636c71b1046ce3f54f567305b48ae"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "71a37e8bb7c0f05cb4dccbfe7899030bf31cb6b6608b70810ab23abe4925a6d6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "镭射基底色",
+      "default": {
+        "r": 0.22,
+        "g": 0.25,
+        "b": 0.36,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "iridescence",
+      "type": "number",
+      "label": "薄膜干涉虹彩强度",
+      "default": 1.15,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "prismScale",
+      "type": "number",
+      "label": "虹彩波段密度",
+      "default": 1.15,
+      "min": 0.3,
+      "max": 3.0
+    },
+    {
+      "id": "sweepSpeed",
+      "type": "number",
+      "label": "光角流转速度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 4.0
+    },
+    {
+      "id": "gratingStrength",
+      "type": "number",
+      "label": "衍射光栅丝纹",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glitterAmount",
+      "type": "number",
+      "label": "星点闪粉微粒",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "bevelGloss",
+      "type": "number",
+      "label": "3D 浮雕边缘高光",
+      "default": 0.95,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "holographic-prism-material",
+      "kind": "material",
+      "name": "全息镭射棱镜材质",
+      "graph": "graphs/holographic-prism-material.graph.json",
+      "parameters": [
+        "baseColor",
+        "iridescence",
+        "prismScale",
+        "sweepSpeed",
+        "gratingStrength",
+        "glitterAmount",
+        "bevelGloss"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 125,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#9CE8FFFF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#E6A8FFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#FFE0A8FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

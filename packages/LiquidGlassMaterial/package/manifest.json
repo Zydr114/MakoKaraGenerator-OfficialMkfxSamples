@@ -1,0 +1,198 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.liquid-glass-material",
+  "name": "液态玻璃材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/liquid-glass-material.graph.json",
+      "role": "graph",
+      "sha256": "9749db129aa14901f7d47f851dcb3cc5c0c21c71d945b075e5ce4e86fb0f635c"
+    },
+    {
+      "path": "shaders/liquid-glass-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "968cacd294af39d444614d42c8a9c0cb2cda00d9e99592f8737e18a17bfab38a"
+    },
+    {
+      "path": "shaders/liquid-glass-material.sksl",
+      "role": "shader",
+      "sha256": "df839c05a2e2bc6941677769fb38e15ff4aac9cf1a15740cbd64c4efb58bde5b"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "38f47b10cfc960dd359cddd3a1fde8b117f611da8c3bbc3dd7c54be520a18d56"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "采样来源",
+      "default": "media",
+      "values": [
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        },
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        }
+      ]
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "透射柔焦半径",
+      "default": 3.2,
+      "min": 0.0,
+      "max": 16.0,
+      "unit": "px"
+    },
+    {
+      "id": "refractionPx",
+      "type": "number",
+      "label": "液态折射偏移",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "dispersion",
+      "type": "number",
+      "label": "棱镜色散强度",
+      "default": 0.58,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowHz",
+      "type": "number",
+      "label": "液面流动频率",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 6.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "highlight",
+      "type": "number",
+      "label": "镜面与焦散高光",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "tintColor",
+      "type": "color",
+      "label": "玻璃染色",
+      "default": {
+        "r": 0.84,
+        "g": 0.95,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "tintStrength",
+      "type": "number",
+      "label": "玻璃染色浓度",
+      "default": 0.2,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "材质不透明度",
+      "default": 0.96,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "liquid-glass-material",
+      "kind": "material",
+      "name": "液态玻璃材质",
+      "graph": "graphs/liquid-glass-material.graph.json",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "refractionPx",
+        "dispersion",
+        "flowHz",
+        "highlight",
+        "tintColor",
+        "tintStrength",
+        "opacity"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F2FAFFF4"
+            },
+            {
+              "offset": 0.48,
+              "color": "#BFE5FFE2"
+            },
+            {
+              "offset": 1,
+              "color": "#D9F0FFF0"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

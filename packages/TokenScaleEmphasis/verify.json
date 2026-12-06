@@ -22,13 +22,13 @@
       "overrides": {},
       "preset": "ja-ruby",
       "ruby": true,
-      "background": "dark-stage",
+      "background": "sakura-stage",
       "timesMs": [2060, 2200, 2380, 3080, 3260, 3440, 3600],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 3260,
-        "background": "dark-stage"
+        "background": "sakura-stage"
       }
     },
     {

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "neon-stage",
+    "font": "embedded",
+    "fontSizePx": 116,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "metallic-foil-adaptive",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2250, 3250, 4400, 6400],
+      "preview": {
+        "startMs": 2000,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "neon-stage"
+      }
+    },
+    {
+      "name": "chrome-daylight-ruby",
+      "exportId": "metallic-foil-adaptive",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {
+        "metalTint": { "r": 0.92, "g": 0.96, "b": 1.0, "a": 1.0 }
+      },
+      "timesMs": [2250, 3250, 4400]
+    },
+    {
+      "name": "standalone-material",
+      "exportId": "metallic-foil-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "background": "sunset-stage",
+      "overrides": {},
+      "timesMs": [2250, 3250, 4400]
+    }
+  ]
+}

@@ -21,13 +21,13 @@
       "binding": "project",
       "overrides": {},
       "preset": "ja-standard",
-      "background": "dark-stage",
+      "background": "sunset-stage",
       "timesMs": [2400, 3100, 3850, 4650, 5600, 6400],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 3850,
-        "background": "dark-stage"
+        "background": "sunset-stage"
       }
     },
     {

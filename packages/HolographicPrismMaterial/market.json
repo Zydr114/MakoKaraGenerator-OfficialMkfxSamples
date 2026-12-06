@@ -1,0 +1,31 @@
+{
+  "slug": "holographic-prism-material",
+  "packageId": "makokara.official.holographic-prism-material",
+  "title": "全息镭射棱镜材质",
+  "subtitle": "Holographic Prism Material",
+  "summary": "物理薄膜干涉七彩虹彩、3D 浮雕倒角、斜向衍射光栅与动态闪粉微粒融合的全息镭射材质，100% 透明安全。",
+  "description": "面向虚拟偶像、电子流行与典藏专辑视觉设计的官方全息镭射棱镜纯材质包。基于多尺度平滑覆盖场构建 3D 烫印法线，实时求解薄膜干涉光谱、激光微光栅与随机切面星点闪粉，普通与透明通道下均可完整渲染绚丽虹彩。",
+  "category": "material",
+  "tags": [
+    "全息镭射",
+    "薄膜干涉",
+    "闪粉微粒",
+    "纯材质",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 12,
+  "verified": true,
+  "verifiedAt": "2026-12-06",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "虚拟偶像与未来感电音曲目",
+    "华丽动画 OP/ED 与流行副歌",
+    "唱片烫印感与透明通道导出字幕"
+  ],
+  "previewNotes": "预览在樱霞舞台背景上展示物理薄膜干涉七彩流光、3D 浮雕边缘棱镜光与动态闪粉微粒。"
+}

@@ -1,0 +1,171 @@
+uniform float timeSeconds;
+uniform float2 canvasSize;
+layout(color) uniform float4 metalTint;
+uniform float foilWarp;
+uniform float brushedGrain;
+uniform float metallicContrast;
+uniform float sheenSpeed;
+layout(color) uniform float4 uSkyColor;
+layout(color) uniform float4 fallbackGroundColor;
+uniform float4 uGroundAndState;
+uniform shader coverage;
+uniform shader bevel;
+
+float hash21(float2 p) {
+    p = fract(p * float2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float foilFbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.55;
+    for (int i = 0; i < 3; i++) {
+        sum += amp * valueNoise(p);
+        p = float2(p.x * 1.62 - p.y * 1.18, p.x * 1.18 + p.y * 1.62) + float2(7.3, 13.1);
+        amp *= 0.48;
+    }
+    return sum;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    // 解包控制器注入的背景环境色与状态（独立材质模式时 uGroundAndState.w < 0，自动回退默认）
+    float3 skyCol = uSkyColor.rgb;
+    float3 groundCol = fallbackGroundColor.rgb;
+    float bgLuma = 0.38;
+    float varNorm = 0.35;
+    float sheenBoost = 0.55;
+
+    if (uGroundAndState.w >= 0.0) {
+        groundCol = clamp(uGroundAndState.rgb, 0.0, 1.0);
+        float packedVal = uGroundAndState.w;
+        float intPart = floor(packedVal);
+        float fracPart = clamp(packedVal - intPart, 0.0, 0.99);
+        float lumaQ = floor(intPart / 32.0);
+        float varQ = intPart - lumaQ * 32.0;
+        bgLuma = clamp(lumaQ / 31.0, 0.0, 1.0);
+        varNorm = clamp(varQ / 31.0, 0.0, 1.0);
+        sheenBoost = clamp(fracPart / 0.98, 0.0, 1.0);
+    }
+
+    float resScale = max(canvasSize.y, 180.0) / 720.0;
+    float tap1 = max(1.4, 2.0 * resScale);
+    float tap2 = max(2.8, 4.2 * resScale);
+
+    // 多尺度平滑覆盖场生成丰满的 3D 烫金浮雕斜角法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL1 = float(bevel.eval(p - float2(tap1, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(tap1, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, tap1)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, tap1)).a);
+
+    float bL2 = float(bevel.eval(p - float2(tap2, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(tap2, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, tap2)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, tap2)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.65 + float2(bL2 - bR2, bU2 - bD2) * 0.35;
+    float gradLen = length(grad);
+    float2 bevelN = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+    float bevelSlope = clamp(gradLen * 2.5, 0.0, 1.0);
+
+    // 箔面压花微皱与慢速光波扰动（归一化坐标确保各分辨率纹理一致）
+    float2 np = p / max(canvasSize.y, 180.0);
+    float t = timeSeconds * sheenSpeed;
+    float warpAmt = clamp(foilWarp, 0.0, 2.0);
+    float2 fCoord = np * 14.0 + float2(t * 0.14, -t * 0.09);
+    float hC = foilFbm(fCoord);
+    float hX = foilFbm(fCoord + float2(0.18, 0.0));
+    float hY = foilFbm(fCoord + float2(0.0, 0.18));
+    float2 foilGrad = float2(hX - hC, hY - hC) * (2.6 * warpAmt);
+
+    // 各向异性金属拉丝细纹（约 -22 度斜向细密拉丝）
+    float2 brushUv = float2(np.x * 0.927 + np.y * 0.375, -np.x * 0.375 + np.y * 0.927);
+    float brushLine = valueNoise(float2(brushUv.x * 26.0, brushUv.y * 280.0)) - 0.5;
+    float brushAmt = clamp(brushedGrain, 0.0, 1.0);
+
+    // 合成 3D 金属表面法线 N
+    float2 nXY = bevelN * (0.76 * bevelSlope) + foilGrad * 0.42 + float2(-0.375, 0.927) * (brushLine * 0.28 * brushAmt);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.92) {
+        nXY *= inversesqrt(nLenSq / 0.92);
+        nLenSq = 0.92;
+    }
+    float3 N = float3(nXY, sqrt(max(0.08, 1.0 - nLenSq)));
+
+    // 反射向量 R（观察方向 V = (0,0,1)）
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 R = reflect(-V, N);
+
+    // 真实金属环境反射带：天光 -> 高亮天际线 -> 锐利暗色地平带 -> 暖色地面反光
+    float horizonCoord = R.y * 1.15 + R.x * 0.34 + 0.18 * sin(np.x * 5.2 - t * 0.9) + (hC - 0.5) * 0.35 * warpAmt;
+    float contrast = clamp(metallicContrast, 0.5, 2.0);
+    float sharpHorizon = clamp(horizonCoord * contrast, -1.5, 1.5);
+
+    // 深邃金属地平暗沟（决定镀铬/烫金真实感的核心对比带）
+    float darkBand = exp(-pow((sharpHorizon + 0.06) * 5.4, 2.0));
+    float skyMask = smoothstep(-0.18, 0.42, -sharpHorizon);
+    float groundMask = smoothstep(-0.12, 0.52, sharpHorizon);
+
+    // 柔光箱双高光条带（模拟影棚/舞台金属反光灯管）
+    float studioBar1 = exp(-pow((sharpHorizon + 0.44) * 7.0, 2.0)) * 0.95;
+    float studioBar2 = exp(-pow((sharpHorizon - 0.52) * 8.5, 2.0)) * 0.62;
+
+    // 随时间与演唱进度扫掠的金属流光带
+    float sweepCoord = np.x * 2.4 - np.y * 1.35 - t * 0.72 + N.x * 0.28;
+    float sweepWave = pow(max(0.0, 0.5 + 0.5 * sin(sweepCoord * 6.2831853)), 7.0);
+    float sweepSpec = sweepWave * (0.35 + 0.85 * sheenBoost);
+
+    // 组合环境反射光
+    float3 envMid = mix(skyCol, groundCol, 0.5) * 0.36;
+    float3 envRefl = envMid
+        + skyCol * (skyMask * (0.78 + 0.25 * varNorm))
+        + groundCol * (groundMask * (0.68 + 0.22 * varNorm));
+    envRefl *= (1.0 - 0.74 * darkBand);
+
+    // 导体金属着色：金属反射由金属基底色调制，极强高光与掠射菲涅尔偏白金亮光
+    float3 conductor = mix(float3(1.0), metalTint.rgb, 0.76);
+    float fresnel = pow(clamp(1.0 - N.z, 0.0, 1.0), 2.6);
+    float3 fresnelTint = mix(conductor, float3(1.0), 0.62);
+
+    // 暗背景下适度抬升金属亮度下限，亮背景下保留厚重反差
+    float lumaLift = mix(1.12, 0.94, bgLuma);
+    float3 baseMetal = envRefl * conductor * lumaLift;
+
+    // 拉丝纹理细微明暗起伏
+    baseMetal *= (1.0 + brushLine * 0.22 * brushAmt);
+
+    // 叠加影棚反射条、扫掠流光与浮雕倒角主高光
+    float3 lightDir = normalize(float3(-0.55, -0.76, 0.35));
+    float3 halfDir = normalize(lightDir + V);
+    float bevelSpec = pow(clamp(dot(N, halfDir), 0.0, 1.0), 24.0) * (0.45 + 0.85 * bevelSlope);
+
+    float3 specColor = mix(conductor, float3(1.0), 0.52);
+    float3 lit = baseMetal
+        + specColor * (studioBar1 * 0.65 + studioBar2 * 0.45 + sweepSpec * 0.75 + bevelSpec * 0.92)
+        + fresnelTint * (fresnel * 0.48 * bevelSlope);
+
+    // 细腻浮雕边缘微压暗防溢出，保持笔画饱满立体
+    float rimCrease = smoothstep(0.55, 0.98, bevelSlope) * (1.0 - clamp(dot(N.xy, lightDir.xy) * 0.5 + 0.5, 0.0, 1.0));
+    lit *= (1.0 - 0.22 * rimCrease);
+
+    // 柔和 Filmic 压缩，保证金属高光灿烂而不生硬死白
+    lit = clamp(lit / (1.0 + 0.22 * max(lit - 0.65, 0.0)), 0.0, 1.0);
+    return half4(lit * cov, cov);
+}

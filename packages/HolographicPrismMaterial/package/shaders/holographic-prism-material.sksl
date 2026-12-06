@@ -1,0 +1,161 @@
+uniform float timeSeconds;
+uniform float2 canvasSize;
+layout(color) uniform float4 baseColor;
+uniform float iridescence;
+uniform float prismScale;
+uniform float sweepSpeed;
+uniform float gratingStrength;
+uniform float glitterAmount;
+uniform float bevelGloss;
+uniform shader coverage;
+uniform shader bevel;
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+// 丝滑物理薄膜干涉光谱（柔和珍珠虹彩，避免刺眼过饱和 RGB）
+float3 thinFilmSpectrum(float opd) {
+    float3 phase = 6.2831853 * (opd + float3(0.00, 0.30, 0.62));
+    float3 s = 0.5 + 0.5 * cos(phase);
+    // 珍珠色带柔和提升，保留青/紫/粉/香槟金之间的高雅过渡
+    return mix(float3(0.58, 0.62, 0.72), s, 0.78);
+}
+
+// 晶体闪粉微粒：每个微晶格拥有随机 3D 朝向法线，随虚拟光角扫过瞬间闪耀钻光
+float evalGlitterLayer(float2 uv, float density, float3 lightDir, float3 halfDir) {
+    float2 g = uv * density;
+    float2 cell = floor(g);
+    float2 local = fract(g) - 0.5;
+    float2 rnd = hash22(cell);
+    float2 rnd2 = hash22(cell + float2(41.7, 19.3));
+
+    float2 center = (rnd - 0.5) * 0.52;
+    float dist = length(local - center);
+    float flakeMask = 1.0 - smoothstep(0.08, 0.34, dist);
+
+    // 为该微晶粒构造随机 3D 反射切面法线
+    float phi = rnd2.x * 6.2831853;
+    float tilt = 0.25 + 0.62 * rnd2.y;
+    float3 flakeN = normalize(float3(cos(phi) * tilt, sin(phi) * tilt, sqrt(max(0.12, 1.0 - tilt * tilt))));
+
+    float align = max(0.0, dot(flakeN, halfDir));
+    float flash = pow(align, 38.0);
+    float secondary = pow(max(0.0, dot(flakeN, lightDir)), 24.0) * 0.45;
+    return flakeMask * (flash * 1.45 + secondary);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float resScale = max(canvasSize.y, 180.0) / 720.0;
+    float tap1 = max(1.4, 2.0 * resScale);
+    float tap2 = max(2.8, 4.4 * resScale);
+
+    // 多尺度平滑覆盖场构建 3D 浮雕镭射烫印法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL1 = float(bevel.eval(p - float2(tap1, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(tap1, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, tap1)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, tap1)).a);
+
+    float bL2 = float(bevel.eval(p - float2(tap2, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(tap2, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, tap2)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, tap2)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.65 + float2(bL2 - bR2, bU2 - bD2) * 0.35;
+    float gradLen = length(grad);
+    float2 bevelN = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+    float bevelSlope = clamp(gradLen * 2.5, 0.0, 1.0);
+
+    float2 np = p / max(canvasSize.y, 180.0);
+    float t = timeSeconds * sweepSpeed;
+
+    // 虚拟舞台主光源随时间优雅旋摆，激发薄膜干涉与闪粉闪烁
+    float lightAngle = t * 1.15;
+    float3 lightDir = normalize(float3(
+        -0.52 + 0.38 * sin(lightAngle),
+        -0.64 + 0.24 * cos(lightAngle * 0.78),
+        0.56
+    ));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 halfDir = normalize(lightDir + V);
+
+    // 柔和液态全息曲面微扰（让平面笔画内部也有丝绸般流动的光程差）
+    float silk1 = sin(np.x * 11.5 * prismScale - np.y * 7.5 * prismScale + t * 1.35);
+    float silk2 = cos(np.x * 6.8 * prismScale + np.y * 13.0 * prismScale - t * 0.92 + 0.55 * silk1);
+    float2 silkPerturb = float2(silk1, silk2) * 0.22;
+
+    // 斜向衍射微光栅丝纹（激光蚀刻全息箔质感）
+    float gratingAxis = np.x * 0.82 - np.y * 0.57;
+    float gratingWave = sin(gratingAxis * 290.0 + silk1 * 2.2);
+    float gratingMicro = sin((np.x * 0.57 + np.y * 0.82) * 185.0 - t * 1.8) * 0.4;
+    float gratingAmt = clamp(gratingStrength, 0.0, 1.0);
+    float gratingSignal = (gratingWave * 0.7 + gratingMicro * 0.3) * gratingAmt;
+
+    // 合成 3D 全息浮雕表面法线 N
+    float2 nXY = bevelN * (0.78 * bevelSlope) + silkPerturb + float2(0.82, -0.57) * (gratingSignal * 0.14);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.92) {
+        nXY *= inversesqrt(nLenSq / 0.92);
+        nLenSq = 0.92;
+    }
+    float3 N = float3(nXY, sqrt(max(0.08, 1.0 - nLenSq)));
+
+    // 物理薄膜干涉光程差 OPD = 厚度 * cos(入射角) + 空间棱镜相位 + 光栅相位偏移
+    float cosTheta = clamp(dot(N, halfDir), 0.0, 1.0);
+    float opd = (1.65 * cosTheta)
+        + (np.x * 1.55 - np.y * 0.95) * prismScale
+        - t * 0.42
+        + 0.26 * silk2
+        + 0.14 * gratingSignal;
+
+    float3 spectrum = thinFilmSpectrum(opd);
+    float3 spectrumRim = thinFilmSpectrum(opd + 0.42 + bevelSlope * 0.35);
+
+    // 基底镀膜与虹彩干涉层融合（既适配珍珠浅底，也适配黑曜石深底）
+    float baseLuma = dot(baseColor.rgb, float3(0.2126, 0.7152, 0.0722));
+    float irid = clamp(iridescence, 0.0, 1.5);
+    float3 darkCoatIrid = baseColor.rgb + spectrum * (0.62 * irid);
+    float3 lightCoatIrid = mix(baseColor.rgb, baseColor.rgb * (0.48 + 0.92 * spectrum), clamp(irid * 0.82, 0.0, 1.0));
+    float3 holoBody = mix(darkCoatIrid, lightCoatIrid, smoothstep(0.18, 0.58, baseLuma));
+
+    // 斜向全息扫掠镭射光带
+    float laserBandCoord = np.x * 2.2 - np.y * 1.5 - t * 0.68 + N.x * 0.32;
+    float laserBand = pow(max(0.0, 0.5 + 0.5 * sin(laserBandCoord * 6.2831853)), 8.0);
+    float3 laserSpec = mix(float3(1.0), spectrumRim, 0.58) * (laserBand * 0.68 * (0.45 + 0.55 * irid));
+
+    // 光栅衍射细丝光泽
+    float gratingSheen = (0.5 + 0.5 * gratingWave) * gratingAmt * (0.14 + 0.28 * laserBand);
+    holoBody += spectrum * gratingSheen * 0.42;
+
+    // 3D 浮雕倒角高光 + 菲涅尔棱镜边光 + 背光微阴影
+    float fresnel = pow(clamp(1.0 - N.z, 0.0, 1.0), 2.3);
+    float specSharp = pow(clamp(dot(N, halfDir), 0.0, 1.0), 26.0) * (0.45 + 0.85 * bevelSlope);
+    float gloss = clamp(bevelGloss, 0.0, 1.5);
+
+    float rimShade = smoothstep(0.45, 0.95, bevelSlope) * (1.0 - clamp(dot(N.xy, lightDir.xy) * 0.5 + 0.5, 0.0, 1.0));
+    holoBody *= (1.0 - 0.18 * rimShade * min(gloss, 1.0));
+
+    // 双尺度动态闪粉微粒（细密钻粉 + 星点大闪片）
+    float glitter1 = evalGlitterLayer(np, 95.0, lightDir, halfDir);
+    float glitter2 = evalGlitterLayer(np + float2(0.37, 0.61), 155.0, lightDir, halfDir);
+    float glitterTotal = (glitter1 * 0.72 + glitter2 * 0.58) * clamp(glitterAmount, 0.0, 1.5);
+    float3 glitterCol = mix(float3(1.0), spectrumRim * 1.25, 0.42) * glitterTotal;
+
+    float3 lit = holoBody
+        + laserSpec
+        + mix(float3(1.0), spectrumRim, 0.35) * (specSharp * 0.85 * gloss)
+        + spectrumRim * (fresnel * 0.58 * bevelSlope * gloss)
+        + glitterCol;
+
+    // 柔和 Filmic 压缩防止高光死白，保持晶莹绚丽的全息色彩
+    lit = clamp(lit / (1.0 + 0.24 * max(lit - 0.72, 0.0)), 0.0, 1.0);
+    return half4(lit * cov, cov);
+}
