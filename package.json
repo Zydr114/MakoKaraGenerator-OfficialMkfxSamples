@@ -3,6 +3,10 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "description": "MakoKaraGenerator 官方 MKFX 效果市场：在线静态展示站与 App 市场静态数据源",
   "scripts": {
     "sync:assets": "node scripts/sync-published-assets.mjs",
