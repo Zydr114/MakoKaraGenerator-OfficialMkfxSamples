@@ -10,8 +10,7 @@ dist/
 public/files/
 *.log
 
-# Python / 系统 / 本地协作规则
+# Python / 系统文件
 __pycache__/
 *.pyc
 .DS_Store
-AGENTS.md
