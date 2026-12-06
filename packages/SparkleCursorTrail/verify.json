@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "sparkle-cursor-trail",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-standard",
+      "background": "dark-stage",
+      "timesMs": [2350, 3050, 3750, 4450, 5600, 6400],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4200,
+        "coverMs": 3750,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "ruby-and-mixed",
+      "exportId": "sparkle-cursor-trail",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "layer": "mixed",
+        "rate": 42,
+        "starSizePx": 22,
+        "lengthPx": 240,
+        "driftSpeedPx": 18,
+        "spinHz": 0.4
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "timesMs": [2500, 3300, 4150, 4750]
+    },
+    {
+      "name": "behind-pastel",
+      "exportId": "sparkle-cursor-trail",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "layer": "behind",
+        "rate": 38,
+        "starSizePx": 24,
+        "colorA": { "r": 1.0, "g": 0.62, "b": 0.86, "a": 0.98 },
+        "colorB": { "r": 0.62, "g": 0.88, "b": 1.0, "a": 0.98 }
+      },
+      "preset": "zh-workshop",
+      "background": "checkerboard",
+      "timesMs": [2600, 3500, 4400]
+    }
+  ]
+}

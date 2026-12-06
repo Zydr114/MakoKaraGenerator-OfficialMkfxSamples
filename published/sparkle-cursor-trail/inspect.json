@@ -1,0 +1,255 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.sparkle-cursor-trail",
+  "name": "星芒轨迹（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bb2ecac378817208e972d1eaad026f608fa4ff1be9d41261681c1cdae41b6570",
+  "archiveSizeBytes": 8570,
+  "archiveSha256": "6205514d39132fd41f60942099e041fd87c8d05771dd19cde7980d88eada1da3",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "cursor-sparkles",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "sparkle-cursor-trail",
+      "kind": "controller",
+      "name": "星芒轨迹（扫字线粒子）",
+      "entryType": "SparkleCursorTrail",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lengthPx",
+        "lifeUs",
+        "starSizePx",
+        "heightScale",
+        "spreadXPx",
+        "driftSpeedPx",
+        "twinkleStrength",
+        "maxTiltDeg",
+        "spinHz",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-sparkles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "stars-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "stars-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 30,
+      "id": "rate",
+      "label": "星芒发射速率",
+      "max": 120,
+      "min": 2,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 180,
+      "id": "lengthPx",
+      "label": "尾迹有效长度",
+      "max": 800,
+      "min": 20,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 900000,
+      "id": "lifeUs",
+      "label": "最大存活时长",
+      "max": 3000000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 19,
+      "id": "starSizePx",
+      "label": "星芒基础尺寸",
+      "max": 60,
+      "min": 6,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.12,
+      "id": "heightScale",
+      "label": "字高覆盖倍率",
+      "max": 2.2,
+      "min": 0.25,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 10,
+      "id": "spreadXPx",
+      "label": "横向随机散布",
+      "max": 60,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 6,
+      "id": "driftSpeedPx",
+      "label": "微漂移速度",
+      "max": 120,
+      "min": 0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 0.48,
+      "id": "twinkleStrength",
+      "label": "闪烁呼吸强度",
+      "max": 0.9,
+      "min": 0,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 10,
+      "id": "maxTiltDeg",
+      "label": "随机倾角幅度",
+      "max": 45,
+      "min": 0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0,
+      "id": "spinHz",
+      "label": "自转频率",
+      "max": 3,
+      "min": 0,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 1,
+        "g": 0.88,
+        "r": 0.36
+      },
+      "id": "colorA",
+      "label": "星芒颜色 A",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.24,
+        "g": 0.64,
+        "r": 1
+      },
+      "id": "colorB",
+      "label": "星芒颜色 B",
+      "type": "color"
+    },
+    {
+      "default": 0.5,
+      "id": "colorRatio",
+      "label": "颜色 A 占比",
+      "max": 1,
+      "min": 0,
+      "type": "number",
+      "unit": "比例"
+    },
+    {
+      "default": "above",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1181,
+      "sha256": "9172b26fa06f5723e61b22f4b8c9562ba39794249c99540a32d009e6bebbf6fc"
+    },
+    {
+      "path": "assets/sparkle-star.svg",
+      "role": "svg",
+      "sizeBytes": 1079,
+      "sha256": "3841d1eba3258c56efd6ee82079ecbe8353bfa43a1c3b7b5d50136883d572642"
+    },
+    {
+      "path": "resources/sparkle-star.json",
+      "role": "svgResource",
+      "sizeBytes": 235,
+      "sha256": "679cb5d4d8be863e0fce4601c159ac1c3c15bc052778bec2d22091f8c219d275"
+    },
+    {
+      "path": "src/SparkleCursorTrail.cs",
+      "role": "csharp",
+      "sizeBytes": 18433,
+      "sha256": "231d237ba698fff3b86e660ece4f3834992bdd5bbf08ba78415e3d1fcf27eb1f"
+    }
+  ],
+  "readme": "# 星芒轨迹（扫字线粒子）\n\n面向 MakoKaraGenerator SDK v2 的随扫字线纤巧星芒粒子效果包：演唱扫字线划过歌词时，在完整字形高度范围内散发双色锐利四角星芒（✦），在原地轻盈闪烁并随尾迹长度柔和渐隐。\n\n## 核心特性\n\n- **全字形高度均匀散布**：自动读取当前行字形墨迹的垂直区间（附极扁字形保护与 `heightScale` 倍率调节），星芒自然点缀在文字顶缘到底缘之间，避免死板地排在水平中线上。\n- **双色锐利星芒矢量**：内置纯矢量纤巧四角星芒（✦）与柔光核心，默认冰青与暖橙金双色呼应，可自由调节 `colorA` / `colorB` 与占比。\n- **尾迹长度与寿命双重衰减**：结合距扫字线的有效像素长度（`lengthPx`）与最大存活时长（`lifeUs`）控制星芒尾迹长短；生成后默认几乎静止停留、轻盈闪烁呼吸，同时支持微漂移、随机倾角与慢速自转。\n- **文字前 / 后 / 穿插三档层级**：通过 `layer` 参数自由切换星芒绘制在文字前方、文字后方或前后穿插，换行时自动隔离旧行残留，透明通道完全安全。\n"
+}

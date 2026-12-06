@@ -1,0 +1,296 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.note-cursor-drift",
+  "name": "音符飘出（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d2488b767e50ed199a308479c13f286bf70f401b5e4f0f22a82175ec5edba039",
+  "archiveSizeBytes": 8217,
+  "archiveSha256": "d1c8bda1c9e73888f7f074379900b05b2d99fb6aba9d4ce7decd8dc79985f079",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "cursor-notes",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "note-cursor-drift",
+      "kind": "controller",
+      "name": "音符飘出（扫字线粒子）",
+      "entryType": "NoteCursorDrift",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "beamedRatio",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer",
+        "emitAngleDeg",
+        "spreadAngleDeg",
+        "speedPx",
+        "gravityPx",
+        "drag",
+        "spawnOffsetYPx",
+        "spawnSpreadPx",
+        "swayPx",
+        "maxTiltDeg"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-notes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "notes-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "notes-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 16,
+      "id": "rate",
+      "label": "音符发射速率",
+      "max": 60,
+      "min": 1,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 1150000,
+      "id": "lifeUs",
+      "label": "粒子寿命",
+      "max": 3000000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 30,
+      "id": "sizePx",
+      "label": "音符基础尺寸",
+      "max": 80,
+      "min": 10,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.48,
+      "id": "beamedRatio",
+      "label": "连音符占比",
+      "max": 1,
+      "min": 0,
+      "type": "number",
+      "unit": "比例"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.44,
+        "g": 0.28,
+        "r": 1
+      },
+      "id": "colorA",
+      "label": "音符颜色 A",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1,
+        "g": 0.86,
+        "r": 0.36
+      },
+      "id": "colorB",
+      "label": "音符颜色 B",
+      "type": "color"
+    },
+    {
+      "default": 0.5,
+      "id": "colorRatio",
+      "label": "颜色 A 占比",
+      "max": 1,
+      "min": 0,
+      "type": "number",
+      "unit": "比例"
+    },
+    {
+      "default": "behind",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    },
+    {
+      "default": -95,
+      "id": "emitAngleDeg",
+      "label": "主飘出方向",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 32,
+      "id": "spreadAngleDeg",
+      "label": "散射扇形半角",
+      "max": 180,
+      "min": 0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 112,
+      "id": "speedPx",
+      "label": "飘出初速度",
+      "max": 400,
+      "min": 0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": -18,
+      "id": "gravityPx",
+      "label": "纵向加速度",
+      "max": 300,
+      "min": -300,
+      "type": "number",
+      "unit": "px/s²"
+    },
+    {
+      "default": 0.9,
+      "id": "drag",
+      "label": "空气阻尼",
+      "max": 6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": -16,
+      "id": "spawnOffsetYPx",
+      "label": "出生纵向偏移",
+      "max": 120,
+      "min": -120,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 16,
+      "id": "spawnSpreadPx",
+      "label": "出生散布半径",
+      "max": 80,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14,
+      "id": "swayPx",
+      "label": "轻盈摆动幅度",
+      "max": 60,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 18,
+      "id": "maxTiltDeg",
+      "label": "音符摇摆倾角",
+      "max": 60,
+      "min": 0,
+      "type": "number",
+      "unit": "deg"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1250,
+      "sha256": "97bcc7d716a5d6423c47bd72b571a9c9a98e98976b73332876f4f404b5769968"
+    },
+    {
+      "path": "assets/note-beamed.svg",
+      "role": "svg",
+      "sizeBytes": 1381,
+      "sha256": "6b4a6b6a434f87189df0cd623c2a2c18d83eacbf430d8cf8dc656f09d57cc240"
+    },
+    {
+      "path": "assets/note-single.svg",
+      "role": "svg",
+      "sizeBytes": 1186,
+      "sha256": "3b80bb92dd4429673b7586aa7bc8e3f8d6ff8eeb2b97e1aa079d78de57890983"
+    },
+    {
+      "path": "resources/note-beamed.json",
+      "role": "svgResource",
+      "sizeBytes": 233,
+      "sha256": "d657350c1f67975c78efff93de720e02941bfdea0629780cf570107506d9a70c"
+    },
+    {
+      "path": "resources/note-single.json",
+      "role": "svgResource",
+      "sizeBytes": 233,
+      "sha256": "8e90b5f608085714de404054349add06e0894f4f2d92d597a8da040dcc339979"
+    },
+    {
+      "path": "src/NoteCursorDrift.cs",
+      "role": "csharp",
+      "sizeBytes": 12025,
+      "sha256": "2da7691839e13ce838e7b91fde7b1e051695612df3a904cfd839c0ccedcfee41"
+    }
+  ],
+  "readme": "# 音符飘出（扫字线粒子）\n\n面向 MakoKaraGenerator SDK v2 的随扫字线连续音符粒子效果包：演唱扫字线划过歌词时，从文字后方或前方轻盈飘出双色、双造型的单音符（🎵）与连音符（🎶）矢量粒子。\n\n## 核心特性\n\n- **双造型精致矢量音符**：内置全新设计的单八分音符（🎵）与双连音符（🎶）两套静态 SVG 矢量，默认混排飘出，可通过 `beamedRatio` 自由调节比例。\n- **双色高辨识度配色**：支持自定义 `colorA` / `colorB` 双色与 `colorRatio` 比例，透明通道与深浅色背景均边缘锐利。\n- **文字前 / 后 / 穿插三档层级**：通过 `layer` 参数一键切换音符在文字后方（`behind`）、文字前方（`above`）或前后穿插（`mixed`）呈现。\n- **完整轨迹与数量可控**：支持精细调节发射速率（`rate`）、粒子寿命（`lifeUs`）、主飘出方向（`emitAngleDeg`）、散射扇形角（`spreadAngleDeg`）、初速度、纵向加速度（重力/上浮）、空气阻尼、左右波浪摆动与摇摆倾角。\n- **纯叠加无侵入**：不改写文字本体样式与退场寿命（`lineExit = 0`），可与逐字缩放、发光、入退场效果自由组合。\n"
+}

@@ -1,0 +1,251 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.sparkle-cursor-trail",
+  "name": "星芒轨迹（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SparkleCursorTrail.cs",
+      "role": "csharp",
+      "sha256": "231d237ba698fff3b86e660ece4f3834992bdd5bbf08ba78415e3d1fcf27eb1f"
+    },
+    {
+      "path": "assets/sparkle-star.svg",
+      "role": "svg",
+      "sha256": "3841d1eba3258c56efd6ee82079ecbe8353bfa43a1c3b7b5d50136883d572642"
+    },
+    {
+      "path": "resources/sparkle-star.json",
+      "role": "svgResource",
+      "sha256": "679cb5d4d8be863e0fce4601c159ac1c3c15bc052778bec2d22091f8c219d275"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9172b26fa06f5723e61b22f4b8c9562ba39794249c99540a32d009e6bebbf6fc"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "星芒发射速率",
+      "default": 30,
+      "min": 2,
+      "max": 120,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "lengthPx",
+      "type": "number",
+      "label": "尾迹有效长度",
+      "default": 180,
+      "min": 20,
+      "max": 800,
+      "unit": "px"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "最大存活时长",
+      "default": 900000,
+      "min": 150000,
+      "max": 3000000,
+      "unit": "us"
+    },
+    {
+      "id": "starSizePx",
+      "type": "number",
+      "label": "星芒基础尺寸",
+      "default": 19,
+      "min": 6,
+      "max": 60,
+      "unit": "px"
+    },
+    {
+      "id": "heightScale",
+      "type": "number",
+      "label": "字高覆盖倍率",
+      "default": 1.12,
+      "min": 0.25,
+      "max": 2.2,
+      "unit": "倍"
+    },
+    {
+      "id": "spreadXPx",
+      "type": "number",
+      "label": "横向随机散布",
+      "default": 10,
+      "min": 0,
+      "max": 60,
+      "unit": "px"
+    },
+    {
+      "id": "driftSpeedPx",
+      "type": "number",
+      "label": "微漂移速度",
+      "default": 6,
+      "min": 0,
+      "max": 120,
+      "unit": "px/s"
+    },
+    {
+      "id": "twinkleStrength",
+      "type": "number",
+      "label": "闪烁呼吸强度",
+      "default": 0.48,
+      "min": 0,
+      "max": 0.9,
+      "unit": "倍"
+    },
+    {
+      "id": "maxTiltDeg",
+      "type": "number",
+      "label": "随机倾角幅度",
+      "default": 10,
+      "min": 0,
+      "max": 45,
+      "unit": "deg"
+    },
+    {
+      "id": "spinHz",
+      "type": "number",
+      "label": "自转频率",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "unit": "Hz"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "星芒颜色 A",
+      "default": {
+        "r": 0.36,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "星芒颜色 B",
+      "default": {
+        "r": 1.0,
+        "g": 0.64,
+        "b": 0.24,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "colorRatio",
+      "type": "number",
+      "label": "颜色 A 占比",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "unit": "比例"
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "绘制层级",
+      "default": "above",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "sparkle-cursor-trail",
+      "kind": "controller",
+      "name": "星芒轨迹（扫字线粒子）",
+      "entryType": "SparkleCursorTrail",
+      "parameters": [
+        "rate",
+        "lengthPx",
+        "lifeUs",
+        "starSizePx",
+        "heightScale",
+        "spreadXPx",
+        "driftSpeedPx",
+        "twinkleStrength",
+        "maxTiltDeg",
+        "spinHz",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-sparkles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "stars-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "stars-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "cursor-sparkles",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

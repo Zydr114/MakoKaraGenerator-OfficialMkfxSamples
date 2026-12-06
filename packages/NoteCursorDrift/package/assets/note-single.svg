@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="singleGlow" gradientUnits="objectBoundingBox" cx="0.48" cy="0.54" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="singleBody" gradientUnits="objectBoundingBox" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.72" stop-color="#f5f8ff" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#e2ecff" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="54" r="46" fill="url(#singleGlow)"/>
+  <path d="M51 12 C67 17 84 28 81 46 C79 56 71 62 63 64 C69 56 72 48 69 40 C66 33 59 30 51 28 L51 73 C51 85 38 93 25 89 C13 86 9 75 15 66 C21 57 34 55 43 61 L43 12 Z" fill="url(#singleBody)" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M21 72 C23 66 31 63 38 65 C33 68 27 71 24 76 C22 76 20 74 21 72 Z" fill="#ffffff" fill-opacity="0.92"/>
+</svg>

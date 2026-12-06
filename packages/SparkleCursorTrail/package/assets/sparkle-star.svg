@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="starHalo" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starBody" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.68" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#f2f7ff" stop-opacity="0.94"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="34" fill="url(#starHalo)"/>
+  <path d="M50 3 C52.4 41.2 58.8 47.6 97 50 C58.8 52.4 52.4 58.8 50 97 C47.6 58.8 41.2 52.4 3 50 C41.2 47.6 47.6 41.2 50 3 Z" fill="url(#starBody)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="50" cy="50" r="6.5" fill="#ffffff" fill-opacity="0.95"/>
+</svg>
