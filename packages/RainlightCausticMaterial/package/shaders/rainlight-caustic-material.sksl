@@ -1,0 +1,185 @@
+uniform shader coverage;
+uniform shader bevel;
+
+uniform float timeSeconds;
+uniform float2 canvasSize;
+layout(color) uniform float4 topColor;
+layout(color) uniform float4 midColor;
+layout(color) uniform float4 bottomColor;
+layout(color) uniform float4 causticColor;
+uniform float gradientAngleDeg;
+uniform float causticStrength;
+uniform float causticScale;
+uniform float rippleStrength;
+uniform float flowSpeed;
+uniform float rimGlow;
+uniform float opacity;
+
+float hash21(float2 p) {
+    p = fract(p * float2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm3(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = rot * p * 2.03 + float2(11.7, 5.3);
+        amp *= 0.5;
+    }
+    return v;
+}
+
+// Sharp dual-layer underwater caustic web with luminous intersections
+float causticWeb(float2 uv, float t) {
+    float2 p1 = uv;
+    float2 p2 = float2(uv.x * 0.85 - uv.y * 0.53, uv.x * 0.53 + uv.y * 0.85) * 1.24;
+
+    float w1 = sin(p1.x * 1.45 + t * 1.15 + sin(p1.y * 1.20 - t * 0.88) * 1.55);
+    float w2 = sin(p1.y * 1.50 - t * 0.96 + cos(p1.x * 1.30 + t * 0.78) * 1.42);
+    float ridge1 = 1.0 - abs(w1 + w2) * 0.5;
+    float net1 = pow(clamp(ridge1, 0.0, 1.0), 5.2);
+
+    float w3 = cos(p2.x * 1.70 - t * 1.08 + sin(p2.y * 1.45 + t * 0.92) * 1.38);
+    float w4 = sin(p2.y * 1.60 + t * 1.22 + cos(p2.x * 1.35 - t * 0.82) * 1.32);
+    float ridge2 = 1.0 - abs(w3 + w4) * 0.5;
+    float net2 = pow(clamp(ridge2, 0.0, 1.0), 5.6);
+
+    return clamp(net1 * 0.72 + net2 * 0.66 + net1 * net2 * 1.15, 0.0, 1.65);
+}
+
+// Expanding raindrop ripples returning (ringSheen, refractOffsetX, refractOffsetY)
+float3 rainRipples(float2 posPx, float scale, float t) {
+    float cellPx = 94.0 / max(scale, 0.35);
+    float2 cell = posPx / cellPx;
+    float2 baseId = floor(cell);
+    float2 local = fract(cell);
+
+    float ringSum = 0.0;
+    float2 refractSum = float2(0.0);
+
+    for (int iy = -1; iy <= 1; iy++) {
+        for (int ix = -1; ix <= 1; ix++) {
+            float2 id = baseId + float2(float(ix), float(iy));
+            float h1 = hash21(id + float2(3.1, 7.7));
+            float h2 = hash21(id + float2(19.4, 2.9));
+            float h3 = hash21(id + float2(8.3, 31.2));
+
+            float2 center = float2(float(ix), float(iy)) + float2(0.16 + 0.68 * h1, 0.16 + 0.68 * h2);
+            float2 delta = local - center;
+            float dist = length(delta);
+
+            float period = 2.3 + 1.5 * h3;
+            float phase = fract(t * 0.48 / period + h1 * 1.37 + h2 * 0.73);
+            float radius = phase * 0.96;
+            float dRing = dist - radius;
+
+            float env = exp(-dRing * dRing * 130.0) * (1.0 - phase) * smoothstep(0.0, 0.10, phase);
+            float wave = sin(dRing * 36.0 - phase * 4.5) * env;
+            float sheen = smoothstep(0.085, 0.0, abs(dRing)) * (1.0 - phase) * (1.0 - phase) * smoothstep(0.0, 0.09, phase);
+
+            float2 dir = delta / max(dist, 0.001);
+            refractSum += dir * wave * 1.75;
+            ringSum += sheen * 1.05 + max(0.0, wave) * 0.42;
+        }
+    }
+
+    return float3(clamp(ringSum, 0.0, 1.4), refractSum.x, refractSum.y);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float minDim = max(min(canvasSize.x, canvasSize.y), 1.0);
+    float scaleNorm = 720.0 / minDim;
+    float2 sp = p * scaleNorm;
+    float t = timeSeconds * max(flowSpeed, 0.0);
+
+    // Smooth glyph bevel normal and edge depth from blurred coverage
+    float eps = 2.1;
+    float bC = float(bevel.eval(p).a);
+    float bL = float(bevel.eval(p + float2(-eps, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(eps, 0.0)).a);
+    float bU = float(bevel.eval(p + float2(0.0, -eps)).a);
+    float bD = float(bevel.eval(p + float2(0.0, eps)).a);
+
+    float2 grad = float2(bR - bL, bD - bU);
+    float gradLen = length(grad);
+    float2 normal2 = grad / max(gradLen, 0.0005);
+    float3 normal3 = normalize(float3(-grad.x * 2.6, -grad.y * 2.6, 0.58));
+
+    float edgeMask = clamp(smoothstep(0.90, 0.24, bC) * 0.78 + smoothstep(0.025, 0.22, gradLen) * 0.48, 0.0, 1.0);
+    float strokeVertical = clamp(0.5 - grad.y * 1.55, 0.0, 1.0);
+
+    // Raindrop ripples
+    float3 rip = rainRipples(sp, causticScale, t);
+    float2 refractPx = rip.yz * 11.5 * clamp(rippleStrength, 0.0, 1.5);
+
+    // Angled watercolor wash across the line + gentle per-stroke twilight-to-water gradient
+    float rad = gradientAngleDeg * 0.0174532925;
+    float2 gradDir = float2(sin(rad), cos(rad));
+    float2 uvMacro = (sp + refractPx * 0.6) / 135.0;
+    float pigment = fbm3(uvMacro * 0.90 + float2(t * 0.14, -t * 0.09));
+
+    // Centered vertical band around line height so upper strokes consistently catch sunset amber into sky/water
+    float2 relCenter = sp - canvasSize * scaleNorm * 0.5;
+    float linearProj = clamp(0.42 + dot(relCenter, gradDir) / 110.0 + (pigment - 0.5) * 0.28, 0.0, 1.0);
+    float slowDrift = 0.5 + 0.5 * sin(dot(sp, float2(gradDir.y, -gradDir.x)) * 0.0075 - t * 0.35 + pigment * 1.8);
+    float gradT = clamp(mix(linearProj, strokeVertical, 0.32) + (slowDrift - 0.5) * 0.18, 0.0, 1.0);
+
+    // Rich three-stop emotional watercolor gradient
+    float3 baseRgb = gradT < 0.50
+        ? mix(topColor.rgb, midColor.rgb, smoothstep(0.04, 0.54, gradT))
+        : mix(midColor.rgb, bottomColor.rgb, smoothstep(0.46, 0.96, gradT));
+
+    // Organic watercolor pigment density variation (keeps rich saturation so bright caustics pop)
+    float washBreath = 0.80 + 0.26 * fbm3(uvMacro * 1.65 - float2(t * 0.12, t * 0.08));
+    baseRgb *= washBreath;
+
+    // Dual-layer animated underwater caustic web, refracted by raindrop ripples
+    float2 causticUv = (sp + refractPx * 1.55) * (0.056 * max(causticScale, 0.35));
+    float cNet = causticWeb(causticUv, t * 0.98);
+    float cFine = causticWeb(causticUv * 1.78 + float2(4.1, -2.7), -t * 0.76);
+    float causticVal = clamp(cNet * 0.78 + cFine * 0.48, 0.0, 1.65) * max(causticStrength, 0.0);
+
+    // Specular meniscus highlight + crystalline inner rim
+    float3 lightDir = normalize(float3(-0.46, -0.74, 0.49));
+    float3 halfVec = normalize(lightDir + float3(0.0, 0.0, 1.0));
+    float spec = pow(max(dot(normal3, halfVec), 0.0), 20.0) * smoothstep(0.02, 0.18, gradLen);
+    float topRim = smoothstep(0.12, 0.88, -normal2.y * 0.68 - normal2.x * 0.32) * edgeMask;
+
+    float3 causticTint = mix(causticColor.rgb, float3(1.0, 0.99, 0.95), 0.22);
+    float3 rippleTint = mix(midColor.rgb, float3(0.95, 0.98, 1.0), 0.58);
+    float3 rimTint = mix(topColor.rgb, causticColor.rgb, 0.52);
+
+    // Subtle darkening in caustic troughs increases perceived shimmer clarity inside thin strokes
+    float3 rgb = baseRgb * (0.94 + 0.14 * clamp(causticVal, 0.0, 1.0));
+    rgb += causticTint * (causticVal * 0.68);
+    rgb += rippleTint * (rip.x * clamp(rippleStrength, 0.0, 1.5) * 0.44);
+    rgb += rimTint * (topRim * clamp(rimGlow, 0.0, 1.5) * 0.34);
+    rgb += float3(1.0, 0.98, 0.93) * (spec * clamp(rimGlow, 0.0, 1.5) * 0.56);
+
+    // Gentle highlight compression preserving color vibrancy
+    rgb = rgb / (float3(1.0) + max(rgb - float3(0.88), float3(0.0)) * 0.55);
+    rgb = clamp(rgb, float3(0.0), float3(1.0));
+
+    float finalAlpha = clamp(cov * clamp(opacity, 0.0, 1.0), 0.0, 1.0);
+    return half4(half3(rgb * finalAlpha), half(finalAlpha));
+}

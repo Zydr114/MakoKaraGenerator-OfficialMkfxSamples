@@ -1,0 +1,362 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.possible-world-transition",
+  "name": "世界线折光记忆出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PossibleWorldTransition.cs",
+      "role": "csharp",
+      "sha256": "6df6c08fbad6764a4dec0e92416a2c0536f6f5287a2a7d2c278ac3c44ddc9c64"
+    },
+    {
+      "path": "graphs/memory-refract.graph.json",
+      "role": "graph",
+      "sha256": "e01ad53bee659fc23eb315dba09d16b5c06fc46a68e81184155be92cdb21e050"
+    },
+    {
+      "path": "shaders/memory-refract.program.json",
+      "role": "shaderProgram",
+      "sha256": "d2fb3f6da596a4745bea3b3145bb0206f1f82ee0b2ed78acdd315b496caa8823"
+    },
+    {
+      "path": "shaders/memory-refract.sksl",
+      "role": "shader",
+      "sha256": "ad9ecb372c1dc47b9520e65de1c6b437b4028a6a87fa1b37340f8eb31b73d1fa"
+    },
+    {
+      "path": "assets/prism-star.svg",
+      "role": "svg",
+      "sha256": "37384385f8cdce4bbaf0f1cfd084f612bd87a520c82d8cb4eb2ccd356bc6ccde"
+    },
+    {
+      "path": "resources/prism-star.json",
+      "role": "svgResource",
+      "sha256": "3499b05024ce3a0b937d036911216cb05608375b71a9b24038c78b009e88f4b9"
+    },
+    {
+      "path": "assets/memory-shard.svg",
+      "role": "svg",
+      "sha256": "b92af4d0019be5c8cd7c91a89a8bd5f9d8dd096e51b4fc8673ca42a5025cc9d5"
+    },
+    {
+      "path": "resources/memory-shard.json",
+      "role": "svgResource",
+      "sha256": "0c58540a1aa792aa902375c5b06823b63ea99be6dd0b72cc91896e3d773d8360"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "5ce49aa53f69e31bb6611d9f8a69bec28c41a407a058c17ef2f43c031609a3a8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterCharUs",
+      "type": "duration",
+      "label": "单字入场显影时长",
+      "default": 540000,
+      "min": 120000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "enterStaggerUs",
+      "type": "duration",
+      "label": "入场错峰间隔",
+      "default": 65000,
+      "min": 0,
+      "max": 350000,
+      "unit": "us"
+    },
+    {
+      "id": "enterOrder",
+      "type": "enum",
+      "label": "入场展开顺序",
+      "default": "center",
+      "values": [
+        {
+          "value": "center",
+          "label": "中心向两侧展开"
+        },
+        {
+          "value": "ltr",
+          "label": "从左往右"
+        },
+        {
+          "value": "rtl",
+          "label": "从右往左"
+        }
+      ]
+    },
+    {
+      "id": "enterLiftPx",
+      "type": "number",
+      "label": "入场浮现距离",
+      "default": 28,
+      "min": 0,
+      "max": 120,
+      "unit": "px"
+    },
+    {
+      "id": "exitCharUs",
+      "type": "duration",
+      "label": "单字退场消散时长",
+      "default": 680000,
+      "min": 150000,
+      "max": 1750000,
+      "unit": "us"
+    },
+    {
+      "id": "exitStaggerUs",
+      "type": "duration",
+      "label": "退场错峰间隔",
+      "default": 60000,
+      "min": 0,
+      "max": 300000,
+      "unit": "us"
+    },
+    {
+      "id": "exitOrder",
+      "type": "enum",
+      "label": "退场消散顺序",
+      "default": "ltr",
+      "values": [
+        {
+          "value": "ltr",
+          "label": "从左往右"
+        },
+        {
+          "value": "center",
+          "label": "中心向两侧"
+        },
+        {
+          "value": "rtl",
+          "label": "从右往左"
+        }
+      ]
+    },
+    {
+      "id": "exitDriftPx",
+      "type": "number",
+      "label": "退场残像飘逝距离",
+      "default": 54,
+      "min": 0,
+      "max": 180,
+      "unit": "px"
+    },
+    {
+      "id": "prismSpreadPx",
+      "type": "number",
+      "label": "折光色散散焦幅度",
+      "default": 12,
+      "min": 0,
+      "max": 24,
+      "unit": "px"
+    },
+    {
+      "id": "ribbonOpacity",
+      "type": "number",
+      "label": "世界线光弧强度",
+      "default": 0.90,
+      "min": 0,
+      "max": 1.3
+    },
+    {
+      "id": "flareIntensity",
+      "type": "number",
+      "label": "星棱凝光强度",
+      "default": 0.92,
+      "min": 0,
+      "max": 1.5
+    },
+    {
+      "id": "shardsPerToken",
+      "type": "integer",
+      "label": "单字记忆碎片数",
+      "default": 10,
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "shardSizePx",
+      "type": "number",
+      "label": "记忆碎片尺寸",
+      "default": 21,
+      "min": 6,
+      "max": 36,
+      "unit": "px"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "暮霞暖金色",
+      "default": {
+        "r": 1.0,
+        "g": 0.72,
+        "b": 0.44,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "晴空天青色",
+      "default": {
+        "r": 0.36,
+        "g": 0.84,
+        "b": 1.0,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "月白高光色",
+      "default": {
+        "r": 0.98,
+        "g": 0.97,
+        "b": 1.0,
+        "a": 0.96
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "possible-world-transition",
+      "kind": "controller",
+      "name": "世界线折光记忆出入场",
+      "entryType": "PossibleWorldTransition",
+      "parameters": [
+        "enterCharUs",
+        "enterStaggerUs",
+        "enterOrder",
+        "enterLiftPx",
+        "exitCharUs",
+        "exitStaggerUs",
+        "exitOrder",
+        "exitDriftPx",
+        "prismSpreadPx",
+        "ribbonOpacity",
+        "flareIntensity",
+        "shardsPerToken",
+        "shardSizePx",
+        "colorA",
+        "colorB",
+        "accentColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "token-transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-refract",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "world-ribbons",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "prism-flares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "memory-shards",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "memory-motes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "memory-refract",
+      "kind": "graph",
+      "name": "单字色散柔焦折射图",
+      "graph": "graphs/memory-refract.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.paths",
+    "visuals.sprites",
+    "visuals.dots",
+    "resources.svg.vector",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 1800000
+  },
+  "emitters": []
+}

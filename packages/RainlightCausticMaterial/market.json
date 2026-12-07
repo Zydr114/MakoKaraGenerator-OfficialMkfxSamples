@@ -1,0 +1,32 @@
+{
+  "slug": "rainlight-caustic-material",
+  "packageId": "makokara.official.rainlight-caustic-material",
+  "title": "雨霁水光焦散材质",
+  "subtitle": "Rainlight Caustic Material",
+  "summary": "融合夕暮晴空三色水彩晕染、双层水下焦散光网、雨滴微漪与水润边光的纯 SkSL 唱字材质，100% 透明安全。",
+  "description": "面向日系抒情与雨霁记忆氛围打造的独立唱字材质效果包。无需采样背景媒体，即可在字形内部呈现柔和流动的三色水彩渐变、双层水下焦散光丝、偶发雨滴同心微漪以及晶莹笔画边光，在深色舞台与透明通道导出下均保持一致的清透质感。",
+  "category": "material",
+  "tags": [
+    "唱字材质",
+    "水光焦散",
+    "雨滴涟漪",
+    "夕暮晴空",
+    "透明安全",
+    "SkSL着色器"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 13,
+  "verified": true,
+  "verifiedAt": "2026-12-07",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情慢歌与叙事曲",
+    "雨景、夕暮与放晴主题 MV",
+    "需要高质感已唱填充反差的卡拉 OK"
+  ],
+  "previewNotes": "预览以夕暮晴空三色默认配色挂载于已唱字填充，展示水下焦散光网、雨滴微漪与笔画水润边光在扫字过程中的流动层次。"
+}

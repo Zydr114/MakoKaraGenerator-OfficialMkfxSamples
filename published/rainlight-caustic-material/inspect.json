@@ -1,0 +1,193 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.rainlight-caustic-material",
+  "name": "雨霁水光焦散材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:76f5c49e402b733e3074d2ff1b263359e43bb78eb7031df25314158f332be2e6",
+  "archiveSizeBytes": 7290,
+  "archiveSha256": "d64bf54b589e7e787007cd63ead0563c0ce5d6e62d56234b4a8a9097ce68f37b",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "rainlight-caustic-material",
+      "kind": "material",
+      "name": "雨霁水光焦散材质",
+      "graph": "graphs/rainlight-caustic-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "topColor",
+        "midColor",
+        "bottomColor",
+        "causticColor",
+        "gradientAngleDeg",
+        "causticStrength",
+        "causticScale",
+        "rippleStrength",
+        "flowSpeed",
+        "rimGlow",
+        "opacity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.46,
+        "g": 0.58,
+        "r": 1
+      },
+      "id": "topColor",
+      "label": "顶部暮霞色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.99,
+        "g": 0.72,
+        "r": 0.18
+      },
+      "id": "midColor",
+      "label": "中部晴空色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.9,
+        "g": 0.44,
+        "r": 0.25
+      },
+      "id": "bottomColor",
+      "label": "底部忆水色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.72,
+        "g": 0.93,
+        "r": 1
+      },
+      "id": "causticColor",
+      "label": "焦散月金色",
+      "type": "color"
+    },
+    {
+      "default": -18,
+      "id": "gradientAngleDeg",
+      "label": "水彩渐变倾角",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0.78,
+      "id": "causticStrength",
+      "label": "焦散水光强度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "causticScale",
+      "label": "水纹精细度",
+      "max": 2.5,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.62,
+      "id": "rippleStrength",
+      "label": "雨滴涟漪强度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.75,
+      "id": "flowSpeed",
+      "label": "水光流动速率",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "rimGlow",
+      "label": "笔画水润边光",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.98,
+      "id": "opacity",
+      "label": "材质不透明度",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1373,
+      "sha256": "afb868a4c311fe93c2678b90d3e3f284083753e75d0141c1d222e2ee991e2364"
+    },
+    {
+      "path": "graphs/rainlight-caustic-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2641,
+      "sha256": "d26dc205c29913634fe3093f1ebebe37fc5fc81e47cb09611e80c41ca322b80c"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 208,
+      "sha256": "1c4e6586b5a2420dc8c5b955d754551feafbc5e156f0ff7e60cb7ee9fd142c47"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/rainlight-caustic-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 872,
+      "sha256": "dc8e2d9aa18f5fb67763a6139e1de5f61c80176ba3acd78fbe8e2e0aed552a16"
+    },
+    {
+      "path": "shaders/rainlight-caustic-material.sksl",
+      "role": "shader",
+      "sizeBytes": 7825,
+      "sha256": "cdda572c77f431676380b111d584f52426303f44abcf0697a01c606fbd8c5d43"
+    }
+  ],
+  "readme": "# 雨霁水光焦散材质（Rainlight Caustic Material）\n\n灵感取自抒情叙事曲中“记忆深处的水面、夕暮暖光与雨后晴空”的意象，专为卡拉 OK **唱字填充**（及通用填充/描边）打造的纯 SkSL 水光材质包。\n\n## 视觉特点\n\n- **夕暮晴空三色水彩晕染**：默认由暖琥珀粉金、雨霁天青与月光白柔和过渡，并融入轻盈有机水彩呼吸纹理，所有色彩均可按主歌/副歌情绪自由替换。\n- **双层流动水下焦散光网**：两层反向错频的解析波纹干涉网络，在字笔画内部织出晶莹流动的水光丝线。\n- **雨滴微漪扩散折射**：偶发同心涟漪轻轻推开水下焦散并掠过水光环晕，营造细雨落入记忆水面的静谧质感。\n- **笔画水润内辉与立体边光**：利用字形覆盖模糊场推导法线与边缘厚度，确保中文字、日文汉字与纤细注音在深浅背景与透明导出下均清晰通透。\n- **100% 透明安全**：零背景依赖，普通视频与透明 Alpha 通道渲染完全一致。\n\n## 搭配建议\n\n- 挂载至**已唱字填充（Sung Fill）**，未唱部分搭配半透明素白或淡暮紫，即可在扫字时呈现“雨过天晴、水光漫过字句”的细腻反差。\n- 可与「花火余烬轨迹」「细雨涟漪轨迹」以及「世界线折光记忆出入场」直接叠用。\n"
+}

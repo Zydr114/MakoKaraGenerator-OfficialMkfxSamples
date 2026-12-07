@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 108,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "hanabi-ember-cursor",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2250, 3150, 4250, 6200],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4200,
+        "coverMs": 3350,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "rising-sky-ruby",
+      "exportId": "hanabi-ember-cursor",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "aurora-stage",
+      "overrides": {
+        "gravityPx": -75,
+        "layer": "mixed",
+        "colorA": { "r": 0.44, "g": 0.88, "b": 1.0, "a": 0.98 },
+        "colorB": { "r": 1.0, "g": 0.82, "b": 0.54, "a": 0.96 }
+      },
+      "timesMs": [2300, 3300, 4400]
+    }
+  ]
+}

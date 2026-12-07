@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 108,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "raindrop-ripple-cursor",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2450, 3300, 4400, 6350],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4200,
+        "coverMs": 3600,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "downpour-ruby",
+      "exportId": "raindrop-ripple-cursor",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "overrides": {
+        "rate": 42,
+        "rainAngleDeg": -18,
+        "rippleRadiusPx": 56,
+        "layer": "above"
+      },
+      "timesMs": [2450, 3400, 4450]
+    }
+  ]
+}

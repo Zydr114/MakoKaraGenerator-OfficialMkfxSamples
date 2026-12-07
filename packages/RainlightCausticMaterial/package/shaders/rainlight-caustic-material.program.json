@@ -1,0 +1,24 @@
+{
+  "programVersion": 1,
+  "source": "shaders/rainlight-caustic-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" },
+    { "name": "topColor", "type": "color" },
+    { "name": "midColor", "type": "color" },
+    { "name": "bottomColor", "type": "color" },
+    { "name": "causticColor", "type": "color" },
+    { "name": "gradientAngleDeg", "type": "float" },
+    { "name": "causticStrength", "type": "float" },
+    { "name": "causticScale", "type": "float" },
+    { "name": "rippleStrength", "type": "float" },
+    { "name": "flowSpeed", "type": "float" },
+    { "name": "rimGlow", "type": "float" },
+    { "name": "opacity", "type": "float" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

@@ -1,0 +1,80 @@
+uniform shader original;
+
+uniform float timeSeconds;
+uniform float mode;
+uniform float progress;
+uniform float spreadPx;
+layout(color) uniform float4 colorA;
+layout(color) uniform float4 colorB;
+layout(color) uniform float4 accentColor;
+
+half4 main(float2 p) {
+    float prog = clamp(progress, 0.0, 1.0);
+    if (prog <= 0.001) {
+        return original.eval(p);
+    }
+
+    float maxSpread = clamp(spreadPx, 0.0, 24.0);
+    float blurR = maxSpread * (0.28 + 0.72 * prog) * prog;
+    float splitR = maxSpread * prog * (mode < 0.0 ? 0.92 : 1.08);
+
+    // Subtle organic refraction drift so ghosting feels like light through rain glass
+    float wave = sin(p.y * 0.045 + timeSeconds * 3.2) * 0.35 + cos(p.x * 0.032 - timeSeconds * 2.4) * 0.25;
+    float2 splitDir = float2(0.86, mode < 0.0 ? -0.48 : 0.48);
+    float2 splitOffset = splitDir * splitR + float2(-splitDir.y, splitDir.x) * (wave * prog * 2.6);
+
+    // 9-tap soft circular bokeh defocus
+    float4 c0 = float4(original.eval(p));
+    float4 accum = c0 * 0.24;
+    float wSum = 0.24;
+
+    float2 dirs[8];
+    dirs[0] = float2( 1.0,  0.0);
+    dirs[1] = float2( 0.7071,  0.7071);
+    dirs[2] = float2( 0.0,  1.0);
+    dirs[3] = float2(-0.7071,  0.7071);
+    dirs[4] = float2(-1.0,  0.0);
+    dirs[5] = float2(-0.7071, -0.7071);
+    dirs[6] = float2( 0.0, -1.0);
+    dirs[7] = float2( 0.7071, -0.7071);
+
+    for (int i = 0; i < 8; i++) {
+        float2 off = dirs[i] * blurR;
+        accum += float4(original.eval(p + off)) * 0.095;
+        wSum += 0.095;
+    }
+    float4 blurred = accum / wSum;
+
+    // Chromatic prism double-echo (warm sunset amber on one side, clear sky cyan on the other)
+    float4 warmTap = float4(original.eval(p - splitOffset));
+    float4 coolTap = float4(original.eval(p + splitOffset));
+    float4 warmFar = float4(original.eval(p - splitOffset * 1.45));
+    float4 coolFar = float4(original.eval(p + splitOffset * 1.45));
+
+    float warmA = clamp(warmTap.a * 0.65 + warmFar.a * 0.35, 0.0, 1.0);
+    float coolA = clamp(coolTap.a * 0.65 + coolFar.a * 0.35, 0.0, 1.0);
+
+    // Luminous prism fringe alpha peaks in mid-transition, fading cleanly at edges
+    float fringeStrength = sin(prog * 3.14159265) * 0.68 + prog * 0.22;
+    float warmGhostA = warmA * fringeStrength * 0.44 * colorA.a;
+    float coolGhostA = coolA * fringeStrength * 0.44 * colorB.a;
+
+    // Combine soft core with prismatic warm/cool split fringes (all in premultiplied RGBA)
+    float3 warmRgb = mix(warmTap.rgb, colorA.rgb * warmA, 0.78);
+    float3 coolRgb = mix(coolTap.rgb, colorB.rgb * coolA, 0.78);
+
+    float coreWeight = clamp(1.0 - prog * 0.25, 0.0, 1.0);
+    float3 outRgb = blurred.rgb * coreWeight
+                  + warmRgb * (fringeStrength * 0.42)
+                  + coolRgb * (fringeStrength * 0.42);
+    float outAlpha = clamp(blurred.a * coreWeight + (warmGhostA + coolGhostA) * (1.0 - blurred.a * 0.55), 0.0, 1.0);
+
+    // Subtle crystalline sheen sweep on the condensing / dissolving glyph
+    float sheenBand = 0.5 + 0.5 * sin((p.x * 0.022 + p.y * 0.015) - timeSeconds * 4.5 + mode * prog * 4.0);
+    float sheen = pow(sheenBand, 3.0) * sin(prog * 3.14159265) * blurred.a;
+    outRgb += accentColor.rgb * (sheen * 0.34);
+
+    // Clamp premultiplied RGB to <= outAlpha so transparent compositing is 100% artifact-free
+    outRgb = clamp(outRgb, float3(0.0), float3(outAlpha));
+    return half4(half3(outRgb), half(outAlpha));
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 106,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "possible-world-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2240, 2480, 3400, 5260, 5580, 6200],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4500,
+        "coverMs": 2340,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "ltr-ruby",
+      "exportId": "possible-world-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "aurora-stage",
+      "overrides": {
+        "enterOrder": "ltr",
+        "exitOrder": "center",
+        "shardsPerToken": 12
+      },
+      "timesMs": [2250, 2550, 5350, 5650]
+    }
+  ]
+}

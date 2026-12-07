@@ -1,0 +1,73 @@
+{
+  "graphVersion": 1,
+  "id": "memory-refract",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "refract",
+      "op": "RuntimeShader",
+      "program": "shaders/memory-refract.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "timeSeconds": "host:timeSeconds",
+        "mode": -1.0,
+        "progress": 0.0,
+        "spreadPx": 11.0,
+        "colorA": { "r": 1.0, "g": 0.72, "b": 0.44, "a": 0.98 },
+        "colorB": { "r": 0.36, "g": 0.84, "b": 1.0, "a": 0.98 },
+        "accentColor": { "r": 0.98, "g": 0.97, "b": 1.0, "a": 0.96 }
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 38,
+        "maxExpandPx": 38,
+        "maxSampleOffsetPx": 38
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:refract",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 42
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

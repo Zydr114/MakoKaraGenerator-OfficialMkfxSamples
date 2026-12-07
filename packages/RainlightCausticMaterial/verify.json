@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 116,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "rainlight-caustic-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2400, 3250, 4400, 6400],
+      "preview": {
+        "startMs": 2000,
+        "durationMs": 4200,
+        "coverMs": 3600,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "night-rain-ruby",
+      "exportId": "rainlight-caustic-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "aurora-stage",
+      "overrides": {
+        "topColor": { "r": 0.42, "g": 0.64, "b": 1.0, "a": 1.0 },
+        "midColor": { "r": 0.34, "g": 0.90, "b": 0.96, "a": 1.0 },
+        "bottomColor": { "r": 0.92, "g": 0.97, "b": 1.0, "a": 1.0 },
+        "causticStrength": 0.95
+      },
+      "timesMs": [2200, 3250, 4400]
+    }
+  ]
+}

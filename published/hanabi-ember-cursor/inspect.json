@@ -1,0 +1,303 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.hanabi-ember-cursor",
+  "name": "花火余烬轨迹（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b8a4b7b8fbe3ba0682ce4c1ebe9abc6197cec9fd2ab7bd5bd2c5403994cc1935",
+  "archiveSizeBytes": 9056,
+  "archiveSha256": "dc8ea7ffd2ec7efe9031ab988b77cab246479b5d5f03bb5d7ff84ae7cf18d1ee",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "cursor-embers",
+      "kind": "cursor",
+      "maxLifetimeUs": 3500000
+    },
+    {
+      "id": "token-hanabi",
+      "kind": "burst",
+      "maxLifetimeUs": 3500000
+    }
+  ],
+  "exports": [
+    {
+      "id": "hanabi-ember-cursor",
+      "kind": "controller",
+      "name": "花火余烬轨迹（扫字线粒子）",
+      "entryType": "HanabiEmberCursor",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "burstCount",
+        "lifeUs",
+        "trailMs",
+        "sparkSizePx",
+        "heightScale",
+        "burstSpeedPx",
+        "gravityPx",
+        "drag",
+        "twinkleStrength",
+        "colorA",
+        "colorB",
+        "coreColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "token-hanabi",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "trails-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "trails-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "sparks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "sparks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "flares-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "flares-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 34,
+      "id": "rate",
+      "label": "连续星火发射速率",
+      "max": 90,
+      "min": 0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 10,
+      "id": "burstCount",
+      "label": "起唱微型花火粒数",
+      "max": 24,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 1100000,
+      "id": "lifeUs",
+      "label": "余烬存活时长",
+      "max": 3000000,
+      "min": 300000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 340,
+      "id": "trailMs",
+      "label": "垂柳光丝拖尾时长",
+      "max": 600,
+      "min": 40,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 15,
+      "id": "sparkSizePx",
+      "label": "星火基础尺寸",
+      "max": 28,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.95,
+      "id": "heightScale",
+      "label": "字高覆盖倍率",
+      "max": 1.8,
+      "min": 0.2,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 145,
+      "id": "burstSpeedPx",
+      "label": "起唱绽放初速度",
+      "max": 260,
+      "min": 20,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 165,
+      "id": "gravityPx",
+      "label": "垂落重力加速度",
+      "max": 360,
+      "min": -120,
+      "type": "number",
+      "unit": "px/s²"
+    },
+    {
+      "default": 1.85,
+      "id": "drag",
+      "label": "空气阻尼系数",
+      "max": 5,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "twinkleStrength",
+      "label": "余烬明灭闪烁",
+      "max": 0.9,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.38,
+        "g": 0.78,
+        "r": 1
+      },
+      "id": "colorA",
+      "label": "花火主色（暖金）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.52,
+        "g": 0.48,
+        "r": 1
+      },
+      "id": "colorB",
+      "label": "花火辅色（暮霞绯）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.88,
+        "g": 0.97,
+        "r": 1
+      },
+      "id": "coreColor",
+      "label": "星火亮芯色",
+      "type": "color"
+    },
+    {
+      "default": "above",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 929,
+      "sha256": "c15492ec7dd37b2c6c77aaa05903ceb3b52409ac870792af0e60d1783819642f"
+    },
+    {
+      "path": "assets/hanabi-spark.svg",
+      "role": "svg",
+      "sizeBytes": 810,
+      "sha256": "5be158bdad31a8fd38fe2d3fed1635222e191ff669b6db271a2a7a8e83000a2d"
+    },
+    {
+      "path": "resources/hanabi-spark.json",
+      "role": "svgResource",
+      "sizeBytes": 235,
+      "sha256": "6a423b7f7ed07a2203db86f093f5d65ccd8347137ab925b70f24a1b6aa27715e"
+    },
+    {
+      "path": "src/HanabiEmberCursor.cs",
+      "role": "csharp",
+      "sizeBytes": 21290,
+      "sha256": "cce9d7b58ac13c16859d93c2052b55275e666e800e9f99008307ba832942813d"
+    }
+  ],
+  "readme": "# 花火余烬轨迹（Hanabi Ember Cursor）\n\n灵感源自夏夜高空绽放的垂柳花火与夕暮暖光，专为抒情卡拉 OK 打造的独立随扫字线星火粒子效果包。\n\n## 视觉特点\n\n- **垂柳曲线流光尾迹**：带真实空气阻尼与重力下坠弧线的星火拖尾，由多段渐变收尖光丝绘制，勾勒出夏夜烟火缓降的柔美轨迹。\n- **起唱微型花火绽放**：每个词元起唱瞬间额外触发一小簇放射状星火，配合连续扫字线余烬营造呼吸感十足的节奏脉动（可将 `burstCount` 设为 `0` 关闭）。\n- **热冷却色彩过渡**：星火初生时闪烁炽亮月白芯，随下落冷却为暖琥珀金与暮霞绯粉，并在尾段呈现细腻的余烬明灭闪烁。\n- **完全自由可调与透明安全**：支持将重力改为负值变为“记忆星火上升”，支持文字前/后/前后穿插三种层级，透明通道导出零伪影。\n"
+}

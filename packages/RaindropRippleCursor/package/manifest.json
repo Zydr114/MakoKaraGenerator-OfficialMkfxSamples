@@ -1,0 +1,314 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.raindrop-ripple-cursor",
+  "name": "细雨涟漪轨迹（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/RaindropRippleCursor.cs",
+      "role": "csharp",
+      "sha256": "ed1fadb93e2d72d9eb1f92e8b8281fbbe53ee6afbe0cd354da166a2f100b0343"
+    },
+    {
+      "path": "assets/raindrop.svg",
+      "role": "svg",
+      "sha256": "1170e8ac79d2c04d3b4d2b7af925a0c6df0d472c915be233731400f802d94ab8"
+    },
+    {
+      "path": "resources/raindrop.json",
+      "role": "svgResource",
+      "sha256": "881b6e8f9056dc8df50a098ec7cf8fed7eb076d1b659b118115108cf102c8cda"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "defb1c0143e8430e1ee7ff9d12de45e7dc569a0d4da51a2d69f7d7f599e58f67"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "细雨发射速率",
+      "default": 20,
+      "min": 2,
+      "max": 70,
+      "unit": "滴/秒"
+    },
+    {
+      "id": "tokenDropCount",
+      "type": "integer",
+      "label": "起唱附加雨滴数",
+      "default": 2,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "fallDurationUs",
+      "type": "duration",
+      "label": "雨滴下落时长",
+      "default": 340000,
+      "min": 120000,
+      "max": 900000,
+      "unit": "us"
+    },
+    {
+      "id": "rippleDurationUs",
+      "type": "duration",
+      "label": "涟漪扩散时长",
+      "default": 900000,
+      "min": 250000,
+      "max": 2200000,
+      "unit": "us"
+    },
+    {
+      "id": "spawnHeightPx",
+      "type": "number",
+      "label": "雨滴起始高度",
+      "default": 92,
+      "min": 20,
+      "max": 220,
+      "unit": "px"
+    },
+    {
+      "id": "surfaceOffsetPx",
+      "type": "number",
+      "label": "水面基线偏移",
+      "default": 52,
+      "min": 10,
+      "max": 140,
+      "unit": "px"
+    },
+    {
+      "id": "rainAngleDeg",
+      "type": "number",
+      "label": "细雨斜落角度",
+      "default": -10,
+      "min": -35,
+      "max": 35,
+      "unit": "deg"
+    },
+    {
+      "id": "dropSizePx",
+      "type": "number",
+      "label": "水滴基础尺寸",
+      "default": 13,
+      "min": 5,
+      "max": 28,
+      "unit": "px"
+    },
+    {
+      "id": "rippleRadiusPx",
+      "type": "number",
+      "label": "涟漪最大半径",
+      "default": 46,
+      "min": 12,
+      "max": 110,
+      "unit": "px"
+    },
+    {
+      "id": "rippleAspect",
+      "type": "number",
+      "label": "涟漪透视扁率",
+      "default": 0.30,
+      "min": 0.14,
+      "max": 0.65
+    },
+    {
+      "id": "splashStrength",
+      "type": "number",
+      "label": "触水水花强度",
+      "default": 0.85,
+      "min": 0,
+      "max": 1.5
+    },
+    {
+      "id": "dropColor",
+      "type": "color",
+      "label": "雨滴晴空青色",
+      "default": {
+        "r": 0.45,
+        "g": 0.87,
+        "b": 1.0,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "rippleColor",
+      "type": "color",
+      "label": "涟漪月光白色",
+      "default": {
+        "r": 0.92,
+        "g": 0.97,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "水面暮金反光",
+      "default": {
+        "r": 1.0,
+        "g": 0.80,
+        "b": 0.56,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "绘制层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "raindrop-ripple-cursor",
+      "kind": "controller",
+      "name": "细雨涟漪轨迹（扫字线粒子）",
+      "entryType": "RaindropRippleCursor",
+      "parameters": [
+        "rate",
+        "tokenDropCount",
+        "fallDurationUs",
+        "rippleDurationUs",
+        "spawnHeightPx",
+        "surfaceOffsetPx",
+        "rainAngleDeg",
+        "dropSizePx",
+        "rippleRadiusPx",
+        "rippleAspect",
+        "splashStrength",
+        "dropColor",
+        "rippleColor",
+        "accentColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "streaks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "streaks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "drops-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "drops-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "splash-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "splash-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.segments",
+    "visuals.paths",
+    "visuals.dots",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "cursor-rain",
+      "kind": "cursor",
+      "maxLifetimeUs": 3800000
+    },
+    {
+      "id": "token-rain",
+      "kind": "burst",
+      "maxLifetimeUs": 3800000
+    }
+  ]
+}

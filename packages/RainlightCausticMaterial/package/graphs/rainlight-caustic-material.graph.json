@@ -1,0 +1,107 @@
+{
+  "graphVersion": 1,
+  "id": "rainlight-caustic-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "topColor",
+    "midColor",
+    "bottomColor",
+    "causticColor",
+    "gradientAngleDeg",
+    "causticStrength",
+    "causticScale",
+    "rippleStrength",
+    "flowSpeed",
+    "rimGlow",
+    "opacity"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 4.8,
+      "bounds": {
+        "expandPx": 16,
+        "maxExpandPx": 16,
+        "maxSampleOffsetPx": 16
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "rainlight",
+      "op": "RuntimeShader",
+      "program": "shaders/rainlight-caustic-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize",
+        "topColor": "parameter:topColor",
+        "midColor": "parameter:midColor",
+        "bottomColor": "parameter:bottomColor",
+        "causticColor": "parameter:causticColor",
+        "gradientAngleDeg": "parameter:gradientAngleDeg",
+        "causticStrength": "parameter:causticStrength",
+        "causticScale": "parameter:causticScale",
+        "rippleStrength": "parameter:rippleStrength",
+        "flowSpeed": "parameter:flowSpeed",
+        "rimGlow": "parameter:rimGlow",
+        "opacity": "parameter:opacity"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 8
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:rainlight",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 24
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

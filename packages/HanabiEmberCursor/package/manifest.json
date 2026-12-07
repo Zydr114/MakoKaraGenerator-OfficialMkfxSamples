@@ -1,0 +1,304 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.hanabi-ember-cursor",
+  "name": "花火余烬轨迹（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/HanabiEmberCursor.cs",
+      "role": "csharp",
+      "sha256": "cce9d7b58ac13c16859d93c2052b55275e666e800e9f99008307ba832942813d"
+    },
+    {
+      "path": "assets/hanabi-spark.svg",
+      "role": "svg",
+      "sha256": "5be158bdad31a8fd38fe2d3fed1635222e191ff669b6db271a2a7a8e83000a2d"
+    },
+    {
+      "path": "resources/hanabi-spark.json",
+      "role": "svgResource",
+      "sha256": "6a423b7f7ed07a2203db86f093f5d65ccd8347137ab925b70f24a1b6aa27715e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c15492ec7dd37b2c6c77aaa05903ceb3b52409ac870792af0e60d1783819642f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "连续星火发射速率",
+      "default": 34,
+      "min": 0,
+      "max": 90,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "burstCount",
+      "type": "integer",
+      "label": "起唱微型花火粒数",
+      "default": 10,
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "余烬存活时长",
+      "default": 1100000,
+      "min": 300000,
+      "max": 3000000,
+      "unit": "us"
+    },
+    {
+      "id": "trailMs",
+      "type": "number",
+      "label": "垂柳光丝拖尾时长",
+      "default": 340,
+      "min": 40,
+      "max": 600,
+      "unit": "ms"
+    },
+    {
+      "id": "sparkSizePx",
+      "type": "number",
+      "label": "星火基础尺寸",
+      "default": 15,
+      "min": 4,
+      "max": 28,
+      "unit": "px"
+    },
+    {
+      "id": "heightScale",
+      "type": "number",
+      "label": "字高覆盖倍率",
+      "default": 0.95,
+      "min": 0.2,
+      "max": 1.8,
+      "unit": "倍"
+    },
+    {
+      "id": "burstSpeedPx",
+      "type": "number",
+      "label": "起唱绽放初速度",
+      "default": 145,
+      "min": 20,
+      "max": 260,
+      "unit": "px/s"
+    },
+    {
+      "id": "gravityPx",
+      "type": "number",
+      "label": "垂落重力加速度",
+      "default": 165,
+      "min": -120,
+      "max": 360,
+      "unit": "px/s²"
+    },
+    {
+      "id": "drag",
+      "type": "number",
+      "label": "空气阻尼系数",
+      "default": 1.85,
+      "min": 0.2,
+      "max": 5.0
+    },
+    {
+      "id": "twinkleStrength",
+      "type": "number",
+      "label": "余烬明灭闪烁",
+      "default": 0.45,
+      "min": 0,
+      "max": 0.9
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "花火主色（暖金）",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.38,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "花火辅色（暮霞绯）",
+      "default": {
+        "r": 1.0,
+        "g": 0.48,
+        "b": 0.52,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "coreColor",
+      "type": "color",
+      "label": "星火亮芯色",
+      "default": {
+        "r": 1.0,
+        "g": 0.97,
+        "b": 0.88,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "绘制层级",
+      "default": "above",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "hanabi-ember-cursor",
+      "kind": "controller",
+      "name": "花火余烬轨迹（扫字线粒子）",
+      "entryType": "HanabiEmberCursor",
+      "parameters": [
+        "rate",
+        "burstCount",
+        "lifeUs",
+        "trailMs",
+        "sparkSizePx",
+        "heightScale",
+        "burstSpeedPx",
+        "gravityPx",
+        "drag",
+        "twinkleStrength",
+        "colorA",
+        "colorB",
+        "coreColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-hanabi",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trails-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trails-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sparks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sparks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flares-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flares-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "cursor-embers",
+      "kind": "cursor",
+      "maxLifetimeUs": 3500000
+    },
+    {
+      "id": "token-hanabi",
+      "kind": "burst",
+      "maxLifetimeUs": 3500000
+    }
+  ]
+}

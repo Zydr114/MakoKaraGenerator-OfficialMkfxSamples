@@ -1,0 +1,217 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.rainlight-caustic-material",
+  "name": "雨霁水光焦散材质",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/rainlight-caustic-material.graph.json",
+      "role": "graph",
+      "sha256": "d26dc205c29913634fe3093f1ebebe37fc5fc81e47cb09611e80c41ca322b80c"
+    },
+    {
+      "path": "shaders/rainlight-caustic-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "dc8e2d9aa18f5fb67763a6139e1de5f61c80176ba3acd78fbe8e2e0aed552a16"
+    },
+    {
+      "path": "shaders/rainlight-caustic-material.sksl",
+      "role": "shader",
+      "sha256": "cdda572c77f431676380b111d584f52426303f44abcf0697a01c606fbd8c5d43"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "1c4e6586b5a2420dc8c5b955d754551feafbc5e156f0ff7e60cb7ee9fd142c47"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "afb868a4c311fe93c2678b90d3e3f284083753e75d0141c1d222e2ee991e2364"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "topColor",
+      "type": "color",
+      "label": "顶部暮霞色",
+      "default": {
+        "r": 1.0,
+        "g": 0.58,
+        "b": 0.46,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "midColor",
+      "type": "color",
+      "label": "中部晴空色",
+      "default": {
+        "r": 0.18,
+        "g": 0.72,
+        "b": 0.99,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bottomColor",
+      "type": "color",
+      "label": "底部忆水色",
+      "default": {
+        "r": 0.25,
+        "g": 0.44,
+        "b": 0.90,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "causticColor",
+      "type": "color",
+      "label": "焦散月金色",
+      "default": {
+        "r": 1.0,
+        "g": 0.93,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "gradientAngleDeg",
+      "type": "number",
+      "label": "水彩渐变倾角",
+      "default": -18.0,
+      "min": -180.0,
+      "max": 180.0,
+      "unit": "deg"
+    },
+    {
+      "id": "causticStrength",
+      "type": "number",
+      "label": "焦散水光强度",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "causticScale",
+      "type": "number",
+      "label": "水纹精细度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.5
+    },
+    {
+      "id": "rippleStrength",
+      "type": "number",
+      "label": "雨滴涟漪强度",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "水光流动速率",
+      "default": 0.75,
+      "min": 0.0,
+      "max": 3.0
+    },
+    {
+      "id": "rimGlow",
+      "type": "number",
+      "label": "笔画水润边光",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "材质不透明度",
+      "default": 0.98,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "rainlight-caustic-material",
+      "kind": "material",
+      "name": "雨霁水光焦散材质",
+      "graph": "graphs/rainlight-caustic-material.graph.json",
+      "parameters": [
+        "topColor",
+        "midColor",
+        "bottomColor",
+        "causticColor",
+        "gradientAngleDeg",
+        "causticStrength",
+        "causticScale",
+        "rippleStrength",
+        "flowSpeed",
+        "rimGlow",
+        "opacity"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 90,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FFC48FFF"
+            },
+            {
+              "offset": 0.52,
+              "color": "#6BD6FFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#F5FAFFFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="starAura" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="42">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="42" fill="url(#starAura)"/>
+  <path d="M50 2 C51.6 41 59 48.4 98 50 C59 51.6 51.6 59 50 98 C48.4 59 41 51.6 2 50 C41 48.4 48.4 41 50 2 Z" fill="#FFFFFF" fill-opacity="0.98"/>
+  <path d="M50 20 C51.2 43 57 48.8 80 50 C57 51.2 51.2 57 50 80 C48.8 57 43 51.2 20 50 C43 48.8 48.8 43 50 20 Z" fill="#FFFFFF" fill-opacity="0.58" transform="rotate(45 50 50)"/>
+</svg>

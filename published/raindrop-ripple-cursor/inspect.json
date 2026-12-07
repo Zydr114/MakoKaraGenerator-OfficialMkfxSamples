@@ -1,0 +1,313 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.raindrop-ripple-cursor",
+  "name": "细雨涟漪轨迹（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e95075171bf8adb1a01ba1d3afeed88ecc2fab8c3c9f9ee26e40bc679d27de61",
+  "archiveSizeBytes": 9448,
+  "archiveSha256": "677fa7b4605ecc02151bc85638a15365e3bbf24115667407ff0e6b701d1c4e4f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.segments",
+    "visuals.paths",
+    "visuals.dots",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "cursor-rain",
+      "kind": "cursor",
+      "maxLifetimeUs": 3800000
+    },
+    {
+      "id": "token-rain",
+      "kind": "burst",
+      "maxLifetimeUs": 3800000
+    }
+  ],
+  "exports": [
+    {
+      "id": "raindrop-ripple-cursor",
+      "kind": "controller",
+      "name": "细雨涟漪轨迹（扫字线粒子）",
+      "entryType": "RaindropRippleCursor",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "tokenDropCount",
+        "fallDurationUs",
+        "rippleDurationUs",
+        "spawnHeightPx",
+        "surfaceOffsetPx",
+        "rainAngleDeg",
+        "dropSizePx",
+        "rippleRadiusPx",
+        "rippleAspect",
+        "splashStrength",
+        "dropColor",
+        "rippleColor",
+        "accentColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "token-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "streaks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "streaks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "drops-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "drops-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "splash-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "splash-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 20,
+      "id": "rate",
+      "label": "细雨发射速率",
+      "max": 70,
+      "min": 2,
+      "type": "number",
+      "unit": "滴/秒"
+    },
+    {
+      "default": 2,
+      "id": "tokenDropCount",
+      "label": "起唱附加雨滴数",
+      "max": 10,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 340000,
+      "id": "fallDurationUs",
+      "label": "雨滴下落时长",
+      "max": 900000,
+      "min": 120000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 900000,
+      "id": "rippleDurationUs",
+      "label": "涟漪扩散时长",
+      "max": 2200000,
+      "min": 250000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 92,
+      "id": "spawnHeightPx",
+      "label": "雨滴起始高度",
+      "max": 220,
+      "min": 20,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 52,
+      "id": "surfaceOffsetPx",
+      "label": "水面基线偏移",
+      "max": 140,
+      "min": 10,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": -10,
+      "id": "rainAngleDeg",
+      "label": "细雨斜落角度",
+      "max": 35,
+      "min": -35,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 13,
+      "id": "dropSizePx",
+      "label": "水滴基础尺寸",
+      "max": 28,
+      "min": 5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 46,
+      "id": "rippleRadiusPx",
+      "label": "涟漪最大半径",
+      "max": 110,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.3,
+      "id": "rippleAspect",
+      "label": "涟漪透视扁率",
+      "max": 0.65,
+      "min": 0.14,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "splashStrength",
+      "label": "触水水花强度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1,
+        "g": 0.87,
+        "r": 0.45
+      },
+      "id": "dropColor",
+      "label": "雨滴晴空青色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1,
+        "g": 0.97,
+        "r": 0.92
+      },
+      "id": "rippleColor",
+      "label": "涟漪月光白色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.56,
+        "g": 0.8,
+        "r": 1
+      },
+      "id": "accentColor",
+      "label": "水面暮金反光",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 878,
+      "sha256": "defb1c0143e8430e1ee7ff9d12de45e7dc569a0d4da51a2d69f7d7f599e58f67"
+    },
+    {
+      "path": "assets/raindrop.svg",
+      "role": "svg",
+      "sizeBytes": 672,
+      "sha256": "1170e8ac79d2c04d3b4d2b7af925a0c6df0d472c915be233731400f802d94ab8"
+    },
+    {
+      "path": "resources/raindrop.json",
+      "role": "svgResource",
+      "sizeBytes": 227,
+      "sha256": "881b6e8f9056dc8df50a098ec7cf8fed7eb076d1b659b118115108cf102c8cda"
+    },
+    {
+      "path": "src/RaindropRippleCursor.cs",
+      "role": "csharp",
+      "sizeBytes": 24912,
+      "sha256": "ed1fadb93e2d72d9eb1f92e8b8281fbbe53ee6afbe0cd354da166a2f100b0343"
+    }
+  ],
+  "readme": "# 细雨涟漪轨迹（Raindrop Ripple Cursor）\n\n灵感取自“阵雨、倾盆之雨与雨后放晴的天空”意象，专为抒情卡拉 OK 打造的独立随扫字线细雨与水面涟漪粒子包。\n\n## 视觉特点\n\n- **双阶段真实落雨物理**：雨滴从字句上方按可调斜角轻盈加速飘落（SVG 晶莹水滴 + 纤细渐隐雨丝），触及字底水面基线后立刻无缝过渡为水面涟漪。\n- **双层透视椭圆涟漪与微金反光**：在落水点绽开带透视扁率的外环与延迟回响内环，前缘映出柔和的夕暮微金晴光，富有水面纵深感。\n- **触水溅起微水花**：落水瞬间在中心轻闪并弹起细小的抛物线水珠微粒，生动却不遮挡歌词主体。\n- **前后穿插空间感与透明安全**：默认 `mixed` 层级让雨滴与涟漪在歌词前后错落交织，100% 透明通道安全。\n"
+}

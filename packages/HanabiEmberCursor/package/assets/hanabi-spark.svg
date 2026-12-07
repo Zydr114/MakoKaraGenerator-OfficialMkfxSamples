@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="coreGlow" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="34">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="34" fill="url(#coreGlow)"/>
+  <path d="M50 4 C52.2 38 62 47.8 96 50 C62 52.2 52.2 62 50 96 C47.8 62 38 52.2 4 50 C38 47.8 47.8 38 50 4 Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M50 22 C51.4 42 58 48.6 78 50 C58 51.4 51.4 58 50 78 C48.6 58 42 51.4 22 50 C42 48.6 48.6 42 50 22 Z" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(45 50 50)"/>
+</svg>

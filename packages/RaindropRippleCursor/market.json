@@ -1,0 +1,31 @@
+{
+  "slug": "raindrop-ripple-cursor",
+  "packageId": "makokara.official.raindrop-ripple-cursor",
+  "title": "细雨涟漪轨迹（扫字线粒子）",
+  "subtitle": "Raindrop Ripple Cursor",
+  "summary": "随扫字线斜落晶莹雨滴与纤细雨丝，触及字底基线后绽开双层透视椭圆水面涟漪与微溅水花，100% 透明安全。",
+  "description": "面向雨景、回忆水面与雨过天晴氛围设计的独立扫字线粒子包。每滴雨沿扫字线从字句上方斜向加速滴落，在触及字底水面时自然化作带夕暮微金反光的双层透视椭圆涟漪及细小抛物线水花，支持调节雨势、斜角、涟漪半径与前后层级。",
+  "category": "controller",
+  "tags": [
+    "扫字粒子",
+    "细雨雨滴",
+    "水面涟漪",
+    "雨过天晴",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 15,
+  "verified": true,
+  "verifiedAt": "2026-12-07",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "雨景与阵雨叙事抒情曲",
+    "日系清新治愈与悲伤雨幕段落",
+    "与雨霁水光焦散材质搭配使用"
+  ],
+  "previewNotes": "预览展示雨滴斜落、纤细雨丝与字底双层透视椭圆水面涟漪及微金反光。"
+}
