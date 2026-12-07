@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-ruby",
+    "background": "checkerboard",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": true
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "wave-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "sakura-stage",
+      "timesMs": [2250, 2480, 2650, 2980, 3250, 3480, 3650, 4120],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3580,
+        "background": "sakura-stage"
+      }
+    },
+    {
+      "name": "spatial-gaussian-wave",
+      "exportId": "wave-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "waveMode": "spatialGaussian",
+        "basePeakScale": 1.26,
+        "rubyPeakScale": 1.22,
+        "waveRadiusChars": 1.45,
+        "baseAnchor": "center"
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "aurora-stage",
+      "timesMs": [2100, 2500, 3000, 3300, 3750, 4400, 5120]
+    },
+    {
+      "name": "zh-token-wave",
+      "exportId": "wave-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "granularity": "token",
+        "basePeakScale": 1.28,
+        "peakPosition": 0.75,
+        "releaseUs": 320000,
+        "preGrowUs": 60000,
+        "sliceRubyClusters": false
+      },
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "timesMs": [2200, 2450, 2700, 3150, 3480, 3800]
+    }
+  ]
+}

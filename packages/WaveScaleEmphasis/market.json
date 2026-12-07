@@ -1,0 +1,33 @@
+{
+  "slug": "wave-scale-emphasis",
+  "packageId": "makokara.official.wave-scale-emphasis",
+  "title": "逐字波浪缩放",
+  "subtitle": "Wave Scale Emphasis",
+  "summary": "经典日音起唱渐大渐小波浪模型：提供「逐字钟形波浪」与「播放头空间高斯波浪」双模式，在整行中呈现出流畅优雅的起伏波浪感。",
+  "description": "面向日系抒情与经典卡拉 OK 设计的波浪缩放强调控制器。默认「逐字钟形波浪」贴合扫字进度渐大至达峰后平滑回落，与相邻字自然重叠成波；可选「播放头空间高斯波浪」以实时扫字位置为中心向左右按字宽比例柔和托起整行字形，支持字簇/词元粒度切换与注音独立避让。",
+  "category": "controller",
+  "tags": [
+    "逐字强调",
+    "日音经典",
+    "波浪缩放",
+    "空间高斯",
+    "注音分离",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 2,
+  "verified": true,
+  "verifiedAt": "2026-12-07",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情主歌 / ED",
+    "流行抒情合唱",
+    "日语带注音歌词",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示逐字起唱渐大、唱完平滑回落并在整行内形成连绵波浪的效果，含分段与未分段注音独立向上避让缩放。"
+}

@@ -16,53 +16,52 @@
   "variants": [
     {
       "name": "default",
-      "exportId": "token-scale-emphasis",
+      "exportId": "pop-scale-emphasis",
       "mount": "instance",
       "binding": "project",
       "overrides": {},
       "preset": "ja-ruby",
       "ruby": true,
-      "background": "sakura-stage",
-      "timesMs": [2060, 2200, 2380, 3080, 3260, 3440, 3600],
+      "background": "dark-stage",
+      "timesMs": [2030, 2140, 2280, 2530, 3030, 3200, 3360, 3530],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
-        "coverMs": 3260,
-        "background": "sakura-stage"
+        "coverMs": 3030,
+        "background": "dark-stage"
       }
     },
     {
-      "name": "sliced-ruby",
-      "exportId": "token-scale-emphasis",
+      "name": "token-instant-pop",
+      "exportId": "pop-scale-emphasis",
       "mount": "instance",
       "binding": "project",
       "overrides": {
-        "sliceRubyClusters": true,
-        "basePeakScale": 1.4,
-        "rubyPeakScale": 1.45
+        "granularity": "token",
+        "attackUs": 0,
+        "basePeakScale": 1.38,
+        "rubyPeakScale": 1.28,
+        "sliceRubyClusters": false,
+        "baseAnchor": "leftBaseline"
       },
       "preset": "ja-ruby",
       "ruby": true,
-      "background": "dark-stage",
-      "timesMs": [3080, 3260, 3440, 3600]
+      "background": "daylight-paper",
+      "timesMs": [2010, 2130, 2260, 3010, 3150, 3510]
     },
     {
-      "name": "pinyin-whole-ruby",
-      "exportId": "token-scale-emphasis",
+      "name": "zh-multi-char",
+      "exportId": "pop-scale-emphasis",
       "mount": "instance",
       "binding": "project",
       "overrides": {
-        "basePeakScale": 1.45,
-        "rubyPeakScale": 1.45,
-        "growUs": 180000,
-        "shrinkUs": 260000,
-        "baseAnchor": "bottom",
-        "rubyAnchor": "baseline"
+        "basePeakScale": 1.35,
+        "decayUs": 300000
       },
       "preset": "zh-workshop",
       "ruby": true,
       "background": "checkerboard",
-      "timesMs": [2100, 2300, 2580, 2750, 3200]
+      "timesMs": [2030, 2160, 2530, 3030, 3160, 3530]
     }
   ]
 }

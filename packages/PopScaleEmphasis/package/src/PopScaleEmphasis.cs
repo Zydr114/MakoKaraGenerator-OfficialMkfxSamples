@@ -3,43 +3,45 @@ using System.Collections.Immutable;
 using MakoKaraGenerator.Scripting;
 using MakoKaraGenerator.Scripting.V2;
 
-public readonly record struct TokenRubySegmentSpan(int Utf16Start, int Utf16End, TimeRange? TimeRange);
+public readonly record struct PopRubySegmentSpan(int Utf16Start, int Utf16End, TimeRange? TimeRange);
 
-public readonly record struct RubyWorldGroupBounds(
+public readonly record struct PopRubyWorldGroupBounds(
     bool Valid,
     int Count,
-    double MinX,
-    double MaxX,
-    double MinY,
-    double MaxY,
+    double InkMinX,
+    double AdvMinX,
+    double AdvMaxX,
+    double AdvMinY,
+    double AdvMaxY,
     double AvgBaselineY);
 
-public sealed record TokenScaleEmphasisData(
+public sealed record PopScaleEmphasisData(
+    string Granularity,
     double BasePeakScale,
     double RubyPeakScale,
-    long GrowUs,
-    long ShrinkUs,
-    CurveValue GrowCurve,
-    CurveValue ShrinkCurve,
+    long AttackUs,
+    long DecayUs,
+    CurveValue DecayCurve,
     string BaseAnchor,
     string RubyAnchor,
     bool SliceRubyClusters,
-    ImmutableDictionary<RubyId, ImmutableArray<TokenRubySegmentSpan>> RubySegments) : PreparedEffect;
+    ImmutableDictionary<RubyId, ImmutableArray<PopRubySegmentSpan>> RubySegments) : PreparedEffect;
 
 /// <summary>
-/// 逐词缩放强调（词元级）：主字以 Token（BaseTokenTarget）为基本单位缩放，不连带上方注音整体变形；
-/// 注音优先按分段定时绕各自支点独立缩放，未分段注音默认作为整块绕注音自身中心独立缩放，也可开启按字簇切片逐个缩放。
+/// 起唱瞬弹缩放（左锚点）：经典日音卡拉 OK 瞬弹强调模型。
+/// 起唱瞬间极速弹至峰值并立刻平滑回落（不等待长音唱完），默认以字迹左侧为支点向右上下张开，绝不向左侵占前一字。
+/// 支持字簇级 / 词元级粒度切换，主字与注音彻底解耦。
 /// </summary>
-public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisData>
+public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
 {
-    public TokenScaleEmphasisData Declare(DeclareContext source)
+    public PopScaleEmphasisData Declare(DeclareContext source)
     {
         var p = source.Parameters;
-        var rubyMap = ImmutableDictionary.CreateBuilder<RubyId, ImmutableArray<TokenRubySegmentSpan>>();
+        var rubyMap = ImmutableDictionary.CreateBuilder<RubyId, ImmutableArray<PopRubySegmentSpan>>();
 
         foreach (var ruby in source.Content.Ruby)
         {
-            var spans = ImmutableArray.CreateBuilder<TokenRubySegmentSpan>(ruby.Segments.Length);
+            var spans = ImmutableArray.CreateBuilder<PopRubySegmentSpan>(ruby.Segments.Length);
             int offset = 0;
             for (int i = 0; i < ruby.Segments.Length; i++)
             {
@@ -52,26 +54,26 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                     && segment.TimeRange is { IsValid: true } range
                         ? range
                         : null;
-                spans.Add(new TokenRubySegmentSpan(offset, offset + len, usable));
+                spans.Add(new PopRubySegmentSpan(offset, offset + len, usable));
                 offset += len;
             }
             rubyMap[ruby.Id] = spans.ToImmutable();
         }
 
-        return new TokenScaleEmphasisData(
+        return new PopScaleEmphasisData(
+            p.GetEnum("granularity"),
             p.GetNumber("basePeakScale"),
             p.GetNumber("rubyPeakScale"),
-            p.GetDuration("growUs"),
-            p.GetDuration("shrinkUs"),
-            p.GetCurve("growCurve"),
-            p.GetCurve("shrinkCurve"),
+            p.GetDuration("attackUs"),
+            p.GetDuration("decayUs"),
+            p.GetCurve("decayCurve"),
             p.GetEnum("baseAnchor"),
             p.GetEnum("rubyAnchor"),
             p.GetBoolean("sliceRubyClusters"),
             rubyMap.ToImmutable());
     }
 
-    public void Evaluate(in TextFrame frame, TokenScaleEmphasisData data, TextOutput output)
+    public void Evaluate(in TextFrame frame, PopScaleEmphasisData data, TextOutput output)
     {
         var tokens = frame.Presentations.TokensInBinding;
         var geometries = frame.Geometry;
@@ -80,6 +82,8 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
 
         if (!scaleBase && !scaleRuby)
             return;
+
+        bool isTokenScope = string.Equals(data.Granularity, "token", StringComparison.Ordinal);
 
         for (int t = 0; t < tokens.Length; t++)
         {
@@ -94,41 +98,101 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
             if (geometry is null)
                 continue;
 
-            // 1. 主字：以词元（BaseTokenTarget）为基本单位缩放，不连带注音
-            if (scaleBase
-                && tokenRange is { } baseRange
-                && geometry.BaseGeometry.CanTransformIndependently
-                && geometry.BaseGeometry.InkBounds is not null)
-            {
-                double baseScale = ComputeScale(
-                    frame.TimeUs,
-                    baseRange,
-                    data.BasePeakScale,
-                    data.GrowUs,
-                    data.ShrinkUs,
-                    data.GrowCurve,
-                    data.ShrinkCurve);
+            var clusters = geometry.Clusters;
 
-                if (Math.Abs(baseScale - 1.0) > 0.0005)
+            // 1. 主字：按所选粒度（字簇级或词元级）执行起唱瞬弹缩放
+            if (scaleBase && tokenRange is { } baseRange)
+            {
+                if (isTokenScope)
                 {
-                    output.AppendTransform(
-                        token.BaseOnly,
-                        Affine2.ScaleAt(baseScale, ResolvePivot(geometry.BaseGeometry, data.BaseAnchor)));
+                    if (geometry.BaseGeometry.CanTransformIndependently
+                        && geometry.BaseGeometry.InkBounds is not null)
+                    {
+                        double baseScale = ComputePopScale(
+                            frame.TimeUs,
+                            baseRange.StartUs,
+                            data.BasePeakScale,
+                            data.AttackUs,
+                            data.DecayUs,
+                            data.DecayCurve);
+
+                        if (Math.Abs(baseScale - 1.0) > 0.0005)
+                        {
+                            output.AppendTransform(
+                                token.BaseOnly,
+                                Affine2.ScaleAt(baseScale, ResolvePivot(geometry.BaseGeometry, data.BaseAnchor)));
+                        }
+                    }
+                }
+                else
+                {
+                    int baseCount = 0;
+                    double totalBaseWidth = 0.0;
+                    for (int c = 0; c < clusters.Length; c++)
+                    {
+                        var cluster = clusters[c];
+                        if (cluster.Target.RubyId is null)
+                        {
+                            baseCount++;
+                            totalBaseWidth += Math.Max(0.0, cluster.Geometry.AdvanceBounds.Width);
+                        }
+                    }
+
+                    if (baseCount > 0)
+                    {
+                        int baseOrd = 0;
+                        double baseWidthBefore = 0.0;
+                        for (int c = 0; c < clusters.Length; c++)
+                        {
+                            var cluster = clusters[c];
+                            if (cluster.Target.RubyId is not null)
+                                continue;
+
+                            double clusterWidth = Math.Max(0.0, cluster.Geometry.AdvanceBounds.Width);
+                            TimeRange clusterRange = SliceRange(
+                                baseRange,
+                                baseOrd,
+                                baseCount,
+                                baseWidthBefore,
+                                clusterWidth,
+                                totalBaseWidth);
+
+                            baseOrd++;
+                            baseWidthBefore += clusterWidth;
+
+                            if (!cluster.Geometry.CanTransformIndependently || cluster.Geometry.InkBounds is null)
+                                continue;
+
+                            double scale = ComputePopScale(
+                                frame.TimeUs,
+                                clusterRange.StartUs,
+                                data.BasePeakScale,
+                                data.AttackUs,
+                                data.DecayUs,
+                                data.DecayCurve);
+
+                            if (Math.Abs(scale - 1.0) > 0.0005)
+                            {
+                                output.AppendTransform(
+                                    cluster.Target,
+                                    Affine2.ScaleAt(scale, ResolvePivot(cluster.Geometry, data.BaseAnchor)));
+                            }
+                        }
+                    }
                 }
             }
 
-            // 2. 注音（Ruby）：完全独立于主字缩放
+            // 2. 注音（Ruby）：完全独立于主字，优先按分段定时，支持逐字簇切片或整块缩放
             if (!scaleRuby)
                 continue;
 
             var rubies = geometry.Ruby;
-            var clusters = geometry.Clusters;
             for (int r = 0; r < rubies.Length; r++)
             {
                 RubyId rubyId = rubies[r].RubyId;
-                ImmutableArray<TokenRubySegmentSpan> segments = data.RubySegments.ContainsKey(rubyId)
+                ImmutableArray<PopRubySegmentSpan> segments = data.RubySegments.ContainsKey(rubyId)
                     ? data.RubySegments[rubyId]
-                    : ImmutableArray<TokenRubySegmentSpan>.Empty;
+                    : ImmutableArray<PopRubySegmentSpan>.Empty;
 
                 int fallbackCount = 0;
                 double totalFallbackWidth = 0.0;
@@ -146,7 +210,7 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                     }
                 }
 
-                RubyWorldGroupBounds fallbackBounds = !data.SliceRubyClusters && fallbackCount > 1
+                PopRubyWorldGroupBounds fallbackBounds = !data.SliceRubyClusters && fallbackCount > 1
                     ? ComputeWorldGroupBounds(clusters, rubyId, segments, -1)
                     : default;
 
@@ -171,9 +235,8 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                         TimeRange segRange = segments[segIdx].TimeRange!.Value;
                         if (!data.SliceRubyClusters)
                         {
-                            // 词元/分段整体：同分段全部字簇绕分段联合支点等比缩放
                             activeRange = segRange;
-                            RubyWorldGroupBounds segBounds = ComputeWorldGroupBounds(clusters, rubyId, segments, segIdx);
+                            PopRubyWorldGroupBounds segBounds = ComputeWorldGroupBounds(clusters, rubyId, segments, segIdx);
                             if (segBounds.Valid && segBounds.Count > 1)
                             {
                                 Point2 worldPivot = ResolveWorldGroupPivot(segBounds, data.RubyAnchor);
@@ -216,7 +279,6 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                         {
                             if (!data.SliceRubyClusters)
                             {
-                                // 未分段注音默认作为整块绕注音自身联合支点独立缩放
                                 activeRange = fallbackRange;
                                 if (fallbackBounds.Valid && fallbackBounds.Count > 1)
                                 {
@@ -226,7 +288,6 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                             }
                             else
                             {
-                                // 开启按字簇切片后，未分段注音按宽度占比逐字簇依次缩放
                                 activeRange = SliceRange(
                                     fallbackRange,
                                     fallbackOrd,
@@ -248,14 +309,13 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                         continue;
                     }
 
-                    double rubyScale = ComputeScale(
+                    double rubyScale = ComputePopScale(
                         frame.TimeUs,
-                        range,
+                        range.StartUs,
                         data.RubyPeakScale,
-                        data.GrowUs,
-                        data.ShrinkUs,
-                        data.GrowCurve,
-                        data.ShrinkCurve);
+                        data.AttackUs,
+                        data.DecayUs,
+                        data.DecayCurve);
 
                     if (Math.Abs(rubyScale - 1.0) > 0.0005)
                     {
@@ -268,18 +328,67 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
         }
     }
 
-    private static RubyWorldGroupBounds ComputeWorldGroupBounds(
+    private static double ComputePopScale(
+        long timeUs,
+        long startUs,
+        double peakScale,
+        long attackUs,
+        long decayUs,
+        CurveValue decayCurve)
+    {
+        long dt = timeUs - startUs;
+        if (dt < 0L)
+            return 1.0;
+
+        double delta = peakScale - 1.0;
+        if (Math.Abs(delta) <= 1e-6)
+            return 1.0;
+
+        // 1. 起唱瞬弹阶段（attackUs == 0 时首帧立刻达峰）
+        if (attackUs > 0L && dt < attackUs)
+        {
+            double u = Math.Clamp(dt / (double)attackUs, 0.0, 1.0);
+            double eased = Curves.EaseOut(u);
+            return Math.Max(0.05, 1.0 + delta * eased);
+        }
+
+        // 2. 达峰后立刻回落，不等待长音唱完
+        long decayElapsed = dt - Math.Max(0L, attackUs);
+        if (decayUs <= 0L || decayElapsed >= decayUs)
+            return 1.0;
+
+        double decayU = Math.Clamp(decayElapsed / (double)decayUs, 0.0, 1.0);
+        double progress = decayCurve.Evaluate(decayU);
+        double scale = peakScale + (1.0 - peakScale) * progress;
+        return Math.Max(0.05, scale);
+    }
+
+    private static Point2 ResolvePivot(GeometrySample geometry, string anchorMode)
+    {
+        Rect2 adv = geometry.AdvanceBounds;
+        double inkLeft = geometry.InkBounds is { } ink ? ink.Left : adv.Left;
+        return anchorMode switch
+        {
+            "leftBaseline" => new Point2(inkLeft, geometry.Baseline.Y),
+            "leftBottom" => new Point2(inkLeft, adv.Bottom),
+            "center" => adv.Center,
+            _ => new Point2(inkLeft, adv.Center.Y),
+        };
+    }
+
+    private static PopRubyWorldGroupBounds ComputeWorldGroupBounds(
         ImmutableArray<TextClusterGeometrySample> clusters,
         RubyId rubyId,
-        ImmutableArray<TokenRubySegmentSpan> segments,
+        ImmutableArray<PopRubySegmentSpan> segments,
         int targetSegIdx)
     {
         bool any = false;
         int count = 0;
-        double minX = 0.0;
-        double maxX = 0.0;
-        double minY = 0.0;
-        double maxY = 0.0;
+        double inkMinX = 0.0;
+        double advMinX = 0.0;
+        double advMaxX = 0.0;
+        double advMinY = 0.0;
+        double advMaxY = 0.0;
         double baselineSumY = 0.0;
 
         for (int i = 0; i < clusters.Length; i++)
@@ -295,33 +404,41 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
             if (!matches)
                 continue;
 
-            var b = cluster.Geometry.AdvanceBounds;
-            var m = cluster.Geometry.BaseWorldMatrix;
-            Point2 p0 = m.Map(new Point2(b.Left, b.Top));
-            Point2 p1 = m.Map(new Point2(b.Right, b.Top));
-            Point2 p2 = m.Map(new Point2(b.Left, b.Bottom));
-            Point2 p3 = m.Map(new Point2(b.Right, b.Bottom));
+            Rect2 adv = cluster.Geometry.AdvanceBounds;
+            Rect2 ink = cluster.Geometry.InkBounds ?? adv;
+            Affine2 m = cluster.Geometry.BaseWorldMatrix;
+
+            Point2 a0 = m.Map(new Point2(adv.Left, adv.Top));
+            Point2 a1 = m.Map(new Point2(adv.Right, adv.Top));
+            Point2 a2 = m.Map(new Point2(adv.Left, adv.Bottom));
+            Point2 a3 = m.Map(new Point2(adv.Right, adv.Bottom));
+
+            Point2 i0 = m.Map(new Point2(ink.Left, ink.Top));
+            Point2 i1 = m.Map(new Point2(ink.Left, ink.Bottom));
             Point2 bl = m.Map(cluster.Geometry.Baseline);
 
-            double cMinX = Math.Min(Math.Min(p0.X, p1.X), Math.Min(p2.X, p3.X));
-            double cMaxX = Math.Max(Math.Max(p0.X, p1.X), Math.Max(p2.X, p3.X));
-            double cMinY = Math.Min(Math.Min(p0.Y, p1.Y), Math.Min(p2.Y, p3.Y));
-            double cMaxY = Math.Max(Math.Max(p0.Y, p1.Y), Math.Max(p2.Y, p3.Y));
+            double cInkMinX = Math.Min(i0.X, i1.X);
+            double cAdvMinX = Math.Min(Math.Min(a0.X, a1.X), Math.Min(a2.X, a3.X));
+            double cAdvMaxX = Math.Max(Math.Max(a0.X, a1.X), Math.Max(a2.X, a3.X));
+            double cAdvMinY = Math.Min(Math.Min(a0.Y, a1.Y), Math.Min(a2.Y, a3.Y));
+            double cAdvMaxY = Math.Max(Math.Max(a0.Y, a1.Y), Math.Max(a2.Y, a3.Y));
 
             if (!any)
             {
-                minX = cMinX;
-                maxX = cMaxX;
-                minY = cMinY;
-                maxY = cMaxY;
+                inkMinX = cInkMinX;
+                advMinX = cAdvMinX;
+                advMaxX = cAdvMaxX;
+                advMinY = cAdvMinY;
+                advMaxY = cAdvMaxY;
                 any = true;
             }
             else
             {
-                if (cMinX < minX) minX = cMinX;
-                if (cMaxX > maxX) maxX = cMaxX;
-                if (cMinY < minY) minY = cMinY;
-                if (cMaxY > maxY) maxY = cMaxY;
+                if (cInkMinX < inkMinX) inkMinX = cInkMinX;
+                if (cAdvMinX < advMinX) advMinX = cAdvMinX;
+                if (cAdvMaxX > advMaxX) advMaxX = cAdvMaxX;
+                if (cAdvMinY < advMinY) advMinY = cAdvMinY;
+                if (cAdvMaxY > advMaxY) advMaxY = cAdvMaxY;
             }
 
             baselineSumY += bl.Y;
@@ -329,18 +446,20 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
         }
 
         return any
-            ? new RubyWorldGroupBounds(true, count, minX, maxX, minY, maxY, baselineSumY / count)
+            ? new PopRubyWorldGroupBounds(true, count, inkMinX, advMinX, advMaxX, advMinY, advMaxY, baselineSumY / count)
             : default;
     }
 
-    private static Point2 ResolveWorldGroupPivot(RubyWorldGroupBounds bounds, string anchorMode)
+    private static Point2 ResolveWorldGroupPivot(PopRubyWorldGroupBounds bounds, string anchorMode)
     {
-        double centerX = (bounds.MinX + bounds.MaxX) * 0.5;
+        double centerX = (bounds.AdvMinX + bounds.AdvMaxX) * 0.5;
+        double centerY = (bounds.AdvMinY + bounds.AdvMaxY) * 0.5;
         return anchorMode switch
         {
-            "baseline" => new Point2(centerX, bounds.AvgBaselineY),
-            "bottom" => new Point2(centerX, bounds.MaxY),
-            _ => new Point2(centerX, (bounds.MinY + bounds.MaxY) * 0.5),
+            "leftBaseline" => new Point2(bounds.InkMinX, bounds.AvgBaselineY),
+            "leftBottom" => new Point2(bounds.InkMinX, bounds.AdvMaxY),
+            "center" => new Point2(centerX, centerY),
+            _ => new Point2(bounds.InkMinX, centerY),
         };
     }
 
@@ -359,56 +478,7 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
             : fallback;
     }
 
-    private static double ComputeScale(
-        long timeUs,
-        TimeRange range,
-        double peakScale,
-        long growUs,
-        long shrinkUs,
-        CurveValue growCurve,
-        CurveValue shrinkCurve)
-    {
-        if (timeUs < range.StartUs)
-            return 1.0;
-
-        double delta = peakScale - 1.0;
-        if (Math.Abs(delta) <= 1e-6)
-            return 1.0;
-
-        if (timeUs < range.EndUs)
-        {
-            if (growUs <= 0L)
-                return Math.Max(0.05, peakScale);
-
-            double growU = Math.Clamp((timeUs - range.StartUs) / (double)growUs, 0.0, 1.0);
-            double scale = 1.0 + delta * growCurve.Evaluate(growU);
-            return Math.Max(0.05, scale);
-        }
-
-        if (shrinkUs <= 0L)
-            return 1.0;
-
-        long afterEndUs = timeUs - range.EndUs;
-        if (afterEndUs >= shrinkUs)
-            return 1.0;
-
-        double scaleAtEnd;
-        if (growUs <= 0L)
-        {
-            scaleAtEnd = peakScale;
-        }
-        else
-        {
-            double endGrowU = Math.Clamp(range.DurationUs / (double)growUs, 0.0, 1.0);
-            scaleAtEnd = 1.0 + delta * growCurve.Evaluate(endGrowU);
-        }
-
-        double shrinkU = Math.Clamp(afterEndUs / (double)shrinkUs, 0.0, 1.0);
-        double currentScale = scaleAtEnd + (1.0 - scaleAtEnd) * shrinkCurve.Evaluate(shrinkU);
-        return Math.Max(0.05, currentScale);
-    }
-
-    private static int FindSegmentIndex(ImmutableArray<TokenRubySegmentSpan> segments, int utf16Start)
+    private static int FindSegmentIndex(ImmutableArray<PopRubySegmentSpan> segments, int utf16Start)
     {
         if (segments.IsDefaultOrEmpty)
             return -1;
@@ -470,16 +540,5 @@ public sealed class TokenScaleEmphasis : IPureKaraokeEffect<TokenScaleEmphasisDa
                 return geometries[i];
         }
         return null;
-    }
-
-    private static Point2 ResolvePivot(GeometrySample geometry, string anchorMode)
-    {
-        var bounds = geometry.AdvanceBounds;
-        return anchorMode switch
-        {
-            "baseline" => new Point2(bounds.Center.X, geometry.Baseline.Y),
-            "bottom" => new Point2(bounds.Center.X, bounds.Bottom),
-            _ => bounds.Center,
-        };
     }
 }

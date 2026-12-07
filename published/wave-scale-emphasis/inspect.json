@@ -1,0 +1,230 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.wave-scale-emphasis",
+  "name": "逐字波浪缩放",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:58ad158b25226730a7d33c086fdd31abb3d87cdde68166fa0965331a436bcd46",
+  "archiveSizeBytes": 9874,
+  "archiveSha256": "2bd0973c458f5ebddd2bddbfffa20ce42e248a4de3fe8688ce283bddbf054d8c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "cluster.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "wave-scale-emphasis",
+      "kind": "controller",
+      "name": "逐字波浪缩放",
+      "entryType": "WaveScaleEmphasis",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "waveMode",
+        "granularity",
+        "basePeakScale",
+        "rubyPeakScale",
+        "peakPosition",
+        "maxRiseUs",
+        "releaseUs",
+        "preGrowUs",
+        "waveRadiusChars",
+        "waveCurve",
+        "baseAnchor",
+        "rubyAnchor",
+        "sliceRubyClusters"
+      ],
+      "outputs": [
+        {
+          "id": "base-scale",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": []
+        },
+        {
+          "id": "cluster-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "syllableWave",
+      "id": "waveMode",
+      "label": "波浪驱动模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "逐字钟形波浪",
+          "value": "syllableWave"
+        },
+        {
+          "label": "播放头空间高斯波浪",
+          "value": "spatialGaussian"
+        }
+      ]
+    },
+    {
+      "default": "cluster",
+      "id": "granularity",
+      "label": "主字作用粒度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "逐字簇",
+          "value": "cluster"
+        },
+        {
+          "label": "逐词元",
+          "value": "token"
+        }
+      ]
+    },
+    {
+      "default": 1.24,
+      "id": "basePeakScale",
+      "label": "主字峰值缩放",
+      "max": 2.5,
+      "min": 1,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 1.2,
+      "id": "rubyPeakScale",
+      "label": "注音峰值缩放",
+      "max": 2.5,
+      "min": 1,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 1,
+      "id": "peakPosition",
+      "label": "逐字波峰位置",
+      "max": 1,
+      "min": 0.3,
+      "type": "number",
+      "unit": "比例"
+    },
+    {
+      "default": 450000,
+      "id": "maxRiseUs",
+      "label": "长音上升时长上限",
+      "max": 2000000,
+      "min": 60000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 280000,
+      "id": "releaseUs",
+      "label": "回落拖尾时长",
+      "max": 1500000,
+      "min": 20000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 0,
+      "id": "preGrowUs",
+      "label": "起唱前预热时长",
+      "max": 200000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 1.35,
+      "id": "waveRadiusChars",
+      "label": "空间高斯波浪半径",
+      "max": 4,
+      "min": 0.4,
+      "type": "number",
+      "unit": "字"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "waveCurve",
+      "label": "波浪缓动曲线",
+      "type": "curve"
+    },
+    {
+      "default": "center",
+      "id": "baseAnchor",
+      "label": "主字缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框中心",
+          "value": "center"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框底部",
+          "value": "bottom"
+        }
+      ]
+    },
+    {
+      "default": "bottom",
+      "id": "rubyAnchor",
+      "label": "注音缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框底部",
+          "value": "bottom"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框中心",
+          "value": "center"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "id": "sliceRubyClusters",
+      "label": "注音按字簇逐个切片",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1054,
+      "sha256": "b40665f773afdf87df862f16ef1555e071bf20bd5bc6c39f85d5bc848087e114"
+    },
+    {
+      "path": "src/WaveScaleEmphasis.cs",
+      "role": "csharp",
+      "sizeBytes": 35955,
+      "sha256": "ac4de09c32b0f0b02bad93e74b44b68b1a4dfff19a14c7a8b1b936b07da36a3a"
+    }
+  ],
+  "readme": "# 逐字波浪缩放\n\n经典日音卡拉 OK 风格的起伏波浪缩放强调控制器，内置两种波浪驱动模式。\n\n## 效果特点\n\n- **逐字钟形波浪（`syllableWave`，默认）**：未唱字保持静止，起唱后随扫字进度平滑渐大至唱完达峰（长音节受 `maxRiseUs` 封顶保护，避免僵硬平顶），达峰后立即沿平滑缓动曲线回落。前一字的缓缩拖尾与当前字抬升自然重叠，整行呈现出圆润柔和的经典日音滚动波浪。\n- **播放头空间高斯波浪（`spatialGaussian`，可选）**：以整行实时扫字播放头为中心，沿行方向按字宽比例生成连绵的高斯波峰，左右相邻字同步柔和托起与回落，并内置行头渐入、气口过渡与行尾软收尾。\n- **字簇 / 词元粒度自由切换**：支持逐字簇精细起伏，也可一键切换为逐词元整体缩放。\n- **注音（Ruby）独立解耦与避让**：注音默认以底部为支点向上轻柔展开，既保持独立节奏响应，又自然避让放大的主字轮廓。\n"
+}

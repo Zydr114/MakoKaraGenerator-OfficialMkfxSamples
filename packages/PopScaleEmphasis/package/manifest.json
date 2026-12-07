@@ -1,72 +1,79 @@
 {
   "packageVersion": 3,
-  "packageId": "makokara.official.token-scale-emphasis",
-  "name": "逐词缩放强调（词元级）",
+  "packageId": "makokara.official.pop-scale-emphasis",
+  "name": "起唱瞬弹缩放（左锚点）",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
-      "path": "src/TokenScaleEmphasis.cs",
+      "path": "src/PopScaleEmphasis.cs",
       "role": "csharp",
-      "sha256": "30d3bf5db21321fd883227a7976e482a28e76837c8fa86df510198b458ec490a"
+      "sha256": "ffd122de9324d74236b0418ced53b9a566c2e5ea53ef710678ceddcaec9385b5"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "f156cd9573bac20a3d808a6a0802f99c0f5d0d0045292aaac20536d2c8945b3d"
+      "sha256": "b5ad6d0313003d4ecf4d1ac5ab7910f98fc5b32cae0401eda8117ca027ee1db5"
     }
   ],
   "parameters": [
     {
+      "id": "granularity",
+      "type": "enum",
+      "label": "主字作用粒度",
+      "default": "cluster",
+      "values": [
+        {
+          "value": "cluster",
+          "label": "逐字簇"
+        },
+        {
+          "value": "token",
+          "label": "逐词元"
+        }
+      ]
+    },
+    {
       "id": "basePeakScale",
       "type": "number",
       "label": "主字峰值缩放",
-      "default": 1.35,
+      "default": 1.32,
       "min": 1.0,
-      "max": 3.0,
+      "max": 2.5,
       "unit": "倍"
     },
     {
       "id": "rubyPeakScale",
       "type": "number",
       "label": "注音峰值缩放",
-      "default": 1.35,
+      "default": 1.24,
       "min": 1.0,
-      "max": 3.0,
+      "max": 2.5,
       "unit": "倍"
     },
     {
-      "id": "growUs",
+      "id": "attackUs",
       "type": "duration",
-      "label": "放大时长",
-      "default": 120000,
+      "label": "起唱弹入时长",
+      "default": 25000,
       "min": 0,
-      "max": 2000000,
+      "max": 300000,
       "unit": "us"
     },
     {
-      "id": "shrinkUs",
+      "id": "decayUs",
       "type": "duration",
-      "label": "缩小时长",
-      "default": 200000,
-      "min": 0,
-      "max": 2000000,
+      "label": "回落缩小时长",
+      "default": 260000,
+      "min": 20000,
+      "max": 1500000,
       "unit": "us"
     },
     {
-      "id": "growCurve",
+      "id": "decayCurve",
       "type": "curve",
-      "label": "放大缓动曲线",
-      "default": {
-        "kind": "easing",
-        "easing": "easeOut"
-      }
-    },
-    {
-      "id": "shrinkCurve",
-      "type": "curve",
-      "label": "缩小缓动曲线",
+      "label": "回落缓动曲线",
       "default": {
         "kind": "easing",
         "easing": "easeOut"
@@ -76,19 +83,23 @@
       "id": "baseAnchor",
       "type": "enum",
       "label": "主字缩放支点",
-      "default": "center",
+      "default": "leftCenter",
       "values": [
+        {
+          "value": "leftCenter",
+          "label": "字迹左中"
+        },
+        {
+          "value": "leftBaseline",
+          "label": "字迹左基线"
+        },
+        {
+          "value": "leftBottom",
+          "label": "字迹左下"
+        },
         {
           "value": "center",
           "label": "字框中心"
-        },
-        {
-          "value": "baseline",
-          "label": "基线中心"
-        },
-        {
-          "value": "bottom",
-          "label": "字框底部"
         }
       ]
     },
@@ -96,19 +107,19 @@
       "id": "rubyAnchor",
       "type": "enum",
       "label": "注音缩放支点",
-      "default": "center",
+      "default": "leftCenter",
       "values": [
+        {
+          "value": "leftCenter",
+          "label": "字迹左中"
+        },
+        {
+          "value": "leftBottom",
+          "label": "字迹左下"
+        },
         {
           "value": "center",
           "label": "字框中心"
-        },
-        {
-          "value": "baseline",
-          "label": "基线中心"
-        },
-        {
-          "value": "bottom",
-          "label": "字框底部"
         }
       ]
     },
@@ -116,22 +127,22 @@
       "id": "sliceRubyClusters",
       "type": "boolean",
       "label": "注音按字簇逐个切片",
-      "default": false
+      "default": true
     }
   ],
   "exports": [
     {
-      "id": "token-scale-emphasis",
+      "id": "pop-scale-emphasis",
       "kind": "controller",
-      "name": "逐词缩放强调（词元级）",
-      "entryType": "TokenScaleEmphasis",
+      "name": "起唱瞬弹缩放（左锚点）",
+      "entryType": "PopScaleEmphasis",
       "parameters": [
+        "granularity",
         "basePeakScale",
         "rubyPeakScale",
-        "growUs",
-        "shrinkUs",
-        "growCurve",
-        "shrinkCurve",
+        "attackUs",
+        "decayUs",
+        "decayCurve",
         "baseAnchor",
         "rubyAnchor",
         "sliceRubyClusters"
@@ -153,7 +164,7 @@
           "dependsOn": []
         },
         {
-          "id": "ruby-scale",
+          "id": "cluster-scale",
           "kind": "VisualTransform",
           "target": "cluster",
           "requires": [],

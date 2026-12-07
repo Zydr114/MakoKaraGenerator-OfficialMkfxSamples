@@ -1,0 +1,33 @@
+{
+  "slug": "pop-scale-emphasis",
+  "packageId": "makokara.official.pop-scale-emphasis",
+  "title": "起唱瞬弹缩放（左锚点）",
+  "subtitle": "Pop Scale Emphasis",
+  "summary": "经典日音起唱瞬弹模型：起唱瞬间以字迹左侧为支点极速弹大并立刻平滑回落，不向左挤压前字，支持字簇/词元切换与注音独立解耦。",
+  "description": "致敬经典日系动画 OP 与摇滚卡拉 OK 的瞬弹强调控制器。起唱瞬间以真实墨迹左缘（InkBounds.Left）为支点迅速弹至峰值并立即沿减速曲线收拢，长音不滞留、快拍有颗粒感；内置字簇级与词元级粒度切换，注音完全独立响应且纯透明通道安全。",
+  "category": "controller",
+  "tags": [
+    "逐字强调",
+    "日音经典",
+    "瞬弹缩放",
+    "左锚点",
+    "注音分离",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 1,
+  "verified": true,
+  "verifiedAt": "2026-12-07",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系动画 OP / 燃曲",
+    "快节奏节拍歌词",
+    "日语带注音歌词",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示起唱瞬间以字迹左边缘为支点迅速弹出并立刻平滑回落的效果，含分段注音（あ/さ）与未分段注音（ひかり）独立瞬弹。"
+}

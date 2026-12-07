@@ -1,0 +1,227 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.wave-scale-emphasis",
+  "name": "逐字波浪缩放",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/WaveScaleEmphasis.cs",
+      "role": "csharp",
+      "sha256": "ac4de09c32b0f0b02bad93e74b44b68b1a4dfff19a14c7a8b1b936b07da36a3a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b40665f773afdf87df862f16ef1555e071bf20bd5bc6c39f85d5bc848087e114"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "waveMode",
+      "type": "enum",
+      "label": "波浪驱动模式",
+      "default": "syllableWave",
+      "values": [
+        {
+          "value": "syllableWave",
+          "label": "逐字钟形波浪"
+        },
+        {
+          "value": "spatialGaussian",
+          "label": "播放头空间高斯波浪"
+        }
+      ]
+    },
+    {
+      "id": "granularity",
+      "type": "enum",
+      "label": "主字作用粒度",
+      "default": "cluster",
+      "values": [
+        {
+          "value": "cluster",
+          "label": "逐字簇"
+        },
+        {
+          "value": "token",
+          "label": "逐词元"
+        }
+      ]
+    },
+    {
+      "id": "basePeakScale",
+      "type": "number",
+      "label": "主字峰值缩放",
+      "default": 1.24,
+      "min": 1.0,
+      "max": 2.5,
+      "unit": "倍"
+    },
+    {
+      "id": "rubyPeakScale",
+      "type": "number",
+      "label": "注音峰值缩放",
+      "default": 1.2,
+      "min": 1.0,
+      "max": 2.5,
+      "unit": "倍"
+    },
+    {
+      "id": "peakPosition",
+      "type": "number",
+      "label": "逐字波峰位置",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 1.0,
+      "unit": "比例"
+    },
+    {
+      "id": "maxRiseUs",
+      "type": "duration",
+      "label": "长音上升时长上限",
+      "default": 450000,
+      "min": 60000,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "releaseUs",
+      "type": "duration",
+      "label": "回落拖尾时长",
+      "default": 280000,
+      "min": 20000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "preGrowUs",
+      "type": "duration",
+      "label": "起唱前预热时长",
+      "default": 0,
+      "min": 0,
+      "max": 200000,
+      "unit": "us"
+    },
+    {
+      "id": "waveRadiusChars",
+      "type": "number",
+      "label": "空间高斯波浪半径",
+      "default": 1.35,
+      "min": 0.4,
+      "max": 4.0,
+      "unit": "字"
+    },
+    {
+      "id": "waveCurve",
+      "type": "curve",
+      "label": "波浪缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    },
+    {
+      "id": "baseAnchor",
+      "type": "enum",
+      "label": "主字缩放支点",
+      "default": "center",
+      "values": [
+        {
+          "value": "center",
+          "label": "字框中心"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部"
+        }
+      ]
+    },
+    {
+      "id": "rubyAnchor",
+      "type": "enum",
+      "label": "注音缩放支点",
+      "default": "bottom",
+      "values": [
+        {
+          "value": "bottom",
+          "label": "字框底部"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "center",
+          "label": "字框中心"
+        }
+      ]
+    },
+    {
+      "id": "sliceRubyClusters",
+      "type": "boolean",
+      "label": "注音按字簇逐个切片",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "wave-scale-emphasis",
+      "kind": "controller",
+      "name": "逐字波浪缩放",
+      "entryType": "WaveScaleEmphasis",
+      "parameters": [
+        "waveMode",
+        "granularity",
+        "basePeakScale",
+        "rubyPeakScale",
+        "peakPosition",
+        "maxRiseUs",
+        "releaseUs",
+        "preGrowUs",
+        "waveRadiusChars",
+        "waveCurve",
+        "baseAnchor",
+        "rubyAnchor",
+        "sliceRubyClusters"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "base-scale",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "cluster-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "cluster.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}
