@@ -23,13 +23,32 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "dark-stage",
-      "timesMs": [2030, 2140, 2280, 2530, 3030, 3200, 3360, 3530],
+      "timesMs": [2100, 2250, 2400, 3100, 3250, 3400, 4900, 6100],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
-        "coverMs": 3030,
+        "coverMs": 3100,
         "background": "dark-stage"
       }
+    },
+    {
+      "name": "zoom-pulse",
+      "exportId": "pop-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "envelope": "zoomPulse",
+        "basePeakScale": 1.28,
+        "rubyPeakScale": 1.2,
+        "curveLevel": 2,
+        "shrinkUs": 300000,
+        "baseAnchor": "center",
+        "rubyAnchor": "center"
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "daylight-paper",
+      "timesMs": [2150, 2450, 2600, 3250, 3450, 3600]
     },
     {
       "name": "token-instant-pop",
@@ -38,30 +57,15 @@
       "binding": "project",
       "overrides": {
         "granularity": "token",
-        "attackUs": 0,
-        "basePeakScale": 1.38,
-        "rubyPeakScale": 1.28,
-        "sliceRubyClusters": false,
-        "baseAnchor": "leftBaseline"
-      },
-      "preset": "ja-ruby",
-      "ruby": true,
-      "background": "daylight-paper",
-      "timesMs": [2010, 2130, 2260, 3010, 3150, 3510]
-    },
-    {
-      "name": "zh-multi-char",
-      "exportId": "pop-scale-emphasis",
-      "mount": "instance",
-      "binding": "project",
-      "overrides": {
-        "basePeakScale": 1.35,
-        "decayUs": 300000
+        "growFraction": 0.0,
+        "basePeakScale": 1.32,
+        "rubyPeakScale": 1.22,
+        "sliceRubyClusters": false
       },
       "preset": "zh-workshop",
       "ruby": true,
       "background": "checkerboard",
-      "timesMs": [2030, 2160, 2530, 3030, 3160, 3530]
+      "timesMs": [2020, 2250, 2450, 3020, 3250, 3450]
     }
   ]
 }

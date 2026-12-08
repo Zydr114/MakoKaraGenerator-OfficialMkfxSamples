@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.scanline-feather",
+  "name": "扫字羽毛（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:121caee06b9774a2c981e5acc8db73df0e8edee4d27839a37bb06b793ae96b9b",
+  "archiveSizeBytes": 6380,
+  "archiveSha256": "b9829ba3a72d848cc3fdaa89144a417a997ddf8ccba3060f88acd00c02626636",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-feather",
+      "kind": "controller",
+      "name": "扫字羽毛（扫字线粒子）",
+      "entryType": "ScanlineFeather",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "travelScale",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 14,
+      "id": "rate",
+      "label": "发射速率",
+      "max": 80,
+      "min": 1,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 760000,
+      "id": "lifeUs",
+      "label": "拖尾寿命",
+      "max": 3000000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 24,
+      "id": "sizePx",
+      "label": "基础尺寸",
+      "max": 80,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.2,
+      "id": "travelScale",
+      "label": "行程倍率",
+      "max": 6,
+      "min": 0.5,
+      "type": "number",
+      "unit": "×尺寸"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.965,
+        "g": 0.992,
+        "r": 1
+      },
+      "id": "colorA",
+      "label": "主题色 A",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.816,
+        "g": 0.933,
+        "r": 1
+      },
+      "id": "colorB",
+      "label": "主题色 B",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "colorRatio",
+      "label": "颜色 A 占比",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "above",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 777,
+      "sha256": "8aaca0b1c686d7e29ac5e9ef182db3247e96dc2f05cd0535086589afaf76473b"
+    },
+    {
+      "path": "assets/feather.svg",
+      "role": "svg",
+      "sizeBytes": 779,
+      "sha256": "d52f25caba4b1fa7429d0264f10f2cc381e64b9e7307b42775c8a27617eddb93"
+    },
+    {
+      "path": "resources/feather.json",
+      "role": "svgResource",
+      "sizeBytes": 225,
+      "sha256": "f913a09f7e4c336ad3c9391cb9d57d9a973afa8e79bfaa638b381107b98d1a29"
+    },
+    {
+      "path": "src/ScanlineFeather.cs",
+      "role": "csharp",
+      "sizeBytes": 11619,
+      "sha256": "688b4f4bf9b87a5ff265463099c163a0b1d6a1e301b354eb2ed85ada61e4d48a"
+    }
+  ],
+  "readme": "# 扫字羽毛（扫字线粒子）\n\n随卡拉 OK 扫字线连续飘散双色轻羽的官方扫字线粒子效果包。\n\n## 效果特点\n\n- **轻盈摇曳飘散曲线**：沿扫字播放头连续发射，羽毛向后上方缓出飘升并伴随自然左右颤动、自由旋转与末段平滑渐隐，默认拖尾寿命 `760ms`。\n- **四档景深与字高自适应**：内置 `0.60×` 至 `1.45×` 四档景深比例，粒子尺寸与行程随当前字高与画布分辨率自动等比适配，在 360p 预览与 1080p/4K 导出下保持一致观感。\n- **纯白灰度底图精准着色**：矢量羽片与羽轴采用纯白明暗底图，通过 `colorA`/`colorB` 可自由调配纯正主题双色，支持文字前方、后方及前后穿插三层级与透明通道导出。\n"
+}

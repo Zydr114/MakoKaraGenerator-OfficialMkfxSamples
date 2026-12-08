@@ -1,0 +1,190 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.scanline-sakura",
+  "name": "扫字樱花（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ScanlineSakura.cs",
+      "role": "csharp",
+      "sha256": "4df97143dd46ccc050db20ee813fd72544b88e3076255241f1a93cd8754ef745"
+    },
+    {
+      "path": "assets/petal.svg",
+      "role": "svg",
+      "sha256": "c223099637a5c7919fa9786f36184b1797de86f0d3708ceb601873737ade8f23"
+    },
+    {
+      "path": "resources/petal.json",
+      "role": "svgResource",
+      "sha256": "2ba45828cae24fae9b7e8f98bf2a1fed234b7ae5ce5348b2356e4f94d357b23a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b65bad0b9a1978f79d41fa88ff69fe6e4a3f73ad50f2ed9846e8229bb0c29fe5"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "发射速率",
+      "default": 14.0,
+      "min": 1.0,
+      "max": 80.0,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "拖尾寿命",
+      "default": 620000,
+      "min": 150000,
+      "max": 3000000,
+      "unit": "us"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "基础尺寸",
+      "default": 24.0,
+      "min": 4.0,
+      "max": 80.0,
+      "unit": "px"
+    },
+    {
+      "id": "travelScale",
+      "type": "number",
+      "label": "行程倍率",
+      "default": 2.4,
+      "min": 0.5,
+      "max": 6.0,
+      "unit": "×尺寸"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "主题色 A",
+      "default": {
+        "r": 1.0,
+        "g": 0.718,
+        "b": 0.773,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "主题色 B",
+      "default": {
+        "r": 1.0,
+        "g": 0.875,
+        "b": 0.910,
+        "a": 0.94
+      }
+    },
+    {
+      "id": "colorRatio",
+      "type": "number",
+      "label": "颜色 A 占比",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "绘制层级",
+      "default": "above",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-sakura",
+      "kind": "controller",
+      "name": "扫字樱花（扫字线粒子）",
+      "entryType": "ScanlineSakura",
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "travelScale",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

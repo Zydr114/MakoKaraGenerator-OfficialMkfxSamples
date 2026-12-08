@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "scanline-note",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "background": "dark-stage",
+      "timesMs": [2200, 3250, 4900, 6400],
+      "preview": {
+        "startMs": 1800,
+        "durationMs": 4200,
+        "coverMs": 4900,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "mixed-layer",
+      "exportId": "scanline-note",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "layer": "mixed",
+        "rate": 20.0,
+        "colorA": { "r": 0.45, "g": 0.92, "b": 1.0, "a": 0.96 },
+        "colorB": { "r": 1.0, "g": 0.65, "b": 0.85, "a": 0.94 }
+      },
+      "background": "neon-stage",
+      "timesMs": [2400, 3250, 4900, 6400]
+    }
+  ]
+}

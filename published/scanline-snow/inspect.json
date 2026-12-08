@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.scanline-snow",
+  "name": "扫字雪花（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8ab83df914e5b654744fb5f9459f1f3e76be4bfd5423e7b944699daa889f0e0d",
+  "archiveSizeBytes": 6219,
+  "archiveSha256": "6c68a7cd7fe8ab9a99f4d52de2d0e96dbcc7275c633f8284c0a141a54803082a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-snow",
+      "kind": "controller",
+      "name": "扫字雪花（扫字线粒子）",
+      "entryType": "ScanlineSnow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "travelScale",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 14,
+      "id": "rate",
+      "label": "发射速率",
+      "max": 80,
+      "min": 1,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 700000,
+      "id": "lifeUs",
+      "label": "拖尾寿命",
+      "max": 3000000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 24,
+      "id": "sizePx",
+      "label": "基础尺寸",
+      "max": 80,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.3,
+      "id": "travelScale",
+      "label": "行程倍率",
+      "max": 6,
+      "min": 0.5,
+      "type": "number",
+      "unit": "×尺寸"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1,
+        "g": 0.973,
+        "r": 0.949
+      },
+      "id": "colorA",
+      "label": "主题色 A",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.94,
+        "b": 1,
+        "g": 0.875,
+        "r": 0.749
+      },
+      "id": "colorB",
+      "label": "主题色 B",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "colorRatio",
+      "label": "颜色 A 占比",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "above",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 769,
+      "sha256": "55439080161bf270e7753fa8413b951284d8a1aeba65ec1fff3b59adb5040b81"
+    },
+    {
+      "path": "assets/snow.svg",
+      "role": "svg",
+      "sizeBytes": 681,
+      "sha256": "cf797572868c41432cea3d59bd489b9f04ff91d126100a156dfaddddd470a90d"
+    },
+    {
+      "path": "resources/snow.json",
+      "role": "svgResource",
+      "sizeBytes": 219,
+      "sha256": "00a6067bb56f189767bf2a3c7bd05103b4a9a6dbf890bcfecc64338639ef2c36"
+    },
+    {
+      "path": "src/ScanlineSnow.cs",
+      "role": "csharp",
+      "sizeBytes": 11586,
+      "sha256": "a7d3492d33401f6cf583858a98a947a6e10b7a2a3ac67556052cd7774d168c70"
+    }
+  ],
+  "readme": "# 扫字雪花（扫字线粒子）\n\n随卡拉 OK 扫字线连续飘散双色六角冰晶雪花的官方扫字线粒子效果包。\n\n## 效果特点\n\n- **冰晶雪花旋舞轨迹**：沿扫字播放头连续发射，六角雪花向后上方柔和飘散并伴随优雅自转与左右轻摆，尾段平滑淡出，默认拖尾寿命 `700ms`。\n- **四档景深与字高自适应**：内置 `0.60×` 至 `1.45×` 四档景深比例，粒子尺寸与行程随当前字高与画布分辨率自动等比适配，在各种分辨率下保持清晰锐利的冰晶轮廓。\n- **纯白底图精准着色**：雪花枝桠采用纯白明暗底图，通过 `colorA`/`colorB` 可自由定制冷白、冰蓝或暖金冬雪色调，支持前/后/穿插三层级与透明通道导出。\n"
+}

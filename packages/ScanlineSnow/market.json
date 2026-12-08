@@ -1,0 +1,32 @@
+{
+  "slug": "scanline-snow",
+  "packageId": "makokara.official.scanline-snow",
+  "title": "扫字雪花（扫字线粒子）",
+  "subtitle": "Scanline Snow",
+  "summary": "随扫字线连续飘散的双色六角冰晶雪花粒子，带四档景深、柔和旋转渐隐与字高自适应缩放，100% 透明安全。",
+  "description": "面向冬日抒情、治愈与奇幻冰雪主题打造的官方扫字线雪花粒子效果包。随着卡拉 OK 播放头推进，霜白与冰蓝双色六角雪花沿扫字线向后上方优雅旋舞飘散，支持前/后/穿插层级与双色自定义。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "雪花粒子",
+    "冬日冰雪",
+    "SVG矢量",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 20,
+  "verified": true,
+  "verifiedAt": "2026-12-08",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬日抒情与圣诞曲目",
+    "冰晶空灵与治愈系动画 ED",
+    "卡拉 OK 扫字线装饰",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示霜白与冰蓝双色六角冰晶雪花在极光舞台上沿扫字线飘散旋舞的效果。"
+}

@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.pop-scale-emphasis",
-  "name": "起唱瞬弹缩放（左锚点）",
-  "version": "1.0.0",
+  "name": "起唱瞬弹缩放（Utopia 左锚点）",
+  "version": "1.1.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:06d88144c9f710d0a78868374ed76aafd75655e1dba9006bea1c6a5da9874c76",
-  "archiveSizeBytes": 6824,
-  "archiveSha256": "0a7d4318ac9537b2c3ac8a0f8a3f4caa6dbed797a57752d2665f271ac397083e",
+  "revision": "sha256:76e8723859477b43d795c2576562825c733b3cf27a6b506b4ce3feb913542a3a",
+  "archiveSizeBytes": 7865,
+  "archiveSha256": "696f5259632cb88ed6790abbca988f66f60bb93961f09eeab8ce884d12e9e472",
   "lineExitDurationUs": 0,
   "requires": [
     "token.affine",
@@ -19,7 +19,7 @@
     {
       "id": "pop-scale-emphasis",
       "kind": "controller",
-      "name": "起唱瞬弹缩放（左锚点）",
+      "name": "起唱瞬弹缩放（Utopia 左锚点）",
       "entryType": "PopScaleEmphasis",
       "bindingKinds": [
         "project",
@@ -30,12 +30,14 @@
         "node"
       ],
       "parameters": [
+        "envelope",
         "granularity",
         "basePeakScale",
         "rubyPeakScale",
-        "attackUs",
-        "decayUs",
-        "decayCurve",
+        "growFraction",
+        "growMaxUs",
+        "curveLevel",
+        "shrinkUs",
         "baseAnchor",
         "rubyAnchor",
         "sliceRubyClusters"
@@ -58,6 +60,22 @@
   ],
   "parameters": [
     {
+      "default": "utopiaPulse",
+      "id": "envelope",
+      "label": "包络模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "Utopia 瞬弹（前25%上限100ms放大→剩余字长线性缩回）",
+          "value": "utopiaPulse"
+        },
+        {
+          "label": "整字放大（唱字期缓出放大→唱完缓入缩回）",
+          "value": "zoomPulse"
+        }
+      ]
+    },
+    {
       "default": "cluster",
       "id": "granularity",
       "label": "主字作用粒度",
@@ -74,7 +92,7 @@
       ]
     },
     {
-      "default": 1.32,
+      "default": 1.24,
       "id": "basePeakScale",
       "label": "主字峰值缩放",
       "max": 2.5,
@@ -83,7 +101,7 @@
       "unit": "倍"
     },
     {
-      "default": 1.24,
+      "default": 1.18,
       "id": "rubyPeakScale",
       "label": "注音峰值缩放",
       "max": 2.5,
@@ -92,49 +110,64 @@
       "unit": "倍"
     },
     {
-      "default": 25000,
-      "id": "attackUs",
-      "label": "起唱弹入时长",
-      "max": 300000,
+      "default": 0.25,
+      "id": "growFraction",
+      "label": "上升段占字长比例",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 100000,
+      "id": "growMaxUs",
+      "label": "上升段最大时长",
+      "max": 2000000,
       "min": 0,
       "type": "duration",
       "unit": "us"
     },
     {
-      "default": 260000,
-      "id": "decayUs",
-      "label": "回落缩小时长",
-      "max": 1500000,
-      "min": 20000,
+      "default": 1,
+      "id": "curveLevel",
+      "label": "整字放大速度等级",
+      "max": 5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 300000,
+      "id": "shrinkUs",
+      "label": "唱完后缩回时长",
+      "max": 2000000,
+      "min": 0,
       "type": "duration",
       "unit": "us"
     },
     {
-      "default": {
-        "easing": "easeOut",
-        "kind": "easing"
-      },
-      "id": "decayCurve",
-      "label": "回落缓动曲线",
-      "type": "curve"
-    },
-    {
-      "default": "leftCenter",
+      "default": "leftBaseline",
       "id": "baseAnchor",
       "label": "主字缩放支点",
       "type": "enum",
       "values": [
         {
+          "label": "字迹左基线（Utopia）",
+          "value": "leftBaseline"
+        },
+        {
           "label": "字迹左中",
           "value": "leftCenter"
         },
         {
-          "label": "字迹左基线",
-          "value": "leftBaseline"
-        },
-        {
           "label": "字迹左下",
           "value": "leftBottom"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框底部中心",
+          "value": "bottom"
         },
         {
           "label": "字框中心",
@@ -143,11 +176,15 @@
       ]
     },
     {
-      "default": "leftCenter",
+      "default": "leftBaseline",
       "id": "rubyAnchor",
       "label": "注音缩放支点",
       "type": "enum",
       "values": [
+        {
+          "label": "字迹左基线",
+          "value": "leftBaseline"
+        },
         {
           "label": "字迹左中",
           "value": "leftCenter"
@@ -173,15 +210,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 1014,
-      "sha256": "b5ad6d0313003d4ecf4d1ac5ab7910f98fc5b32cae0401eda8117ca027ee1db5"
+      "sizeBytes": 1194,
+      "sha256": "55a37cececa86ec4bf285d4a48cc42db3b7fa091d5d3dee0f710ef7636210201"
     },
     {
       "path": "src/PopScaleEmphasis.cs",
       "role": "csharp",
-      "sizeBytes": 21200,
-      "sha256": "ffd122de9324d74236b0418ced53b9a566c2e5ea53ef710678ceddcaec9385b5"
+      "sizeBytes": 24410,
+      "sha256": "7840878b35e77157e50f8e95a7e61fa2669f0db5d307c813592b8d4f6bc6ff64"
     }
   ],
-  "readme": "# 起唱瞬弹缩放（左锚点）\n\n经典日音卡拉 OK 风格的起唱瞬弹缩放强调控制器。\n\n## 效果特点\n\n- **起唱瞬间弹出、立即平滑回落**：在每个字（或词元）的起唱时刻极速弹至峰值，随后不等长音唱完即沿减速曲线干净收拢，快歌节拍利落干脆、长音绝不僵硬滞留。\n- **字迹左侧锚点**：默认基于每个字形的真实墨迹左边缘（`InkBounds.Left`）与垂直中线作为缩放支点，放大时字迹左侧稳稳钉住、向右与上下张开，绝不向左挤压刚唱完的前一字。\n- **字簇 / 词元粒度自由切换**：内置 `granularity` 参数，默认以字簇为最小单位（多字词元按宽度自动切分时间），也可一键切为整词元缩放。\n- **主字与注音（Ruby）彻底解耦**：分段定时注音按各自时间独立瞬弹，未分段注音支持按字簇切片或整块绕自身左侧支点缩放，且完全透明通道安全，可自由叠加任意材质与粒子效果。\n"
+  "readme": "# 起唱瞬弹缩放（Utopia 左锚点）\n\n还原经典 Utopia（类 Nicokara）卡拉 OK 唱字弹跳缩放语义的官方纯控制器效果包。\n\n## 效果特点\n\n- **真实 Utopia 瞬弹三角包络（默认 `utopiaPulse`）**：每字开唱时在 `min(字长 × 25%, 100ms)` 内线性弹出至峰值，随后在剩余约 75% 扫字时间内线性平稳缩回 `1.0×`——既贴合单字时值、快拍利落，又不会在唱完后滞留。\n- **可选整字放大模式（`zoomPulse`）**：唱字期内按 `curveLevel`（0–5 阶）缓出放大至峰值，唱完后再用 `shrinkUs`（默认 `300ms`）缓入缩回，适合抒情与重音段落。\n- **字迹左缘 + 基线锚点**：默认锚定每个字形的真实墨迹左缘（`InkBounds.Left`）与基线（`Baseline.Y`），放大时字脚稳贴基线、向右上方舒展，绝不向左挤压刚唱完的前字。\n- **字簇 / 词元粒度切换与注音（Ruby）彻底解耦**：默认逐字簇缩放（多字词元按 advance 宽度切分时值），分段定时注音按各自时间独立弹跳，未分段注音自动按字簇切片或整块缩放，100% 透明通道安全，可自由叠加任意材质与粒子效果。\n"
 }

@@ -1,16 +1,16 @@
 {
   "slug": "pop-scale-emphasis",
   "packageId": "makokara.official.pop-scale-emphasis",
-  "title": "起唱瞬弹缩放（左锚点）",
+  "title": "起唱瞬弹缩放（Utopia 左锚点）",
   "subtitle": "Pop Scale Emphasis",
-  "summary": "经典日音起唱瞬弹模型：起唱瞬间以字迹左侧为支点极速弹大并立刻平滑回落，不向左挤压前字，支持字簇/词元切换与注音独立解耦。",
-  "description": "致敬经典日系动画 OP 与摇滚卡拉 OK 的瞬弹强调控制器。起唱瞬间以真实墨迹左缘（InkBounds.Left）为支点迅速弹至峰值并立即沿减速曲线收拢，长音不滞留、快拍有颗粒感；内置字簇级与词元级粒度切换，注音完全独立响应且纯透明通道安全。",
+  "summary": "还原经典 Utopia（类 Nicokara）弹跳缩放：前 25%（上限 100ms）线性弹大、剩余扫字时间线性缩回 1×，支持整字放大模式与注音独立解耦。",
+  "description": "还原经典日系卡拉 OK Utopia（类 Nicokara）唱字弹跳模型的官方强调控制器。默认在每字开唱前 25%（最大 100ms）内以字迹左基线为支点线性弹至峰值，随后在剩余扫字时间内线性收拢回 1.0×；另提供可选整字放大（zoomPulse）模式，支持字簇/词元粒度切换与分段注音独立定时，纯透明通道安全。",
   "category": "controller",
   "tags": [
     "逐字强调",
-    "日音经典",
+    "Utopia弹跳",
     "瞬弹缩放",
-    "左锚点",
+    "左基线锚点",
     "注音分离",
     "透明安全"
   ],
@@ -21,13 +21,13 @@
   "featured": true,
   "featuredOrder": 1,
   "verified": true,
-  "verifiedAt": "2026-12-07",
+  "verifiedAt": "2026-12-08",
   "transparentSafe": true,
   "recommendedFor": [
     "日系动画 OP / 燃曲",
-    "快节奏节拍歌词",
+    "Nicokara / Utopia 经典卡拉 OK 风格",
     "日语带注音歌词",
     "多效果自由叠加"
   ],
-  "previewNotes": "预览展示起唱瞬间以字迹左边缘为支点迅速弹出并立刻平滑回落的效果，含分段注音（あ/さ）与未分段注音（ひかり）独立瞬弹。"
+  "previewNotes": "预览展示 Utopia 经典弹跳包络（前 25% 上限 100ms 线性弹大、剩余扫字时长线性缩回 1×）与分段/未分段注音的独立左基线缩放。"
 }

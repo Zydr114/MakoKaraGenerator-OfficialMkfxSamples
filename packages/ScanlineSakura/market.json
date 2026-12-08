@@ -1,0 +1,32 @@
+{
+  "slug": "scanline-sakura",
+  "packageId": "makokara.official.scanline-sakura",
+  "title": "扫字樱花（扫字线粒子）",
+  "subtitle": "Scanline Sakura",
+  "summary": "随扫字线连续旋舞飘散的双色樱花瓣轨迹，具备四档景深、柔和摇曳与字高自适应缩放，100% 透明安全。",
+  "description": "面向日系动漫 OP/ED 与春日抒情曲目打造的官方扫字线樱花粒子效果包。随着卡拉 OK 播放头推进，通透樱粉与浅樱双色花瓣向后上方轻柔旋舞飘散并在尾段平滑淡出，支持前/后/穿插三层级与自定义双色。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "樱花粒子",
+    "日系春风",
+    "SVG矢量",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 19,
+  "verified": true,
+  "verifiedAt": "2026-12-08",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系动画 OP / ED",
+    "春日抒情与青春校园曲",
+    "卡拉 OK 扫字线装饰",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示樱粉与浅樱双色花瓣在樱霞舞台上沿扫字线轻盈旋舞飘散的效果。"
+}

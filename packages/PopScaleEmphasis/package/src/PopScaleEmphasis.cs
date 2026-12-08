@@ -16,21 +16,24 @@ public readonly record struct PopRubyWorldGroupBounds(
     double AvgBaselineY);
 
 public sealed record PopScaleEmphasisData(
+    string Envelope,
     string Granularity,
     double BasePeakScale,
     double RubyPeakScale,
-    long AttackUs,
-    long DecayUs,
-    CurveValue DecayCurve,
+    double GrowFraction,
+    long GrowMaxUs,
+    int CurveLevel,
+    long ShrinkUs,
     string BaseAnchor,
     string RubyAnchor,
     bool SliceRubyClusters,
     ImmutableDictionary<RubyId, ImmutableArray<PopRubySegmentSpan>> RubySegments) : PreparedEffect;
 
 /// <summary>
-/// 起唱瞬弹缩放（左锚点）：经典日音卡拉 OK 瞬弹强调模型。
-/// 起唱瞬间极速弹至峰值并立刻平滑回落（不等待长音唱完），默认以字迹左侧为支点向右上下张开，绝不向左侵占前一字。
-/// 支持字簇级 / 词元级粒度切换，主字与注音彻底解耦。
+/// 起唱瞬弹缩放（Utopia 左锚点）：默认采用经典 Utopia（类 Nicokara）瞬弹三角包络——
+/// 开唱阶段用 min(字长 × growFraction, growMaxUs)（默认 25%、上限 100ms）线性弹至峰值，
+/// 随后在字窗剩余时间内线性缩回 1.0×；可选 zoomPulse（唱期缓出放大 → 唱完缓入缩回）。
+/// 默认以字迹左缘 + 基线为支点，支持字簇/词元粒度切换与主字/注音（Ruby）分段独立定时。
 /// </summary>
 public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
 {
@@ -60,16 +63,30 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
             rubyMap[ruby.Id] = spans.ToImmutable();
         }
 
+        string envelope = p.GetEnum("envelope");
+        string granularity = p.GetEnum("granularity");
+        double basePeak = Math.Max(0.05, p.GetNumber("basePeakScale"));
+        double rubyPeak = Math.Max(0.05, p.GetNumber("rubyPeakScale"));
+        double growFraction = Math.Clamp(p.GetNumber("growFraction"), 0.0, 1.0);
+        long growMaxUs = Math.Max(0L, p.GetDuration("growMaxUs"));
+        int curveLevel = Math.Clamp((int)Math.Round(p.GetNumber("curveLevel")), 0, 5);
+        long shrinkUs = Math.Max(0L, p.GetDuration("shrinkUs"));
+        string baseAnchor = p.GetEnum("baseAnchor");
+        string rubyAnchor = p.GetEnum("rubyAnchor");
+        bool sliceRubyClusters = p.GetBoolean("sliceRubyClusters");
+
         return new PopScaleEmphasisData(
-            p.GetEnum("granularity"),
-            p.GetNumber("basePeakScale"),
-            p.GetNumber("rubyPeakScale"),
-            p.GetDuration("attackUs"),
-            p.GetDuration("decayUs"),
-            p.GetCurve("decayCurve"),
-            p.GetEnum("baseAnchor"),
-            p.GetEnum("rubyAnchor"),
-            p.GetBoolean("sliceRubyClusters"),
+            envelope,
+            granularity,
+            basePeak,
+            rubyPeak,
+            growFraction,
+            growMaxUs,
+            curveLevel,
+            shrinkUs,
+            baseAnchor,
+            rubyAnchor,
+            sliceRubyClusters,
             rubyMap.ToImmutable());
     }
 
@@ -100,7 +117,7 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
 
             var clusters = geometry.Clusters;
 
-            // 1. 主字：按所选粒度（字簇级或词元级）执行起唱瞬弹缩放
+            // 1. 主字：按所选粒度（字簇级或词元级）执行 Utopia / zoomPulse 缩放
             if (scaleBase && tokenRange is { } baseRange)
             {
                 if (isTokenScope)
@@ -108,14 +125,7 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
                     if (geometry.BaseGeometry.CanTransformIndependently
                         && geometry.BaseGeometry.InkBounds is not null)
                     {
-                        double baseScale = ComputePopScale(
-                            frame.TimeUs,
-                            baseRange.StartUs,
-                            data.BasePeakScale,
-                            data.AttackUs,
-                            data.DecayUs,
-                            data.DecayCurve);
-
+                        double baseScale = ComputeScale(frame.TimeUs, baseRange, data.BasePeakScale, data);
                         if (Math.Abs(baseScale - 1.0) > 0.0005)
                         {
                             output.AppendTransform(
@@ -163,14 +173,7 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
                             if (!cluster.Geometry.CanTransformIndependently || cluster.Geometry.InkBounds is null)
                                 continue;
 
-                            double scale = ComputePopScale(
-                                frame.TimeUs,
-                                clusterRange.StartUs,
-                                data.BasePeakScale,
-                                data.AttackUs,
-                                data.DecayUs,
-                                data.DecayCurve);
-
+                            double scale = ComputeScale(frame.TimeUs, clusterRange, data.BasePeakScale, data);
                             if (Math.Abs(scale - 1.0) > 0.0005)
                             {
                                 output.AppendTransform(
@@ -309,14 +312,7 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
                         continue;
                     }
 
-                    double rubyScale = ComputePopScale(
-                        frame.TimeUs,
-                        range.StartUs,
-                        data.RubyPeakScale,
-                        data.AttackUs,
-                        data.DecayUs,
-                        data.DecayCurve);
-
+                    double rubyScale = ComputeScale(frame.TimeUs, range, data.RubyPeakScale, data);
                     if (Math.Abs(rubyScale - 1.0) > 0.0005)
                     {
                         output.AppendTransform(
@@ -328,39 +324,122 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
         }
     }
 
-    private static double ComputePopScale(
-        long timeUs,
-        long startUs,
-        double peakScale,
-        long attackUs,
-        long decayUs,
-        CurveValue decayCurve)
+    private static double ComputeScale(long timeUs, TimeRange range, double peakScale, PopScaleEmphasisData data)
     {
-        long dt = timeUs - startUs;
-        if (dt < 0L)
+        if (range.EndUs <= range.StartUs)
             return 1.0;
+
+        if (string.Equals(data.Envelope, "zoomPulse", StringComparison.Ordinal))
+            return ComputeZoomPulseScale(timeUs, range, peakScale, data.CurveLevel, data.ShrinkUs);
+
+        return ComputeUtopiaPulseScale(timeUs, range, peakScale, data.GrowFraction, data.GrowMaxUs);
+    }
+
+    /// <summary>
+    /// Utopia（类 Nicokara）瞬弹三角包络：
+    /// 上升段为 min(字长 × growFraction, growMaxUs)（默认 25%，上限 100ms）线性弹至峰值，
+    /// 随后在字窗剩余时间内线性缩回 1.0×。当 growFraction == 0 时起唱瞬间达峰并全程线性回落。
+    /// </summary>
+    private static double ComputeUtopiaPulseScale(
+        long timeUs,
+        TimeRange range,
+        double peakScale,
+        double growFraction,
+        long growMaxUs)
+    {
+        if (timeUs < range.StartUs || timeUs >= range.EndUs)
+            return 1.0;
+
+        long durationUs = range.DurationUs;
+        if (durationUs <= 0L)
+            return 1.0;
+
+        long rampUs = (long)Math.Floor(durationUs * growFraction);
+        if (growMaxUs > 0L && rampUs > growMaxUs)
+            rampUs = growMaxUs;
+        if (rampUs > durationUs)
+            rampUs = durationUs;
+
+        double progress;
+        if (rampUs <= 0L)
+        {
+            // 瞬时达峰，整个字窗线性缩回 1.0×
+            progress = (range.EndUs - timeUs) / (double)durationUs;
+        }
+        else
+        {
+            if (timeUs == range.StartUs)
+                return 1.0;
+
+            long peakUs = range.StartUs + rampUs;
+            if (timeUs <= peakUs)
+                progress = (timeUs - range.StartUs) / (double)rampUs;
+            else
+                progress = (range.EndUs - timeUs) / (double)Math.Max(range.EndUs - peakUs, 1L);
+        }
+
+        progress = Math.Clamp(progress, 0.0, 1.0);
+        return Math.Max(0.05, 1.0 + (peakScale - 1.0) * progress);
+    }
+
+    /// <summary>
+    /// 可选整字放大包络（zoomPulse）：唱字期内按 curveLevel 缓出放大到峰值，
+    /// 唱完后在 shrinkUs 内缓入缩回 1.0×。
+    /// </summary>
+    private static double ComputeZoomPulseScale(
+        long timeUs,
+        TimeRange range,
+        double peakScale,
+        int curveLevel,
+        long shrinkUs)
+    {
+        if (timeUs <= range.StartUs)
+            return 1.0;
+        if (shrinkUs <= 0L)
+        {
+            if (timeUs >= range.EndUs)
+                return 1.0;
+        }
+        else if (timeUs >= range.EndUs + shrinkUs)
+        {
+            return 1.0;
+        }
 
         double delta = peakScale - 1.0;
-        if (Math.Abs(delta) <= 1e-6)
-            return 1.0;
-
-        // 1. 起唱瞬弹阶段（attackUs == 0 时首帧立刻达峰）
-        if (attackUs > 0L && dt < attackUs)
+        if (timeUs < range.EndUs)
         {
-            double u = Math.Clamp(dt / (double)attackUs, 0.0, 1.0);
-            double eased = Curves.EaseOut(u);
+            double p = Math.Clamp((timeUs - range.StartUs) / (double)range.DurationUs, 0.0, 1.0);
+            double eased = EaseOutTowardPeak(p, curveLevel);
             return Math.Max(0.05, 1.0 + delta * eased);
         }
 
-        // 2. 达峰后立刻回落，不等待长音唱完
-        long decayElapsed = dt - Math.Max(0L, attackUs);
-        if (decayUs <= 0L || decayElapsed >= decayUs)
+        if (shrinkUs <= 0L)
             return 1.0;
 
-        double decayU = Math.Clamp(decayElapsed / (double)decayUs, 0.0, 1.0);
-        double progress = decayCurve.Evaluate(decayU);
-        double scale = peakScale + (1.0 - peakScale) * progress;
-        return Math.Max(0.05, scale);
+        double q = Math.Clamp((timeUs - range.EndUs) / (double)shrinkUs, 0.0, 1.0);
+        double remain = EaseInFromPeak(q, curveLevel);
+        return Math.Max(0.05, 1.0 + delta * remain);
+    }
+
+    private static double EaseOutTowardPeak(double progress, int level)
+    {
+        if (level <= 1)
+            return progress;
+        double remain = 1.0 - progress;
+        double powered = remain;
+        for (int i = 1; i < level; i++)
+            powered *= remain;
+        return 1.0 - powered;
+    }
+
+    private static double EaseInFromPeak(double shrinkProgress, int level)
+    {
+        if (level <= 1)
+            return 1.0 - shrinkProgress;
+        double powered = shrinkProgress;
+        for (int i = 1; i < level; i++)
+            powered *= shrinkProgress;
+        return 1.0 - powered;
     }
 
     private static Point2 ResolvePivot(GeometrySample geometry, string anchorMode)
@@ -370,9 +449,11 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
         return anchorMode switch
         {
             "leftBaseline" => new Point2(inkLeft, geometry.Baseline.Y),
+            "leftCenter" => new Point2(inkLeft, adv.Center.Y),
             "leftBottom" => new Point2(inkLeft, adv.Bottom),
-            "center" => adv.Center,
-            _ => new Point2(inkLeft, adv.Center.Y),
+            "baseline" => new Point2(adv.Center.X, geometry.Baseline.Y),
+            "bottom" => new Point2(adv.Center.X, adv.Bottom),
+            _ => adv.Center,
         };
     }
 
@@ -457,9 +538,11 @@ public sealed class PopScaleEmphasis : IPureKaraokeEffect<PopScaleEmphasisData>
         return anchorMode switch
         {
             "leftBaseline" => new Point2(bounds.InkMinX, bounds.AvgBaselineY),
+            "leftCenter" => new Point2(bounds.InkMinX, centerY),
             "leftBottom" => new Point2(bounds.InkMinX, bounds.AdvMaxY),
-            "center" => new Point2(centerX, centerY),
-            _ => new Point2(bounds.InkMinX, centerY),
+            "baseline" => new Point2(centerX, bounds.AvgBaselineY),
+            "bottom" => new Point2(centerX, bounds.AdvMaxY),
+            _ => new Point2(centerX, centerY),
         };
     }
 

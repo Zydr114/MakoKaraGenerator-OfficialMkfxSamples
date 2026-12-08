@@ -1,0 +1,32 @@
+{
+  "slug": "scanline-feather",
+  "packageId": "makokara.official.scanline-feather",
+  "title": "扫字羽毛（扫字线粒子）",
+  "subtitle": "Scanline Feather",
+  "summary": "随扫字线连续飘散的双色轻羽轨迹，具备四档景深、柔和摇曳旋落与字高自适应缩放，100% 透明安全。",
+  "description": "面向抒情、空灵与叙事曲目设计的官方扫字线羽毛粒子效果包。随着卡拉 OK 播放头推进，暖白与淡金双色羽毛向后上方轻盈摇曳飘散并在尾段柔和渐隐，支持文字前后与穿插层级及任意双色自定义。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "羽毛粒子",
+    "双色粒子",
+    "SVG矢量",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 17,
+  "verified": true,
+  "verifiedAt": "2026-12-08",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情慢歌与 ED",
+    "奇幻治愈与空灵曲风",
+    "卡拉 OK 扫字线装饰",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示暖白与象牙金双色羽毛沿扫字线向后上方摇曳飘散的连续粒子轨迹。"
+}

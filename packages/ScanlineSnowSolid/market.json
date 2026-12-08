@@ -1,0 +1,32 @@
+{
+  "slug": "scanline-snow-solid",
+  "packageId": "makokara.official.scanline-snow-solid",
+  "title": "扫字实心雪（扫字线粒子）",
+  "subtitle": "Scanline Snow Solid",
+  "summary": "随扫字线连续飘散的双色柔光实心雪球粒子，带四档景深散景感、轻柔摇摆与字高自适应缩放，100% 透明安全。",
+  "description": "面向冬日抒情与柔光氛围设计的官方扫字线实心雪粒子效果包。随着卡拉 OK 播放头推进，自带柔光高光层次的霜白与冰蓝雪球向后上方轻柔飘散渐隐，支持前/后/穿插三层级与自定义双色。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "实心雪",
+    "散景粒子",
+    "SVG矢量",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 21,
+  "verified": true,
+  "verifiedAt": "2026-12-08",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬日抒情与治愈曲风",
+    "柔光梦幻 MV 字幕",
+    "卡拉 OK 扫字线点缀",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示柔光双色实心雪粒在极光舞台上沿扫字线飘散的散景尾迹效果。"
+}

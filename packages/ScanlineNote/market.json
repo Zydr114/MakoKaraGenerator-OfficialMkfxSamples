@@ -1,0 +1,32 @@
+{
+  "slug": "scanline-note",
+  "packageId": "makokara.official.scanline-note",
+  "title": "扫字音符（扫字线粒子）",
+  "subtitle": "Scanline Note",
+  "summary": "随扫字线连续飘升的双色八分音符粒子，带四档景深、柔和摇摆渐隐与字高自适应缩放，100% 透明安全。",
+  "description": "面向轻快流行与动画曲目打造的官方扫字线音符粒子效果包。随着卡拉 OK 播放头推进，双色八分音符沿扫字线向后上方轻盈升起并伴随自然倾角摆动渐隐，支持前/后/穿插层级与任意双色定制。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "音符粒子",
+    "双色粒子",
+    "SVG矢量",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 18,
+  "verified": true,
+  "verifiedAt": "2026-12-08",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "轻快流行与乐队曲目",
+    "动画 OP/ED 扫字装饰",
+    "卡拉 OK 扫字线点缀",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "预览展示纯白与淡粉双色八分音符沿扫字线向后上方轻快摆动飘升的粒子尾迹。"
+}

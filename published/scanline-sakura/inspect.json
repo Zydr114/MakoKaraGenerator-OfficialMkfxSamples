@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.scanline-sakura",
+  "name": "扫字樱花（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ee22db6df6e32c5f00a09a08e356ff7cb1bb30b0de7ddfa7f802b94607f58844",
+  "archiveSizeBytes": 6254,
+  "archiveSha256": "7d684295e612eabce5733bebe7e8e83a26de2b5217cbd6191d41169b3eaaebfa",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-sakura",
+      "kind": "controller",
+      "name": "扫字樱花（扫字线粒子）",
+      "entryType": "ScanlineSakura",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "travelScale",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 14,
+      "id": "rate",
+      "label": "发射速率",
+      "max": 80,
+      "min": 1,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 620000,
+      "id": "lifeUs",
+      "label": "拖尾寿命",
+      "max": 3000000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 24,
+      "id": "sizePx",
+      "label": "基础尺寸",
+      "max": 80,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.4,
+      "id": "travelScale",
+      "label": "行程倍率",
+      "max": 6,
+      "min": 0.5,
+      "type": "number",
+      "unit": "×尺寸"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.773,
+        "g": 0.718,
+        "r": 1
+      },
+      "id": "colorA",
+      "label": "主题色 A",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.94,
+        "b": 0.91,
+        "g": 0.875,
+        "r": 1
+      },
+      "id": "colorB",
+      "label": "主题色 B",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "colorRatio",
+      "label": "颜色 A 占比",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "above",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 739,
+      "sha256": "b65bad0b9a1978f79d41fa88ff69fe6e4a3f73ad50f2ed9846e8229bb0c29fe5"
+    },
+    {
+      "path": "assets/petal.svg",
+      "role": "svg",
+      "sizeBytes": 593,
+      "sha256": "c223099637a5c7919fa9786f36184b1797de86f0d3708ceb601873737ade8f23"
+    },
+    {
+      "path": "resources/petal.json",
+      "role": "svgResource",
+      "sizeBytes": 221,
+      "sha256": "2ba45828cae24fae9b7e8f98bf2a1fed234b7ae5ce5348b2356e4f94d357b23a"
+    },
+    {
+      "path": "src/ScanlineSakura.cs",
+      "role": "csharp",
+      "sizeBytes": 11593,
+      "sha256": "4df97143dd46ccc050db20ee813fd72544b88e3076255241f1a93cd8754ef745"
+    }
+  ],
+  "readme": "# 扫字樱花（扫字线粒子）\n\n随卡拉 OK 扫字线连续飘舞双色樱花瓣的官方扫字线粒子效果包。\n\n## 效果特点\n\n- **樱瓣旋舞飘散曲线**：沿扫字播放头连续发射，花瓣向后上方柔和飘升并伴随轻柔摇曳与自由翻转，尾段平滑淡出，默认拖尾寿命 `620ms`。\n- **四档景深与字高自适应**：内置 `0.60×` 至 `1.45×` 四档景深比例，粒子尺寸与行程随当前字高与画布分辨率自动等比适配，高清导出始终精致饱满。\n- **纯白灰度底图精准着色**：樱花瓣与脉纹采用纯白明暗底图，避免双重着色偏暗，默认樱粉与浅樱粉通透鲜亮，也支持自由切换任意春花双色与前后穿插层级。\n"
+}

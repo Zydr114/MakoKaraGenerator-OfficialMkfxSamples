@@ -1,23 +1,39 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.pop-scale-emphasis",
-  "name": "起唱瞬弹缩放（左锚点）",
-  "version": "1.0.0",
+  "name": "起唱瞬弹缩放（Utopia 左锚点）",
+  "version": "1.1.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/PopScaleEmphasis.cs",
       "role": "csharp",
-      "sha256": "ffd122de9324d74236b0418ced53b9a566c2e5ea53ef710678ceddcaec9385b5"
+      "sha256": "7840878b35e77157e50f8e95a7e61fa2669f0db5d307c813592b8d4f6bc6ff64"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "b5ad6d0313003d4ecf4d1ac5ab7910f98fc5b32cae0401eda8117ca027ee1db5"
+      "sha256": "55a37cececa86ec4bf285d4a48cc42db3b7fa091d5d3dee0f710ef7636210201"
     }
   ],
   "parameters": [
+    {
+      "id": "envelope",
+      "type": "enum",
+      "label": "包络模式",
+      "default": "utopiaPulse",
+      "values": [
+        {
+          "value": "utopiaPulse",
+          "label": "Utopia 瞬弹（前25%上限100ms放大→剩余字长线性缩回）"
+        },
+        {
+          "value": "zoomPulse",
+          "label": "整字放大（唱字期缓出放大→唱完缓入缩回）"
+        }
+      ]
+    },
     {
       "id": "granularity",
       "type": "enum",
@@ -38,7 +54,7 @@
       "id": "basePeakScale",
       "type": "number",
       "label": "主字峰值缩放",
-      "default": 1.32,
+      "default": 1.24,
       "min": 1.0,
       "max": 2.5,
       "unit": "倍"
@@ -47,55 +63,70 @@
       "id": "rubyPeakScale",
       "type": "number",
       "label": "注音峰值缩放",
-      "default": 1.24,
+      "default": 1.18,
       "min": 1.0,
       "max": 2.5,
       "unit": "倍"
     },
     {
-      "id": "attackUs",
+      "id": "growFraction",
+      "type": "number",
+      "label": "上升段占字长比例",
+      "default": 0.25,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "growMaxUs",
       "type": "duration",
-      "label": "起唱弹入时长",
-      "default": 25000,
+      "label": "上升段最大时长",
+      "default": 100000,
       "min": 0,
-      "max": 300000,
+      "max": 2000000,
       "unit": "us"
     },
     {
-      "id": "decayUs",
+      "id": "curveLevel",
+      "type": "number",
+      "label": "整字放大速度等级",
+      "default": 1,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "shrinkUs",
       "type": "duration",
-      "label": "回落缩小时长",
-      "default": 260000,
-      "min": 20000,
-      "max": 1500000,
+      "label": "唱完后缩回时长",
+      "default": 300000,
+      "min": 0,
+      "max": 2000000,
       "unit": "us"
-    },
-    {
-      "id": "decayCurve",
-      "type": "curve",
-      "label": "回落缓动曲线",
-      "default": {
-        "kind": "easing",
-        "easing": "easeOut"
-      }
     },
     {
       "id": "baseAnchor",
       "type": "enum",
       "label": "主字缩放支点",
-      "default": "leftCenter",
+      "default": "leftBaseline",
       "values": [
+        {
+          "value": "leftBaseline",
+          "label": "字迹左基线（Utopia）"
+        },
         {
           "value": "leftCenter",
           "label": "字迹左中"
         },
         {
-          "value": "leftBaseline",
-          "label": "字迹左基线"
-        },
-        {
           "value": "leftBottom",
           "label": "字迹左下"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部中心"
         },
         {
           "value": "center",
@@ -107,8 +138,12 @@
       "id": "rubyAnchor",
       "type": "enum",
       "label": "注音缩放支点",
-      "default": "leftCenter",
+      "default": "leftBaseline",
       "values": [
+        {
+          "value": "leftBaseline",
+          "label": "字迹左基线"
+        },
         {
           "value": "leftCenter",
           "label": "字迹左中"
@@ -134,15 +169,17 @@
     {
       "id": "pop-scale-emphasis",
       "kind": "controller",
-      "name": "起唱瞬弹缩放（左锚点）",
+      "name": "起唱瞬弹缩放（Utopia 左锚点）",
       "entryType": "PopScaleEmphasis",
       "parameters": [
+        "envelope",
         "granularity",
         "basePeakScale",
         "rubyPeakScale",
-        "attackUs",
-        "decayUs",
-        "decayCurve",
+        "growFraction",
+        "growMaxUs",
+        "curveLevel",
+        "shrinkUs",
         "baseAnchor",
         "rubyAnchor",
         "sliceRubyClusters"

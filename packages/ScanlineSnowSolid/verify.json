@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "scanline-snow-solid",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "background": "aurora-stage",
+      "timesMs": [2200, 3250, 4900, 6400],
+      "preview": {
+        "startMs": 1800,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "mixed-layer",
+      "exportId": "scanline-snow-solid",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "layer": "mixed",
+        "rate": 22.0
+      },
+      "background": "dark-stage",
+      "timesMs": [2400, 3250, 4900, 6400]
+    }
+  ]
+}

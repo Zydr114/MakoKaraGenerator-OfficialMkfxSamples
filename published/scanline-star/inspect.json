@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.scanline-star",
+  "name": "扫字星光（扫字线粒子）",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:312a54d73b8f5556f50cc4469df07cb3ea255258ce888e3f89e555cb01d31099",
+  "archiveSizeBytes": 6105,
+  "archiveSha256": "f91e9c750ae27b17d0a7987636b16828baff4368c8707f2ebd14b84e34b05ca3",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-star",
+      "kind": "controller",
+      "name": "扫字星光（扫字线粒子）",
+      "entryType": "ScanlineStar",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "travelScale",
+        "colorA",
+        "colorB",
+        "colorRatio",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 16,
+      "id": "rate",
+      "label": "发射速率",
+      "max": 80,
+      "min": 1,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 420000,
+      "id": "lifeUs",
+      "label": "拖尾寿命",
+      "max": 3000000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 22,
+      "id": "sizePx",
+      "label": "基础尺寸",
+      "max": 80,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.8,
+      "id": "travelScale",
+      "label": "行程倍率",
+      "max": 6,
+      "min": 0.5,
+      "type": "number",
+      "unit": "×尺寸"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.839,
+        "g": 0.969,
+        "r": 1
+      },
+      "id": "colorA",
+      "label": "主题色 A",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.29,
+        "g": 0.824,
+        "r": 1
+      },
+      "id": "colorB",
+      "label": "主题色 B",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "colorRatio",
+      "label": "颜色 A 占比",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "above",
+      "id": "layer",
+      "label": "绘制层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 741,
+      "sha256": "0e0526806242c294014b6c2fe34358599a49b101d84e441585ade496801a3d19"
+    },
+    {
+      "path": "assets/star4.svg",
+      "role": "svg",
+      "sizeBytes": 821,
+      "sha256": "d50004880471644d9e9981b6768d222c84f9ce7895bf5a785ca8236a852a7dd1"
+    },
+    {
+      "path": "resources/star4.json",
+      "role": "svgResource",
+      "sizeBytes": 221,
+      "sha256": "64c5876ca97188a065c6292d4bba5a9f11a207f7631a383b14c68b93adb2c05b"
+    },
+    {
+      "path": "src/ScanlineStar.cs",
+      "role": "csharp",
+      "sizeBytes": 11195,
+      "sha256": "d60dc5efa4b321db15eeb7f580757b1552751a479de98585fcbcb111e1d2bdc5"
+    }
+  ],
+  "readme": "# 扫字星光（扫字线粒子）\n\n随卡拉 OK 扫字线连续洒出脉冲闪烁四角星芒的官方扫字线粒子效果包。\n\n## 效果特点\n\n- **脉冲闪烁星芒曲线**：沿扫字播放头高频发射四角星芒，随扫字向后上方短距飘散，融合尺寸脉冲呼吸与高频明暗闪烁，默认拖尾寿命 `420ms`。\n- **四档景深与字高自适应**：内置 `0.60×` 至 `1.45×` 四档景深比例，星芒尺寸与行程随当前字高与画布分辨率自动等比适配，高清导出星光璀璨锐利。\n- **纯白亮芯底图精准着色**：四角星体与外晕采用纯白明暗底图，消除双重着色暗沉，默认暖白与璀璨金通透明亮，支持任意双色及前/后/穿插三层级。\n"
+}
