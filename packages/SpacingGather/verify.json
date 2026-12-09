@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "spacing-gather",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2120, 2300, 2500, 3250, 5180, 5420, 5750],
+      "background": "sakura-stage",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4500,
+        "coverMs": 2450,
+        "background": "sakura-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "spacing-gather",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "overrides": {},
+      "timesMs": [2120, 2320, 2560, 5180, 5460],
+      "background": "aurora-stage"
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "spacing-gather",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "overrides": {},
+      "timesMs": [2120, 2320, 3250, 5180, 5460],
+      "background": "daylight-paper"
+    },
+    {
+      "name": "reverse-expand",
+      "exportId": "spacing-gather",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "exitOrder": "reverse",
+        "exitDirection": "expandBack",
+        "glidePx": 42.0
+      },
+      "timesMs": [2120, 2320, 3250, 5180, 5460],
+      "background": "prism-studio"
+    }
+  ]
+}

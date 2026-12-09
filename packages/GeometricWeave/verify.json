@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "geometric-weave",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2120, 2650, 3150, 4150, 5150, 6200],
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "aurora-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "geometric-weave",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "aurora-stage",
+      "overrides": {},
+      "timesMs": [2200, 3250, 4250, 5300]
+    },
+    {
+      "name": "zh-dense",
+      "exportId": "geometric-weave",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "sunset-stage",
+      "overrides": {
+        "maxActiveUnits": 4,
+        "circleScale": 1.15
+      },
+      "timesMs": [2300, 3500, 4700, 5400]
+    },
+    {
+      "name": "no-audio-tech",
+      "exportId": "geometric-weave",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-standard",
+      "audioAnalysis": "none",
+      "background": "checkerboard",
+      "overrides": {},
+      "timesMs": [2200, 3350, 5250]
+    }
+  ]
+}

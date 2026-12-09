@@ -1,0 +1,31 @@
+{
+  "slug": "spacing-gather",
+  "packageId": "makokara.official.spacing-gather",
+  "title": "聚散淡入",
+  "subtitle": "Spacing Gather",
+  "summary": "流水式逐字聚散出入场动画：字符从右侧柔焦滑入聚拢定格，退场支持顺势飘出或反向散开，兼顾注音同步。",
+  "description": "流水式逐字聚散出场与入场混合效果包（控制器 + 字族高斯模糊图）。入场时各字族自右侧柔焦模糊状态顺滑滑入正常字距并清澈对焦，形成展开至聚拢的波浪节奏；退场支持正逆序与顺势/反向飘散，完整保留原有字体与描边材质，兼容前奏揭示与注音同步。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "聚散滑移",
+    "柔焦模糊",
+    "混合效果",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 24,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情与轻快流行曲",
+    "需要流畅字距呼吸感的字幕模板",
+    "日语带注音与中文长短句"
+  ],
+  "previewNotes": "预览展示逐字从右侧柔焦滑入聚拢的连续间距波浪入场，以及行结束时平滑模糊飘出的流水退场效果。"
+}

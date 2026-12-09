@@ -1,0 +1,239 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.spacing-gather",
+  "name": "聚散淡入",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:59cc93b6d9e0d4b4c3d817b7d4e1774d6295b963ab359eeb580e6030da9a0aeb",
+  "archiveSizeBytes": 5232,
+  "archiveSha256": "ad0c1bd2ae9cfdffdf3fdd725dc12d40f1928efd853e4ba77dbd009b134c9215",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit",
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "spacing-gather",
+      "kind": "controller",
+      "name": "聚散淡入",
+      "entryType": "SpacingGather",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glidePx",
+        "maxBlurSigmaPx",
+        "enterCharDuration",
+        "enterStagger",
+        "exitCharDuration",
+        "exitStagger",
+        "exitOrder",
+        "exitDirection",
+        "motionCurve",
+        "fadeCurve"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族高斯模糊",
+      "graph": "graphs/token-blur.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 34,
+      "id": "glidePx",
+      "label": "逐字滑移聚散距离",
+      "max": 120,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 9,
+      "id": "maxBlurSigmaPx",
+      "label": "最大模糊半径",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0,
+      "id": "blurSigmaPx",
+      "label": "图节点模糊半径",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 460000,
+      "id": "enterCharDuration",
+      "label": "入场单字动画时长",
+      "max": 2000000,
+      "min": 100000,
+      "type": "duration"
+    },
+    {
+      "default": 65000,
+      "id": "enterStagger",
+      "label": "入场逐字间隔",
+      "max": 500000,
+      "min": 0,
+      "type": "duration"
+    },
+    {
+      "default": 400000,
+      "id": "exitCharDuration",
+      "label": "退场单字动画时长",
+      "max": 2000000,
+      "min": 100000,
+      "type": "duration"
+    },
+    {
+      "default": 55000,
+      "id": "exitStagger",
+      "label": "退场逐字间隔",
+      "max": 500000,
+      "min": 0,
+      "type": "duration"
+    },
+    {
+      "default": "forward",
+      "id": "exitOrder",
+      "label": "退场逐字顺序",
+      "type": "enum",
+      "values": [
+        {
+          "label": "正序（从左到右）",
+          "value": "forward"
+        },
+        {
+          "label": "逆序（从右到左）",
+          "value": "reverse"
+        }
+      ]
+    },
+    {
+      "default": "flowThrough",
+      "id": "exitDirection",
+      "label": "退场滑移方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "顺势向左飘出",
+          "value": "flowThrough"
+        },
+        {
+          "label": "反向向右散开",
+          "value": "expandBack"
+        }
+      ]
+    },
+    {
+      "default": {
+        "first": [
+          0.25,
+          0.1
+        ],
+        "kind": "cubicBezier",
+        "second": [
+          0.25,
+          1
+        ]
+      },
+      "id": "motionCurve",
+      "label": "位移与模糊曲线",
+      "type": "curve"
+    },
+    {
+      "default": {
+        "first": [
+          0.42,
+          0
+        ],
+        "kind": "cubicBezier",
+        "second": [
+          0.58,
+          1
+        ]
+      },
+      "id": "fadeCurve",
+      "label": "淡入淡出曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 898,
+      "sha256": "e698c943331c276858fc706935030c0b31f60d8732cecdbd3708ce6eff3752fa"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sizeBytes": 1347,
+      "sha256": "5b4bed8eb861744942d9bdcdadeba2e3f520359a9b1ad2be9f18690dcb3cf2d9"
+    },
+    {
+      "path": "src/SpacingGather.cs",
+      "role": "csharp",
+      "sizeBytes": 10105,
+      "sha256": "50aaa7e619fe261b03a0b98ea03d4f3a0bd14d9f5fa594a02a89c20a20c69049"
+    }
+  ],
+  "readme": "# 聚散淡入 (`makokara.official.spacing-gather`)\n\n流水式逐字聚散出场与入场动画效果包（控制器 + 局部高斯模糊图）：\n\n- **入场**：每个字符独立按照统一流式级联节奏，在柔焦模糊状态下从右侧位移顺滑滑入正常字距，同时完成淡入与对焦；前后字之间的错峰形成连续的“展开 -> 聚拢”间距波浪。\n- **退场**：按正序（默认，同向流水飘出）或逆序，字符从清晰静止平滑加速柔焦模糊并飘移淡出，无生硬停顿。\n- **特性**：\n  - 采用指数级缓出曲线 `cubicBezier(0.16, 1.0, 0.3, 1.0)` 及其时间镜像曲线，消除两段式卡顿。\n  - 作用于 `tokenFamily`（主字与关联 Ruby 注音同步滑移与模糊），完整保留工程原有字体、描边、扫字与材质效果。\n  - 兼容前奏 LeadIn 揭示与短行/短退场时长自适应压缩。\n"
+}

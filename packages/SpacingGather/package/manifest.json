@@ -1,0 +1,237 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.spacing-gather",
+  "name": "聚散淡入",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SpacingGather.cs",
+      "role": "csharp",
+      "sha256": "50aaa7e619fe261b03a0b98ea03d4f3a0bd14d9f5fa594a02a89c20a20c69049"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sha256": "5b4bed8eb861744942d9bdcdadeba2e3f520359a9b1ad2be9f18690dcb3cf2d9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e698c943331c276858fc706935030c0b31f60d8732cecdbd3708ce6eff3752fa"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "glidePx",
+      "type": "number",
+      "label": "逐字滑移聚散距离",
+      "default": 34.0,
+      "min": 0.0,
+      "max": 120.0,
+      "unit": "px"
+    },
+    {
+      "id": "maxBlurSigmaPx",
+      "type": "number",
+      "label": "最大模糊半径",
+      "default": 9.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "blurSigmaPx",
+      "type": "number",
+      "label": "图节点模糊半径",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterCharDuration",
+      "type": "duration",
+      "label": "入场单字动画时长",
+      "default": 460000,
+      "min": 100000,
+      "max": 2000000
+    },
+    {
+      "id": "enterStagger",
+      "type": "duration",
+      "label": "入场逐字间隔",
+      "default": 65000,
+      "min": 0,
+      "max": 500000
+    },
+    {
+      "id": "exitCharDuration",
+      "type": "duration",
+      "label": "退场单字动画时长",
+      "default": 400000,
+      "min": 100000,
+      "max": 2000000
+    },
+    {
+      "id": "exitStagger",
+      "type": "duration",
+      "label": "退场逐字间隔",
+      "default": 55000,
+      "min": 0,
+      "max": 500000
+    },
+    {
+      "id": "exitOrder",
+      "type": "enum",
+      "label": "退场逐字顺序",
+      "default": "forward",
+      "values": [
+        {
+          "value": "forward",
+          "label": "正序（从左到右）"
+        },
+        {
+          "value": "reverse",
+          "label": "逆序（从右到左）"
+        }
+      ]
+    },
+    {
+      "id": "exitDirection",
+      "type": "enum",
+      "label": "退场滑移方向",
+      "default": "flowThrough",
+      "values": [
+        {
+          "value": "flowThrough",
+          "label": "顺势向左飘出"
+        },
+        {
+          "value": "expandBack",
+          "label": "反向向右散开"
+        }
+      ]
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "位移与模糊曲线",
+      "default": {
+        "kind": "cubicBezier",
+        "first": [
+          0.25,
+          0.1
+        ],
+        "second": [
+          0.25,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "fadeCurve",
+      "type": "curve",
+      "label": "淡入淡出曲线",
+      "default": {
+        "kind": "cubicBezier",
+        "first": [
+          0.42,
+          0.0
+        ],
+        "second": [
+          0.58,
+          1.0
+        ]
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "spacing-gather",
+      "kind": "controller",
+      "name": "聚散淡入",
+      "entryType": "SpacingGather",
+      "parameters": [
+        "glidePx",
+        "maxBlurSigmaPx",
+        "enterCharDuration",
+        "enterStagger",
+        "exitCharDuration",
+        "exitStagger",
+        "exitOrder",
+        "exitDirection",
+        "motionCurve",
+        "fadeCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族高斯模糊",
+      "graph": "graphs/token-blur.graph.json",
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit",
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

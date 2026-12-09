@@ -1,0 +1,31 @@
+{
+  "slug": "geometric-weave",
+  "packageId": "makokara.official.geometric-weave",
+  "title": "几何织线",
+  "subtitle": "Geometric Weave",
+  "summary": "音频重音触发的文字背后几何织线动画：同心多圆交织与五种线条构型随节拍流体展开收束，零干扰自由叠加。",
+  "description": "纯粹的文字背后几何线条装饰与音频律动控制器。不干涉文字自身的入场、退场与柔光表现，通过重音事件驱动同心多圆交织与五种随机几何线条构型在文字后方流畅展开并收束，双层线段模拟发光质感，可自由叠加于任意歌词模板。",
+  "category": "controller",
+  "tags": [
+    "几何织线",
+    "音频律动",
+    "背景装饰",
+    "透明安全",
+    "多效果叠加"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 23,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子流行与未来感 PV",
+    "重音节拍鲜明的副歌段落",
+    "搭配各类文字材质与出入场叠加"
+  ],
+  "previewNotes": "预览在合成 120 BPM 音频重音驱动下展示文字背后同心圆环与多种几何线条的双层发光展开与收束效果。"
+}

@@ -1,0 +1,146 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.geometric-weave",
+  "name": "几何织线",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GeometricWeave.cs",
+      "role": "csharp",
+      "sha256": "9f7fbc190bbc96510d2865768b17ed5389cc1cc106c7b51362c852da9fa546a4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ab60955c70e267a1f77f186b9e4380e9ad40f85de3adcc3bfdbc3261422ff71d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lineColor",
+      "type": "color",
+      "label": "线条核心颜色",
+      "default": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "线条发光颜色",
+      "default": {
+        "r": 0.72,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "lineWidthPx",
+      "type": "number",
+      "label": "线条粗细",
+      "default": 1.5,
+      "min": 0.8,
+      "max": 5.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowWidthScale",
+      "type": "number",
+      "label": "发光宽度倍率",
+      "default": 2.8,
+      "min": 1.5,
+      "max": 7.0
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "线条发光强度",
+      "default": 0.42,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "circleScale",
+      "type": "number",
+      "label": "圆环尺度",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+    },
+    {
+      "id": "accentThreshold",
+      "type": "number",
+      "label": "重音触发阈值",
+      "default": 0.48,
+      "min": 0.15,
+      "max": 0.9
+    },
+    {
+      "id": "maxActiveUnits",
+      "type": "integer",
+      "label": "同屏层次密度",
+      "default": 3,
+      "min": 2,
+      "max": 6
+    }
+  ],
+  "exports": [
+    {
+      "id": "geometric-weave",
+      "kind": "controller",
+      "name": "几何织线",
+      "entryType": "GeometricWeave",
+      "parameters": [
+        "lineColor",
+        "glowColor",
+        "lineWidthPx",
+        "glowWidthScale",
+        "glowOpacity",
+        "circleScale",
+        "accentThreshold",
+        "maxActiveUnits"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "weave_0_glow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave_1_core",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,149 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.geometric-weave",
+  "name": "几何织线",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:87f34728eca2a9c6de50e7ea9adc44ef9e56b10930fb985d4b5665a860beeaa3",
+  "archiveSizeBytes": 10210,
+  "archiveSha256": "65fe86fc890293967baefc746f72975926ccfa67cce3f0adcac19ec6fad96060",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "geometric-weave",
+      "kind": "controller",
+      "name": "几何织线",
+      "entryType": "GeometricWeave",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "lineColor",
+        "glowColor",
+        "lineWidthPx",
+        "glowWidthScale",
+        "glowOpacity",
+        "circleScale",
+        "accentThreshold",
+        "maxActiveUnits"
+      ],
+      "outputs": [
+        {
+          "id": "weave_0_glow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "weave_1_core",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 0.95,
+        "b": 1,
+        "g": 1,
+        "r": 1
+      },
+      "id": "lineColor",
+      "label": "线条核心颜色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.88,
+        "r": 0.72
+      },
+      "id": "glowColor",
+      "label": "线条发光颜色",
+      "type": "color"
+    },
+    {
+      "default": 1.5,
+      "id": "lineWidthPx",
+      "label": "线条粗细",
+      "max": 5,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.8,
+      "id": "glowWidthScale",
+      "label": "发光宽度倍率",
+      "max": 7,
+      "min": 1.5,
+      "type": "number"
+    },
+    {
+      "default": 0.42,
+      "id": "glowOpacity",
+      "label": "线条发光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "circleScale",
+      "label": "圆环尺度",
+      "max": 2,
+      "min": 0.5,
+      "type": "number"
+    },
+    {
+      "default": 0.48,
+      "id": "accentThreshold",
+      "label": "重音触发阈值",
+      "max": 0.9,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 3,
+      "id": "maxActiveUnits",
+      "label": "同屏层次密度",
+      "max": 6,
+      "min": 2,
+      "type": "integer"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 798,
+      "sha256": "ab60955c70e267a1f77f186b9e4380e9ad40f85de3adcc3bfdbc3261422ff71d"
+    },
+    {
+      "path": "src/GeometricWeave.cs",
+      "role": "csharp",
+      "sizeBytes": 41301,
+      "sha256": "9f7fbc190bbc96510d2865768b17ed5389cc1cc106c7b51362c852da9fa546a4"
+    }
+  ],
+  "readme": "# 几何织线（Geometric Weave）\n\n纯粹的文字背后几何线条动画包（不干涉文字自身的入场、退场与文字柔光，便于与其他文字特效自由组合叠加）。\n\n## 核心动画能力\n\n- **同心多圆交织**：随行播放进度展开双圆错位+内环、三层同心涟漪环或同心双环配外圈刻度弧。\n- **5 种随机线条效果**：对称双开切线、平行双轨错峰、90° 直角折线框、纵横正交准星、分段刻度弧配切线。\n- **重音节奏驱动**：在 `Declare` 阶段通过 `source.Audio` 探测音乐重音时刻作为动画起点，按节拍自适应寿命平滑完成 $C^2$ 流体修剪展开与收束。\n- **双层线条模拟发光**：`weave_0_glow` 与 `weave_1_core` 双层线段绘制于 `OverlayLayer.BehindText`。\n"
+}
