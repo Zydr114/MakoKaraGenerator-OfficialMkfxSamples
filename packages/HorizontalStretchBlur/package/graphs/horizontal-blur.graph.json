@@ -1,0 +1,57 @@
+{
+  "graphVersion": 1,
+  "id": "horizontal-blur",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["blurRadiusPx"],
+  "nodes": [
+    {
+      "id": "hblur",
+      "op": "RuntimeShader",
+      "program": "shaders/horizontal-blur.program.json",
+      "children": {
+        "image": "input:original"
+      },
+      "uniforms": {
+        "blurRadiusPx": "parameter:blurRadiusPx"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": "ceil(1 * parameter:blurRadiusPx)",
+        "maxExpandPx": 64,
+        "maxSampleOffsetPx": 64
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:hblur",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 64 },
+  "composite": { "mode": "sourceOver" }
+}

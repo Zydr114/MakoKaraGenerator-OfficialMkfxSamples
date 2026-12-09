@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "sakura-petal-shower",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2200, 2800, 3500, 4400, 5200, 6200],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4000,
+        "coverMs": 3500,
+        "background": "sakura-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "sakura-petal-shower",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [2300, 3400, 4600, 5400]
+    },
+    {
+      "name": "daylight-behind",
+      "exportId": "sakura-petal-shower",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": false,
+      "background": "daylight-paper",
+      "overrides": {
+        "layerMode": "behindText",
+        "petalsPerToken": 7,
+        "windSpeedX": 30.0
+      },
+      "timesMs": [2300, 3500, 4800]
+    }
+  ]
+}

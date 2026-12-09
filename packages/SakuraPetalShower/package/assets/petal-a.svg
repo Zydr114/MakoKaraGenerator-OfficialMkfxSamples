@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="petalGradA" gradientUnits="objectBoundingBox" cx="50%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="55%" stop-color="#FFE6F2" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFB8DC" stop-opacity="0.88"/>
+    </radialGradient>
+  </defs>
+  <path d="M50,90 C32,74 16,52 20,30 C23,14 36,10 46,20 L50,27 L54,20 C64,10 77,14 80,30 C84,52 68,74 50,90 Z" fill="url(#petalGradA)"/>
+</svg>

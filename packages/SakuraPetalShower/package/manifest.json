@@ -1,0 +1,236 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.sakura-petal-shower",
+  "name": "樱花花瓣飘落",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SakuraPetalShower.cs",
+      "role": "csharp",
+      "sha256": "1f72a62ff27b4252603d0e17a46ebf208f21150a00d3c930d0a935f6bd96e0af"
+    },
+    {
+      "path": "assets/petal-a.svg",
+      "role": "svg",
+      "sha256": "854e3b6230d6d2709463074ac63d7e2dfec45247afaa300ff1422ff937c14172"
+    },
+    {
+      "path": "assets/petal-b.svg",
+      "role": "svg",
+      "sha256": "22e16bc5648d9ebf3db5d5fd28c9316ae15937592f3f8e54533d27b3ae63c1d7"
+    },
+    {
+      "path": "resources/petal-a.json",
+      "role": "svgResource",
+      "sha256": "c59a925dd5c50b594a848d933365016bb32e6695654fef3b583f28142ccde929"
+    },
+    {
+      "path": "resources/petal-b.json",
+      "role": "svgResource",
+      "sha256": "03a7b5c7f3f5ea18863db44891bbd0e7fb330b46662f8cda0dc5cbd28b403af9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "5b21b71c2e07651009327aa65646c8ea401e27f2d1aaa92a42dac9f2761e8038"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "petalsPerToken",
+      "type": "integer",
+      "label": "每字爆发花瓣数",
+      "default": 6,
+      "min": 1,
+      "max": 16
+    },
+    {
+      "id": "petalLifetime",
+      "type": "duration",
+      "label": "花瓣飘落寿命",
+      "default": 2100000,
+      "min": 300000,
+      "max": 3000000
+    },
+    {
+      "id": "minSizePx",
+      "type": "number",
+      "label": "最小花瓣尺寸",
+      "default": 14.0,
+      "min": 4.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "maxSizePx",
+      "type": "number",
+      "label": "最大花瓣尺寸",
+      "default": 28.0,
+      "min": 4.0,
+      "max": 96.0,
+      "unit": "px"
+    },
+    {
+      "id": "spreadPx",
+      "type": "number",
+      "label": "出生位置散布",
+      "default": 26.0,
+      "min": 0.0,
+      "max": 80.0,
+      "unit": "px"
+    },
+    {
+      "id": "fallSpeedY",
+      "type": "number",
+      "label": "初始下落速度",
+      "default": 42.0,
+      "min": -80.0,
+      "max": 200.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "windSpeedX",
+      "type": "number",
+      "label": "水平风速",
+      "default": -26.0,
+      "min": -160.0,
+      "max": 160.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "gravityY",
+      "type": "number",
+      "label": "下落重力",
+      "default": 28.0,
+      "min": -60.0,
+      "max": 180.0,
+      "unit": "px/s^2"
+    },
+    {
+      "id": "swayAmpPx",
+      "type": "number",
+      "label": "飘摆振幅",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "spinSpeedDeg",
+      "type": "number",
+      "label": "花瓣旋转角速度",
+      "default": 135.0,
+      "min": 0.0,
+      "max": 540.0,
+      "unit": "deg/s"
+    },
+    {
+      "id": "layerMode",
+      "type": "enum",
+      "label": "渲染层级",
+      "default": "aboveText",
+      "values": [
+        {
+          "value": "aboveText",
+          "label": "文字上方"
+        },
+        {
+          "value": "behindText",
+          "label": "文字后方"
+        }
+      ]
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "主樱花色",
+      "default": {
+        "r": 1.0,
+        "g": 0.80,
+        "b": 0.92,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "副樱红点缀色",
+      "default": {
+        "r": 0.96,
+        "g": 0.38,
+        "b": 0.72,
+        "a": 0.92
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "sakura-petal-shower",
+      "kind": "controller",
+      "name": "樱花花瓣飘落",
+      "entryType": "SakuraPetalShower",
+      "parameters": [
+        "petalsPerToken",
+        "petalLifetime",
+        "minSizePx",
+        "maxSizePx",
+        "spreadPx",
+        "fallSpeedY",
+        "windSpeedX",
+        "gravityY",
+        "swayAmpPx",
+        "spinSpeedDeg",
+        "layerMode",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "petal_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "petals",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "timeline.index"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "petal_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

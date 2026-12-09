@@ -1,0 +1,31 @@
+{
+  "slug": "sakura-petal-shower",
+  "packageId": "makokara.official.sakura-petal-shower",
+  "title": "樱花花瓣飘落",
+  "subtitle": "Sakura Petal Shower",
+  "summary": "随字起唱爆发的双瓣型樱花花瓣飘落粒子：风吹摇曳、空中翻转透视与双色渐隐，零干扰叠加原有文字效果。",
+  "description": "基于时间线起唱事件（TokenStarted）与矢量 SVG 图集的零分配樱花粒子效果包。每个字符起唱时围绕字框中心飘散出两款不同形态的樱花瓣，配合水平风速、重力下落、摇曳摆动与 3D 翻转压扁透视，支持文字上方/后方层级切换与双色点缀，不干涉原有文字动画。",
+  "category": "controller",
+  "tags": [
+    "樱花花瓣",
+    "起唱粒子",
+    "SVG矢量",
+    "透明安全",
+    "多效果叠加"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 25,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系动画 OP / ED",
+    "春日抒情与青春校园曲目",
+    "搭配各类文字出入场与材质叠加"
+  ],
+  "previewNotes": "预览展示每个汉字与假名起唱时在樱霞舞台上爆发双色矢量樱花瓣，随风摇曳翻转并轻盈飘落的效果。"
+}

@@ -1,0 +1,243 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.sakura-petal-shower",
+  "name": "樱花花瓣飘落",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:78b8f3f7656c4cafcabb21d7dc8d96a8b5be998afde9c2eba79df38df745d13b",
+  "archiveSizeBytes": 6628,
+  "archiveSha256": "23306d93612788a15544f84769decdbc81fcbac924d5ddb7fceb046bfe77e91c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "timeline.index"
+  ],
+  "emitters": [
+    {
+      "id": "petal_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "sakura-petal-shower",
+      "kind": "controller",
+      "name": "樱花花瓣飘落",
+      "entryType": "SakuraPetalShower",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "petalsPerToken",
+        "petalLifetime",
+        "minSizePx",
+        "maxSizePx",
+        "spreadPx",
+        "fallSpeedY",
+        "windSpeedX",
+        "gravityY",
+        "swayAmpPx",
+        "spinSpeedDeg",
+        "layerMode",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "outputs": [
+        {
+          "id": "petal_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "petals",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6,
+      "id": "petalsPerToken",
+      "label": "每字爆发花瓣数",
+      "max": 16,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 2100000,
+      "id": "petalLifetime",
+      "label": "花瓣飘落寿命",
+      "max": 3000000,
+      "min": 300000,
+      "type": "duration"
+    },
+    {
+      "default": 14,
+      "id": "minSizePx",
+      "label": "最小花瓣尺寸",
+      "max": 64,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 28,
+      "id": "maxSizePx",
+      "label": "最大花瓣尺寸",
+      "max": 96,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 26,
+      "id": "spreadPx",
+      "label": "出生位置散布",
+      "max": 80,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 42,
+      "id": "fallSpeedY",
+      "label": "初始下落速度",
+      "max": 200,
+      "min": -80,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": -26,
+      "id": "windSpeedX",
+      "label": "水平风速",
+      "max": 160,
+      "min": -160,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 28,
+      "id": "gravityY",
+      "label": "下落重力",
+      "max": 180,
+      "min": -60,
+      "type": "number",
+      "unit": "px/s^2"
+    },
+    {
+      "default": 14,
+      "id": "swayAmpPx",
+      "label": "飘摆振幅",
+      "max": 60,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 135,
+      "id": "spinSpeedDeg",
+      "label": "花瓣旋转角速度",
+      "max": 540,
+      "min": 0,
+      "type": "number",
+      "unit": "deg/s"
+    },
+    {
+      "default": "aboveText",
+      "id": "layerMode",
+      "label": "渲染层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字上方",
+          "value": "aboveText"
+        },
+        {
+          "label": "文字后方",
+          "value": "behindText"
+        }
+      ]
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.92,
+        "g": 0.8,
+        "r": 1
+      },
+      "id": "primaryColor",
+      "label": "主樱花色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.72,
+        "g": 0.38,
+        "r": 0.96
+      },
+      "id": "secondaryColor",
+      "label": "副樱红点缀色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 366,
+      "sha256": "5b21b71c2e07651009327aa65646c8ea401e27f2d1aaa92a42dac9f2761e8038"
+    },
+    {
+      "path": "assets/petal-a.svg",
+      "role": "svg",
+      "sizeBytes": 574,
+      "sha256": "854e3b6230d6d2709463074ac63d7e2dfec45247afaa300ff1422ff937c14172"
+    },
+    {
+      "path": "assets/petal-b.svg",
+      "role": "svg",
+      "sizeBytes": 577,
+      "sha256": "22e16bc5648d9ebf3db5d5fd28c9316ae15937592f3f8e54533d27b3ae63c1d7"
+    },
+    {
+      "path": "resources/petal-a.json",
+      "role": "svgResource",
+      "sizeBytes": 402,
+      "sha256": "c59a925dd5c50b594a848d933365016bb32e6695654fef3b583f28142ccde929"
+    },
+    {
+      "path": "resources/petal-b.json",
+      "role": "svgResource",
+      "sizeBytes": 402,
+      "sha256": "03a7b5c7f3f5ea18863db44891bbd0e7fb330b46662f8cda0dc5cbd28b403af9"
+    },
+    {
+      "path": "src/SakuraPetalShower.cs",
+      "role": "csharp",
+      "sizeBytes": 10115,
+      "sha256": "1f72a62ff27b4252603d0e17a46ebf208f21150a00d3c930d0a935f6bd96e0af"
+    }
+  ],
+  "readme": "# 樱花花瓣飘落 (`makokara.official.sakura-petal-shower`)\n\n基于时间线起唱事件（`TokenStarted`）与 SVG 图集（`resources.svg.atlas`）的零分配矢量花瓣粒子包。每个字符起唱时围绕最终字框中心飘散出双瓣型樱花花瓣，伴随随风摇摆、翻转透视与渐隐飘落，且不干扰前置文字变形与高亮效果。\n"
+}

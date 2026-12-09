@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "horizontal-stretch-blur",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2100, 2220, 2360, 2600, 5120, 5260, 5450, 5750],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5220,
+        "background": "sakura-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "horizontal-stretch-blur",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [2120, 2320, 3250, 5180, 5400]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "horizontal-stretch-blur",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {
+        "exitOrder": "reverse",
+        "exitDirection": "rightward"
+      },
+      "timesMs": [2120, 2350, 5180, 5450]
+    }
+  ]
+}

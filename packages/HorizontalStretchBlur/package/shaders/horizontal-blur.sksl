@@ -1,0 +1,19 @@
+uniform shader image;
+uniform float blurRadiusPx;
+
+half4 main(float2 p) {
+    if (blurRadiusPx <= 0.25) {
+        return image.eval(p);
+    }
+
+    half4 acc = half4(0.0);
+    float totalWeight = 0.0;
+    for (int i = -6; i <= 6; i++) {
+        float t = float(i) / 6.0;
+        float w = exp(-2.4 * t * t);
+        float2 offset = float2(t * blurRadiusPx, 0.0);
+        acc += image.eval(p + offset) * half(w);
+        totalWeight += w;
+    }
+    return acc / half(totalWeight);
+}

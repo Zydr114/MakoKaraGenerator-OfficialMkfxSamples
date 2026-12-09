@@ -1,0 +1,31 @@
+{
+  "slug": "horizontal-stretch-blur",
+  "packageId": "makokara.official.horizontal-stretch-blur",
+  "title": "横向拉丝动态模糊",
+  "subtitle": "Horizontal Stretch Blur",
+  "summary": "逐字横向拉伸压扁并叠加 1D 水平动态模糊的出入场动画：支持行退场同位交叉接替与正逆序左右拉出。",
+  "description": "逐字横向拉伸、纵向压扁并结合 1D 水平方向动态模糊 SkSL 着色器的混合出入场效果包。入场时字符从拉丝动态模糊状态迅速回弹对焦定格，退场通过 ExitReplica 同位接替逐字横向拉丝滑出淡出，完整保留原有字体与描边材质，并附带可复用的字族横向动态模糊图节点。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "动态模糊",
+    "横向拉伸",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 26,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "疾走感与节奏鲜明的流行摇滚",
+    "日系动画 OP / 电子曲",
+    "同位接替的高速转场字幕"
+  ],
+  "previewNotes": "预览展示逐字横向拉丝动态模糊入场定格，以及行结束时通过 ExitReplica 同位逐字压扁拉丝滑出的过程。"
+}
