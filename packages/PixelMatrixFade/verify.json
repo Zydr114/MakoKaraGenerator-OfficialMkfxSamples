@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "neon-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pixel-matrix-fade",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2100, 2220, 2360, 3250, 5140, 5260, 5400, 5520],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5260,
+        "background": "neon-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "pixel-matrix-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [2120, 2280, 3250, 5180, 5340]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "pixel-matrix-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": { "cellSizePx": 16.0, "chromaGlitchPx": 6.0 },
+      "timesMs": [2120, 2280, 5180, 5340]
+    }
+  ]
+}

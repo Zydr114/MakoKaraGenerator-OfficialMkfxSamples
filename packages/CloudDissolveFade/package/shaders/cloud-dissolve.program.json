@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/cloud-dissolve.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "scalePx", "type": "float" },
+    { "name": "feather", "type": "float" },
+    { "name": "driftSpeed", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "timeSeconds", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

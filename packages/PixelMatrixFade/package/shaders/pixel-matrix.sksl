@@ -1,0 +1,102 @@
+uniform float mode;
+uniform float progress;
+uniform float cellSizePx;
+uniform float clusterScalePx;
+uniform float chromaGlitchPx;
+uniform float flickerStrength;
+uniform float seedOffset;
+uniform float timeSeconds;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.55;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 3; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.04 + float2(9.1, 17.5);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float dissolve = (mode >= 0.0) ? u : (1.0 - u);
+
+    if (dissolve <= 0.001) {
+        return original.eval(p);
+    }
+    if (dissolve >= 0.999) {
+        return half4(0.0);
+    }
+
+    float cell = max(3.0, cellSizePx);
+    float2 cellIdx = floor(p / cell);
+    float2 cellCenter = (cellIdx + 0.5) * cell;
+    float2 seedShift = float2(seedOffset * 29.3, seedOffset * 13.1);
+
+    float clusterRaw = fbm(cellCenter / max(12.0, clusterScalePx) + seedShift);
+    float clusterNorm = clamp((clusterRaw - 0.18) / 0.62, 0.0, 1.0);
+    float cellRand = hash21(cellIdx + seedShift * 11.0);
+
+    // 72% 由连续区域团块扩散决定（部分区块先消失并蔓延），28% 为像素级散落抖动
+    float cellOrder = clamp(clusterNorm * 0.72 + cellRand * 0.28, 0.0, 1.0);
+
+    float band = 0.14;
+    float threshold = mix(-0.04, 1.0 + band, dissolve);
+    float d = cellOrder - threshold;
+
+    if (d <= -band) {
+        return half4(0.0);
+    }
+    if (d >= 0.03) {
+        return original.eval(p);
+    }
+
+    float tBand = clamp((d + band) / (band + 0.03), 0.0, 1.0);
+    float tick = floor(timeSeconds * 22.0);
+    float blink = step(0.42, fract(cellRand * 19.7 + tick * 0.37));
+    float flicker = clamp(flickerStrength, 0.0, 1.0);
+    float cellAlpha = mix(smoothstep(0.0, 1.0, tBand), blink * (0.35 + 0.65 * tBand), flicker);
+
+    // 临近熄灭像素格附加水平青/红微色散与微弱错位
+    float splitDir = (cellRand > 0.5) ? 1.0 : -1.0;
+    float split = clamp(chromaGlitchPx, 0.0, 14.0) * (1.0 - tBand) * splitDir;
+    float rowShift = split * 0.45 * (step(0.5, fract(cellRand * 7.3)) - 0.5) * 2.0;
+
+    if (abs(split) <= 0.35) {
+        half4 s = original.eval(p + float2(rowShift, 0.0));
+        return s * half(cellAlpha);
+    }
+
+    half4 sR = original.eval(p + float2(rowShift + split, 0.0));
+    half4 sG = original.eval(p + float2(rowShift, 0.0));
+    half4 sB = original.eval(p + float2(rowShift - split, 0.0));
+
+    float outA = max(max(float(sR.a), float(sG.a)), float(sB.a)) * cellAlpha;
+    if (outA <= 0.001) {
+        return half4(0.0);
+    }
+    // sR/sG/sB 均为预乘色值，分别缩放后直接按通道组合成预乘输出
+    half3 rgb = half3(sR.r, sG.g, sB.b) * half(cellAlpha);
+    return half4(clamp(rgb, half3(0.0), half3(outA)), half(outA));
+}

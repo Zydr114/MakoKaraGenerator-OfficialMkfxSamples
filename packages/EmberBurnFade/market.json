@@ -1,0 +1,19 @@
+{
+  "slug": "ember-burn-fade",
+  "packageId": "makokara.official.ember-burn-fade",
+  "title": "余烬灼蚀出入场",
+  "subtitle": "Ember Burn Fade",
+  "summary": "局部燃点先烧穿透明孔洞、沿余烬亮边向外扩张吞没整行并伴随上升火星的燃系过渡效果。",
+  "description": "在「局部淡出 → 拓展至全部」的框架上赋予炽热余烬灼烧质感：退场时从数处局部燃点开始蚀除文字，消融边缘泛起闪烁的金橙双色余烬火线并升起轻盈火星，直至整句燃尽；入场则从余烬微光凝聚成型，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": ["出入场过渡", "局部淡出", "余烬灼蚀", "SkSL混合", "透明安全"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 29,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": ["摇滚与燃向 OP", "暗黑奇幻史诗曲目", "高潮情绪转场字幕"],
+  "previewNotes": "预览于暮光琥珀舞台展示余烬自燃凝聚入场，以及行退场时局部灼穿扩展、火星升腾的全过程。"
+}

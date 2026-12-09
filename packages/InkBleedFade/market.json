@@ -1,0 +1,19 @@
+{
+  "slug": "ink-bleed-fade",
+  "packageId": "makokara.official.ink-bleed-fade",
+  "title": "水墨渗化出入场",
+  "subtitle": "Ink Bleed Fade",
+  "summary": "宣纸纤维纹理驱动局部先晕开变淡、随后墨迹渗散吞没整行的水墨风出入场过渡效果。",
+  "description": "在「局部淡出 → 拓展至全部」的框架上注入东方水墨渗化质感：退场时局部墨斑率先在纸纤维纹路中洇开变虚并向外柔和渗晕，逐步吞没整行；入场时墨滴落纸扩散合拢定格，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": ["出入场过渡", "局部淡出", "水墨渗化", "SkSL混合", "透明安全"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 28,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": ["古风与国风抒情曲", "和风叙事 OP/ED", "浅色纸面与水墨主题"],
+  "previewNotes": "预览于晨光纸感底展示中文歌词的水墨局部落纸凝聚入场，以及退场时局部洇散渐隐的过程。"
+}

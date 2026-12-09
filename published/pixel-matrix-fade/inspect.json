@@ -1,0 +1,185 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.pixel-matrix-fade",
+  "name": "像素矩阵出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8c91691d1ec0293f8086f7ac76dbd0ced09d9bd2d359e48e8809c9eda8abc933",
+  "archiveSizeBytes": 6421,
+  "archiveSha256": "a74071fb0551803dfd27853634f5d8a5bf50f858a5c5a9573ef6366c96581410",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pixel-matrix-fade",
+      "kind": "controller",
+      "name": "像素矩阵出入场",
+      "entryType": "PixelMatrixFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "cellSizePx",
+        "clusterScalePx",
+        "chromaGlitchPx",
+        "flickerStrength",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "matrix",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "pixel-matrix",
+      "kind": "graph",
+      "name": "像素矩阵缺块图",
+      "graph": "graphs/pixel-matrix.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用像素补全入场",
+      "type": "boolean"
+    },
+    {
+      "default": 450000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1800000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 550000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1500000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 12,
+      "id": "cellSizePx",
+      "label": "像素网格尺寸",
+      "max": 36,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 64,
+      "id": "clusterScalePx",
+      "label": "区块扩散尺度",
+      "max": 180,
+      "min": 24,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 4,
+      "id": "chromaGlitchPx",
+      "label": "边缘色散错位",
+      "max": 14,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.45,
+      "id": "flickerStrength",
+      "label": "信号闪烁强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 655,
+      "sha256": "959e016b827a0b6e8d281e76af07b5780cbe6fd6fb970d1320595a3bbbae3506"
+    },
+    {
+      "path": "graphs/pixel-matrix.graph.json",
+      "role": "graph",
+      "sizeBytes": 1580,
+      "sha256": "6ead63aeba8af891deba534bc9e25a4ee50363a41c6c8a1fa239e2c4498e75e0"
+    },
+    {
+      "path": "shaders/pixel-matrix.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 573,
+      "sha256": "b14b34e65e33fa3050daacee1528488d1703c02d798bade8e61764603e016b8a"
+    },
+    {
+      "path": "shaders/pixel-matrix.sksl",
+      "role": "shader",
+      "sizeBytes": 3364,
+      "sha256": "6802e04243e29e662a15de51298c26fe9fc41de639c9ef30046b9f612e293a22"
+    },
+    {
+      "path": "src/PixelMatrixFade.cs",
+      "role": "csharp",
+      "sizeBytes": 7659,
+      "sha256": "f6551919e38841c2ab886b74f2b5905ef0f0cddde9cd66af3ecaa8b1fdc70bcd"
+    }
+  ],
+  "readme": "# 像素矩阵出入场 (`PixelMatrixFade`)\n\n以**“局部像素格闪烁缺块 → 区块扩散至整行熄灭”**演绎赛博电子信号风的出入场过渡效果。\n\n## 效果特点\n- **网格量化 + 区块扩散**：按画布对齐的规整像素格子划分，结合区域聚类场与单元格随机抖动，让若干分散像素块先闪烁熄灭并向周边扩散成片。\n- **临界格微色散故障感**：处于熄灭临界带的像素格可触发水平青/红双色微色散与闪烁脉冲，其余未退出区域始终锐利静止。\n- **零分配 & 透明安全**：预建查找表无每帧分配，兼容透明通道与各色舞台。\n"
+}

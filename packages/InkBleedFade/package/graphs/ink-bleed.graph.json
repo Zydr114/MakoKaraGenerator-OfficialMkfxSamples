@@ -1,0 +1,58 @@
+{
+  "graphVersion": 1,
+  "id": "ink-bleed",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "bleed",
+      "op": "RuntimeShader",
+      "program": "shaders/ink-bleed.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "scalePx": 48.0,
+        "bleedPx": 10.0,
+        "fiberDetail": 0.65,
+        "seedOffset": 0.0
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 24, "maxExpandPx": 24, "maxSampleOffsetPx": 24 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:bleed",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 24 },
+  "composite": { "mode": "sourceOver" }
+}

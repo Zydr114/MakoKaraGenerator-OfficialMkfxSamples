@@ -1,0 +1,170 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-bleed-fade",
+  "name": "水墨渗化出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/InkBleedFade.cs",
+      "role": "csharp",
+      "sha256": "39579f96c1e3cf40d6fa8db332b341300d5981bbae83b981e4e80ca4ebfade3e"
+    },
+    {
+      "path": "graphs/ink-bleed.graph.json",
+      "role": "graph",
+      "sha256": "ac9b78b43dfa9e01d356b3817b49b95b7d32c32f908ac2ffdd3e245baf010843"
+    },
+    {
+      "path": "shaders/ink-bleed.program.json",
+      "role": "shaderProgram",
+      "sha256": "7ba5cfb0e0e92af4028d8102cd5e54f4db59a832d91ba48a902b1790deb64136"
+    },
+    {
+      "path": "shaders/ink-bleed.sksl",
+      "role": "shader",
+      "sha256": "00925cb403f92ca82b7b448e11c7043dfd0869892b8dbb85bdf322eaaf7287f6"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ccfd7935f30cdefc9a7b39054fa358ba3c16b1b2b926e8dae078b5330d201943"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用入场渗化凝聚",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 520000,
+      "min": 100000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 600000,
+      "min": 100000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "patchScalePx",
+      "type": "number",
+      "label": "墨斑扩散尺度",
+      "default": 48.0,
+      "min": 16.0,
+      "max": 140.0,
+      "unit": "px"
+    },
+    {
+      "id": "bleedRadiusPx",
+      "type": "number",
+      "label": "毛细渗晕半径",
+      "default": 10.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "fiberDetail",
+      "type": "number",
+      "label": "纸纹纤维毛边",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "ink-bleed-fade",
+      "kind": "controller",
+      "name": "水墨渗化出入场",
+      "entryType": "InkBleedFade",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "patchScalePx",
+        "bleedRadiusPx",
+        "fiberDetail",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "bleed",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "ink-bleed",
+      "kind": "graph",
+      "name": "水墨纤维渗散图",
+      "graph": "graphs/ink-bleed.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}

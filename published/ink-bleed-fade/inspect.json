@@ -1,0 +1,175 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-bleed-fade",
+  "name": "水墨渗化出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:37d39ad38332d6e82a9cb57361d55d1551a2af682dfdc2a4f82c0cc4e0065363",
+  "archiveSizeBytes": 6225,
+  "archiveSha256": "10881b2dc1a21c6bc3179b4feb02b837f1a92d38edc607810ff99f2f46441107",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ink-bleed-fade",
+      "kind": "controller",
+      "name": "水墨渗化出入场",
+      "entryType": "InkBleedFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "patchScalePx",
+        "bleedRadiusPx",
+        "fiberDetail",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "bleed",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "ink-bleed",
+      "kind": "graph",
+      "name": "水墨纤维渗散图",
+      "graph": "graphs/ink-bleed.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用入场渗化凝聚",
+      "type": "boolean"
+    },
+    {
+      "default": 520000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1800000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 600000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1500000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 48,
+      "id": "patchScalePx",
+      "label": "墨斑扩散尺度",
+      "max": 140,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 10,
+      "id": "bleedRadiusPx",
+      "label": "毛细渗晕半径",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.65,
+      "id": "fiberDetail",
+      "label": "纸纹纤维毛边",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 640,
+      "sha256": "ccfd7935f30cdefc9a7b39054fa358ba3c16b1b2b926e8dae078b5330d201943"
+    },
+    {
+      "path": "graphs/ink-bleed.graph.json",
+      "role": "graph",
+      "sizeBytes": 1484,
+      "sha256": "ac9b78b43dfa9e01d356b3817b49b95b7d32c32f908ac2ffdd3e245baf010843"
+    },
+    {
+      "path": "shaders/ink-bleed.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 457,
+      "sha256": "7ba5cfb0e0e92af4028d8102cd5e54f4db59a832d91ba48a902b1790deb64136"
+    },
+    {
+      "path": "shaders/ink-bleed.sksl",
+      "role": "shader",
+      "sizeBytes": 3611,
+      "sha256": "00925cb403f92ca82b7b448e11c7043dfd0869892b8dbb85bdf322eaaf7287f6"
+    },
+    {
+      "path": "src/InkBleedFade.cs",
+      "role": "csharp",
+      "sizeBytes": 7237,
+      "sha256": "39579f96c1e3cf40d6fa8db332b341300d5981bbae83b981e4e80ca4ebfade3e"
+    }
+  ],
+  "readme": "# 水墨渗化出入场 (`InkBleedFade`)\n\n以**“局部退墨渗开 → 晕染吞没整行”**演绎东方水墨质感的出入场过渡效果。\n\n## 效果特点\n- **宣纸纤维毛边与横向书法走势**：融合各向异性宣纸纤维纹理与墨团分布场，局部退场边缘呈细腻纤维毛刺而非光滑云雾。\n- **动态毛细渗晕前缘**：正处于消散或显影边界的笔画会实时向外做 12 点双圈柔化扩散采样，呈现墨水在纸面微洇晕开后渐淡消融的效果。\n- **深浅底皆宜**：不依赖背景像素，透明通道安全，在浅色纸底与深色舞台底均有自然表现。\n"
+}

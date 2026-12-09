@@ -1,0 +1,88 @@
+uniform float mode;
+uniform float progress;
+uniform float spacingPx;
+uniform float refractPx;
+uniform float ringSoftness;
+uniform float seedOffset;
+layout(color) uniform float4 highlightColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float dissolve = (mode >= 0.0) ? u : (1.0 - u);
+
+    float spacing = max(24.0, spacingPx);
+    float softW = max(10.0, spacing * clamp(ringSoftness, 0.06, 0.55));
+    float env = smoothstep(0.0, 0.05, dissolve) * (1.0 - smoothstep(0.92, 1.0, dissolve));
+
+    float2 seedShift = float2(seedOffset * 13.7, seedOffset * 7.9);
+    float2 q = p / spacing + seedShift;
+    float2 cell = floor(q);
+
+    float totalKeep = 1.0;
+    float2 totalDisp = float2(0.0);
+    float totalCrest = 0.0;
+
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = cell + float2(float(i), float(j));
+            float2 jitter = hash22(g);
+            float2 center = (g - seedShift + 0.16 + 0.68 * jitter) * spacing;
+
+            // 部分落点率先激起涟漪，再陆续扩散至全句交融
+            float prio = hash21(g + float2(5.3, 9.7)) * 0.46;
+            float localT = clamp((dissolve - prio) / max(0.05, 1.0 - prio), 0.0, 1.0);
+            if (localT <= 0.001) {
+                continue;
+            }
+
+            // localT=1 时最大半径覆盖 1.25 * spacing，保证全部细胞完全覆盖平面
+            float radius = localT * spacing * 1.28;
+            float2 delta = p - center;
+            float dist = length(delta);
+            float signedDist = dist - radius;
+
+            float cellKeep = smoothstep(-softW, softW * 0.55, signedDist);
+            totalKeep = min(totalKeep, cellKeep);
+
+            float normDist = signedDist / max(8.0, softW * 0.65);
+            if (abs(normDist) < 2.4) {
+                float wave = sin(normDist * 4.2) * exp(-normDist * normDist * 1.15);
+                float2 dir = dist > 0.001 ? (delta / dist) : float2(0.0, 0.0);
+                float activeWeight = clamp(localT * 3.5, 0.0, 1.0) * (1.0 - smoothstep(0.82, 1.0, localT));
+                totalDisp += dir * (wave * refractPx * activeWeight);
+                totalCrest += exp(-normDist * normDist * 2.8) * activeWeight;
+            }
+        }
+    }
+
+    float maxDisp = max(1.0, refractPx);
+    float dispLen = length(totalDisp);
+    if (dispLen > maxDisp) {
+        totalDisp *= (maxDisp / dispLen);
+    }
+
+    half4 sampled = original.eval(p - totalDisp * env);
+    if (sampled.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    float crest = clamp(totalCrest * env * highlightColor.a, 0.0, 0.85);
+    float3 straight = float3(sampled.rgb) / float(sampled.a);
+    float3 tinted = mix(straight, highlightColor.rgb, crest * 0.72);
+    float outAlpha = float(sampled.a) * totalKeep;
+    return half4(half3(tinted * outAlpha), half(outAlpha));
+}

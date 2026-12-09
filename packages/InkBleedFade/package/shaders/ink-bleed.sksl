@@ -1,0 +1,105 @@
+uniform float mode;
+uniform float progress;
+uniform float scalePx;
+uniform float bleedPx;
+uniform float fiberDetail;
+uniform float seedOffset;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.52;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.05 + float2(17.1, 9.7);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+half4 main(float2 p) {
+    half4 src = original.eval(p);
+
+    float u = clamp(progress, 0.0, 1.0);
+    float dissolve = (mode >= 0.0) ? u : (1.0 - u);
+
+    float s = max(8.0, scalePx);
+    float2 seedShift = float2(seedOffset * 41.7, seedOffset * 23.9);
+
+    // 略带横向书法走势的墨团场 + 宣纸纵横纤维纹
+    float2 q = float2(p.x / (s * 1.15), p.y / (s * 0.88)) + seedShift;
+    float warpX = fbm(q * 0.9 + float2(3.1, 7.4)) - 0.5;
+    float warpY = fbm(q * 0.9 + float2(12.6, 5.2)) - 0.5;
+    float blotch = fbm(q + float2(warpX, warpY) * 0.72);
+
+    float fiberH = vnoise(float2(p.x * 0.16, p.y * 0.045) + seedShift * 5.0);
+    float fiberV = vnoise(float2(p.x * 0.05, p.y * 0.19) + seedShift * 9.0);
+    float fiber = 0.5 * (fiberH + fiberV);
+
+    float detail = clamp(fiberDetail, 0.0, 1.0);
+    float fieldVal = mix(blotch, blotch * 0.74 + fiber * 0.26, detail);
+    float inkField = clamp((fieldVal - 0.19) / 0.59, 0.0, 1.0);
+
+    float f = 0.18 + 0.06 * detail;
+    float threshold = mix(-f, 1.0 + f, dissolve);
+    float mask = smoothstep(threshold - f, threshold + f, inkField);
+
+    // 处于溶散前缘的区域发生毛细渗化（局部向周围晕散并褪淡）
+    float front = 4.0 * mask * (1.0 - mask);
+    float b = max(0.0, bleedPx) * (0.25 + 0.75 * front);
+
+    if (b <= 0.35 || dissolve <= 0.002 || dissolve >= 0.998) {
+        return src * half(mask);
+    }
+
+    half4 acc = src * half(1.2);
+    float wSum = 1.2;
+    const float2 dirs0 = float2(1.0, 0.0);
+    const float2 dirs1 = float2(0.7071, 0.7071);
+    const float2 dirs2 = float2(0.0, 1.0);
+    const float2 dirs3 = float2(-0.7071, 0.7071);
+
+    // 8 点双圈渗化采样
+    acc += original.eval(p + dirs0 * b) * half(0.85);
+    acc += original.eval(p - dirs0 * b) * half(0.85);
+    acc += original.eval(p + dirs1 * b) * half(0.75);
+    acc += original.eval(p - dirs1 * b) * half(0.75);
+    acc += original.eval(p + dirs2 * b) * half(0.85);
+    acc += original.eval(p - dirs2 * b) * half(0.85);
+    acc += original.eval(p + dirs3 * b) * half(0.75);
+    acc += original.eval(p - dirs3 * b) * half(0.75);
+    wSum += 6.4;
+
+    float bInner = b * 0.48;
+    acc += original.eval(p + dirs1 * bInner) * half(0.95);
+    acc += original.eval(p - dirs1 * bInner) * half(0.95);
+    acc += original.eval(p + dirs3 * bInner) * half(0.95);
+    acc += original.eval(p - dirs3 * bInner) * half(0.95);
+    wSum += 3.8;
+
+    half4 bleed = acc / half(wSum);
+    half4 blended = mix(src, bleed, half(clamp(front * 0.88, 0.0, 1.0)));
+
+    // 墨迹淡散时平滑收至零透明，外部渗晕随 front 一起渐隐
+    float washAlpha = pow(mask, 0.85);
+    return blended * half(washAlpha);
+}

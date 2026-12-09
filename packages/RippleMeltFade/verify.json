@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ripple-melt-fade",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2120, 2260, 2420, 3250, 5160, 5340, 5500, 5620],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5150,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "ripple-melt-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [2150, 2320, 3250, 5220, 5440]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "ripple-melt-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": { "refractPx": 12.0 },
+      "timesMs": [2150, 2320, 5220, 5440]
+    }
+  ]
+}

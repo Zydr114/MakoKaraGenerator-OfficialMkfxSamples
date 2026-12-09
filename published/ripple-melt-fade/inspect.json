@@ -1,0 +1,187 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ripple-melt-fade",
+  "name": "涟漪溶散出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a6c5b8b80de6428b717e77e4a114c349f3c45cb19f1c6ff57ce86af3c84b5142",
+  "archiveSizeBytes": 6295,
+  "archiveSha256": "663eba7698bc5fa661884deb643d700c2c4e8abae140516c49737bd61ec4097e",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ripple-melt-fade",
+      "kind": "controller",
+      "name": "涟漪溶散出入场",
+      "entryType": "RippleMeltFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "rippleSpacingPx",
+        "refractPx",
+        "ringSoftness",
+        "highlightColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "ripple",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "ripple-melt",
+      "kind": "graph",
+      "name": "水波涟漪溶散图",
+      "graph": "graphs/ripple-melt.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用涟漪收敛入场",
+      "type": "boolean"
+    },
+    {
+      "default": 540000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1800000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 680000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1500000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 96,
+      "id": "rippleSpacingPx",
+      "label": "涟漪落点间距",
+      "max": 200,
+      "min": 40,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 9,
+      "id": "refractPx",
+      "label": "水波折射振幅",
+      "max": 20,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.26,
+      "id": "ringSoftness",
+      "label": "波环柔化宽度",
+      "max": 0.55,
+      "min": 0.06,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.8,
+        "b": 1,
+        "g": 0.922,
+        "r": 0.549
+      },
+      "id": "highlightColor",
+      "label": "水波高光色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 677,
+      "sha256": "f7723ff5b5260d09e76a4d08dcd23ccb44fd0ccc94c64c525add1ddf7c288999"
+    },
+    {
+      "path": "graphs/ripple-melt.graph.json",
+      "role": "graph",
+      "sizeBytes": 1569,
+      "sha256": "d2d102740ce4165440ff6e88108aaeb6a78ffd00090c32e10295fc8df3eea30c"
+    },
+    {
+      "path": "shaders/ripple-melt.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 515,
+      "sha256": "560ff9557c7aa3443e79cd5ae9ac19423c98725a040ea3723e7b9d0179041226"
+    },
+    {
+      "path": "shaders/ripple-melt.sksl",
+      "role": "shader",
+      "sizeBytes": 3211,
+      "sha256": "52f8cab235683f6c2919bc02e164ba683935519479440098d00acc17013887fb"
+    },
+    {
+      "path": "src/RippleMeltFade.cs",
+      "role": "csharp",
+      "sizeBytes": 7535,
+      "sha256": "3d315071fd23819ab436ace33cdba671c6863a0f3f588b0d505a91c3954e3c06"
+    }
+  ],
+  "readme": "# 涟漪溶散出入场 (`RippleMeltFade`)\n\n以**“局部水滴落点扩圈 → 多重涟漪交融溶散全句”**展现清透水面质感的出入场过渡效果。\n\n## 效果特点\n- **多中心同心波源**：在文字周围随机分布数个雨滴波源，部分落点率先激起圆形淡出涟漪，随后其余波源依次扩圈并相互交融覆盖整句。\n- **水波折射与清透波峰微光**：圆环波峰处对字形自身做微幅径向水波畸变偏移并泛起淡青焦散高光，完全不依赖背景媒体，透明导出干净无痕。\n- **入场与退场水波呼应**：入场时水波圈内文字从涟漪光晕中浮现并收敛为清晰定格。\n"
+}

@@ -1,0 +1,183 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.cloud-dissolve-fade",
+  "name": "云雾晕散出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CloudDissolveFade.cs",
+      "role": "csharp",
+      "sha256": "08eaa7562cf20578bc144aaa5456ce98236ba8112d71aeb6e7a2c4cc837a8900"
+    },
+    {
+      "path": "graphs/cloud-dissolve.graph.json",
+      "role": "graph",
+      "sha256": "9821307ec801454ea3f74d166481e3c383e21451c67ce025f537f13a62c53454"
+    },
+    {
+      "path": "shaders/cloud-dissolve.program.json",
+      "role": "shaderProgram",
+      "sha256": "0583ad953f87c4cf164543edd5638ffa74ef20b8fa84e48e3b08562c0ed5a7fb"
+    },
+    {
+      "path": "shaders/cloud-dissolve.sksl",
+      "role": "shader",
+      "sha256": "0456c450ce8a5d5dcf2e20a3be1704c7276a252c0b332c2386651c9a3fd4702a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1f962bc178333cb30452a23982f76271ab250144332e7be3ddb1eb91b592b544"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterMode",
+      "type": "enum",
+      "label": "入场模式",
+      "default": "cloudGather",
+      "values": [
+        {
+          "value": "cloudGather",
+          "label": "云雾凝聚"
+        },
+        {
+          "value": "simpleFade",
+          "label": "轻柔淡入"
+        },
+        {
+          "value": "none",
+          "label": "无入场动画"
+        }
+      ]
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 500000,
+      "min": 100000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 450000,
+      "min": 100000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "cloudScalePx",
+      "type": "number",
+      "label": "云团斑块尺度",
+      "default": 56.0,
+      "min": 18.0,
+      "max": 160.0,
+      "unit": "px"
+    },
+    {
+      "id": "edgeFeather",
+      "type": "number",
+      "label": "雾边羽化度",
+      "default": 0.24,
+      "min": 0.05,
+      "max": 0.55
+    },
+    {
+      "id": "driftSpeed",
+      "type": "number",
+      "label": "云雾飘移速度",
+      "default": 0.15,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "cloud-dissolve-fade",
+      "kind": "controller",
+      "name": "云雾晕散出入场",
+      "entryType": "CloudDissolveFade",
+      "parameters": [
+        "enterMode",
+        "enterDuration",
+        "exitDuration",
+        "cloudScalePx",
+        "edgeFeather",
+        "driftSpeed",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "dissolve",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "cloud-dissolve",
+      "kind": "graph",
+      "name": "云雾局部溶散图",
+      "graph": "graphs/cloud-dissolve.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}

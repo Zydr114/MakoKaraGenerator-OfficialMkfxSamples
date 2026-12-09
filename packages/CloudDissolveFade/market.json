@@ -1,0 +1,31 @@
+{
+  "slug": "cloud-dissolve-fade",
+  "packageId": "makokara.official.cloud-dissolve-fade",
+  "title": "云雾晕散出入场",
+  "subtitle": "Cloud Dissolve Fade",
+  "summary": "静止原地、由多层分形云雾先局部淡出再向四周晕开吞没整行的柔和出入场过渡效果。",
+  "description": "精准复刻经典日系 OP 与抒情字幕的「部分柔边淡出 → 拓展至整行消散」效果：文字原地保持原有描边与外发光，退场时先在局部生成柔和云雾缺口并迅速晕染连通至全句透明，入场可对称凝聚或轻柔淡入，全程零分配且兼容透明导出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "局部淡出",
+    "云雾消融",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 27,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系动画 OP / ED 标题与 Staff",
+    "抒情歌与柔和过渡字幕",
+    "需原地静止的细腻淡出"
+  ],
+  "previewNotes": "预览展示文字从局部云雾斑块凝聚入场，以及行结束时通过 ExitReplica 先局部柔边淡出、再扩展至整行透明的全过程。"
+}

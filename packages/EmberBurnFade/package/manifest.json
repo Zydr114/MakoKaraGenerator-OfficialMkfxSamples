@@ -1,0 +1,203 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.ember-burn-fade",
+  "name": "余烬灼蚀出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/EmberBurnFade.cs",
+      "role": "csharp",
+      "sha256": "c8fd5f9446478dd94557129d8347e4d832be4b1bf52b5111873e5d79c626c976"
+    },
+    {
+      "path": "graphs/ember-burn.graph.json",
+      "role": "graph",
+      "sha256": "8ba2a8d947d0c709242b8499f0ace29b5f37e3a9f58db14b5779968d5472990d"
+    },
+    {
+      "path": "shaders/ember-burn.program.json",
+      "role": "shaderProgram",
+      "sha256": "133801ecd48d78be1676c3f508374a987d3b0a415eba3411b261152f50d2a0a2"
+    },
+    {
+      "path": "shaders/ember-burn.sksl",
+      "role": "shader",
+      "sha256": "a2b2f965799d5c54545fbb6a60ce526075789e7db00074a689f7f21aec0bb3c9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b24c8b9ce9368da3ac407badb9b43c8ffc4a30d18ff867bdd314277feaeaad1d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用余烬燃聚入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 500000,
+      "min": 100000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 650000,
+      "min": 100000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "burnScalePx",
+      "type": "number",
+      "label": "燃点斑块尺度",
+      "default": 52.0,
+      "min": 18.0,
+      "max": 140.0,
+      "unit": "px"
+    },
+    {
+      "id": "edgeWidth",
+      "type": "number",
+      "label": "余烬火线宽度",
+      "default": 0.11,
+      "min": 0.03,
+      "max": 0.28
+    },
+    {
+      "id": "emberColor",
+      "type": "color",
+      "label": "外缘余烬火色",
+      "default": {
+        "r": 1.0,
+        "g": 0.415,
+        "b": 0.102,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "coreColor",
+      "type": "color",
+      "label": "内芯炽亮高光",
+      "default": {
+        "r": 1.0,
+        "g": 0.886,
+        "b": 0.541,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sparkDensity",
+      "type": "number",
+      "label": "上升火星密度",
+      "default": 0.7,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "ember-burn-fade",
+      "kind": "controller",
+      "name": "余烬灼蚀出入场",
+      "entryType": "EmberBurnFade",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "burnScalePx",
+        "edgeWidth",
+        "emberColor",
+        "coreColor",
+        "sparkDensity",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "burn",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "ember-burn",
+      "kind": "graph",
+      "name": "余烬灼蚀边界图",
+      "graph": "graphs/ember-burn.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}

@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/ember-burn.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "scalePx", "type": "float" },
+    { "name": "edgeWidth", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "emberColor", "type": "color" },
+    { "name": "coreColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

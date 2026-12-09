@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sunset-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ember-burn-fade",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2120, 2260, 2400, 3250, 5160, 5320, 5480, 5600],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "sunset-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "ember-burn-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [2150, 2320, 3250, 5200, 5400]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "ember-burn-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": { "edgeWidth": 0.14, "sparkDensity": 1.0 },
+      "timesMs": [2150, 2320, 5200, 5400]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "zh-workshop",
+    "background": "daylight-paper",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": true
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ink-bleed-fade",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2120, 2260, 2420, 3250, 5140, 5300, 5450, 5560],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5300,
+        "background": "daylight-paper"
+      }
+    },
+    {
+      "name": "ja-sakura",
+      "exportId": "ink-bleed-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "sakura-stage",
+      "overrides": {},
+      "timesMs": [2150, 2320, 3250, 5200, 5400]
+    },
+    {
+      "name": "prism-check",
+      "exportId": "ink-bleed-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-standard",
+      "ruby": false,
+      "background": "prism-studio",
+      "overrides": { "bleedRadiusPx": 16.0, "fiberDetail": 0.9 },
+      "timesMs": [2150, 2320, 5200, 5400]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "pixel-matrix-fade",
+  "packageId": "makokara.official.pixel-matrix-fade",
+  "title": "像素矩阵出入场",
+  "subtitle": "Pixel Matrix Fade",
+  "summary": "局部像素网格率先闪烁缺块并向周围区块蔓延拓展直至整行熄灭的赛博电子风过渡效果。",
+  "description": "将「局部淡出 → 拓展至全部」转化为离散数字像素矩阵节奏：退场时若干局部方格伴随微弱色散与信号闪烁率先熄灭，随后缺块成片扩散至整行消失；入场从零星像素格点亮补全，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": ["出入场过渡", "局部淡出", "像素矩阵", "SkSL混合", "透明安全"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 31,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": ["赛博朋克与电子舞曲", "Vocaloid / 科技感 OP", "像素风与节奏字幕"],
+  "previewNotes": "预览于霓虹夜舞台展示文字从离散像素格闪烁补全入场，以及退场时局部缺块扩展熄灭的全过程。"
+}

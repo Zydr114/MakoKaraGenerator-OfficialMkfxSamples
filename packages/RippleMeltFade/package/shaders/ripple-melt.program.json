@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/ripple-melt.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "spacingPx", "type": "float" },
+    { "name": "refractPx", "type": "float" },
+    { "name": "ringSoftness", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "highlightColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.ripple-melt-fade",
+  "name": "涟漪溶散出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/RippleMeltFade.cs",
+      "role": "csharp",
+      "sha256": "3d315071fd23819ab436ace33cdba671c6863a0f3f588b0d505a91c3954e3c06"
+    },
+    {
+      "path": "graphs/ripple-melt.graph.json",
+      "role": "graph",
+      "sha256": "d2d102740ce4165440ff6e88108aaeb6a78ffd00090c32e10295fc8df3eea30c"
+    },
+    {
+      "path": "shaders/ripple-melt.program.json",
+      "role": "shaderProgram",
+      "sha256": "560ff9557c7aa3443e79cd5ae9ac19423c98725a040ea3723e7b9d0179041226"
+    },
+    {
+      "path": "shaders/ripple-melt.sksl",
+      "role": "shader",
+      "sha256": "52f8cab235683f6c2919bc02e164ba683935519479440098d00acc17013887fb"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f7723ff5b5260d09e76a4d08dcd23ccb44fd0ccc94c64c525add1ddf7c288999"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用涟漪收敛入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 540000,
+      "min": 100000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 680000,
+      "min": 100000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "rippleSpacingPx",
+      "type": "number",
+      "label": "涟漪落点间距",
+      "default": 96.0,
+      "min": 40.0,
+      "max": 200.0,
+      "unit": "px"
+    },
+    {
+      "id": "refractPx",
+      "type": "number",
+      "label": "水波折射振幅",
+      "default": 9.0,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "ringSoftness",
+      "type": "number",
+      "label": "波环柔化宽度",
+      "default": 0.26,
+      "min": 0.06,
+      "max": 0.55
+    },
+    {
+      "id": "highlightColor",
+      "type": "color",
+      "label": "水波高光色调",
+      "default": {
+        "r": 0.549,
+        "g": 0.922,
+        "b": 1.0,
+        "a": 0.80
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "ripple-melt-fade",
+      "kind": "controller",
+      "name": "涟漪溶散出入场",
+      "entryType": "RippleMeltFade",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "rippleSpacingPx",
+        "refractPx",
+        "ringSoftness",
+        "highlightColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "ripple",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "ripple-melt",
+      "kind": "graph",
+      "name": "水波涟漪溶散图",
+      "graph": "graphs/ripple-melt.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}

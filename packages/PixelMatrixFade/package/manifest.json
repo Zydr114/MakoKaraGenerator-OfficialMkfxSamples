@@ -1,0 +1,180 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.pixel-matrix-fade",
+  "name": "像素矩阵出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PixelMatrixFade.cs",
+      "role": "csharp",
+      "sha256": "f6551919e38841c2ab886b74f2b5905ef0f0cddde9cd66af3ecaa8b1fdc70bcd"
+    },
+    {
+      "path": "graphs/pixel-matrix.graph.json",
+      "role": "graph",
+      "sha256": "6ead63aeba8af891deba534bc9e25a4ee50363a41c6c8a1fa239e2c4498e75e0"
+    },
+    {
+      "path": "shaders/pixel-matrix.program.json",
+      "role": "shaderProgram",
+      "sha256": "b14b34e65e33fa3050daacee1528488d1703c02d798bade8e61764603e016b8a"
+    },
+    {
+      "path": "shaders/pixel-matrix.sksl",
+      "role": "shader",
+      "sha256": "6802e04243e29e662a15de51298c26fe9fc41de639c9ef30046b9f612e293a22"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "959e016b827a0b6e8d281e76af07b5780cbe6fd6fb970d1320595a3bbbae3506"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用像素补全入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 450000,
+      "min": 100000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 550000,
+      "min": 100000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "cellSizePx",
+      "type": "number",
+      "label": "像素网格尺寸",
+      "default": 12.0,
+      "min": 4.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "clusterScalePx",
+      "type": "number",
+      "label": "区块扩散尺度",
+      "default": 64.0,
+      "min": 24.0,
+      "max": 180.0,
+      "unit": "px"
+    },
+    {
+      "id": "chromaGlitchPx",
+      "type": "number",
+      "label": "边缘色散错位",
+      "default": 4.0,
+      "min": 0.0,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "flickerStrength",
+      "type": "number",
+      "label": "信号闪烁强度",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "pixel-matrix-fade",
+      "kind": "controller",
+      "name": "像素矩阵出入场",
+      "entryType": "PixelMatrixFade",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "cellSizePx",
+        "clusterScalePx",
+        "chromaGlitchPx",
+        "flickerStrength",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "matrix",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "pixel-matrix",
+      "kind": "graph",
+      "name": "像素矩阵缺块图",
+      "graph": "graphs/pixel-matrix.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}

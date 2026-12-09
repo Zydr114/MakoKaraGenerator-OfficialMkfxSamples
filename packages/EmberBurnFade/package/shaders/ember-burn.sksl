@@ -1,0 +1,88 @@
+uniform float mode;
+uniform float progress;
+uniform float scalePx;
+uniform float edgeWidth;
+uniform float seedOffset;
+uniform float timeSeconds;
+layout(color) uniform float4 emberColor;
+layout(color) uniform float4 coreColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.52;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.06 + float2(14.3, 21.7);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+half4 main(float2 p) {
+    half4 src = original.eval(p);
+    float nA = max(
+        max(float(original.eval(p + float2(2.2, 0.0)).a), float(original.eval(p - float2(2.2, 0.0)).a)),
+        max(float(original.eval(p + float2(0.0, 2.2)).a), float(original.eval(p - float2(0.0, 2.2)).a))
+    );
+    float glyphMask = max(float(src.a), nA * 0.72);
+    if (glyphMask <= 0.002) {
+        return half4(0.0);
+    }
+
+    float u = clamp(progress, 0.0, 1.0);
+    float dissolve = (mode >= 0.0) ? u : (1.0 - u);
+
+    float s = max(10.0, scalePx);
+    float2 seedShift = float2(seedOffset * 31.7, seedOffset * 17.3);
+    float2 q = p / s + seedShift;
+    float warp = fbm(q * 0.95 + float2(5.1, 11.2)) - 0.5;
+    float coarse = fbm(q + float2(warp * 0.65, warp * 0.50));
+    float crackle = vnoise(p / max(5.0, s * 0.24) + seedShift * 3.0);
+    float burn = clamp((coarse * 0.86 + crackle * 0.14 - 0.20) / 0.58, 0.0, 1.0);
+
+    float w = clamp(edgeWidth, 0.03, 0.28);
+    float feather = 0.042;
+    float threshold = mix(-w - feather, 1.0 + feather, dissolve);
+
+    float keepMask = smoothstep(threshold - feather, threshold + feather, burn);
+    float env = smoothstep(0.0, 0.06, dissolve) * (1.0 - smoothstep(0.88, 1.0, dissolve));
+
+    // 余烬燃烧边缘带：靠近消融切口的亮白金芯 -> 外侧橙红炭火余温
+    float d = burn - threshold;
+    float rimOuter = smoothstep(-feather, 0.015, d) * (1.0 - smoothstep(0.015, w, d));
+    float rimCore = smoothstep(-feather * 0.5, 0.012, d) * (1.0 - smoothstep(0.012, w * 0.45, d));
+
+    float flicker = 0.76 + 0.34 * vnoise(p * 0.08 + float2(0.0, timeSeconds * 4.2));
+    float rimIntensity = clamp(rimOuter * env * flicker, 0.0, 1.0);
+
+    float3 rimRgb = mix(emberColor.rgb, coreColor.rgb, clamp(rimCore * 1.25, 0.0, 1.0));
+    float rimAlpha = rimIntensity * glyphMask;
+
+    half4 baseOut = src * half(keepMask);
+    half4 rimOut = half4(half3(rimRgb * rimAlpha), half(rimAlpha));
+
+    // 将高亮余烬边叠加在保留字符边缘，保持严格预乘 Alpha
+    float outAlpha = clamp(float(baseOut.a) + float(rimOut.a) * (1.0 - float(baseOut.a) * 0.35), 0.0, 1.0);
+    float3 outRgb = float3(baseOut.rgb) * (1.0 - rimIntensity * 0.65) + float3(rimOut.rgb);
+    return half4(half3(clamp(outRgb, 0.0, 1.0)), half(outAlpha));
+}

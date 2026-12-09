@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "ripple-melt",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "ripple",
+      "op": "RuntimeShader",
+      "program": "shaders/ripple-melt.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "spacingPx": 96.0,
+        "refractPx": 9.0,
+        "ringSoftness": 0.26,
+        "seedOffset": 0.0,
+        "highlightColor": { "r": 0.549, "g": 0.922, "b": 1.0, "a": 0.80 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 20, "maxExpandPx": 20, "maxSampleOffsetPx": 20 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:ripple",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 20 },
+  "composite": { "mode": "sourceOver" }
+}

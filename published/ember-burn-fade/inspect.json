@@ -1,0 +1,207 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ember-burn-fade",
+  "name": "余烬灼蚀出入场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:dddc31028263e19500daf0e6f96e273d935dc2e47637eca76c44843a40c33ef8",
+  "archiveSizeBytes": 7454,
+  "archiveSha256": "95367b7a1e13661eb6a69ba8e6360a749bb6fad669b48513580938cbffdfe30f",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ember-burn-fade",
+      "kind": "controller",
+      "name": "余烬灼蚀出入场",
+      "entryType": "EmberBurnFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "burnScalePx",
+        "edgeWidth",
+        "emberColor",
+        "coreColor",
+        "sparkDensity",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "burn",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ember-burn",
+      "kind": "graph",
+      "name": "余烬灼蚀边界图",
+      "graph": "graphs/ember-burn.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用余烬燃聚入场",
+      "type": "boolean"
+    },
+    {
+      "default": 500000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1800000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 650000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1500000,
+      "min": 100000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 52,
+      "id": "burnScalePx",
+      "label": "燃点斑块尺度",
+      "max": 140,
+      "min": 18,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.11,
+      "id": "edgeWidth",
+      "label": "余烬火线宽度",
+      "max": 0.28,
+      "min": 0.03,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.102,
+        "g": 0.415,
+        "r": 1
+      },
+      "id": "emberColor",
+      "label": "外缘余烬火色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.541,
+        "g": 0.886,
+        "r": 1
+      },
+      "id": "coreColor",
+      "label": "内芯炽亮高光",
+      "type": "color"
+    },
+    {
+      "default": 0.7,
+      "id": "sparkDensity",
+      "label": "上升火星密度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 617,
+      "sha256": "b24c8b9ce9368da3ac407badb9b43c8ffc4a30d18ff867bdd314277feaeaad1d"
+    },
+    {
+      "path": "graphs/ember-burn.graph.json",
+      "role": "graph",
+      "sizeBytes": 1635,
+      "sha256": "8ba2a8d947d0c709242b8499f0ace29b5f37e3a9f58db14b5779968d5472990d"
+    },
+    {
+      "path": "shaders/ember-burn.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 553,
+      "sha256": "133801ecd48d78be1676c3f508374a987d3b0a415eba3411b261152f50d2a0a2"
+    },
+    {
+      "path": "shaders/ember-burn.sksl",
+      "role": "shader",
+      "sizeBytes": 3302,
+      "sha256": "a2b2f965799d5c54545fbb6a60ce526075789e7db00074a689f7f21aec0bb3c9"
+    },
+    {
+      "path": "src/EmberBurnFade.cs",
+      "role": "csharp",
+      "sizeBytes": 12139,
+      "sha256": "c8fd5f9446478dd94557129d8347e4d832be4b1bf52b5111873e5d79c626c976"
+    }
+  ],
+  "readme": "# 余烬灼蚀出入场 (`EmberBurnFade`)\n\n在**“局部出现孔洞 → 扩展吞没全句”**的基础上叠加炽热余烬边界线与上升火星点阵的燃系过渡效果。\n\n## 效果特点\n- **双色余烬灼烧边界**：从数个局部燃点起孔蚀除文字，消融切口沿线泛起由内芯亮金向焦橙过渡的闪烁炭火光边。\n- **零分配上升火星**：通过 `IPureVisualEffect` (`Overlay` `Dots`) 在燃烧过渡期伴随细小升腾火星，透明通道与各色舞台均干净融合。\n- **入场与退场对称呼应**：支持余烬自燃点亮凝聚入场与局部烧穿退场。\n"
+}

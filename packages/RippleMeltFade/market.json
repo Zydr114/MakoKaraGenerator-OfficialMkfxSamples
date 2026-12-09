@@ -1,0 +1,19 @@
+{
+  "slug": "ripple-melt-fade",
+  "packageId": "makokara.official.ripple-melt-fade",
+  "title": "涟漪溶散出入场",
+  "subtitle": "Ripple Melt Fade",
+  "summary": "局部水滴落点率先激起同心涟漪透明圈、伴随水波折射向外扩张交融溶散整行的过渡效果。",
+  "description": "在「局部淡出 → 拓展至全部」的框架上打造清透水面涟漪质感：退场时数个水滴落点依次激起扩散涟漪，圆环内部柔和淡出、波峰处伴随水波折射扭曲与淡青高光，多圈交融直至整句溶散入水；入场对称从水波中浮现定格，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": ["出入场过渡", "局部淡出", "水波涟漪", "SkSL混合", "透明安全"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 30,
+  "verified": true,
+  "verifiedAt": "2026-12-10",
+  "transparentSafe": true,
+  "recommendedFor": ["治愈系与空灵抒情曲", "水下与梦境氛围 OP/ED", "Future Bass / 清透电子曲"],
+  "previewNotes": "预览于极光夜幕展示文字从涟漪光晕中凝聚浮现，以及行退场时多点水波扩散溶散的全过程。"
+}

@@ -1,0 +1,60 @@
+{
+  "graphVersion": 1,
+  "id": "ember-burn",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "burn",
+      "op": "RuntimeShader",
+      "program": "shaders/ember-burn.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "scalePx": 52.0,
+        "edgeWidth": 0.11,
+        "seedOffset": 0.0,
+        "timeSeconds": "host:timeSeconds",
+        "emberColor": { "r": 1.0, "g": 0.415, "b": 0.102, "a": 1.0 },
+        "coreColor": { "r": 1.0, "g": 0.886, "b": 0.541, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 4, "maxExpandPx": 4, "maxSampleOffsetPx": 4 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:burn",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 4 },
+  "composite": { "mode": "sourceOver" }
+}
