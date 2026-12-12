@@ -92,3 +92,12 @@ App 端注册该协议后，可根据 `catalog` 参数拉取权威索引、比�
 - 主程序：[`Zydr114/MakoKaraGenerator-App`](https://github.com/Zydr114/MakoKaraGenerator-App)
 - 开发者工具链与 Skill：[`Zydr114/MakoKaraGenerator-MkfxDevKit`](https://github.com/Zydr114/MakoKaraGenerator-MkfxDevKit)
 - 官方文档站：[`Zydr114/MakoKaraGenerator-Page`](https://github.com/Zydr114/MakoKaraGenerator-Page)
+
+---
+
+## 致谢
+
+本仓库中部分特效包在设计或实现上参考了以下作品与开发者的创意及部分代码，特此致谢：
+
+- [Bilibili 视频 BV1cp4y187Hv](https://www.bilibili.com/video/BV1cp4y187Hv/)
+- [`Xuan-cc`](https://github.com/Xuan-cc)
