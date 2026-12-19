@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.pop-scale-emphasis",
-  "name": "起唱瞬弹缩放（Utopia 左锚点）",
+  "name": "起唱瞬弹",
   "version": "1.1.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",

@@ -1,0 +1,36 @@
+{
+  "slug": "prism-crystal-material",
+  "packageId": "makokara.official.prism-crystal-material",
+  "title": "彩晶碎面",
+  "subtitle": "Prism Crystal",
+  "summary": "七彩棱镜碎面晶体填充材质，零 C# 且无背景依赖，折射层次通透。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "彩晶",
+    "棱镜",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "prism",
+    "glass",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 38,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "幻想OP",
+    "电子流行",
+    "高潮字幕"
+  ],
+  "verifiedAt": "2026-12-19"
+}

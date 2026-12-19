@@ -1,0 +1,55 @@
+{
+  "graphVersion": 1,
+  "id": "prism-crystal-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "facetSize",
+    "saturation",
+    "hueShift",
+    "shimmerSpeed",
+    "edgeHighlight"
+  ],
+  "nodes": [
+    {
+      "id": "crystal",
+      "op": "RuntimeShader",
+      "program": "shaders/prism-crystal-material.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "facetSize": "parameter:facetSize",
+        "saturation": "parameter:saturation",
+        "hueShift": "parameter:hueShift",
+        "shimmerSpeed": "parameter:shimmerSpeed",
+        "edgeHighlight": "parameter:edgeHighlight",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:crystal",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "絡みつくこの糸が",
+        "startMs": 1500,
+        "endMs": 4700
+      },
+      {
+        "text": "どれほど命縛ろうとも",
+        "startMs": 4700,
+        "endMs": 8700
+      },
+      {
+        "text": "きっと飛び立てるの",
+        "startMs": 8700,
+        "endMs": 12300
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "spider-thread-unbind",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        1720,
+        2600,
+        3850,
+        4880,
+        5200,
+        6800
+      ],
+      "background": "dark-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1450,
+        "durationMs": 4500,
+        "coverMs": 2650,
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "spider-thread-unbind",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "overrides": {},
+      "timesMs": [
+        2180,
+        3220,
+        4900,
+        5350
+      ],
+      "background": "sakura-stage",
+      "seed": 7
+    },
+    {
+      "name": "daylight-silhouette",
+      "exportId": "spider-thread-unbind",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "threadColor": {
+          "r": 0.14,
+          "g": 0.12,
+          "b": 0.16,
+          "a": 1.0
+        },
+        "accentColor": {
+          "r": 0.78,
+          "g": 0.22,
+          "b": 0.28,
+          "a": 1.0
+        },
+        "threadOpacity": 0.52,
+        "enableGlow": false
+      },
+      "timesMs": [
+        1750,
+        2650,
+        4980,
+        5450
+      ],
+      "background": "daylight-paper",
+      "seed": 7
+    }
+  ]
+}

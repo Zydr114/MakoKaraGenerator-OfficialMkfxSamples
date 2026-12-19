@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "zh-workshop",
+    "background": "neon-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "neon-vaporwave",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        2250,
+        3250,
+        4900,
+        5250,
+        6400
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4500,
+        "coverMs": 3250,
+        "background": "neon-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "neon-vaporwave",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "overrides": {},
+      "timesMs": [
+        2250,
+        3250,
+        4900,
+        5250
+      ]
+    },
+    {
+      "name": "single-no-brackets",
+      "exportId": "neon-vaporwave",
+      "mount": "instance",
+      "binding": "project",
+      "background": "dark-stage",
+      "overrides": {
+        "neonMode": "single",
+        "showBrackets": false,
+        "scanlineStrength": 0.35
+      },
+      "timesMs": [
+        2250,
+        3250,
+        5250
+      ]
+    }
+  ]
+}

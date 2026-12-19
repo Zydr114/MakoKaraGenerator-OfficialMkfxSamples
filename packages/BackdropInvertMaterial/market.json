@@ -1,0 +1,35 @@
+{
+  "slug": "backdrop-invert-material",
+  "packageId": "makokara.official.backdrop-invert-material",
+  "title": "阴阳反色",
+  "subtitle": "Backdrop Invert",
+  "summary": "零 C# 纯材质，逐像素感知下方背景亮度并实时执行高反差阴阳反色。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "背景反色",
+    "影绘",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "reflect",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 36,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "高反差PV",
+    "黑白视觉",
+    "排版文字"
+  ],
+  "verifiedAt": "2026-12-19"
+}

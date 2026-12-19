@@ -1,0 +1,213 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.feather-butterfly-overlay",
+  "name": "羽蝶浮光",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/LiberationWingsOverlay.cs",
+      "role": "csharp",
+      "sha256": "03e61716db7ca5c3f61a6d1cab2ae5c3558a1a94e367584aaf89b367007a3a88"
+    },
+    {
+      "path": "assets/feather-a.svg",
+      "role": "svg",
+      "sha256": "ed8dcb5a47658ffc674a3e9a40dc47363b2872c68b93352c528930f0462dcb57"
+    },
+    {
+      "path": "assets/feather-b.svg",
+      "role": "svg",
+      "sha256": "4b309e4a9fbb0226a3825324dc7f91dd66cbd5bf43e3396ddaf805505feff45e"
+    },
+    {
+      "path": "assets/butterfly.svg",
+      "role": "svg",
+      "sha256": "0709609c81191bb615ff0d6366b32f75b2e4e967768e8faa77fefa9240e77891"
+    },
+    {
+      "path": "resources/feather-a.json",
+      "role": "svgResource",
+      "sha256": "b5e2b1c5ec705ef189702e8d287ddad37a28bbb83c4758ea6a8516332d9ad31f"
+    },
+    {
+      "path": "resources/feather-b.json",
+      "role": "svgResource",
+      "sha256": "2ea0b504dc65b7bafebd875c1426c0509da5119466958d658c89f1911bf164f3"
+    },
+    {
+      "path": "resources/butterfly.json",
+      "role": "svgResource",
+      "sha256": "82716bbc640256156b327ec750286d2bc0b912a9fe7aae3feb97e29f1fa708b7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "da7f61cd07225f2350d808bf704768e974ac38567fb2b5f87d62d520b0c2e318"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "featherColor",
+      "type": "color",
+      "label": "解放之羽主色",
+      "default": {
+        "r": 0.85,
+        "g": 0.93,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "butterflyColor",
+      "type": "color",
+      "label": "月影幻蝶主色",
+      "default": {
+        "r": 0.44,
+        "g": 0.68,
+        "b": 0.98,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "emberColor",
+      "type": "color",
+      "label": "夜空微烛色",
+      "default": {
+        "r": 0.98,
+        "g": 0.82,
+        "b": 0.52,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "羽蝶与微尘密度",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 1.8
+    },
+    {
+      "id": "overlayOpacity",
+      "type": "number",
+      "label": "叠层柔光透明度",
+      "default": 0.78,
+      "min": 0.1,
+      "max": 1.0
+    },
+    {
+      "id": "enableAudioPulse",
+      "type": "boolean",
+      "label": "联动音频节拍振翅",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "liberation-wings-overlay",
+      "kind": "controller",
+      "name": "解放之羽与幻蝶",
+      "entryType": "LiberationWingsOverlay",
+      "parameters": [
+        "featherColor",
+        "butterflyColor",
+        "emberColor",
+        "density",
+        "overlayOpacity",
+        "enableAudioPulse"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "wing_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "cursor_dust",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wings_behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wings_above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glow_ribbons",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "particles.continuous",
+    "visuals.sprites",
+    "visuals.dots",
+    "visuals.segments",
+    "resources.svg.atlas",
+    "timeline.index"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "wing_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 2600000
+    },
+    {
+      "id": "cursor_dust",
+      "kind": "cursor",
+      "maxLifetimeUs": 1100000
+    }
+  ]
+}

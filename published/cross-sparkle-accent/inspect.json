@@ -1,0 +1,128 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.cross-sparkle-accent",
+  "name": "星芒微闪",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4e5bc24fef7c0d88c31c4e30af4d3d9474aba4ab9da6dd1548965ad4d6dbb940",
+  "archiveSizeBytes": 5438,
+  "archiveSha256": "6845123a2959c4ef84322490e72ae148fcd9b81e0aa070eb409dffd9b021ffeb",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cross-sparkle-accent",
+      "kind": "controller",
+      "name": "逐字星芒微闪点缀",
+      "entryType": "CrossSparkleAccent",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "primaryColor",
+        "secondaryColor",
+        "sparklesPerToken",
+        "starSizePx",
+        "twinkleDuration"
+      ],
+      "outputs": [
+        {
+          "id": "sparkles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.45,
+        "g": 0.3,
+        "r": 1.0
+      },
+      "id": "primaryColor",
+      "label": "主星芒色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.65,
+        "g": 0.91,
+        "r": 1.0
+      },
+      "id": "secondaryColor",
+      "label": "副星芒色",
+      "type": "color"
+    },
+    {
+      "default": 3,
+      "id": "sparklesPerToken",
+      "label": "每字星芒数",
+      "max": 6,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 30.0,
+      "id": "starSizePx",
+      "label": "星芒基准尺寸",
+      "max": 72.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 620000,
+      "id": "twinkleDuration",
+      "label": "单次闪烁时长",
+      "max": 1800000,
+      "min": 180000,
+      "type": "duration"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 737,
+      "sha256": "e2ef79683ea54dc5c7b3831fef802c7b32e013934836406a621e9400fe0c767f"
+    },
+    {
+      "path": "assets/sparkle-4pt.svg",
+      "role": "svg",
+      "sizeBytes": 645,
+      "sha256": "b9ccfda3034d2b3c1ec4743427086c6935b4788c871287edad4a797e4a212cfc"
+    },
+    {
+      "path": "resources/sparkle-4pt.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "a054d3587732192b477bf8c1c0c2838f01a68a784fd790191a6ef0eb5a33b32a"
+    },
+    {
+      "path": "src/CrossSparkleAccent.cs",
+      "role": "csharp",
+      "sizeBytes": 9332,
+      "sha256": "91a23e74a86ace6eaa7a1805d99ddb5fbbd22a7a031a148489578e522ce6ffd9"
+    }
+  ],
+  "readme": "# 逐字星芒微闪点缀（`makokara.official.cross-sparkle-accent`）\n\n纯叠加装饰层效果包（`IPureVisualEffect` + 四角星芒 SVG 图集），**完全不修改文字本身的填充、描边、透明度或变形**，可与任意材质、入退场及动效无冲突叠用：\n\n- **精准字框边缘锚定**：基于最终几何 `InkBounds` 与 `MapPoint`，在每个字起唱瞬间沿四角与上下缘错峰绽放大小错落的双色四角十字星芒（`✦`），并自动跟随前置文字缩放与位移。\n- **利落微闪节奏**：快弹绽放、峰值轻微白闪，随后伴微旋轻盈缩隐，不喧宾夺主。\n- **零分配渲染**：热路径全程栈上计算，严格满足工坊 `--strict` 零 GC 规范。\n"
+}

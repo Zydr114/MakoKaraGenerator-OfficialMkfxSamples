@@ -23,12 +23,21 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "dark-stage",
-      "timesMs": [2100, 2250, 2400, 3100, 3250, 3400, 4900, 6100],
+      "timesMs": [
+        2100,
+        2250,
+        2400,
+        3100,
+        3250,
+        3400,
+        4900,
+        6100
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 3100,
-        "background": "dark-stage"
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
       }
     },
     {
@@ -48,7 +57,14 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "daylight-paper",
-      "timesMs": [2150, 2450, 2600, 3250, 3450, 3600]
+      "timesMs": [
+        2150,
+        2450,
+        2600,
+        3250,
+        3450,
+        3600
+      ]
     },
     {
       "name": "token-instant-pop",
@@ -65,7 +81,14 @@
       "preset": "zh-workshop",
       "ruby": true,
       "background": "checkerboard",
-      "timesMs": [2020, 2250, 2450, 3020, 3250, 3450]
+      "timesMs": [
+        2020,
+        2250,
+        2450,
+        3020,
+        3250,
+        3450
+      ]
     }
   ]
 }

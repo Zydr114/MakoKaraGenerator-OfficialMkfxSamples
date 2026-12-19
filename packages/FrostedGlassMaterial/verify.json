@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "checkerboard",
@@ -15,14 +19,22 @@
       "exportId": "frosted-glass-material",
       "mount": "material",
       "binding": "project",
-      "materialSlots": ["unsungFill", "sungFill"],
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
       "overrides": {},
-      "timesMs": [2200, 3250, 4400, 6400],
+      "timesMs": [
+        2200,
+        3250,
+        4400,
+        6400
+      ],
       "preview": {
         "startMs": 2000,
         "durationMs": 4200,
         "coverMs": 3250,
-        "background": "prism-studio"
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
       }
     },
     {
@@ -30,22 +42,36 @@
       "exportId": "frosted-glass-material",
       "mount": "material",
       "binding": "project",
-      "materialSlots": ["unsungFill", "sungFill"],
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
       "background": "daylight-paper",
       "overrides": {},
-      "timesMs": [2200, 3250, 4400]
+      "timesMs": [
+        2200,
+        3250,
+        4400
+      ]
     },
     {
       "name": "with-ruby",
       "exportId": "frosted-glass-material",
       "mount": "material",
       "binding": "project",
-      "materialSlots": ["unsungFill", "sungFill"],
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
       "preset": "ja-ruby",
       "ruby": true,
       "background": "prism-studio",
       "overrides": {},
-      "timesMs": [2200, 3250, 4400]
+      "timesMs": [
+        2200,
+        3250,
+        4400
+      ]
     }
   ]
 }

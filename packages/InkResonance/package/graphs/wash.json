@@ -1,0 +1,90 @@
+{
+  "graphVersion": 1,
+  "id": "wash",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "space": "canvas",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "front",
+    "mode",
+    "rough",
+    "fiber",
+    "reverse"
+  ],
+  "nodes": [
+    {
+      "id": "paper",
+      "op": "RuntimeShader",
+      "program": "shaders/ink.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "dims": "host:canvasSize",
+        "front": "parameter:front",
+        "mode": "parameter:mode",
+        "rough": "parameter:rough",
+        "fiber": "parameter:fiber",
+        "reverse": "parameter:reverse"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:paper",
+      "matrix": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "outputBounds": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

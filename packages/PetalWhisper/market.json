@@ -1,0 +1,36 @@
+{
+  "slug": "petal-whisper",
+  "packageId": "makokara.official.petal-whisper",
+  "title": "花信轻吟",
+  "subtitle": "Petal Whisper",
+  "summary": "花瓣随气流翻转并退场飘散，内置樱花、雪花、星屑、羽毛、爱心、泡泡六态切换。",
+  "category": "controller",
+  "tags": [
+    "复合特效",
+    "多形态",
+    "花瓣",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "sakura",
+    "snow",
+    "feather"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 86,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "春日流行",
+    "动漫OP/ED",
+    "治愈系"
+  ],
+  "verifiedAt": "2026-12-19"
+}

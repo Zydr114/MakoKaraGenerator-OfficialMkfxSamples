@@ -1,0 +1,36 @@
+{
+  "slug": "breeze-fall-lyrics",
+  "packageId": "makokara.official.breeze-fall-lyrics",
+  "title": "微风飘落",
+  "subtitle": "Breeze Fall",
+  "summary": "保留原生配色的轻盈日系 OP/ED 逐字微风飘落入退场动画。",
+  "category": "hybrid",
+  "tags": [
+    "入退场",
+    "微风",
+    "飘落",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "fade",
+    "wind"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 21,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情",
+    "动漫 OP/ED",
+    "清新民谣"
+  ],
+  "verifiedAt": "2026-12-19"
+}

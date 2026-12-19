@@ -1,0 +1,130 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.crimson-moon-silk-material",
+  "name": "绯月织锦",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:41fb6a57427a47723452fbb165806e5158734d1704227b8cf1dfc62f27b490d2",
+  "archiveSizeBytes": 4704,
+  "archiveSha256": "9385c89ae3d2889b310a50cc7abf2b489f2dd9c242cd68261cbae5c3d8185d0d",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "crimson-moon-silk-material",
+      "kind": "material",
+      "name": "绯月丝锦材质",
+      "graph": "graphs/crimson-moon-silk-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "secondaryColor",
+        "sheenColor",
+        "silkSheen",
+        "weaveDepth",
+        "flowSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.38,
+        "g": 0.3,
+        "r": 0.92
+      },
+      "id": "baseColor",
+      "label": "丝锦主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.3,
+        "g": 0.15,
+        "r": 0.54
+      },
+      "id": "secondaryColor",
+      "label": "暗锦过渡色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.78,
+        "g": 0.92,
+        "r": 1.0
+      },
+      "id": "sheenColor",
+      "label": "月华流光色",
+      "type": "color"
+    },
+    {
+      "default": 0.52,
+      "id": "silkSheen",
+      "label": "丝绸流光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.55,
+      "id": "weaveDepth",
+      "label": "织锦与蛛丝暗纹",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.35,
+      "id": "flowSpeed",
+      "label": "流光速度",
+      "max": 2.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 787,
+      "sha256": "7004292eda1eae1f930c97e62c8354c634abdcf6b9035f009ebca1014f4b2904"
+    },
+    {
+      "path": "graphs/crimson-moon-silk-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 1637,
+      "sha256": "a1837f20d9744c9d9a99e8045343bdb898906c0164190cdc9c2668f55d2eafee"
+    },
+    {
+      "path": "shaders/crimson-moon-silk-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 587,
+      "sha256": "885db24b5a45f50dd34ce87425a2635019d8afa68dbbbc8ee9ca53944c4efd51"
+    },
+    {
+      "path": "shaders/crimson-moon-silk-material.sksl",
+      "role": "shader",
+      "sizeBytes": 3754,
+      "sha256": "84114dccc4b173a8a07bdb42ad8f84288c51a7acfd9ae4d648ced72f83439b46"
+    }
+  ],
+  "readme": "# 绯月丝锦材质（CrimsonMoonSilkMaterial）\n\n灵感源自《月影のシミュラクル -解放の羽-》OP「自由の翅」的如月红和服织锦、暗红帷幕与穿透暗夜的月华微光。\n\n## 特点\n- **纯材质原子包**：仅作用于填充（`fill`）或描边（`stroke`）槽位，零几何与叠层侵入，可与任意入退场、律动、粒子或画布叠加包正交组合。\n- **电影级克制质感**：深绯暗锦纵向渐变 + 低对比和风经纬与蛛丝斜缕 + 宽幅缓流月华丝绸高光，高可读性、绝不刺眼。\n- **双色系灵活适配**：默认深绯暖金（适合已唱填充），将主副色调整为月靛/冷银即可作为未唱填充或月影描边。\n- **透明导出安全兜底**：内置线性 RGB 渐变 `fallback`。\n"
+}

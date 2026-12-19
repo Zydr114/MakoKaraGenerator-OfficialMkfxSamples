@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.frosted-glass-material",
-  "name": "毛玻璃材质",
+  "name": "雾面毛玻",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:be393e8a917e70e20e120ca33cbbaca29e13c8f253531c64109c056fe626bd7c",
-  "archiveSizeBytes": 6316,
-  "archiveSha256": "0cfd8887b8c3eaf48feadc772362c46f126c4c1046d1b7540096cd552c72d794",
+  "revision": "sha256:6a291623e2d6f2c9785c3b3b145a8b8483ec6fc3a7cf8026d0245a7e61128753",
+  "archiveSizeBytes": 6323,
+  "archiveSha256": "4357908cada185a33614d26bf90a84e64573f92c23d08c480a6a2d95486cead6",
   "lineExitDurationUs": 0,
   "requires": [],
   "emitters": [],
@@ -62,11 +62,11 @@
       ]
     },
     {
-      "default": 18,
+      "default": 18.0,
       "id": "blurPx",
       "label": "磨砂柔焦半径",
-      "max": 32,
-      "min": 0,
+      "max": 32.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -74,8 +74,8 @@
       "default": 2.4,
       "id": "grainScatterPx",
       "label": "磨砂散射半径",
-      "max": 8,
-      "min": 0,
+      "max": 8.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -84,15 +84,15 @@
       "id": "grainAmount",
       "label": "微晶颗粒质感",
       "max": 0.22,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.35,
       "id": "vibrancy",
       "label": "底层通透增艳",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -100,13 +100,13 @@
       "id": "highlight",
       "label": "倒角与缎面高光",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.96,
         "r": 0.93
       },
@@ -118,15 +118,15 @@
       "default": 0.42,
       "id": "tintStrength",
       "label": "雾面覆盖浓度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.95,
       "id": "opacity",
       "label": "材质不透明度",
-      "max": 1,
+      "max": 1.0,
       "min": 0.2,
       "type": "number"
     }

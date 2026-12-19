@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="featherGradB" gradientUnits="objectBoundingBox" x1="18%" y1="84%" x2="86%" y2="16%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#F2F8FF" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <path d="M20,82 C22,63 32,44 48,29 C60,18 74,14 84,16 C82,27 75,40 64,51 L57,50 L61,55 C52,64 41,72 28,79 C25,81 22,82 20,82 Z" fill="url(#featherGradB)"/>
+  <path d="M15,87 C31,71 52,48 80,19" fill="none" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

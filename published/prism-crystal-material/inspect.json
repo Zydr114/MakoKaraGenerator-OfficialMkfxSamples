@@ -1,0 +1,113 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-crystal-material",
+  "name": "彩晶碎面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:044ff5ced64b143eeb17fc9507252a860bbb372affcee8967f7509addbefd89b",
+  "archiveSizeBytes": 4237,
+  "archiveSha256": "21e53610bae4a41e9b197e56287a2e5f3e3612b63992053cbcbb9bddee9860ae",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "prism-crystal-material",
+      "kind": "material",
+      "name": "棱镜彩晶碎面材质",
+      "graph": "graphs/prism-crystal-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "facetSize",
+        "saturation",
+        "hueShift",
+        "shimmerSpeed",
+        "edgeHighlight"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 26.0,
+      "id": "facetSize",
+      "label": "晶面尺度",
+      "max": 96.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.86,
+      "id": "saturation",
+      "label": "彩晶饱和度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.0,
+      "id": "hueShift",
+      "label": "色相偏移",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "shimmerSpeed",
+      "label": "折光掠过速度",
+      "max": 4.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "edgeHighlight",
+      "label": "棱线高光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 633,
+      "sha256": "9ea02880acbdc65187cb8e532e064498be4949dd3d02ea7ea3df939cae5905b6"
+    },
+    {
+      "path": "graphs/prism-crystal-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 1483,
+      "sha256": "22344c4f338d03e807e5f7b10eae65f37f333bf17672a5c25ba61a63940e4ed6"
+    },
+    {
+      "path": "shaders/prism-crystal-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 489,
+      "sha256": "191ea82f23a34dd7e6bacacdaf8704c5883651d4e890ccb9f7015aef3669b1c4"
+    },
+    {
+      "path": "shaders/prism-crystal-material.sksl",
+      "role": "shader",
+      "sizeBytes": 3384,
+      "sha256": "6d458d154c1e7c6bff8ab509c3dbb84999bb64e540eb158c235d9c91c1279da9"
+    }
+  ],
+  "readme": "# 棱镜彩晶碎面材质（`makokara.official.prism-crystal-material`）\n\n灵感源自七彩水晶羽翼段落的纯材质效果包（零 C#，支持填充与描边），无背景依赖，普通与透明输出表现完全一致：\n\n- **Voronoi 多边形晶面**：按可调晶面尺度实时划分碎面，兼具整体斜向虹彩流动与单个晶面的清脆跳色。\n- **动态折光与棱线高光**：各晶面独立计算受光倾角，在时间推进中呈现柔和掠光与细锐钻石棱线反光。\n- **适合作为卡拉 OK 已唱态填充**：与素色未唱态或入退场动画自由叠加，视觉辨识度极高。\n"
+}

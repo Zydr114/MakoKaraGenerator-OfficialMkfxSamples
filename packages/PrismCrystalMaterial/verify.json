@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "neon-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "prism-crystal-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800,
+        6400
+      ],
+      "background": "neon-stage",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
+      }
+    },
+    {
+      "name": "sung-only-aurora",
+      "exportId": "prism-crystal-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "sungFill"
+      ],
+      "overrides": {
+        "facetSize": 20.0,
+        "edgeHighlight": 0.85
+      },
+      "timesMs": [
+        2200,
+        3250,
+        4800
+      ],
+      "background": "aurora-stage"
+    }
+  ]
+}

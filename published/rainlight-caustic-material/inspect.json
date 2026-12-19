@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.rainlight-caustic-material",
-  "name": "雨霁水光焦散材质",
+  "name": "雨霁焦散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:76f5c49e402b733e3074d2ff1b263359e43bb78eb7031df25314158f332be2e6",
-  "archiveSizeBytes": 7290,
-  "archiveSha256": "d64bf54b589e7e787007cd63ead0563c0ce5d6e62d56234b4a8a9097ce68f37b",
+  "revision": "sha256:12f0e24e68be4a4e16a1046c39225844c5d2374fd2e90d431f2f687e724b4388",
+  "archiveSizeBytes": 7295,
+  "archiveSha256": "25f3b170b52e0c11b71115986bc3ee3d515782e58086c8c950e2a402b231313f",
   "lineExitDurationUs": 0,
   "requires": [
     "image.graph"
@@ -51,10 +51,10 @@
   "parameters": [
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.46,
         "g": 0.58,
-        "r": 1
+        "r": 1.0
       },
       "id": "topColor",
       "label": "顶部暮霞色",
@@ -62,7 +62,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.99,
         "g": 0.72,
         "r": 0.18
@@ -73,7 +73,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.9,
         "g": 0.44,
         "r": 0.25
@@ -84,21 +84,21 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.72,
         "g": 0.93,
-        "r": 1
+        "r": 1.0
       },
       "id": "causticColor",
       "label": "焦散月金色",
       "type": "color"
     },
     {
-      "default": -18,
+      "default": -18.0,
       "id": "gradientAngleDeg",
       "label": "水彩渐变倾角",
-      "max": 180,
-      "min": -180,
+      "max": 180.0,
+      "min": -180.0,
       "type": "number",
       "unit": "deg"
     },
@@ -107,11 +107,11 @@
       "id": "causticStrength",
       "label": "焦散水光强度",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 1,
+      "default": 1.0,
       "id": "causticScale",
       "label": "水纹精细度",
       "max": 2.5,
@@ -123,15 +123,15 @@
       "id": "rippleStrength",
       "label": "雨滴涟漪强度",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.75,
       "id": "flowSpeed",
       "label": "水光流动速率",
-      "max": 3,
-      "min": 0,
+      "max": 3.0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -139,14 +139,14 @@
       "id": "rimGlow",
       "label": "笔画水润边光",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.98,
       "id": "opacity",
       "label": "材质不透明度",
-      "max": 1,
+      "max": 1.0,
       "min": 0.2,
       "type": "number"
     }

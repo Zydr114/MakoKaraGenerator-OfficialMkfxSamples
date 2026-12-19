@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.hanabi-ember-cursor",
-  "name": "花火余烬轨迹（扫字线粒子）",
+  "name": "花火余烬",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",

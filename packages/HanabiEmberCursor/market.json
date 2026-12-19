@@ -1,8 +1,8 @@
 {
   "slug": "hanabi-ember-cursor",
   "packageId": "makokara.official.hanabi-ember-cursor",
-  "title": "花火余烬轨迹（扫字线粒子）",
-  "subtitle": "Hanabi Ember Cursor",
+  "title": "花火余烬",
+  "subtitle": "Hanabi Ember",
   "summary": "随扫字线洒出带垂柳弧线光丝的暖金暮霞星火，并在词元起唱瞬间轻盈绽放微型花火，100% 透明安全。",
   "description": "面向夏夜花火与夕暮抒情氛围设计的独立扫字线粒子包。融合连续扫字线余烬发射与起唱瞬间的微型花火放射，结合空气阻尼与垂落重力绘制顺滑收尖的弯曲流光尾迹、亮芯热冷却色彩及四角星火光芒，支持前/后/穿插三层级。",
   "category": "controller",
@@ -14,19 +14,19 @@
     "透明安全"
   ],
   "uses": [
-    "cursor",
-    "accent"
+    "particle"
   ],
   "looks": [
     "spark",
-    "particle"
+    "burst",
+    "trail"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 14,
+  "featuredOrder": 68,
   "verified": true,
   "verifiedAt": "2026-12-07",
   "transparentSafe": true,

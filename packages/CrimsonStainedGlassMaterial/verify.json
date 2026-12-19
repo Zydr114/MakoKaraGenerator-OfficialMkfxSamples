@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sunset-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "blood-stained-glass-material",
+      "mount": "material",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {},
+      "customLines": [
+        {
+          "text": "極彩色纏う 狂気の幕開け",
+          "startMs": 1500,
+          "endMs": 4500
+        },
+        {
+          "text": "割れたグラスの先 滲む鉄の色",
+          "startMs": 4500,
+          "endMs": 7500
+        },
+        {
+          "text": "血、零れて 心まで乱す",
+          "startMs": 7500,
+          "endMs": 10500
+        }
+      ],
+      "timesMs": [
+        2200,
+        3400,
+        5600,
+        6800,
+        8800
+      ],
+      "background": "sunset-stage",
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3000,
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
+      }
+    },
+    {
+      "name": "prism-studio",
+      "exportId": "blood-stained-glass-material",
+      "mount": "material",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "prismCrack": 0.78
+      },
+      "customLines": [
+        {
+          "text": "極彩色纏う 狂気の幕開け",
+          "startMs": 1500,
+          "endMs": 4500
+        },
+        {
+          "text": "割れたグラスの先 滲む鉄の色",
+          "startMs": 4500,
+          "endMs": 7500
+        },
+        {
+          "text": "血、零れて 心まで乱す",
+          "startMs": 7500,
+          "endMs": 10500
+        }
+      ],
+      "timesMs": [
+        2200,
+        5600,
+        8800
+      ],
+      "background": "prism-studio"
+    },
+    {
+      "name": "daylight-ruby",
+      "exportId": "blood-stained-glass-material",
+      "mount": "material",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "seepAmount": 0.68
+      },
+      "preset": "ja-ruby",
+      "ruby": true,
+      "timesMs": [
+        2250,
+        3250,
+        4250
+      ],
+      "background": "daylight-paper"
+    }
+  ]
+}

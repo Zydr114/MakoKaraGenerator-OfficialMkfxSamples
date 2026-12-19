@@ -1,0 +1,35 @@
+{
+  "slug": "cross-sparkle-accent",
+  "packageId": "makokara.official.cross-sparkle-accent",
+  "title": "星芒微闪",
+  "subtitle": "Cross Sparkle",
+  "summary": "纯叠加装饰层效果，零修改文字本体，可与任意材质、入退场无冲突叠用。",
+  "category": "controller",
+  "tags": [
+    "叠加装饰",
+    "星芒",
+    "零冲突",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "star",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 53,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "通用百搭",
+    "流行抒情",
+    "璀璨星空"
+  ],
+  "verifiedAt": "2026-12-19"
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "neon-vaporwave",
+  "packageId": "makokara.official.neon-vaporwave",
+  "title": "霓虹蒸汽",
+  "subtitle": "Neon Vaporwave",
+  "summary": "港风霓虹灯管与复古蒸汽波双态复合特效，整合入退场、扫字与光晕装饰。",
+  "category": "hybrid",
+  "tags": [
+    "复合特效",
+    "霓虹",
+    "蒸汽波",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "neon",
+    "prism",
+    "rhythm"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 81,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "CityPop",
+    "Synthwave",
+    "都市夜景"
+  ],
+  "verifiedAt": "2026-12-19"
+}

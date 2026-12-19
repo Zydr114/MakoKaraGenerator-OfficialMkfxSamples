@@ -1,0 +1,192 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.petal-drift-exit",
+  "name": "花片退场",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PetalDriftExit.cs",
+      "role": "csharp",
+      "sha256": "50ad030666ef4a3ea8025973f467a58e675dc8aae4a24a7fb57cfb631962a845"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sha256": "d3521b56bdc8891a50405282f15f796669157116d9b41134cf09b28b6cef585f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "16acd618206dc210d278fe33c0a5cf6af44319d56a209573b24c3e800b730df3"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "driftDurationMs",
+      "type": "number",
+      "label": "飘落退场时长",
+      "default": 1250.0,
+      "min": 300.0,
+      "max": 2000.0,
+      "unit": "ms"
+    },
+    {
+      "id": "fallDistancePx",
+      "type": "number",
+      "label": "下坠距离",
+      "default": 150.0,
+      "min": 20.0,
+      "max": 360.0,
+      "unit": "px"
+    },
+    {
+      "id": "windDriftPx",
+      "type": "number",
+      "label": "微风右飘距离",
+      "default": 95.0,
+      "min": -240.0,
+      "max": 240.0,
+      "unit": "px"
+    },
+    {
+      "id": "swayAmplitudePx",
+      "type": "number",
+      "label": "左右摇摆幅度",
+      "default": 28.0,
+      "min": 0.0,
+      "max": 90.0,
+      "unit": "px"
+    },
+    {
+      "id": "flutterDegrees",
+      "type": "number",
+      "label": "纸片翻转幅度",
+      "default": 125.0,
+      "min": 0.0,
+      "max": 360.0,
+      "unit": "deg"
+    },
+    {
+      "id": "collisionStrength",
+      "type": "number",
+      "label": "碰撞避让强度",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "maxBlurSigmaPx",
+      "type": "number",
+      "label": "模糊虚化上限",
+      "default": 5.5,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterFadeMs",
+      "type": "number",
+      "label": "入场淡入时长",
+      "default": 200.0,
+      "min": 0.0,
+      "max": 800.0,
+      "unit": "ms"
+    },
+    {
+      "id": "blurSigmaPx",
+      "type": "number",
+      "label": "图节点模糊半径",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "petal-drift-exit",
+      "kind": "controller",
+      "name": "花瓣飘落退场",
+      "entryType": "PetalDriftExit",
+      "parameters": [
+        "driftDurationMs",
+        "fallDistancePx",
+        "windDriftPx",
+        "swayAmplitudePx",
+        "flutterDegrees",
+        "collisionStrength",
+        "maxBlurSigmaPx",
+        "enterFadeMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族高斯模糊",
+      "graph": "graphs/token-blur.graph.json",
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 2200000
+  },
+  "emitters": []
+}

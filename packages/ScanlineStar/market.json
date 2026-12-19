@@ -1,7 +1,7 @@
 {
   "slug": "scanline-star",
   "packageId": "makokara.official.scanline-star",
-  "title": "扫字星光（扫字线粒子）",
+  "title": "扫字·星光",
   "subtitle": "Scanline Star",
   "summary": "随扫字线高频闪烁飘散的双色四角星芒粒子，带尺寸脉冲、四档景深与字高自适应缩放，100% 透明安全。",
   "description": "面向闪耀副歌与璀璨舞台风格打造的官方扫字线星光粒子效果包。随着卡拉 OK 播放头推进，暖白与璀璨金双色四角星芒伴随尺寸脉冲与高频闪烁向后上方轻盈洒出，支持前/后/穿插三层级与双色自定义。",
@@ -14,18 +14,18 @@
     "透明安全"
   ],
   "uses": [
-    "cursor"
+    "particle"
   ],
   "looks": [
     "star",
-    "particle"
+    "trail"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 22,
+  "featuredOrder": 65,
   "verified": true,
   "verifiedAt": "2026-12-08",
   "transparentSafe": true,

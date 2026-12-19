@@ -1,0 +1,92 @@
+uniform shader coverage;
+uniform float facetSize;
+uniform float saturation;
+uniform float hueShift;
+uniform float shimmerSpeed;
+uniform float edgeHighlight;
+uniform float timeSeconds;
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.x, p.y, p.x) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+float3 prismPalette(float h) {
+    // Rich luminous crystal spectrum (cyan -> violet -> magenta -> warm gold -> mint)
+    float3 phase = float3(0.0, 0.33, 0.67);
+    float3 col = 0.56 + 0.44 * cos(6.2831853 * (h + phase));
+    return clamp(col, 0.0, 1.0);
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float cellScale = max(facetSize, 8.0);
+    float2 p = coord / cellScale;
+    float2 cell = floor(p);
+    float2 fracP = fract(p);
+
+    float minDist = 8.0;
+    float secondDist = 8.0;
+    float2 bestId = cell;
+    float2 bestOffset = float2(0.0);
+
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            float2 neighbor = float2(float(x), float(y));
+            float2 id = cell + neighbor;
+            float2 rnd = hash22(id);
+            float2 site = neighbor + (0.12 + 0.76 * rnd);
+            float2 diff = site - fracP;
+            float dist = length(diff);
+            if (dist < minDist) {
+                secondDist = minDist;
+                minDist = dist;
+                bestId = id;
+                bestOffset = diff;
+            } else if (dist < secondDist) {
+                secondDist = dist;
+            }
+        }
+    }
+
+    float2 facetHash = hash22(bestId + float2(17.1, 41.7));
+    float2 facetNormal = normalize((facetHash - 0.5) * 2.0 + float2(0.001, 0.002));
+
+    // Cohesive diagonal rainbow flow + crisp per-facet chromatic jump
+    float spatialHue = coord.x * 0.0022 + coord.y * 0.0015;
+    float hue = fract(spatialHue + (facetHash.x - 0.5) * 0.34 + hueShift);
+    float3 spectral = prismPalette(hue);
+
+    // Saturation control around luminous neutral crystal white-silver
+    float luma = dot(spectral, float3(0.299, 0.587, 0.114));
+    float3 baseCrystal = mix(float3(luma * 0.92 + 0.12), spectral, clamp(saturation, 0.0, 1.0));
+
+    // Facet directional shading + sweeping specular glint
+    float t = timeSeconds * shimmerSpeed;
+    float2 lightDir = float2(cos(t * 0.9), sin(t * 0.65));
+    float ndl = dot(facetNormal, lightDir);
+    float tiltShade = 0.80 + 0.28 * ndl;
+
+    // Gentle diagonal light sweep across the glyph
+    float sweepPhase = sin(coord.x * 0.011 - coord.y * 0.007 - t * 2.4 + facetHash.y * 2.6);
+    float glint = pow(clamp(0.5 + 0.5 * ndl, 0.0, 1.0), 4.0) * smoothstep(0.35, 0.98, sweepPhase);
+
+    // Subtle internal gradient across each facet
+    float internalSlope = dot(bestOffset, facetNormal) * 0.18;
+    float3 rgb = baseCrystal * clamp(tiltShade + internalSlope, 0.55, 1.28);
+    rgb = mix(rgb, float3(1.0, 0.99, 1.0), clamp(glint * 0.58, 0.0, 0.65));
+
+    // Crisp polygonal facet ridge highlight
+    float edgeDist = secondDist - minDist;
+    float ridge = 1.0 - smoothstep(0.015, 0.13, edgeDist);
+    float3 ridgeColor = mix(spectral, float3(1.0, 1.0, 1.0), 0.78);
+    rgb = mix(rgb, ridgeColor, ridge * clamp(edgeHighlight, 0.0, 1.0) * 0.78);
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    return half4(half3(rgb) * cov, cov);
+}

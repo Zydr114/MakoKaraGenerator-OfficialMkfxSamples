@@ -1,0 +1,68 @@
+{
+  "graphVersion": 1,
+  "id": "crimson-moon-silk-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "baseColor",
+    "secondaryColor",
+    "sheenColor",
+    "silkSheen",
+    "weaveDepth",
+    "flowSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "silk",
+      "op": "RuntimeShader",
+      "program": "shaders/crimson-moon-silk-material.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "baseColor": "parameter:baseColor",
+        "secondaryColor": "parameter:secondaryColor",
+        "sheenColor": "parameter:sheenColor",
+        "silkSheen": "parameter:silkSheen",
+        "weaveDepth": "parameter:weaveDepth",
+        "flowSpeed": "parameter:flowSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:silk",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

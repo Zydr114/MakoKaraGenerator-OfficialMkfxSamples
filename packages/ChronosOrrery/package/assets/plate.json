@@ -1,0 +1,24 @@
+{
+  "svgResourceVersion": 1,
+  "id": "plate",
+  "source": "assets/plate.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": {
+    "width": 1000,
+    "height": 1000
+  },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      {
+        "id": "hd",
+        "width": 640,
+        "height": 640
+      }
+    ],
+    "paddingPx": 3,
+    "mipmaps": true
+  }
+}

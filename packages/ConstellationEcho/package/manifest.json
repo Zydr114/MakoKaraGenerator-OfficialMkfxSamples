@@ -1,0 +1,289 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Stars",
+      "id": "stars",
+      "kind": "controller",
+      "name": "星轨回声",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "fade",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "hide",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "line"
+        },
+        {
+          "dependsOn": [],
+          "id": "step",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "lines",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.segments"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "motifs",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "intro",
+        "outro",
+        "accent",
+        "decor",
+        "enterMs",
+        "exitMs",
+        "stagger",
+        "density",
+        "first",
+        "second",
+        "opacity",
+        "intensity",
+        "orbit",
+        "radius",
+        "link",
+        "beat"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "76a763cbd2dd3eed2694a67de0a225f73125eb6faccc6036246caa6b79f45d60"
+    },
+    {
+      "path": "assets/glint.json",
+      "role": "svgResource",
+      "sha256": "61da1e1234c277086aba58f2048392f96a8b7f7756506e68917f86f352503ca0"
+    },
+    {
+      "path": "assets/glint.svg",
+      "role": "svg",
+      "sha256": "891585946624cc7f4c785d876c0604d6d3d97fb77ab87f72044afe686dc7bb87"
+    },
+    {
+      "path": "assets/glow.json",
+      "role": "svgResource",
+      "sha256": "01f36da15412ff8281b8cdf505b394e6499997758a98914f40f47b4dc511d5b2"
+    },
+    {
+      "path": "assets/glow.svg",
+      "role": "svg",
+      "sha256": "5bb979dc2a245405fc53029ea44efa554ced696268b5270b8f14ecc33f58fded"
+    },
+    {
+      "path": "src/Stars.cs",
+      "role": "csharp",
+      "sha256": "0c12a019be4b80f3bb886165934966423cc875dd5346f79ad6c8ca8fa8e19ce6"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 650000
+  },
+  "name": "星轨回声",
+  "packageId": "makokara.official.constellation-echo",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": true,
+      "id": "intro",
+      "label": "入场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "outro",
+      "label": "退场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "accent",
+      "label": "演唱时轻提示",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "decor",
+      "label": "字后装饰",
+      "type": "boolean"
+    },
+    {
+      "default": 420,
+      "id": "enterMs",
+      "label": "入场时长（毫秒）",
+      "max": 800,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 340,
+      "id": "exitMs",
+      "label": "退场时长（毫秒）",
+      "max": 650,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 20,
+      "id": "stagger",
+      "label": "逐字间隔（毫秒）",
+      "max": 55,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 20,
+      "id": "density",
+      "label": "装饰密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.48,
+        "g": 0.82,
+        "r": 1
+      },
+      "id": "first",
+      "label": "装饰主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.81,
+        "r": 0.48
+      },
+      "id": "second",
+      "label": "装饰辅色",
+      "type": "color"
+    },
+    {
+      "default": 0.72,
+      "id": "opacity",
+      "label": "装饰不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "standard",
+      "id": "intensity",
+      "label": "动效强度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "标准",
+          "value": "standard"
+        },
+        {
+          "label": "简约",
+          "value": "quiet"
+        },
+        {
+          "label": "华丽",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "default": "three",
+      "id": "orbit",
+      "label": "轨道样式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "三星轨道",
+          "value": "three"
+        },
+        {
+          "label": "单星",
+          "value": "one"
+        },
+        {
+          "label": "双星",
+          "value": "two"
+        },
+        {
+          "label": "星座连线",
+          "value": "links"
+        },
+        {
+          "label": "流星拖尾",
+          "value": "tail"
+        }
+      ]
+    },
+    {
+      "default": 0.35,
+      "id": "radius",
+      "label": "轨道半径（字高比例）",
+      "max": 0.4,
+      "min": 0.12,
+      "type": "number"
+    },
+    {
+      "default": 0.36,
+      "id": "link",
+      "label": "连线不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.15,
+      "id": "beat",
+      "label": "音频脉冲",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "timeline.index",
+    "line.affine",
+    "token.affine",
+    "visuals.segments",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

@@ -21,12 +21,17 @@
       "binding": "project",
       "overrides": {},
       "background": "aurora-stage",
-      "timesMs": [2200, 3250, 4900, 6400],
+      "timesMs": [
+        2200,
+        3250,
+        4900,
+        6400
+      ],
       "preview": {
         "startMs": 1800,
         "durationMs": 4200,
         "coverMs": 3250,
-        "background": "aurora-stage"
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
       }
     },
     {
@@ -39,7 +44,12 @@
         "rate": 22.0
       },
       "background": "dark-stage",
-      "timesMs": [2400, 3250, 4900, 6400]
+      "timesMs": [
+        2400,
+        3250,
+        4900,
+        6400
+      ]
     }
   ]
 }

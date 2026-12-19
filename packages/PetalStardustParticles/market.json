@@ -1,0 +1,36 @@
+{
+  "slug": "petal-stardust-particles",
+  "packageId": "makokara.official.petal-stardust-particles",
+  "title": "花屑双舞",
+  "subtitle": "Petal & Stardust",
+  "summary": "花瓣与星屑双态 SVG 图集粒子系统，兼顾连续流光拖尾与起唱爆发。",
+  "category": "controller",
+  "tags": [
+    "双态粒子",
+    "花瓣",
+    "星屑",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "sakura",
+    "star",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 71,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "梦幻流行",
+    "动漫OP",
+    "合唱高潮"
+  ],
+  "verifiedAt": "2026-12-19"
+}

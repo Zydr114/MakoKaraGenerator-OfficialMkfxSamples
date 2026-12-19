@@ -1,0 +1,423 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Chronos",
+      "id": "chronos",
+      "kind": "controller",
+      "name": "神代机巧 · 完整效果",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "geometry",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "fade",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "light",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        },
+        {
+          "dependsOn": [],
+          "id": "wheels",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "hands",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "gilt",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "density",
+        "quality",
+        "size",
+        "strength",
+        "pulse",
+        "motion",
+        "glow",
+        "bpm",
+        "speed",
+        "motif"
+      ]
+    },
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/engrave.json",
+      "id": "engrave",
+      "kind": "graph",
+      "name": "錾刻珐琅",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "light",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        }
+      ],
+      "parameters": [
+        "glow",
+        "detail"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "81529b7163c1b90c9a31eca7adeaf9de88da6085833b0836c88e527746d9c614"
+    },
+    {
+      "path": "assets/bezel.json",
+      "role": "svgResource",
+      "sha256": "11ff037c1f4ef2819d47ddda7fff574c642de02705cf23dea8cbbc6da41fd45d"
+    },
+    {
+      "path": "assets/bezel.svg",
+      "role": "svg",
+      "sha256": "d02df93283491d98c2bdce8a64a8e4fa2ae262aff28bca4910f4bdfbcdc33184"
+    },
+    {
+      "path": "assets/calendar.json",
+      "role": "svgResource",
+      "sha256": "897d0c149d48a663f21eadf326baa68ffcdcc1e34212b0faf767c90f5f41c522"
+    },
+    {
+      "path": "assets/calendar.svg",
+      "role": "svg",
+      "sha256": "c1dc4b72906fff722c4bcd8294772efc5810e16c3f3063d9536508a156ae1e86"
+    },
+    {
+      "path": "assets/dial.json",
+      "role": "svgResource",
+      "sha256": "14da3377f4acc4f6d177ae0d6d074fe035f84b6020cb26cbe77fc82a9a4633be"
+    },
+    {
+      "path": "assets/dial.svg",
+      "role": "svg",
+      "sha256": "763844f8a597d108a9be5787d324001442dcaec56157b6e95a2a0847a4c0cf3b"
+    },
+    {
+      "path": "assets/flare.png",
+      "role": "image",
+      "sha256": "fd3ecf58fa218fee09d81ac5b1ef0cf317cceb446a30261802a33e45b401dc09"
+    },
+    {
+      "path": "assets/gear12.json",
+      "role": "svgResource",
+      "sha256": "048b49a962f19aabf5a30c4c20d0c871ca3b7918e1c374ddedc80e261c549f34"
+    },
+    {
+      "path": "assets/gear12.svg",
+      "role": "svg",
+      "sha256": "48f2e13bccba43a29eb468d700dc85e1592d40fa3cf93ae5becb48c70f127a4a"
+    },
+    {
+      "path": "assets/gear16.json",
+      "role": "svgResource",
+      "sha256": "cec7f9c9b4072b88c45e752cf4d4d7d47e39d645ec3fb618b92b8a2b16f2bbda"
+    },
+    {
+      "path": "assets/gear16.svg",
+      "role": "svg",
+      "sha256": "28c57e805ca16145c8697424769f1faa137654c7dbc58e42179024f08b48ccda"
+    },
+    {
+      "path": "assets/gear24.json",
+      "role": "svgResource",
+      "sha256": "38f667ddedcb7eaf7956842a2a72aed3afbcec1d9247c5aba6b68c04bd0507c3"
+    },
+    {
+      "path": "assets/gear24.svg",
+      "role": "svg",
+      "sha256": "5b064e8b1f8dcf8c855b78846d2c1f9cde71618db5d97869631cf76b3a5e98d2"
+    },
+    {
+      "path": "assets/jewel.json",
+      "role": "svgResource",
+      "sha256": "9440703d87b3a30c55de2af8ab7cbedb15e89cb47d392dfa4a44e3d51faed07c"
+    },
+    {
+      "path": "assets/jewel.svg",
+      "role": "svg",
+      "sha256": "bff14e28bea254a8cc2f5aa8b7fb2e3a8613ef2ff752fdfab09baa5d7617c5e8"
+    },
+    {
+      "path": "assets/leaf.json",
+      "role": "svgResource",
+      "sha256": "19920e010cfdc383b7a2cca953a1ed6426b9d0259f9812c36c70d4db550413b1"
+    },
+    {
+      "path": "assets/leaf.svg",
+      "role": "svg",
+      "sha256": "cc940a4cef51ea6a319210cb24511a4bec5984dab0ddd46e847cf7db9ce5a5b6"
+    },
+    {
+      "path": "assets/minute.json",
+      "role": "svgResource",
+      "sha256": "1ca48edd654fc6a8555655746206c4d2ec8b7b77ec4a2bf1c645961094ca8cab"
+    },
+    {
+      "path": "assets/minute.svg",
+      "role": "svg",
+      "sha256": "2b1ba011978aecbfae425c63b7ff5db280632b244e74f616c37eaa0c76dedb98"
+    },
+    {
+      "path": "assets/needle.json",
+      "role": "svgResource",
+      "sha256": "5c9155647fd0307e694ad9dda593ea46e214720aceeebf58bc42a3ae8f842f8a"
+    },
+    {
+      "path": "assets/needle.svg",
+      "role": "svg",
+      "sha256": "dd0cfe9b7b8a4f1866f790711483e1e9826fe8c334387ecc765ed0666f823302"
+    },
+    {
+      "path": "assets/north.json",
+      "role": "svgResource",
+      "sha256": "f207a204a57b70da7140ade8b88aa26d18762d3fc3e971097b45f8c92eddedfe"
+    },
+    {
+      "path": "assets/north.svg",
+      "role": "svg",
+      "sha256": "012c122bfebc4056c71a5b7a09a394e1cfeaa093e60160b749656a54ab0e59b3"
+    },
+    {
+      "path": "assets/orbit.json",
+      "role": "svgResource",
+      "sha256": "cfa11ba5c19791f18a0b53d6745418a66ebf230352503ff0d69714c059f9c4da"
+    },
+    {
+      "path": "assets/orbit.svg",
+      "role": "svg",
+      "sha256": "1d13e00227c1edcff5192352bc97456ad9ddabc4f498fe780a15dc548973cd62"
+    },
+    {
+      "path": "assets/plate.json",
+      "role": "svgResource",
+      "sha256": "a200938e2fdf73c2c4aac49a02e09877465d821228df3ceb47ea7ee8d685142c"
+    },
+    {
+      "path": "assets/plate.svg",
+      "role": "svg",
+      "sha256": "8819c915a672dd8a0bef112d6aad7f21e773956e5feabba870591d118b462038"
+    },
+    {
+      "path": "assets/rail.json",
+      "role": "svgResource",
+      "sha256": "84a8f1370ad00afbb8a33378ce05bc299400af34563f6ac01d5179e27bbc863f"
+    },
+    {
+      "path": "assets/rail.svg",
+      "role": "svg",
+      "sha256": "1ac24e90fba43a92e1747e3e3655de0c79a2e65dcea36109835edbc3e7699861"
+    },
+    {
+      "path": "assets/rose.json",
+      "role": "svgResource",
+      "sha256": "39d13a0bcfe405ea1a25cc2eedb2c418749763b6f454022efdd3aa352386705e"
+    },
+    {
+      "path": "assets/rose.svg",
+      "role": "svg",
+      "sha256": "0e0f1199cfc0336d922bd289df3a2885fd5077fd95b585891150566c06d03ab4"
+    },
+    {
+      "path": "assets/streak.png",
+      "role": "image",
+      "sha256": "d5eaecdad92b6c519e62e648719c550c90e8c67b933bcf90c8fc6c2b6114a291"
+    },
+    {
+      "path": "assets/watch.json",
+      "role": "svgResource",
+      "sha256": "a1cec563df05338badb997568b9f6c6ab0169bdcb51f3eb6ddac5dc18d84bf85"
+    },
+    {
+      "path": "assets/watch.svg",
+      "role": "svg",
+      "sha256": "2423ab8a119de8a249139621807ebd1634c7cacaeb812947d2dddba72c3b2808"
+    },
+    {
+      "path": "graphs/engrave.json",
+      "role": "graph",
+      "sha256": "d19c3758e11980501351eec15836055ff800de5c0b83d4b5f94823cc9d418eff"
+    },
+    {
+      "path": "shaders/engrave.program.json",
+      "role": "shaderProgram",
+      "sha256": "6260cf99426fd33491d394e98940ad776d71aa98a3020861a4e845630a8d6253"
+    },
+    {
+      "path": "shaders/engrave.sksl",
+      "role": "shader",
+      "sha256": "930665f96d7e9c13433d4532d35a4037100cf42ee310ce4462957454fd6ec3e0"
+    },
+    {
+      "path": "src/Chronos.cs",
+      "role": "csharp",
+      "sha256": "657cfc3ebceb1ac1052d2afda99d84c62077d8d3a47b09ccb087e016e654ec5e"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 970000
+  },
+  "name": "神代机巧",
+  "packageId": "makokara.official.chronos-orrery",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": 25,
+      "id": "density",
+      "label": "粒子密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": "ultra",
+      "id": "quality",
+      "label": "画质",
+      "type": "enum",
+      "values": [
+        {
+          "label": "轻量",
+          "value": "balanced"
+        },
+        {
+          "label": "精细",
+          "value": "ultra"
+        },
+        {
+          "label": "电影",
+          "value": "cinematic"
+        }
+      ]
+    },
+    {
+      "default": 1,
+      "id": "size",
+      "label": "星盘尺寸",
+      "max": 1.45,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.91,
+      "id": "strength",
+      "label": "装饰层亮度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "pulse",
+      "label": "节拍响应",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "motion",
+      "label": "翻折幅度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "glow",
+      "label": "辉光强度",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 120,
+      "id": "bpm",
+      "label": "无音频时的 BPM",
+      "max": 220,
+      "min": 40,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "speed",
+      "label": "机芯转速",
+      "max": 3,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": "光",
+      "id": "motif",
+      "label": "递进关键词（留空跟随行序）",
+      "type": "text"
+    },
+    {
+      "default": 1,
+      "id": "detail",
+      "label": "材质细节",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

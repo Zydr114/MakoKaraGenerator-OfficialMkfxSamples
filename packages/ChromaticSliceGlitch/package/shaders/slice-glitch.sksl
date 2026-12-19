@@ -1,0 +1,66 @@
+uniform shader image;
+uniform float glitchIntensity;
+uniform float sliceShiftPx;
+uniform float rgbSplitPx;
+uniform float bandDensity;
+uniform float burstFrequency;
+uniform float timeSeconds;
+
+float hash12(float2 p) {
+    float3 p3 = fract(float3(p.x, p.y, p.x) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+half4 main(float2 coord) {
+    float env = clamp(glitchIntensity, 0.0, 1.0);
+    if (burstFrequency > 0.001) {
+        float cyc = timeSeconds * burstFrequency;
+        float phase = fract(cyc);
+        float cycleId = floor(cyc);
+        float activeRoll = hash12(float2(cycleId, 7.13));
+        float burstLen = mix(0.18, 0.34, activeRoll);
+        float burst = smoothstep(0.0, 0.03, phase) * (1.0 - smoothstep(burstLen * 0.55, burstLen, phase));
+        env *= burst;
+    }
+
+    if (env <= 0.002) {
+        return image.eval(coord);
+    }
+
+    // Crisp digital frame-stepped glitch cadence (~20Hz)
+    float tick = floor(timeSeconds * 20.0);
+
+    // Dual-scale horizontal tear bands
+    float coarseH = 100.0 / max(bandDensity, 1.0);
+    float fineH = max(coarseH * 0.38, 3.0);
+
+    float cIdx = floor(coord.y / coarseH);
+    float fIdx = floor(coord.y / fineH);
+
+    float cRand = hash12(float2(cIdx, tick + 1.3));
+    float cDir = hash12(float2(cIdx + 19.7, tick + 5.1)) * 2.0 - 1.0;
+    float fRand = hash12(float2(fIdx, tick + 41.9));
+    float fDir = hash12(float2(fIdx + 7.3, tick + 13.7)) * 2.0 - 1.0;
+
+    float coarseTear = smoothstep(0.46, 0.72, cRand) * cDir;
+    float fineTear = smoothstep(0.70, 0.92, fRand) * fDir * 0.55;
+
+    float maxShift = clamp(sliceShiftPx, 0.0, 40.0);
+    float maxSplit = clamp(rgbSplitPx, 0.0, 20.0);
+
+    float shiftX = clamp((coarseTear + fineTear) * maxShift * env, -maxShift, maxShift);
+    float split = clamp(maxSplit * env * (0.60 + 0.55 * cRand), 0.0, maxSplit);
+
+    // Sample premultiplied RGBA with horizontal RGB dispersion
+    half4 sR = image.eval(coord + float2(shiftX + split, 0.0));
+    half4 sG = image.eval(coord + float2(shiftX, 0.0));
+    half4 sB = image.eval(coord + float2(shiftX - split, 0.0));
+
+    half outA = clamp(max(max(sR.a, sG.a), sB.a), 0.0, 1.0);
+    half outR = min(sR.r, outA);
+    half outG = min(sG.g, outA);
+    half outB = min(sB.b, outA);
+
+    return half4(outR, outG, outB, outA);
+}

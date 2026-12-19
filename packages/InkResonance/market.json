@@ -1,0 +1,36 @@
+{
+  "slug": "ink-resonance",
+  "packageId": "makokara.official.ink-resonance",
+  "title": "墨韵留白",
+  "subtitle": "Ink Resonance",
+  "summary": "纸纹纤维水墨遮罩结合留白入退场，支持横纵中心及多点晕染扩散。",
+  "category": "hybrid",
+  "tags": [
+    "复合特效",
+    "水墨",
+    "纸纹",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "ink",
+    "cloud",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 85,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "国风",
+    "古风",
+    "文艺抒情"
+  ],
+  "verifiedAt": "2026-12-19"
+}

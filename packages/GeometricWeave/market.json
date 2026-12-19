@@ -14,7 +14,7 @@
     "多效果叠加"
   ],
   "uses": [
-    "backdrop"
+    "composite"
   ],
   "looks": [
     "rhythm",
@@ -25,7 +25,7 @@
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 23,
+  "featuredOrder": 80,
   "verified": true,
   "verifiedAt": "2026-12-10",
   "transparentSafe": true,

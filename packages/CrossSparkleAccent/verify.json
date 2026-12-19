@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cross-sparkle-accent",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2140,
+        2660,
+        3160,
+        3660,
+        5160
+      ],
+      "background": "sakura-stage",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3180,
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
+      }
+    },
+    {
+      "name": "violet-cyan-daylight",
+      "exportId": "cross-sparkle-accent",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "primaryColor": {
+          "r": 0.45,
+          "g": 0.22,
+          "b": 0.85,
+          "a": 0.98
+        },
+        "secondaryColor": {
+          "r": 0.12,
+          "g": 0.72,
+          "b": 0.9,
+          "a": 0.95
+        },
+        "sparklesPerToken": 4
+      },
+      "timesMs": [
+        2160,
+        3160,
+        4160
+      ],
+      "background": "daylight-paper"
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "cross-sparkle-accent",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-ruby",
+      "ruby": true,
+      "timesMs": [
+        2160,
+        3160,
+        3660
+      ],
+      "background": "dark-stage"
+    }
+  ]
+}

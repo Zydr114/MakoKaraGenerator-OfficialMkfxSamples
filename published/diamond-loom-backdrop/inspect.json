@@ -1,0 +1,183 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.diamond-loom-backdrop",
+  "name": "菱阵点纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7412306347d8881009604afea96b4510fd61c3c12aef1f940d6c38c6f4a1086f",
+  "archiveSizeBytes": 8312,
+  "archiveSha256": "5c180322ad31ccf5b2ec0fbd16d9c94062306513cd8c6705cfd136bf26a3b944",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "visuals.paths",
+    "visuals.segments",
+    "visuals.dots",
+    "resources.svg.vector",
+    "media.features",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "divergence-diamond-loom",
+      "kind": "controller",
+      "name": "菱形阵与点阵·衬底图腾",
+      "entryType": "DivergenceDiamondLoom",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "portalScale",
+        "chainOpacity",
+        "showDotMatrix",
+        "adaptiveContrast",
+        "enterDuration",
+        "exitDuration"
+      ],
+      "outputs": [
+        {
+          "id": "diamonds",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "lines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "dots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.72,
+        "g": 0.28,
+        "r": 0.94
+      },
+      "id": "primaryFallback",
+      "label": "主兜底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.48,
+        "r": 0.16
+      },
+      "id": "secondaryFallback",
+      "label": "副兜底色",
+      "type": "color"
+    },
+    {
+      "default": 1.0,
+      "id": "portalScale",
+      "label": "菱形主框缩放",
+      "max": 1.8,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.46,
+      "id": "chainOpacity",
+      "label": "连锁菱形不透明度",
+      "max": 0.95,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "showDotMatrix",
+      "label": "显示像素点阵",
+      "type": "boolean"
+    },
+    {
+      "default": 0.85,
+      "id": "adaptiveContrast",
+      "label": "亮暗背景自适应",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 420000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1200000,
+      "min": 100000,
+      "type": "duration"
+    },
+    {
+      "default": 520000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 900000,
+      "min": 100000,
+      "type": "duration"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 911,
+      "sha256": "4a7de61552bc0869f4e8ed4f5e47887b3dbf73685656094dbfc34a7c71b96994"
+    },
+    {
+      "path": "assets/diamond-fill.svg",
+      "role": "svg",
+      "sizeBytes": 622,
+      "sha256": "b9ad1e1f961a65a4861ba264bed67f02a7f0be41efcd7e23044a06ea74151c14"
+    },
+    {
+      "path": "assets/diamond-frame.svg",
+      "role": "svg",
+      "sizeBytes": 1132,
+      "sha256": "43eaa81a47129b7fd41e921b5c8af1848d84f5cb0f2902fc1dd355fb5ca8ab90"
+    },
+    {
+      "path": "resources/diamond-fill.json",
+      "role": "svgResource",
+      "sizeBytes": 225,
+      "sha256": "a8b8a3289f26d4c00d0f55aff1e15b017c52298c8e149b4c1dda31ae4531b73d"
+    },
+    {
+      "path": "resources/diamond-frame.json",
+      "role": "svgResource",
+      "sizeBytes": 227,
+      "sha256": "da90aece4beacbf10fd915d9320cfa738f18b6579bba909b50dc70b50636b7fa"
+    },
+    {
+      "path": "src/DivergenceDiamondLoom.cs",
+      "role": "csharp",
+      "sizeBytes": 18662,
+      "sha256": "6f41669b7d8eb228035a7d28a0943f9570bfe29f4ccb0425ac3e9f7698df2398"
+    }
+  ],
+  "readme": "# 菱形阵与点阵·衬底图腾（DivergenceDiamondLoom）\n\n在歌词正后方（`OverlayLayer.BehindText`）重现『divergence ―ゆめみるふたり―』MV 最具辨识度的几何衬底：**入场绽放、驻留纯静态、退场收敛**。\n\n## 特性\n- **独立行级入退场（不受音频与单字动效驱动）**：\n  - **入场**（默认 `420ms`）：连锁菱形由中心向两侧错峰绽放、主框缩放微旋落位、水平标线向外延展、像素点阵逐列显现；\n  - **驻留**：100% 纯静态稳固绘制，无呼吸/波浪/音频脉动，且仅基于行级 `AdvanceBounds` 定位，不受逐字入退场/缩放/翻折干扰；\n  - **退场**（默认 `520ms`，启用 `lineExit: 900ms`）：主框外扩淡出、连锁菱形向内收缩、标线回缩、点阵逐列淡隐。\n- **双 SVG 矢量资源**与合唱双色分色，以及 `media.features` 亮暗背景自适应。\n"
+}

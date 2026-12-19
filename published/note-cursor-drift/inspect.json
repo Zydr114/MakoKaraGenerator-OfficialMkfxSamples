@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.note-cursor-drift",
-  "name": "音符飘出（扫字线粒子）",
+  "name": "音符飘迹",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:d2488b767e50ed199a308479c13f286bf70f401b5e4f0f22a82175ec5edba039",
-  "archiveSizeBytes": 8217,
-  "archiveSha256": "d1c8bda1c9e73888f7f074379900b05b2d99fb6aba9d4ce7decd8dc79985f079",
+  "revision": "sha256:522b54e9d83b3b7dc0317949340ce8c5860df45ff2a4a9fad1a50a00e8ca7b53",
+  "archiveSizeBytes": 8223,
+  "archiveSha256": "fea978a8c1e7587624cde15896ba4c7dbe8c52031fd8bae52590b464d5d73bd0",
   "lineExitDurationUs": 0,
   "requires": [
     "particles.continuous",
@@ -127,7 +127,7 @@
         "a": 0.96,
         "b": 0.44,
         "g": 0.28,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorA",
       "label": "音符颜色 A",
@@ -136,7 +136,7 @@
     {
       "default": {
         "a": 0.96,
-        "b": 1,
+        "b": 1.0,
         "g": 0.86,
         "r": 0.36
       },

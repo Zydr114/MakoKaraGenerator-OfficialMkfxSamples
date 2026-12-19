@@ -1,0 +1,251 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Collapse",
+      "id": "collapse",
+      "kind": "controller",
+      "name": "天穹终焉 · 完整效果",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "geometry",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "fade",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "light",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        },
+        {
+          "dependsOn": [],
+          "id": "orbit",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "flares",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "density",
+        "quality",
+        "size",
+        "strength",
+        "pulse",
+        "motion",
+        "glow",
+        "bpm"
+      ]
+    },
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/plasma.json",
+      "id": "plasma",
+      "kind": "graph",
+      "name": "恒星等离子",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "light",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        }
+      ],
+      "parameters": [
+        "glow",
+        "detail"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7f87f334d495eb17c780755b88e97832093e19c33050fa57098f9eefa5296e41"
+    },
+    {
+      "path": "assets/disc.png",
+      "role": "image",
+      "sha256": "8bcbf4661687e28d84c773af5b2dbd4f7e7c89ca1c810664a4d55a7e3f04c82c"
+    },
+    {
+      "path": "assets/flare.png",
+      "role": "image",
+      "sha256": "fd3ecf58fa218fee09d81ac5b1ef0cf317cceb446a30261802a33e45b401dc09"
+    },
+    {
+      "path": "assets/ring.png",
+      "role": "image",
+      "sha256": "67dc6a4986d4c0c73c0b799e3a5061cc14e2c9844a787c72bbac0772824af1b8"
+    },
+    {
+      "path": "assets/streak.png",
+      "role": "image",
+      "sha256": "d5eaecdad92b6c519e62e648719c550c90e8c67b933bcf90c8fc6c2b6114a291"
+    },
+    {
+      "path": "assets/stream.png",
+      "role": "image",
+      "sha256": "0e3ed5bf055d44bddaea6ea6b3c4ea66d7de008f977764123317b9773bac9243"
+    },
+    {
+      "path": "graphs/plasma.json",
+      "role": "graph",
+      "sha256": "d0b30ef3608c784e4d9ffb2f357b2b5855b7fb6f37dfae26375cc0ddab1d2bb3"
+    },
+    {
+      "path": "shaders/plasma.program.json",
+      "role": "shaderProgram",
+      "sha256": "a6b30ccd508bb9f533f281fd95983dbed9a303ad2f78de098553a980c1e18e83"
+    },
+    {
+      "path": "shaders/plasma.sksl",
+      "role": "shader",
+      "sha256": "b150dc598a701dbf417c7fe5bbe142a4d408a95bdc24a4dd428b38ac60de688f"
+    },
+    {
+      "path": "src/Collapse.cs",
+      "role": "csharp",
+      "sha256": "0ac0b0e52b4e559511955189ff09ddd7b42322f87a3df43c994401da4c0f2d57"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 1350000
+  },
+  "name": "天穹终焉",
+  "packageId": "makokara.official.celestial-collapse",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": 25,
+      "id": "density",
+      "label": "粒子密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": "ultra",
+      "id": "quality",
+      "label": "画质",
+      "type": "enum",
+      "values": [
+        {
+          "label": "轻量",
+          "value": "balanced"
+        },
+        {
+          "label": "精细",
+          "value": "ultra"
+        },
+        {
+          "label": "电影",
+          "value": "cinematic"
+        }
+      ]
+    },
+    {
+      "default": 1,
+      "id": "size",
+      "label": "吸积盘尺寸",
+      "max": 1.45,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.91,
+      "id": "strength",
+      "label": "装饰层亮度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "pulse",
+      "label": "节拍响应",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "motion",
+      "label": "引力形变",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "glow",
+      "label": "辉光强度",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 120,
+      "id": "bpm",
+      "label": "无音频时的 BPM",
+      "max": 220,
+      "min": 40,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "detail",
+      "label": "材质细节",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit",
+    "timeline.index",
+    "token.warp",
+    "visuals.sprites"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

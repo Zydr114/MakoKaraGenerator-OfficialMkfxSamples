@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.possible-world-transition",
-  "name": "世界线折光记忆出入场",
+  "name": "折光记忆",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
@@ -160,7 +160,7 @@
       "id": "ribbonOpacity",
       "type": "number",
       "label": "世界线光弧强度",
-      "default": 0.90,
+      "default": 0.9,
       "min": 0,
       "max": 1.3
     },

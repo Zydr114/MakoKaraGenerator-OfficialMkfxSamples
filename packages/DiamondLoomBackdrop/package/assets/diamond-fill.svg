@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="tileGrad" x1="15%" y1="15%" x2="85%" y2="85%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <polygon points="64,6 122,64 64,122 6,64" fill="url(#tileGrad)"/>
+  <polygon points="64,18 110,64 64,110 18,64" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65"/>
+</svg>

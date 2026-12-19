@@ -1,0 +1,120 @@
+uniform shader scene;
+uniform float bend;
+uniform shader body;
+uniform shader sung;
+uniform shader mist;
+uniform shader heat;
+uniform float2 dims;
+uniform float clockSec;
+uniform float phase;
+uniform float qualityLevel;
+uniform float halo;
+uniform float motion;
+uniform float fire;
+
+float hash21(float2 p) {
+    float3 h = fract(p.xyx*float3(.1031,.1030,.0973));
+    h += dot(h,h.yzx+33.33);
+    return fract((h.x+h.y)*h.z);
+}
+float2 hash22(float2 p) { return float2(hash21(p),hash21(p+float2(6.7,19.2))); }
+// Return the nearest seed vector, distance gap and facet identity.
+float4 facets(float2 uv) {
+    float2 cell=floor(uv), f=fract(uv);
+    float d=8., d2=8., key=0.;
+    float2 r=float2(0.);
+    for (int j=-1;j<=1;j++) {
+        for (int i=-1;i<=1;i++) {
+            float2 id=float2(float(i),float(j));
+            float2 seed=hash22(cell+id);
+            float2 v=id+.12+.76*seed-f;
+            float a=dot(v,v);
+            if(a<d) { d2=d; d=a; r=v; key=seed.x; }
+            else { d2=min(d2,a); }
+        }
+    }
+    return float4(r,sqrt(d2)-sqrt(d),key);
+}
+half4 main(float2 p) {
+    float scale=clamp(dims.y/720.,.42,2.);
+    float t=clockSec;
+    float exitP=max(phase,0.);
+    float build=max(-phase,0.);
+    float2 q=p;
+    float melt=1.,crack=0.;
+    if (exitP>0. || build>0.) {
+        float4 g=facets(p/(scale*18.));
+        float e=smoothstep(.04,.95,exitP);
+        float spin=(g.w-.5)*e*3.*motion;
+        float2 r=g.xy*18.*scale;
+        q+=r-float2(cos(spin)*r.x-sin(spin)*r.y,sin(spin)*r.x+cos(spin)*r.y);
+        q+=scale*e*motion*float2(16.*(g.w-.5),14.*g.w+6.);
+        crack=(1.-smoothstep(.0,.065,g.z))*smoothstep(0.,.13,exitP);
+        melt=(1.-smoothstep(.10+.38*g.w,.58+.42*g.w,exitP))*smoothstep(-.14,.02,g.z-.32*e);
+        if (build>0.) melt*=smoothstep(-.22,.0,1.-build*1.22-g.w);
+    }
+    float a=body.eval(q).a;
+    float fog=mist.eval(q).a;
+    if (max(a,fog)<.001 || melt<.001) return half4(0.);
+    float k=1.65*scale;
+    float leftA=body.eval(q-float2(k,0.)).a;
+    float rightA=body.eval(q+float2(k,0.)).a;
+    float topA=body.eval(q-float2(0.,k)).a;
+    float bottomA=body.eval(q+float2(0.,k)).a;
+    float2 n=float2(leftA-rightA,topA-bottomA);
+    float rim=clamp(1.-min(min(leftA,rightA),min(topA,bottomA)),0.,1.);
+    float sweep=sung.eval(q).a;
+    float warmth=heat.eval(q).a/max(.008,fog);
+    float hot=smoothstep(.025,.29,max(sweep,warmth));
+    float crest=4.*hot*(1.-hot);
+    float3 ice=float3(.29,.84,1.);
+    float3 sun=float3(1.,.67,.32);
+    float3 tint=mix(ice,sun,hot);
+    float border=max(max(leftA,rightA),max(topA,bottomA));
+    float2 uv=q/scale;
+    float2 u=uv/float2(26.,20.);
+    u.x+=u.y*.32;
+    float4 cut=facets(u);
+    float2 v=cut.xy;
+    float slope=step(v.x,v.y*.65)*.34+step(-v.x,v.y*.5)*.26;
+    float facet=fract(cut.w+slope);
+    float band=sin(uv.y*.113+uv.x*.039+v.y*.87+t*1.55);
+    float pearl=clamp(.29+facet*.48+.22*band,.0,1.);
+    float3 dark=mix(float3(.095,.19,.56),float3(.84,.17,.22),hot);
+    float3 pale=mix(float3(.91,1.,1.),float3(1.,.976,.62),hot);
+    float3 col=mix(dark,tint,smoothstep(.0,.56,pearl));
+    col=mix(col,pale,smoothstep(.46,.87,pearl));
+    // SCENE
+    float2 refr=(n*5.+v*15.+float2(band,cos(uv.y*.032+t))*4.)*scale*bend;
+    float2 pos=clamp(q+refr,float2(1.),dims-1.);
+    float3 sampleRgb=scene.eval(pos).rgb;
+    if (qualityLevel>.5) {
+        sampleRgb.r=scene.eval(pos+refr*.26).r;
+        sampleRgb.b=scene.eval(pos-refr*.26).b;
+    }
+    float lum=dot(sampleRgb,float3(.2126,.7152,.0722));
+    float contrast=abs(lum-dot(scene.eval(p).rgb,float3(.2126,.7152,.0722)));
+    col=mix(col,sampleRgb,.28*bend)+.13*sampleRgb;
+    col=mix(col,dark,.28*smoothstep(.6,.98,lum));
+    border=clamp(border+fog*contrast,0.,1.);
+    // END
+    float shine=pow(max(0.,sin(uv.x*.018+uv.y*.036-t*2.7)),18.);
+    float seam=1.-smoothstep(0.,.052,cut.z);
+    float3 dispersion=.5+.5*cos(float3(0.,2.1,4.2)+uv.y*.09+t+cut.w*4.);
+    col+=fire*(.52*crest+.16*seam+.52*shine*(.35+facet))*(.65+dispersion*.5);
+    if (qualityLevel>1.5) {
+        float2 uv2=uv*float2(.21,.09);
+        float micro=sin(uv2.x+sin(uv2.y+t))+cos(uv2.y+.64*t+sin(uv2.x));
+        col+=fire*.28*pow(1.-min(1.,abs(micro)),7.)*dispersion;
+    }
+    float bevel=clamp(.52-dot(n,float2(.33,.53)),0.,1.);
+    col=mix(col,mix(dark*.78,pale*1.15,bevel),rim*.81);
+    col+=.44*max(0.,-n.y)+.13*abs(n.x)*dispersion+crack*.97;
+    float glow=clamp(fog*halo*1.15,0.,.80);
+    float3 under=mix(float3(.035,.073,.21),tint,.13);
+    float outline=border*.98;
+    float outA=a+(1.-a)*(outline+(1.-outline)*glow);
+    col+=.09*tint;
+    float3 rgb=clamp(col,0.,1.)*a+(1.-a)*(under*outline+(1.-outline)*glow*tint);
+    return half4(half3(rgb*melt),half(outA*melt));
+}

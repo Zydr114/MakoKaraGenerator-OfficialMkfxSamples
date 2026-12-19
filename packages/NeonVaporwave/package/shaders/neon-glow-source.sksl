@@ -1,0 +1,34 @@
+uniform shader glyph;
+uniform shader sung;
+layout(color) uniform float4 neonColor;
+uniform float neonStrokeWidthPx;
+uniform float hasSungGlow;
+
+half4 main(float2 p) {
+    float c = glyph.eval(p).a;
+    float s = clamp(sung.eval(p).a, 0.0, 1.0);
+    float r = clamp(neonStrokeWidthPx, 1.0, 8.0) * 1.15;
+
+    float maxOuter = 0.0;
+    float minInner = 1.0;
+    for (int k = 0; k < 12; k++) {
+        float ang = float(k) * 0.5235987756; // 2*PI / 12
+        float2 dir = float2(cos(ang), sin(ang));
+        float gOut = glyph.eval(p + dir * r).a;
+        float gIn = glyph.eval(p + dir * (r * 0.55)).a;
+        maxOuter = max(maxOuter, gOut);
+        minInner = min(minInner, gIn);
+    }
+
+    float outerRim = clamp(maxOuter * (1.0 - c * 0.65), 0.0, 1.0);
+    float innerRim = clamp(c * (1.0 - minInner), 0.0, 1.0);
+    float edgeGlow = clamp(max(outerRim, innerRim * 0.9), 0.0, 1.0);
+
+    // 未唱部分强烈霓虹发光；已唱部分保留较柔和的青色余晖
+    float3 sungGlowRgb = float3(0.32, 0.92, 1.0);
+    float3 glowRgb = mix(neonColor.rgb, sungGlowRgb, s);
+    float glowWeight = mix(1.0, hasSungGlow * 0.55, s);
+    float a = clamp(edgeGlow * glowWeight * neonColor.a, 0.0, 1.0);
+
+    return half4(glowRgb * a, a);
+}

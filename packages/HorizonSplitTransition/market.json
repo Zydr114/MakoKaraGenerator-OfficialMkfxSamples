@@ -1,0 +1,36 @@
+{
+  "slug": "horizon-split-transition",
+  "packageId": "makokara.official.horizon-split-transition",
+  "title": "双界地平",
+  "subtitle": "Horizon Split",
+  "summary": "层次分明的双轨地平线切入、演唱律动与收敛退场纯控制器编排。",
+  "category": "controller",
+  "tags": [
+    "入退场",
+    "地平线",
+    "双轨",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "fade",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 25,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "双人合唱",
+    "电子流行",
+    "宏大副歌"
+  ],
+  "verifiedAt": "2026-12-19"
+}

@@ -1,0 +1,315 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Petal",
+      "id": "petal",
+      "kind": "controller",
+      "name": "花信风",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "fade",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "hide",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "line"
+        },
+        {
+          "dependsOn": [],
+          "id": "step",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "motifs",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "intro",
+        "outro",
+        "accent",
+        "decor",
+        "enterMs",
+        "exitMs",
+        "stagger",
+        "density",
+        "first",
+        "second",
+        "opacity",
+        "intensity",
+        "theme",
+        "scale"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "261288cc1ef97884821c870ead8839ed049beec4647fa688966490f7a82e2cd8"
+    },
+    {
+      "path": "assets/bubble.json",
+      "role": "svgResource",
+      "sha256": "6c27afb7fa6a204f4b833ca46c1804d2f52ed61ff6c8604557eafb26d2fcf6ad"
+    },
+    {
+      "path": "assets/bubble.svg",
+      "role": "svg",
+      "sha256": "4af1ad1ae240fc6ae1733f46137f80a97b7d8614a418637e7ebb35214087db88"
+    },
+    {
+      "path": "assets/feather.json",
+      "role": "svgResource",
+      "sha256": "703c4257c03529e14dc8545702b1526be0e1eb3235a6d7c199133cc90f6f09d6"
+    },
+    {
+      "path": "assets/feather.svg",
+      "role": "svg",
+      "sha256": "e1962057b4b7449705c73037ae4fce8b4196289c89947cf464d0af43e4dca26d"
+    },
+    {
+      "path": "assets/flower.json",
+      "role": "svgResource",
+      "sha256": "e4888b628ce9513c4327d5d2517d2edf087170549b5c6d70fa0c8d0314c8a206"
+    },
+    {
+      "path": "assets/flower.svg",
+      "role": "svg",
+      "sha256": "c1bf93a8577d9bba7b9b0ba80504891f45f27b2095e26db08c324d20f118ac3c"
+    },
+    {
+      "path": "assets/glint.json",
+      "role": "svgResource",
+      "sha256": "61da1e1234c277086aba58f2048392f96a8b7f7756506e68917f86f352503ca0"
+    },
+    {
+      "path": "assets/glint.svg",
+      "role": "svg",
+      "sha256": "891585946624cc7f4c785d876c0604d6d3d97fb77ab87f72044afe686dc7bb87"
+    },
+    {
+      "path": "assets/heart.json",
+      "role": "svgResource",
+      "sha256": "74f15684213e7edcb55b5527f772ab0f8f19193d8eb7370583de27ffbcc0b7c6"
+    },
+    {
+      "path": "assets/heart.svg",
+      "role": "svg",
+      "sha256": "d7847ffcec766d1ba2a07796db827b651035dadf38538a7e218fb138068618ac"
+    },
+    {
+      "path": "assets/sakura.json",
+      "role": "svgResource",
+      "sha256": "12f8f54a84cf8d0266181588f16599957da30aff68321580eedec7baa5d4ce0a"
+    },
+    {
+      "path": "assets/sakura.svg",
+      "role": "svg",
+      "sha256": "17adec20fc088ccce14907b43fc1dfa8104d4d014fd9b78063ba713914c811ed"
+    },
+    {
+      "path": "assets/snow.json",
+      "role": "svgResource",
+      "sha256": "832ab9a8979ab245bb2bbb3726c9c956f661e94e5cd1d003dc088ab942caa8f3"
+    },
+    {
+      "path": "assets/snow.svg",
+      "role": "svg",
+      "sha256": "379178bb33c24bb8b07a8656a65384cfcb0e8750b3d352f7801b5e23f197c65e"
+    },
+    {
+      "path": "src/Petal.cs",
+      "role": "csharp",
+      "sha256": "17fd633f9adad76660a5f3b45b0dd5ac985868ecbb8eadd4fdecb0eeb7b3f2f9"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 650000
+  },
+  "name": "花信轻吟",
+  "packageId": "makokara.official.petal-whisper",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": true,
+      "id": "intro",
+      "label": "入场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "outro",
+      "label": "退场动画",
+      "type": "boolean"
+    },
+    {
+      "default": false,
+      "id": "accent",
+      "label": "演唱时轻提示",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "decor",
+      "label": "字后装饰",
+      "type": "boolean"
+    },
+    {
+      "default": 450,
+      "id": "enterMs",
+      "label": "入场时长（毫秒）",
+      "max": 800,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 400,
+      "id": "exitMs",
+      "label": "退场时长（毫秒）",
+      "max": 650,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 24,
+      "id": "stagger",
+      "label": "逐字间隔（毫秒）",
+      "max": 55,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 20,
+      "id": "density",
+      "label": "装饰密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.69,
+        "g": 0.45,
+        "r": 1
+      },
+      "id": "first",
+      "label": "装饰主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.74,
+        "g": 0.87,
+        "r": 1
+      },
+      "id": "second",
+      "label": "装饰辅色",
+      "type": "color"
+    },
+    {
+      "default": 0.72,
+      "id": "opacity",
+      "label": "装饰不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "standard",
+      "id": "intensity",
+      "label": "动效强度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "标准",
+          "value": "standard"
+        },
+        {
+          "label": "简约",
+          "value": "quiet"
+        },
+        {
+          "label": "华丽",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "default": "sakura",
+      "id": "theme",
+      "label": "花饰主题",
+      "type": "enum",
+      "values": [
+        {
+          "label": "樱花",
+          "value": "sakura"
+        },
+        {
+          "label": "雪花",
+          "value": "snow"
+        },
+        {
+          "label": "星屑",
+          "value": "glint"
+        },
+        {
+          "label": "羽毛",
+          "value": "feather"
+        },
+        {
+          "label": "爱心",
+          "value": "heart"
+        },
+        {
+          "label": "泡泡",
+          "value": "bubble"
+        }
+      ]
+    },
+    {
+      "default": 1,
+      "id": "scale",
+      "label": "花饰尺寸",
+      "max": 1.25,
+      "min": 0.45,
+      "type": "number"
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "timeline.index",
+    "line.affine",
+    "token.affine",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

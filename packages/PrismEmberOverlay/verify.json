@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "lunatic-prism-overlay",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "audioAnalysis": "synthetic-120bpm",
+      "timesMs": [
+        2250,
+        3250,
+        4250,
+        5600,
+        6600
+      ],
+      "background": "dark-stage",
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4800,
+        "coverMs": 3650,
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
+      }
+    },
+    {
+      "name": "sunset-ruby",
+      "exportId": "lunatic-prism-overlay",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {
+        "density": 1.25,
+        "prismSpectrum": 0.72
+      },
+      "timesMs": [
+        2350,
+        3550,
+        4650
+      ],
+      "background": "sunset-stage"
+    },
+    {
+      "name": "prism-studio",
+      "exportId": "lunatic-prism-overlay",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "audioAnalysis": "none",
+      "overrides": {
+        "latticeOpacity": 0.56
+      },
+      "timesMs": [
+        2400,
+        3600,
+        4700
+      ],
+      "background": "prism-studio"
+    }
+  ]
+}

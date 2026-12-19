@@ -1,0 +1,57 @@
+{
+  "graphVersion": 1,
+  "id": "ink-wash-patina-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "primaryColor",
+    "secondaryColor",
+    "scale",
+    "contrast",
+    "speckleAmount",
+    "flowSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "inkWash",
+      "op": "RuntimeShader",
+      "program": "shaders/ink-wash-patina-material.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "primaryColor": "parameter:primaryColor",
+        "secondaryColor": "parameter:secondaryColor",
+        "scale": "parameter:scale",
+        "contrast": "parameter:contrast",
+        "speckleAmount": "parameter:speckleAmount",
+        "flowSpeed": "parameter:flowSpeed",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:inkWash",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -31,33 +31,52 @@ const useShortcuts = useOrder
 
 const shelfDefinitions = [
 	{
-		title: '文字材质',
+		title: '实验性特效',
+		useId: 'experimental',
+		preferred: [
+			'celestial-collapse',
+			'chronos-orrery',
+			'prismatic-requiem',
+		],
+	},
+	{
+		title: '入场出场动画',
+		useId: 'transition',
+		preferred: [
+			'petal-drift-exit',
+			'crimson-cage-transition',
+			'ink-bleed-fade',
+			'possible-world-transition',
+		],
+	},
+	{
+		title: '材质',
 		useId: 'material',
 		preferred: [
 			'liquid-glass-material',
-			'metallic-foil-material',
-			'halftone-dots-material',
-			'rainlight-caustic-material',
+			'crimson-stained-glass-material',
+			'prism-crystal-material',
+			'ink-wash-patina-material',
 		],
 	},
 	{
-		title: '扫字轨迹',
-		useId: 'cursor',
+		title: '粒子',
+		useId: 'particle',
 		preferred: [
-			'scanline-sakura',
 			'hanabi-ember-cursor',
-			'scanline-snow',
-			'note-cursor-drift',
+			'feather-butterfly-overlay',
+			'petal-stardust-particles',
+			'scanline-sakura',
 		],
 	},
 	{
-		title: '入场与退场',
-		useId: 'transition',
+		title: '复合特效及背景',
+		useId: 'composite',
 		preferred: [
-			'ink-bleed-fade',
-			'ember-burn-fade',
-			'possible-world-transition',
-			'pixel-matrix-fade',
+			'neon-vaporwave',
+			'tidal-record',
+			'constellation-echo',
+			'diamond-loom-backdrop',
 		],
 	},
 ];
@@ -89,7 +108,7 @@ const clientCollections = collections.map((col) => ({
 		.map((pkg) => ({
 			slug: pkg.slug,
 			name: pkg.name,
-			displayTitle: pkg.name.replace('（扫字线粒子）', ''),
+			displayTitle: pkg.name,
 			primaryUseLabel: pkg.uses[0] ? getTermLabel(taxonomy, 'uses', pkg.uses[0]) : '',
 			coverUrl: pkg.hasCover ? withBase(`files/${pkg.slug}/cover.webp`) : null,
 			previewUrl: pkg.hasPreviewVideo ? withBase(`files/${pkg.slug}/preview.webm`) : null,

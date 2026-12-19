@@ -1,0 +1,40 @@
+uniform shader original;
+uniform float2 dims;
+uniform float front;
+uniform float mode;
+uniform float reverse;
+uniform float rough;
+uniform float fiber;
+
+float grain(float2 p){
+    float3 a=fract(p.xyx*float3(.1031,.11369,.13787));
+    a+=dot(a,a.yzx+19.19);
+    return fract((a.x+a.y)*a.z);
+}
+float pulp(float2 p){
+    float2 cell=floor(p);
+    float2 t=fract(p);
+    t=t*t*(3.-2.*t);
+    return mix(mix(grain(cell),grain(cell+float2(1,0)),t.x),
+               mix(grain(cell+float2(0,1)),grain(cell+float2(1,1)),t.x),t.y);
+}
+half4 main(float2 xy){
+    half4 ink=original.eval(xy);
+    if(ink.a<.0001)return ink;
+    float2 uv=xy/dims;
+    float2 p=uv*dims*(720./dims.y);
+    if(mode>.5 && mode<1.5)p=p.yx;
+    float water=pulp(p*.049)*.59+pulp(p*.125)*.29+pulp(p*.32)*.12;
+    float strand=pulp(p*float2(.051,.69)+water*2.);
+    float stain=rough*(water-.5)+.32*fiber*(strand-.5);
+    float z=mode<.5?uv.x:uv.y;
+    float m=front-z-stain*(mode<.5?.042:.072);
+    float edge=mode<.5?.005:.008;
+    if(mode>1.5){
+        float pool=mode<2.5?pulp(p*.026):pulp(p*.068);
+        m=front-(.17+.66*pool+.32*stain);
+        edge=.073;
+    }
+    float visible=.78*smoothstep(-edge,edge,m)+.22*smoothstep(-edge*3.,edge,m);
+    return ink*half(mix(visible,1.-visible,reverse));
+}

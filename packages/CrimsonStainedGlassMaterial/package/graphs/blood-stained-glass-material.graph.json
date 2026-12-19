@@ -1,0 +1,68 @@
+{
+  "graphVersion": 1,
+  "id": "blood-stained-glass-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "porcelainColor",
+    "bloodColor",
+    "ironShadowColor",
+    "seepAmount",
+    "prismCrack",
+    "flowSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "stainedGlass",
+      "op": "RuntimeShader",
+      "program": "shaders/blood-stained-glass-material.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "porcelainColor": "parameter:porcelainColor",
+        "bloodColor": "parameter:bloodColor",
+        "ironShadowColor": "parameter:ironShadowColor",
+        "seepAmount": "parameter:seepAmount",
+        "prismCrack": "parameter:prismCrack",
+        "flowSpeed": "parameter:flowSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:stainedGlass",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

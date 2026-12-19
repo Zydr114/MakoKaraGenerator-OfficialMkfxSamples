@@ -1,0 +1,192 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-slice-overlay",
+  "name": "棱镜光刃",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:9dd640c2091ffe355bb00e5a4b5b9aac39aa9e6be575c2339a6cb65043972927",
+  "archiveSizeBytes": 8262,
+  "archiveSha256": "9983d96be1e7fd49d19ca202b8af271acf4d37d000874ecc2d3e36ca1ea35b1e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "visuals.paths",
+    "visuals.segments",
+    "resources.svg.vector"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "divergence-prism-slice",
+      "kind": "controller",
+      "name": "棱镜斜切与星芒·前景光效",
+      "entryType": "DivergencePrismSlice",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "sliceStrength",
+        "sparkleSizePx",
+        "showOrbitalArcs",
+        "showSlashBeams"
+      ],
+      "outputs": [
+        {
+          "id": "prism",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "sparkles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "arcs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prism-slice",
+      "kind": "graph",
+      "name": "双色棱镜微色散图效",
+      "graph": "graphs/prism-slice.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "sliceStrength"
+      ],
+      "outputs": [
+        {
+          "id": "prism",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.72,
+        "g": 0.3,
+        "r": 0.94
+      },
+      "id": "primaryFallback",
+      "label": "主兜底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.5,
+        "r": 0.16
+      },
+      "id": "secondaryFallback",
+      "label": "副兜底色",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "sliceStrength",
+      "label": "棱镜色散强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 54.0,
+      "id": "sparkleSizePx",
+      "label": "星芒基准尺寸",
+      "max": 120.0,
+      "min": 16.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": true,
+      "id": "showOrbitalArcs",
+      "label": "显示合唱双星轨道弧",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "showSlashBeams",
+      "label": "显示斜切转场光刃",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 819,
+      "sha256": "7e4206297607186f412573e4dbb27757436fdf911b95b1adb10a88562fe16b2a"
+    },
+    {
+      "path": "assets/cross-star.svg",
+      "role": "svg",
+      "sizeBytes": 869,
+      "sha256": "3810b002ae07d1feb247b074ca4881bbfc19e46cdff7c5b4945cd2bedd26dc66"
+    },
+    {
+      "path": "graphs/prism-slice.graph.json",
+      "role": "graph",
+      "sizeBytes": 1389,
+      "sha256": "fbb43f1fd484998858339b8595ad7c1debe412b3fc05519d4a6468833212197a"
+    },
+    {
+      "path": "resources/cross-star.json",
+      "role": "svgResource",
+      "sizeBytes": 221,
+      "sha256": "a21511ed992668acd99b7de2c123f13d47c1e5dc1beb660b12fe4776543536b1"
+    },
+    {
+      "path": "shaders/prism-slice.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 376,
+      "sha256": "ad60cba8f35ccdd2a2fc8b792eb1c2170f314c32bd15a4a557aa60d7e7ac6ca5"
+    },
+    {
+      "path": "shaders/prism-slice.sksl",
+      "role": "shader",
+      "sizeBytes": 1722,
+      "sha256": "c743742d197a5db4a3e5d80ba2e468985a8b906e27132258a854af979f10adbc"
+    },
+    {
+      "path": "src/DivergencePrismSlice.cs",
+      "role": "csharp",
+      "sizeBytes": 13932,
+      "sha256": "19d1c31658e362b5930e197fd25b4b2141317c39fca37e526dd47de7d834d825"
+    }
+  ],
+  "readme": "# 棱镜斜切与星芒·前景光效（DivergencePrismSlice）\n\n混合型（`hybrid`）前景点睛包：结合 `line` 级双色棱镜微色散 `ImageGraph` 与 `AboveText` 十字星芒/轨道弧/斜切光刃。\n\n## 特性\n- **双色棱镜微色散（`ImageGraph` + SkSL）**：按演唱者真实配色（`singerA` / `singerB`）在行入场瞬态、音频重拍与合唱高潮段产生柔和的棱镜重影与轻度水平斜切脉冲，预建 16 档量化绑定表保证零热路径分配。\n- **前景星芒与斜切光刃（`AboveText`）**：\n  - 播放头跟随旋转四角十字星芒与白色核光；\n  - 合唱行显现双色对称轨道弧；\n  - 新行显现瞬态掠过对角双色光刃（呼应 MV 第 6 / 15 帧）。\n- 内置纯图导出 `prism-slice`，亦可单独作为静态 `line` 图效挂载。\n"
+}

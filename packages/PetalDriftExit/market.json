@@ -1,0 +1,36 @@
+{
+  "slug": "petal-drift-exit",
+  "packageId": "makokara.official.petal-drift-exit",
+  "title": "花片退场",
+  "subtitle": "Petal Drift Exit",
+  "summary": "唱完的字符如花片纸屑般 3D 翻折飘落，并带软体碰撞避让物理。",
+  "category": "hybrid",
+  "tags": [
+    "退场动画",
+    "3D翻折",
+    "软体避让",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "sakura",
+    "wind"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 22,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情慢歌",
+    "古风",
+    "动漫 ED"
+  ],
+  "verifiedAt": "2026-12-19"
+}

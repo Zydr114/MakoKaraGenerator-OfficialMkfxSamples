@@ -1,0 +1,7 @@
+uniform shader image;
+uniform float opacity;
+
+half4 main(float2 p) {
+    float a = clamp(opacity, 0.0, 1.0);
+    return image.eval(p) * half(a);
+}

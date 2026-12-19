@@ -1,0 +1,36 @@
+{
+  "slug": "crimson-cage-transition",
+  "packageId": "makokara.official.crimson-cage-transition",
+  "title": "绯笼裂影",
+  "subtitle": "Crimson Cage",
+  "summary": "绯红光笼与裂影律动交织的混合入退场编排，自带局部防裁切辉光。",
+  "category": "hybrid",
+  "tags": [
+    "入退场",
+    "暗绯",
+    "哥特",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "crimson",
+    "prism",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 23,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "暗黑摇滚",
+    "哥特曲风",
+    "戏剧副歌"
+  ],
+  "verifiedAt": "2026-12-19"
+}

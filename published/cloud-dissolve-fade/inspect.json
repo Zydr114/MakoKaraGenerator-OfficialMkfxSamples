@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.cloud-dissolve-fade",
-  "name": "云雾晕散出入场",
+  "name": "云雾晕散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:faeb4367ab6d287fa7aeaca021c3901b0ab2a828d13166760aac369cbd576211",
-  "archiveSizeBytes": 6188,
-  "archiveSha256": "d94bba0bbd34fd5bc7d8bbacdbdf1e8a7995d90cfc268c6b17f280886e1a5b04",
+  "revision": "sha256:416f30f4aa84d2de3e7c0c962f7aebab4c5a332c1c9b21dc47669dcb6ddd6d6c",
+  "archiveSizeBytes": 6191,
+  "archiveSha256": "8e5e51148cc2c82ca5c13c8177d9c26fab80140bf34b535e74230c752d8ad24b",
   "lineExitDurationUs": 1500000,
   "requires": [
     "token.opacity",
@@ -118,11 +118,11 @@
       "unit": "us"
     },
     {
-      "default": 56,
+      "default": 56.0,
       "id": "cloudScalePx",
       "label": "云团斑块尺度",
-      "max": 160,
-      "min": 18,
+      "max": 160.0,
+      "min": 18.0,
       "type": "number",
       "unit": "px"
     },
@@ -139,7 +139,7 @@
       "id": "driftSpeed",
       "label": "云雾飘移速度",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {

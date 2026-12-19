@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.metallic-foil-material",
-  "name": "金属箔反射材质",
+  "name": "金属箔影",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:1233d985cffd07ba87eee68137eba77a89256c4c2b6c290093ff28194abea5cb",
+  "revision": "sha256:cf19f218d539950ead11ad9c7659ab1b39fff853155288205e081e381f96cf99",
   "archiveSizeBytes": 12390,
-  "archiveSha256": "c0f91dd5f0c126c1ebf4168cede1c4cef8a71c90136cb28dc06ed2bb6ea4d464",
+  "archiveSha256": "21378bea0f02ba9cec92dbb9f258df749aaf0d2da12a63d2341bfa059b4bf42f",
   "lineExitDurationUs": 0,
   "requires": [
     "style.fill",
@@ -95,13 +95,13 @@
       "default": 0.82,
       "id": "envBlend",
       "label": "背景环境色融合权重",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.56,
         "g": 0.86,
         "r": 0.98
@@ -114,32 +114,32 @@
       "default": 0.65,
       "id": "foilWarp",
       "label": "箔面起伏与微皱强度",
-      "max": 2,
-      "min": 0,
+      "max": 2.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.36,
       "id": "brushedGrain",
       "label": "金属拉丝微纹强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 1.25,
       "id": "metallicContrast",
       "label": "金属反差锐度",
-      "max": 2,
+      "max": 2.0,
       "min": 0.5,
       "type": "number"
     },
     {
-      "default": 1,
+      "default": 1.0,
       "id": "sheenSpeed",
       "label": "扫掠流光速度",
-      "max": 4,
-      "min": 0,
+      "max": 4.0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -150,8 +150,8 @@
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.86,
         "r": 0.62
       },
@@ -161,7 +161,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.3,
         "g": 0.58,
         "r": 0.96

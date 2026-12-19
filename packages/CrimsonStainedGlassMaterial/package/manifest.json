@@ -1,0 +1,156 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.crimson-stained-glass-material",
+  "name": "绯晶琉璃",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/blood-stained-glass-material.graph.json",
+      "role": "graph",
+      "sha256": "b4a0cf9a9460e366331334772df551c909efaccf89beb1a8499d165750699cab"
+    },
+    {
+      "path": "shaders/blood-stained-glass-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "a6ef50af4dbd0dcc693040b78a029d80d4c206b51bbc5a1a315009e6a74d7347"
+    },
+    {
+      "path": "shaders/blood-stained-glass-material.sksl",
+      "role": "shader",
+      "sha256": "6b43da2e8c2d79ea57a04f6c433681a59d010508debb7504325e64b0507a4406"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "80760c98aa6d96cbc46789186692e227734db09a562953c357dbd27c87fec719"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "porcelainColor",
+      "type": "color",
+      "label": "月瓷基底色",
+      "default": {
+        "r": 0.96,
+        "g": 0.94,
+        "b": 0.92,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bloodColor",
+      "type": "color",
+      "label": "滲色血绯色",
+      "default": {
+        "r": 0.72,
+        "g": 0.11,
+        "b": 0.19,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "ironShadowColor",
+      "type": "color",
+      "label": "暗铁血界色",
+      "default": {
+        "r": 0.3,
+        "g": 0.05,
+        "b": 0.13,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "seepAmount",
+      "type": "number",
+      "label": "血色渗染程度",
+      "default": 0.56,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "prismCrack",
+      "type": "number",
+      "label": "碎琉璃虹彩裂纹",
+      "default": 0.58,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "渗色与折光流速",
+      "default": 0.38,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "blood-stained-glass-material",
+      "kind": "material",
+      "name": "滲色血琉璃材质",
+      "graph": "graphs/blood-stained-glass-material.graph.json",
+      "parameters": [
+        "porcelainColor",
+        "bloodColor",
+        "ironShadowColor",
+        "seepAmount",
+        "prismCrack",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 105,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F5F0EBFF"
+            },
+            {
+              "offset": 0.58,
+              "color": "#C4283BFF"
+            },
+            {
+              "offset": 1,
+              "color": "#591024FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

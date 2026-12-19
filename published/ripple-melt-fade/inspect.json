@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.ripple-melt-fade",
-  "name": "涟漪溶散出入场",
+  "name": "涟漪溶散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:a6c5b8b80de6428b717e77e4a114c349f3c45cb19f1c6ff57ce86af3c84b5142",
-  "archiveSizeBytes": 6295,
-  "archiveSha256": "663eba7698bc5fa661884deb643d700c2c4e8abae140516c49737bd61ec4097e",
+  "revision": "sha256:844800f95e41fb50195842754c1203ffbdd82ae8c1623a53537e929537eb0926",
+  "archiveSizeBytes": 6296,
+  "archiveSha256": "865a08ee20394e65b118b4eae88911020a062aaf5cbe359a18e396450ce15234",
   "lineExitDurationUs": 1500000,
   "requires": [
     "token.opacity",
@@ -105,20 +105,20 @@
       "unit": "us"
     },
     {
-      "default": 96,
+      "default": 96.0,
       "id": "rippleSpacingPx",
       "label": "涟漪落点间距",
-      "max": 200,
-      "min": 40,
+      "max": 200.0,
+      "min": 40.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 9,
+      "default": 9.0,
       "id": "refractPx",
       "label": "水波折射振幅",
-      "max": 20,
-      "min": 0,
+      "max": 20.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -133,7 +133,7 @@
     {
       "default": {
         "a": 0.8,
-        "b": 1,
+        "b": 1.0,
         "g": 0.922,
         "r": 0.549
       },

@@ -1,0 +1,24 @@
+{
+  "svgResourceVersion": 1,
+  "id": "rose",
+  "source": "assets/rose.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": {
+    "width": 1000,
+    "height": 1000
+  },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      {
+        "id": "hd",
+        "width": 768,
+        "height": 768
+      }
+    ],
+    "paddingPx": 3,
+    "mipmaps": true
+  }
+}

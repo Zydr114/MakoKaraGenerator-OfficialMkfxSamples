@@ -1,0 +1,155 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.backdrop-invert-material",
+  "name": "阴阳反色",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/backdrop-invert-material.graph.json",
+      "role": "graph",
+      "sha256": "fd21524aa1bc65041539de086edc8371a2d0203afd47ba2226abfcc3621d986f"
+    },
+    {
+      "path": "shaders/backdrop-invert-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "4b16c03ca4b9f6921112d3c2547d0461c51670acbce1fa04a0e94a4e66d8ddee"
+    },
+    {
+      "path": "shaders/backdrop-invert-material.sksl",
+      "role": "shader",
+      "sha256": "1867d41e36255f835022a825ed76936e745a9ffb274d4fe9158be16deea637a8"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9ea3261464a0dbc57737027d5e5e40ceae6f546c107096a0452637d49e0c7d77"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "背景采样来源",
+      "default": "below",
+      "values": [
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        },
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        }
+      ]
+    },
+    {
+      "id": "useDifference",
+      "type": "boolean",
+      "label": "纯差值反色模式",
+      "default": false
+    },
+    {
+      "id": "onDarkColor",
+      "type": "color",
+      "label": "暗底文字色",
+      "default": {
+        "r": 0.98,
+        "g": 0.98,
+        "b": 0.96,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "onLightColor",
+      "type": "color",
+      "label": "亮底文字色",
+      "default": {
+        "r": 0.07,
+        "g": 0.07,
+        "b": 0.09,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "threshold",
+      "type": "number",
+      "label": "明暗切换阈值",
+      "default": 0.48,
+      "min": 0.05,
+      "max": 0.95
+    },
+    {
+      "id": "contrast",
+      "type": "number",
+      "label": "边界过渡锐度",
+      "default": 14.0,
+      "min": 1.0,
+      "max": 40.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "backdrop-invert-material",
+      "kind": "material",
+      "name": "阴阳反色透底材质",
+      "graph": "graphs/backdrop-invert-material.graph.json",
+      "parameters": [
+        "backdropSource",
+        "useDifference",
+        "onDarkColor",
+        "onLightColor",
+        "threshold",
+        "contrast"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FAF9F6FF"
+            },
+            {
+              "offset": 1,
+              "color": "#D4D8E2FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "sakura-stage",
@@ -15,12 +19,21 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2100, 2220, 2360, 3250, 5120, 5220, 5320, 5420],
+      "timesMs": [
+        2100,
+        2220,
+        2360,
+        3250,
+        5120,
+        5220,
+        5320,
+        5420
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 5220,
-        "background": "sakura-stage"
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
       }
     },
     {
@@ -32,7 +45,13 @@
       "ruby": true,
       "background": "prism-studio",
       "overrides": {},
-      "timesMs": [2150, 2320, 3250, 5180, 5320]
+      "timesMs": [
+        2150,
+        2320,
+        3250,
+        5180,
+        5320
+      ]
     },
     {
       "name": "zh-daylight",
@@ -46,7 +65,12 @@
         "cloudScalePx": 44.0,
         "edgeFeather": 0.16
       },
-      "timesMs": [2150, 2320, 5150, 5300]
+      "timesMs": [
+        2150,
+        2320,
+        5150,
+        5300
+      ]
     }
   ]
 }

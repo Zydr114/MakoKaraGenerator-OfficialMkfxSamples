@@ -1,0 +1,24 @@
+{
+  "svgResourceVersion": 1,
+  "id": "sakura",
+  "source": "assets/sakura.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": {
+    "width": 100,
+    "height": 100
+  },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      {
+        "id": "hd",
+        "width": 128,
+        "height": 128
+      }
+    ],
+    "paddingPx": 3,
+    "mipmaps": true
+  }
+}

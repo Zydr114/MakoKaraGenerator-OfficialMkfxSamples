@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "sakura-stage",
@@ -15,12 +19,21 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2100, 2220, 2360, 2600, 5120, 5260, 5450, 5750],
+      "timesMs": [
+        2100,
+        2220,
+        2360,
+        2600,
+        5120,
+        5260,
+        5450,
+        5750
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 5220,
-        "background": "sakura-stage"
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
       }
     },
     {
@@ -32,7 +45,13 @@
       "ruby": true,
       "background": "prism-studio",
       "overrides": {},
-      "timesMs": [2120, 2320, 3250, 5180, 5400]
+      "timesMs": [
+        2120,
+        2320,
+        3250,
+        5180,
+        5400
+      ]
     },
     {
       "name": "zh-daylight",
@@ -46,7 +65,12 @@
         "exitOrder": "reverse",
         "exitDirection": "rightward"
       },
-      "timesMs": [2120, 2350, 5180, 5450]
+      "timesMs": [
+        2120,
+        2350,
+        5180,
+        5450
+      ]
     }
   ]
 }

@@ -1,0 +1,226 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.karaoke-tilt-pulse",
+  "name": "微倾脉冲",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7f8f39ab19f262ce0343eb3ec38df0007dbb5013ac6f6af17d562f2a7a3e1502",
+  "archiveSizeBytes": 4178,
+  "archiveSha256": "be45110241955982518256baa82962322f234a3a5378064a259f589898ff6fdd",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "style.fill",
+    "style.glow",
+    "style.shadow"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "karaoke-tilt-pulse",
+      "kind": "controller",
+      "name": "逐字微倾脉冲高亮",
+      "entryType": "KaraokeTiltPulse",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "peakScale",
+        "maxTiltDeg",
+        "liftPx",
+        "attackDuration",
+        "tailDecayDuration",
+        "preserveAfterSung",
+        "enablePulseFill",
+        "baseFillColor",
+        "pulseFillColor",
+        "rimBlurPx",
+        "rimSpreadPx",
+        "rimOpacity",
+        "rimColor",
+        "auraBlurPx",
+        "auraOpacity",
+        "auraColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.24,
+      "id": "peakScale",
+      "label": "峰值缩放",
+      "max": 2.2,
+      "min": 0.8,
+      "type": "number"
+    },
+    {
+      "default": 8.5,
+      "id": "maxTiltDeg",
+      "label": "最大微倾角度",
+      "max": 30.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 6.0,
+      "id": "liftPx",
+      "label": "上浮像素",
+      "max": 80.0,
+      "min": -60.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 90000,
+      "id": "attackDuration",
+      "label": "脉冲起弹时长",
+      "max": 600000,
+      "min": 10000,
+      "type": "duration"
+    },
+    {
+      "default": 180000,
+      "id": "tailDecayDuration",
+      "label": "唱后回落时长",
+      "max": 1000000,
+      "min": 0,
+      "type": "duration"
+    },
+    {
+      "default": false,
+      "id": "preserveAfterSung",
+      "label": "唱完保留高亮色",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "enablePulseFill",
+      "label": "启用脉冲填充着色",
+      "type": "boolean"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "id": "baseFillColor",
+      "label": "回落基线填充色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.9,
+        "g": 0.78,
+        "r": 1.0
+      },
+      "id": "pulseFillColor",
+      "label": "脉冲樱粉填充色",
+      "type": "color"
+    },
+    {
+      "default": 2.5,
+      "id": "rimBlurPx",
+      "label": "脉冲轮廓羽化",
+      "max": 24.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.8,
+      "id": "rimSpreadPx",
+      "label": "脉冲轮廓外扩",
+      "max": 12.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.95,
+      "id": "rimOpacity",
+      "label": "脉冲轮廓强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.52,
+        "g": 0.14,
+        "r": 0.86
+      },
+      "id": "rimColor",
+      "label": "脉冲樱红轮廓色",
+      "type": "color"
+    },
+    {
+      "default": 16.0,
+      "id": "auraBlurPx",
+      "label": "外围柔光半径",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.65,
+      "id": "auraOpacity",
+      "label": "外围柔光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.78,
+        "g": 0.42,
+        "r": 1.0
+      },
+      "id": "auraColor",
+      "label": "外围柔光颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 239,
+      "sha256": "7ebab0a8d513662d28e7cc4b7f0f49c2e4df69bb045cd36d8e2d99f1c1302e2a"
+    },
+    {
+      "path": "src/KaraokeTiltPulse.cs",
+      "role": "csharp",
+      "sizeBytes": 9979,
+      "sha256": "807807c5f586789f7bd961c9af85a7af6d817f1264ce3cae2faf82990d357de2"
+    }
+  ],
+  "readme": "# 逐字微倾脉冲高亮 (`makokara.official.karaoke-tilt-pulse`)\n\n在字符起唱瞬间触发弹出放大、左右随机微倾与樱红描边/粉紫发光脉冲，唱完后经可调尾音回落时长平滑恢复到工程基础样式。\n"
+}

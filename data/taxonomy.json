@@ -1,35 +1,31 @@
 {
 	"uses": {
 		"transition": {
-			"label": "出入场",
-			"aliases": ["转场", "过渡", "入场", "退场", "transition"]
-		},
-		"cursor": {
-			"label": "扫字轨迹",
-			"aliases": ["扫字线", "扫字粒子", "跟唱", "光标", "拖尾", "cursor", "scanline"]
+			"label": "入场出场动画",
+			"aliases": ["入场", "出场", "退场", "转场", "过渡", "出入场", "入退场", "transition"]
 		},
 		"material": {
-			"label": "文字材质",
-			"aliases": ["字体材质", "填充", "material"]
+			"label": "材质",
+			"aliases": ["文字材质", "字体材质", "填充", "质感", "material"]
 		},
-		"emphasis": {
-			"label": "逐字强调",
-			"aliases": ["唱字强调", "起唱缩放", "emphasis"]
+		"transform": {
+			"label": "控制器、变换特效",
+			"aliases": ["控制器", "变换", "逐字强调", "唱字强调", "起唱缩放", "强调", "emphasis", "transform", "controller"]
 		},
-		"accent": {
-			"label": "起唱装饰",
-			"aliases": ["起唱粒子", "爆发"]
+		"particle": {
+			"label": "粒子",
+			"aliases": ["扫字线", "扫字粒子", "扫字轨迹", "跟唱", "光标", "拖尾", "particles", "particle", "cursor", "scanline"]
 		},
-		"backdrop": {
-			"label": "背景装饰",
-			"aliases": ["背景律动"]
+		"composite": {
+			"label": "复合特效及背景",
+			"aliases": ["复合特效", "背景特效", "背景装饰", "背景律动", "衬底", "复合", "composite", "backdrop"]
+		},
+		"experimental": {
+			"label": "实验性特效",
+			"aliases": ["实验性", "实验", "高阶演出", "experimental"]
 		}
 	},
 	"looks": {
-		"particle": {
-			"label": "粒子",
-			"aliases": ["particles"]
-		},
 		"dissolve": {
 			"label": "消散",
 			"aliases": ["溶解", "消融"]
@@ -40,7 +36,7 @@
 		},
 		"glass": {
 			"label": "玻璃",
-			"aliases": ["glass"]
+			"aliases": ["琉璃", "glass"]
 		},
 		"water": {
 			"label": "水波",
@@ -128,7 +124,7 @@
 		},
 		"geometry": {
 			"label": "几何",
-			"aliases": ["织线"]
+			"aliases": ["织线", "菱阵"]
 		},
 		"stretch": {
 			"label": "拉伸",
@@ -140,11 +136,51 @@
 		},
 		"ink": {
 			"label": "水墨",
-			"aliases": ["墨迹"]
+			"aliases": ["墨迹", "墨韵"]
 		},
 		"pixel": {
 			"label": "像素",
 			"aliases": ["像素风"]
+		},
+		"glitch": {
+			"label": "故障",
+			"aliases": ["切片", "glitch"]
+		},
+		"neon": {
+			"label": "霓虹",
+			"aliases": ["蒸汽波", "neon"]
+		},
+		"silk": {
+			"label": "丝锦",
+			"aliases": ["绸缎", "织锦", "丝线"]
+		},
+		"cosmos": {
+			"label": "星穹",
+			"aliases": ["星轨", "奇点", "吸积盘"]
+		},
+		"clock": {
+			"label": "齿轮",
+			"aliases": ["星盘", "钟表", "机巧"]
+		},
+		"butterfly": {
+			"label": "幻蝶",
+			"aliases": ["蝴蝶"]
+		},
+		"crimson": {
+			"label": "绯红",
+			"aliases": ["暗红", "绯色"]
+		},
+		"ribbon": {
+			"label": "彩带",
+			"aliases": ["复古"]
+		},
+		"trail": {
+			"label": "轨迹",
+			"aliases": ["尾迹"]
+		},
+		"burst": {
+			"label": "爆发",
+			"aliases": ["起唱爆发"]
 		}
 	}
 }

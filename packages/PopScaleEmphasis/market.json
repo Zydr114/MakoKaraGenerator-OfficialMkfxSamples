@@ -1,8 +1,8 @@
 {
   "slug": "pop-scale-emphasis",
   "packageId": "makokara.official.pop-scale-emphasis",
-  "title": "起唱瞬弹缩放（Utopia 左锚点）",
-  "subtitle": "Pop Scale Emphasis",
+  "title": "起唱瞬弹",
+  "subtitle": "Pop Scale",
   "summary": "还原经典 Utopia（类 Nicokara）弹跳缩放：前 25%（上限 100ms）线性弹大、剩余扫字时间线性缩回 1×，支持整字放大模式与注音独立解耦。",
   "description": "还原经典日系卡拉 OK Utopia（类 Nicokara）唱字弹跳模型的官方强调控制器。默认在每字开唱前 25%（最大 100ms）内以字迹左基线为支点线性弹至峰值，随后在剩余扫字时间内线性收拢回 1.0×；另提供可选整字放大（zoomPulse）模式，支持字簇/词元粒度切换与分段注音独立定时，纯透明通道安全。",
   "category": "controller",
@@ -15,7 +15,7 @@
     "透明安全"
   ],
   "uses": [
-    "emphasis"
+    "transform"
   ],
   "looks": [
     "scale",
@@ -27,7 +27,7 @@
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 1,
+  "featuredOrder": 50,
   "verified": true,
   "verifiedAt": "2026-12-08",
   "transparentSafe": true,

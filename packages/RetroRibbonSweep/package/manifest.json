@@ -1,0 +1,171 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "entryType": "RetroKaraoke",
+      "id": "retro-karaoke",
+      "kind": "controller",
+      "name": "复古彩带扫字",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "outline",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "paint",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        }
+      ],
+      "parameters": [
+        "waiting",
+        "ready",
+        "pink",
+        "bands",
+        "shine",
+        "width"
+      ]
+    },
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/hollow.json",
+      "id": "hollow",
+      "kind": "graph",
+      "name": "未唱镂空",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "outline",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "tokenFamily"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "files": [
+    {
+      "path": "graphs/hollow.json",
+      "role": "graph",
+      "sha256": "9f81868ec459015b0b120570152538861456ff3cdcf55137cf1a173a1a442466"
+    },
+    {
+      "path": "shaders/hollow.program.json",
+      "role": "shaderProgram",
+      "sha256": "119c262accc7a16efab507e0cdaa716cd44de72182f54e3efcc7787e64032aa0"
+    },
+    {
+      "path": "shaders/hollow.sksl",
+      "role": "shader",
+      "sha256": "b60342a978a7b0eaf566dc1a793ecd3575aec4bce286d0628d17120790f46ab5"
+    },
+    {
+      "path": "src/RetroKaraoke.cs",
+      "role": "csharp",
+      "sha256": "c301d203d0245fd60ca225ebd988a8ef3387b701dbd891fa68f9baa9c4e88aff"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a9c73ef95edf60f840190d667b9ed304e15da5f7a32ba30fa991be0c98d9c959"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "name": "复古彩带",
+  "packageId": "makokara.official.retro-ribbon-sweep",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.07,
+        "g": 0.12,
+        "r": 0.76
+      },
+      "id": "waiting",
+      "label": "待唱行",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.07,
+        "g": 0.12,
+        "r": 0.76
+      },
+      "id": "ready",
+      "label": "当前行未唱",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.54,
+        "g": 0.12,
+        "r": 0.98
+      },
+      "id": "pink",
+      "label": "已唱主色",
+      "type": "color"
+    },
+    {
+      "default": 12,
+      "id": "bands",
+      "label": "彩带数量",
+      "max": 18,
+      "min": 6,
+      "type": "integer"
+    },
+    {
+      "default": 0.72,
+      "id": "shine",
+      "label": "高光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 3,
+      "id": "width",
+      "label": "描边宽度",
+      "max": 8,
+      "min": 0.5,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "style.fill",
+    "style.stroke",
+    "style.shadow",
+    "style.glow",
+    "style.wipe"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.1.0"
+}

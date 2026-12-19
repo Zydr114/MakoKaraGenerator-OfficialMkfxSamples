@@ -23,12 +23,20 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "sunset-stage",
-      "timesMs": [2080, 2220, 2380, 2560, 5140, 5340, 5580],
+      "timesMs": [
+        2080,
+        2220,
+        2380,
+        2560,
+        5140,
+        5340,
+        5580
+      ],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 2260,
-        "background": "sunset-stage"
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
       }
     },
     {
@@ -48,7 +56,13 @@
       "preset": "zh-workshop",
       "ruby": true,
       "background": "dark-stage",
-      "timesMs": [2100, 2280, 2480, 5180, 5400]
+      "timesMs": [
+        2100,
+        2280,
+        2480,
+        5180,
+        5400
+      ]
     },
     {
       "name": "transparent-check",
@@ -58,7 +72,12 @@
       "overrides": {},
       "preset": "ja-standard",
       "background": "checkerboard",
-      "timesMs": [2150, 2350, 5200, 5450]
+      "timesMs": [
+        2150,
+        2350,
+        5200,
+        5450
+      ]
     }
   ]
 }

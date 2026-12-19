@@ -1,0 +1,36 @@
+{
+  "slug": "prism-ember-overlay",
+  "packageId": "makokara.official.prism-ember-overlay",
+  "title": "晶狱绯烬",
+  "subtitle": "Prism Ember Overlay",
+  "summary": "纯画布前后景晶狱折线与绯烬粒子装饰，可无冲突叠加任意文字材质。",
+  "category": "controller",
+  "tags": [
+    "粒子装饰",
+    "绯烬",
+    "晶狱",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "crimson",
+    "prism",
+    "spark"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 73,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "暗黑幻想",
+    "疾走摇滚",
+    "副歌爆发"
+  ],
+  "verifiedAt": "2026-12-19"
+}

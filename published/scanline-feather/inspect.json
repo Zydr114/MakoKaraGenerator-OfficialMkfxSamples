@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.scanline-feather",
-  "name": "扫字羽毛（扫字线粒子）",
+  "name": "扫字·轻羽",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:121caee06b9774a2c981e5acc8db73df0e8edee4d27839a37bb06b793ae96b9b",
-  "archiveSizeBytes": 6380,
-  "archiveSha256": "b9829ba3a72d848cc3fdaa89144a417a997ddf8ccba3060f88acd00c02626636",
+  "revision": "sha256:48c25d2ef29bbbd251c9300c4af8045b2cc8096cdce50b4938754f1b5a619159",
+  "archiveSizeBytes": 6391,
+  "archiveSha256": "b3503ccd5ce81493dbd9e8bf3bedb874aa4db9c107d4819ab08aa3c34f246cb6",
   "lineExitDurationUs": 0,
   "requires": [
     "particles.continuous",
@@ -78,11 +78,11 @@
   ],
   "parameters": [
     {
-      "default": 14,
+      "default": 14.0,
       "id": "rate",
       "label": "发射速率",
-      "max": 80,
-      "min": 1,
+      "max": 80.0,
+      "min": 1.0,
       "type": "number",
       "unit": "颗/秒"
     },
@@ -96,11 +96,11 @@
       "unit": "us"
     },
     {
-      "default": 24,
+      "default": 24.0,
       "id": "sizePx",
       "label": "基础尺寸",
-      "max": 80,
-      "min": 4,
+      "max": 80.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
@@ -108,7 +108,7 @@
       "default": 2.2,
       "id": "travelScale",
       "label": "行程倍率",
-      "max": 6,
+      "max": 6.0,
       "min": 0.5,
       "type": "number",
       "unit": "×尺寸"
@@ -118,7 +118,7 @@
         "a": 0.96,
         "b": 0.965,
         "g": 0.992,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorA",
       "label": "主题色 A",
@@ -129,7 +129,7 @@
         "a": 0.92,
         "b": 0.816,
         "g": 0.933,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorB",
       "label": "主题色 B",
@@ -139,8 +139,8 @@
       "default": 0.55,
       "id": "colorRatio",
       "label": "颜色 A 占比",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {

@@ -1,0 +1,36 @@
+{
+  "slug": "feather-butterfly-overlay",
+  "packageId": "makokara.official.feather-butterfly-overlay",
+  "title": "羽蝶浮光",
+  "subtitle": "Feather & Butterfly",
+  "summary": "蓝白幻蝶、解放之羽与月夜浮升微烛交织的双发射器前景粒子装饰。",
+  "category": "controller",
+  "tags": [
+    "粒子装饰",
+    "幻蝶",
+    "羽毛",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "feather",
+    "butterfly",
+    "spark"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 72,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "空灵幻想",
+    "抒情高潮",
+    "夜空主题"
+  ],
+  "verifiedAt": "2026-12-19"
+}

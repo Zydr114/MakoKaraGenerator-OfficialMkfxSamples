@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.pixel-matrix-fade",
-  "name": "像素矩阵出入场",
+  "name": "像素矩阵",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:8c91691d1ec0293f8086f7ac76dbd0ced09d9bd2d359e48e8809c9eda8abc933",
-  "archiveSizeBytes": 6421,
-  "archiveSha256": "a74071fb0551803dfd27853634f5d8a5bf50f858a5c5a9573ef6366c96581410",
+  "revision": "sha256:db407debe98b90d44ec26651b27b81445ffa4622df698c8e6f198944f04cafa5",
+  "archiveSizeBytes": 6423,
+  "archiveSha256": "d5d9b6ada9bcb7b52823e6af7e5e1a63881e6274b78dd30a9209292b6adde2a2",
   "lineExitDurationUs": 1500000,
   "requires": [
     "token.opacity",
@@ -105,29 +105,29 @@
       "unit": "us"
     },
     {
-      "default": 12,
+      "default": 12.0,
       "id": "cellSizePx",
       "label": "像素网格尺寸",
-      "max": 36,
-      "min": 4,
+      "max": 36.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 64,
+      "default": 64.0,
       "id": "clusterScalePx",
       "label": "区块扩散尺度",
-      "max": 180,
-      "min": 24,
+      "max": 180.0,
+      "min": 24.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 4,
+      "default": 4.0,
       "id": "chromaGlitchPx",
       "label": "边缘色散错位",
-      "max": 14,
-      "min": 0,
+      "max": 14.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -135,8 +135,8 @@
       "default": 0.45,
       "id": "flickerStrength",
       "label": "信号闪烁强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {

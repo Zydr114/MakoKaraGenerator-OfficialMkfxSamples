@@ -1,0 +1,116 @@
+{
+  "graphVersion": 1,
+  "id": "engrave",
+  "inputs": [
+    {
+      "id": "body",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "glow",
+    "detail"
+  ],
+  "nodes": [
+    {
+      "id": "mist",
+      "op": "Blur",
+      "input": "input:body",
+      "sigmaPx": 5,
+      "bounds": {
+        "expandPx": 15,
+        "maxExpandPx": 15,
+        "maxSampleOffsetPx": 15
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "gold",
+      "op": "Mask",
+      "color": "input:body",
+      "coverage": "input:sung",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "heat",
+      "op": "Blur",
+      "input": "node:gold",
+      "sigmaPx": 5,
+      "bounds": {
+        "expandPx": 15,
+        "maxExpandPx": 15,
+        "maxSampleOffsetPx": 15
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "cut",
+      "op": "RuntimeShader",
+      "program": "shaders/engrave.program.json",
+      "children": {
+        "body": "input:body",
+        "sung": "input:sung",
+        "mist": "node:mist",
+        "heat": "node:heat"
+      },
+      "uniforms": {
+        "clockSec": "host:timeSeconds",
+        "dims": "host:canvasSize",
+        "glow": "parameter:glow",
+        "detail": "parameter:detail"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 40,
+        "maxExpandPx": 40,
+        "maxSampleOffsetPx": 96
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:cut",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 160
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

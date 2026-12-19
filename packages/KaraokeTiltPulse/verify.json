@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "karaoke-tilt-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2050,
+        2250,
+        2550,
+        3250,
+        4250,
+        5250
+      ],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 3600,
+        "coverMs": 3250,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "karaoke-tilt-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        3750,
+        5250
+      ]
+    },
+    {
+      "name": "daylight-preserve",
+      "exportId": "karaoke-tilt-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {
+        "preserveAfterSung": true
+      },
+      "timesMs": [
+        2250,
+        3250,
+        4250
+      ]
+    }
+  ]
+}

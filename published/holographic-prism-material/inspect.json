@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.holographic-prism-material",
-  "name": "全息镭射棱镜材质",
+  "name": "全息棱镜",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:28fd887b97e1a7396b7c6df9381e1dccf254295dadf55b55a2f6df5dc967c49f",
-  "archiveSizeBytes": 7513,
-  "archiveSha256": "d6546ac5c6bf184a863eacb583138142eb23c753ada2766c8d7e01141bc1ff20",
+  "revision": "sha256:66aff24e3dffe4809347309fac421b91ac8d4611d4fe3dd6b3d967d2af0667af",
+  "archiveSizeBytes": 7514,
+  "archiveSha256": "33bcdae54a6244938bdca3cbf37c71c6cba27d5f2c4192b578478557f5a88314",
   "lineExitDurationUs": 0,
   "requires": [],
   "emitters": [],
@@ -45,7 +45,7 @@
   "parameters": [
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.36,
         "g": 0.25,
         "r": 0.22
@@ -59,14 +59,14 @@
       "id": "iridescence",
       "label": "薄膜干涉虹彩强度",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 1.15,
       "id": "prismScale",
       "label": "虹彩波段密度",
-      "max": 3,
+      "max": 3.0,
       "min": 0.3,
       "type": "number"
     },
@@ -74,16 +74,16 @@
       "default": 0.9,
       "id": "sweepSpeed",
       "label": "光角流转速度",
-      "max": 4,
-      "min": 0,
+      "max": 4.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.45,
       "id": "gratingStrength",
       "label": "衍射光栅丝纹",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -91,7 +91,7 @@
       "id": "glitterAmount",
       "label": "星点闪粉微粒",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -99,7 +99,7 @@
       "id": "bevelGloss",
       "label": "3D 浮雕边缘高光",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     }
   ],

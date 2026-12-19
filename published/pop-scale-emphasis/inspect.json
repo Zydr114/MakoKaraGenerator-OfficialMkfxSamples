@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.pop-scale-emphasis",
-  "name": "起唱瞬弹缩放（Utopia 左锚点）",
+  "name": "起唱瞬弹",
   "version": "1.1.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:76e8723859477b43d795c2576562825c733b3cf27a6b506b4ce3feb913542a3a",
-  "archiveSizeBytes": 7865,
-  "archiveSha256": "696f5259632cb88ed6790abbca988f66f60bb93961f09eeab8ce884d12e9e472",
+  "revision": "sha256:e349c822b2d86a061382f8132aa44feb1c4b03c56c3dfb0d599b25e4a86cf1d2",
+  "archiveSizeBytes": 7867,
+  "archiveSha256": "be6d8d96c316b361a8e1919cf730695daa108541a06fc4b299a8d61559cbcff4",
   "lineExitDurationUs": 0,
   "requires": [
     "token.affine",
@@ -96,7 +96,7 @@
       "id": "basePeakScale",
       "label": "主字峰值缩放",
       "max": 2.5,
-      "min": 1,
+      "min": 1.0,
       "type": "number",
       "unit": "倍"
     },
@@ -105,7 +105,7 @@
       "id": "rubyPeakScale",
       "label": "注音峰值缩放",
       "max": 2.5,
-      "min": 1,
+      "min": 1.0,
       "type": "number",
       "unit": "倍"
     },
@@ -113,8 +113,8 @@
       "default": 0.25,
       "id": "growFraction",
       "label": "上升段占字长比例",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {

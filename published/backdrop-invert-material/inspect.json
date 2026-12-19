@@ -1,0 +1,133 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.backdrop-invert-material",
+  "name": "阴阳反色",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:0449a50dbc2e4915ca74f7a15e26325a9b0937636632d68ed05b2333671dfad0",
+  "archiveSizeBytes": 3635,
+  "archiveSha256": "335acecf38653e8a9ffe146bb626e9c34ab2737bbc5e102b83a57e1ef7533bb6",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "backdrop-invert-material",
+      "kind": "material",
+      "name": "阴阳反色透底材质",
+      "graph": "graphs/backdrop-invert-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "useDifference",
+        "onDarkColor",
+        "onLightColor",
+        "threshold",
+        "contrast"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "below",
+      "id": "backdropSource",
+      "label": "背景采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        },
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        }
+      ]
+    },
+    {
+      "default": false,
+      "id": "useDifference",
+      "label": "纯差值反色模式",
+      "type": "boolean"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.96,
+        "g": 0.98,
+        "r": 0.98
+      },
+      "id": "onDarkColor",
+      "label": "暗底文字色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.09,
+        "g": 0.07,
+        "r": 0.07
+      },
+      "id": "onLightColor",
+      "label": "亮底文字色",
+      "type": "color"
+    },
+    {
+      "default": 0.48,
+      "id": "threshold",
+      "label": "明暗切换阈值",
+      "max": 0.95,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 14.0,
+      "id": "contrast",
+      "label": "边界过渡锐度",
+      "max": 40.0,
+      "min": 1.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 723,
+      "sha256": "9ea3261464a0dbc57737027d5e5e40ceae6f546c107096a0452637d49e0c7d77"
+    },
+    {
+      "path": "graphs/backdrop-invert-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 1810,
+      "sha256": "fd21524aa1bc65041539de086edc8371a2d0203afd47ba2226abfcc3621d986f"
+    },
+    {
+      "path": "shaders/backdrop-invert-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 489,
+      "sha256": "4b16c03ca4b9f6921112d3c2547d0461c51670acbce1fa04a0e94a4e66d8ddee"
+    },
+    {
+      "path": "shaders/backdrop-invert-material.sksl",
+      "role": "shader",
+      "sizeBytes": 1138,
+      "sha256": "1867d41e36255f835022a825ed76936e745a9ffb274d4fe9158be16deea637a8"
+    }
+  ],
+  "readme": "# 阴阳反色透底材质（`makokara.official.backdrop-invert-material`）\n\n灵感源自高反差影绘 PV 的纯材质效果包（零 C#，支持填充与描边），逐像素感知文字下方的背景亮度并实时反色：\n\n- **高反差双色映射（默认）**：当背景亮度高于阈值时渲染为深邃炭墨色，低于阈值时渲染为温润亮白色；即使单个汉字横跨黑白分界线，也能在像素级利落劈开反色并保持平滑抗锯齿。\n- **纯差值反色模式**：切换为 `abs(暗底文字色 - 背景色)` 差值混合，适配高饱和彩色舞台画面。\n- **透明输出安全兜底**：透明导出时自动回退至干净的浅银白线性渐变，无报错无黑边。\n"
+}

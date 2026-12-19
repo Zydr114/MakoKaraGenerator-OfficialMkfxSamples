@@ -1,0 +1,127 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-wash-patina-material",
+  "name": "水墨斑驳",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8daf66362f9f144626476072e874f5e515f836164aecf0bb2a6b3debf517422c",
+  "archiveSizeBytes": 4004,
+  "archiveSha256": "e6b88c7fad728e9863006f48f715861c2b20429cf9bf408f8fba01fffb03196c",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ink-wash-patina-material",
+      "kind": "material",
+      "name": "斑驳水墨颜料材质",
+      "graph": "graphs/ink-wash-patina-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "primaryColor",
+        "secondaryColor",
+        "scale",
+        "contrast",
+        "speckleAmount",
+        "flowSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.34,
+        "g": 0.14,
+        "r": 0.2
+      },
+      "id": "primaryColor",
+      "label": "主颜料色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.89,
+        "g": 0.72,
+        "r": 0.62
+      },
+      "id": "secondaryColor",
+      "label": "晕染副色",
+      "type": "color"
+    },
+    {
+      "default": 1.0,
+      "id": "scale",
+      "label": "肌理缩放",
+      "max": 4.0,
+      "min": 0.25,
+      "type": "number"
+    },
+    {
+      "default": 2.2,
+      "id": "contrast",
+      "label": "斑驳对比度",
+      "max": 5.0,
+      "min": 0.5,
+      "type": "number"
+    },
+    {
+      "default": 0.55,
+      "id": "speckleAmount",
+      "label": "飞白与颗粒感",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.18,
+      "id": "flowSpeed",
+      "label": "墨色流动速度",
+      "max": 2.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 605,
+      "sha256": "217cd15ac0571c5671082a3dbcbad618836fee5de9fdcfde36a6a88995a5162b"
+    },
+    {
+      "path": "graphs/ink-wash-patina-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 1548,
+      "sha256": "d96065a5e30defdf175fdf883c770f2ef31d46f078f7c3f751a8b832a8a3adc2"
+    },
+    {
+      "path": "shaders/ink-wash-patina-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 537,
+      "sha256": "748c0e9bff169e12fee6f03c2eec45b61c340d32f27a9d4769bba5e916611a60"
+    },
+    {
+      "path": "shaders/ink-wash-patina-material.sksl",
+      "role": "shader",
+      "sizeBytes": 2676,
+      "sha256": "c24cef224f4d22a13c7141772ed471ed03da80377429c278ea47aa2cfb9353f9"
+    }
+  ],
+  "readme": "# 斑驳水墨颜料材质（`makokara.official.ink-wash-patina-material`）\n\n程序化和风纸面水墨与矿物颜料斑驳材质（纯 `material`，零 C#，支持填充与描边），无背景依赖，在普通与透明输出下呈现完全一致的细腻肌理：\n\n- **域扭曲水墨浸染**：双层 Domain-Warped fBm 呈现自然的浓淡渗墨与微暗水渍边缘。\n- **宣纸颗粒与飞白斑点**：叠加微细纤维颗粒与亮色飞白点缀，复刻手绘矿彩质感。\n- **静动皆宜**：默认极缓墨色微动（`flowSpeed = 0.18`），归零即可锁定为静态手绘颜料。\n"
+}

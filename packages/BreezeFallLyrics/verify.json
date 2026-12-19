@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "breeze-fall-lyrics",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2060,
+        2180,
+        2750,
+        3250,
+        4900,
+        5200,
+        5550
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4500,
+        "coverMs": 3350,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "checkerboard-tech",
+      "exportId": "breeze-fall-lyrics",
+      "mount": "instance",
+      "binding": "project",
+      "background": "checkerboard",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        2850,
+        3250,
+        5200,
+        5550
+      ]
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "breeze-fall-lyrics",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "sunset-stage",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2750,
+        3300,
+        4900,
+        5250
+      ]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "breeze-fall-lyrics",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        3350,
+        5250,
+        6400
+      ]
+    }
+  ]
+}

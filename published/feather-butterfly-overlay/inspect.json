@@ -1,0 +1,218 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.feather-butterfly-overlay",
+  "name": "羽蝶浮光",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:29d723462950a9ec55ff1ca9216df2a0dfd8e8c88abbb4ed3a546228b6eadf1a",
+  "archiveSizeBytes": 12308,
+  "archiveSha256": "9f1becf47a8f232bea7ea4bc06e1df013bd90b60f30a505df5df87e2675e3b51",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "particles.continuous",
+    "visuals.sprites",
+    "visuals.dots",
+    "visuals.segments",
+    "resources.svg.atlas",
+    "timeline.index"
+  ],
+  "emitters": [
+    {
+      "id": "wing_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 2600000
+    },
+    {
+      "id": "cursor_dust",
+      "kind": "cursor",
+      "maxLifetimeUs": 1100000
+    }
+  ],
+  "exports": [
+    {
+      "id": "liberation-wings-overlay",
+      "kind": "controller",
+      "name": "解放之羽与幻蝶",
+      "entryType": "LiberationWingsOverlay",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "featherColor",
+        "butterflyColor",
+        "emberColor",
+        "density",
+        "overlayOpacity",
+        "enableAudioPulse"
+      ],
+      "outputs": [
+        {
+          "id": "wing_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "cursor_dust",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "wings_behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "wings_above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "glow_ribbons",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.93,
+        "r": 0.85
+      },
+      "id": "featherColor",
+      "label": "解放之羽主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.98,
+        "g": 0.68,
+        "r": 0.44
+      },
+      "id": "butterflyColor",
+      "label": "月影幻蝶主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.52,
+        "g": 0.82,
+        "r": 0.98
+      },
+      "id": "emberColor",
+      "label": "夜空微烛色",
+      "type": "color"
+    },
+    {
+      "default": 1.0,
+      "id": "density",
+      "label": "羽蝶与微尘密度",
+      "max": 1.8,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "overlayOpacity",
+      "label": "叠层柔光透明度",
+      "max": 1.0,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "enableAudioPulse",
+      "label": "联动音频节拍振翅",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1221,
+      "sha256": "da7f61cd07225f2350d808bf704768e974ac38567fb2b5f87d62d520b0c2e318"
+    },
+    {
+      "path": "assets/butterfly.svg",
+      "role": "svg",
+      "sizeBytes": 1551,
+      "sha256": "0709609c81191bb615ff0d6366b32f75b2e4e967768e8faa77fefa9240e77891"
+    },
+    {
+      "path": "assets/feather-a.svg",
+      "role": "svg",
+      "sizeBytes": 1294,
+      "sha256": "ed8dcb5a47658ffc674a3e9a40dc47363b2872c68b93352c528930f0462dcb57"
+    },
+    {
+      "path": "assets/feather-b.svg",
+      "role": "svg",
+      "sizeBytes": 740,
+      "sha256": "4b309e4a9fbb0226a3825324dc7f91dd66cbd5bf43e3396ddaf805505feff45e"
+    },
+    {
+      "path": "resources/butterfly.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "82716bbc640256156b327ec750286d2bc0b912a9fe7aae3feb97e29f1fa708b7"
+    },
+    {
+      "path": "resources/feather-a.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "b5e2b1c5ec705ef189702e8d287ddad37a28bbb83c4758ea6a8516332d9ad31f"
+    },
+    {
+      "path": "resources/feather-b.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "2ea0b504dc65b7bafebd875c1426c0509da5119466958d658c89f1911bf164f3"
+    },
+    {
+      "path": "src/LiberationWingsOverlay.cs",
+      "role": "csharp",
+      "sizeBytes": 25542,
+      "sha256": "03e61716db7ca5c3f61a6d1cab2ae5c3558a1a94e367584aaf89b367007a3a88"
+    }
+  ],
+  "readme": "# 解放之羽与幻蝶（LiberationWingsOverlay）\n\n灵感源自《月影のシミュラクル -解放の羽-》OP「自由の翅」中「逃げられない蝶のように / この翅を精一杯広げて / 飛び立てるの あの空へと」的蓝白幻蝶、解放之羽与月夜浮升微烛。\n\n## 特点\n- **100% 零侵入正交原子叠加包**：完全不修改任何文字变换、透明度或样式，可直接叠加在《绯月丝锦材质》《蛛丝解缚入退场》或任意其他文字动效之上，精准跟随最终文字几何与播放头。\n- **丰富多层视觉编排**：\n  - 内置 3 套自研高清多档 SVG 图集（双形态解放之羽 + 月影幻蝶）；\n  - 逐字起唱沿字框外缘轻盈逸出 3D 翻飞羽毛（`EventBurstPlan`）；\n  - 乐句起唱释放低透明度月影幻蝶在文字后方柔弧振翅滑翔（联动音频低频与节拍，无音频平滑降级）；\n  - 播放头洒落轻柔月银光尘与基线微光痕（`CursorEmissionPlan` + `BridgePolicy`）+ OP 夜空暖金浮升微烛。\n- **高可读防瞎眼保护**：主体幻蝶、微烛与大多数羽毛位于 `BehindText`，自动压低经过字心区域的元素透明度，亮底/暗底皆清晰优雅。\n"
+}

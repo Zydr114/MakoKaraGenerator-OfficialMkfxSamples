@@ -1,0 +1,232 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-ember-overlay",
+  "name": "晶狱绯烬",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/LunaticPrismOverlay.cs",
+      "role": "csharp",
+      "sha256": "ea4ebc1a1f9a1166450cd119b8f9edd72ff6b78b37fe095cc4a7e40e1f3eacd2"
+    },
+    {
+      "path": "assets/prism-cage.svg",
+      "role": "svg",
+      "sha256": "89ed32d01af9e4c5289193eefa2df410e5303da15fca9431f56bb9ee9f8bbbb6"
+    },
+    {
+      "path": "assets/crystal-shard.svg",
+      "role": "svg",
+      "sha256": "860ee3d503ab885d8887de0a3f2444e1973c6a421f946cf5a831ceffd1bd98c0"
+    },
+    {
+      "path": "assets/crimson-petal.svg",
+      "role": "svg",
+      "sha256": "2c336a7f3e5b647d58564749f15ce8f795e39ea7dae8805854ce8d428e412ea5"
+    },
+    {
+      "path": "assets/gothic-crest.svg",
+      "role": "svg",
+      "sha256": "67c41f0ebcee1e87047c9d95655ba32f538e15b85aeb68e89a77a76bd0ff8bd5"
+    },
+    {
+      "path": "resources/prism-cage.json",
+      "role": "svgResource",
+      "sha256": "f9c8965c07e4d401f7197801317a6aeda92142cc9a18d8f0d5becdc08c85bd86"
+    },
+    {
+      "path": "resources/crystal-shard.json",
+      "role": "svgResource",
+      "sha256": "47031c15c1f06944314d1cc136b43ec75e613cf7deb76cb45a05e2d999163257"
+    },
+    {
+      "path": "resources/crimson-petal.json",
+      "role": "svgResource",
+      "sha256": "592d8598cfefb3d96f601923e63d2365475fed6a410ee32b4441a739f27c70ad"
+    },
+    {
+      "path": "resources/gothic-crest.json",
+      "role": "svgResource",
+      "sha256": "6daee88a95e91a99d46a72f5f950f3eb9af16a778e1cfa9977267e5be87bed33"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ef74ce28cfe629a66fe586b31e12110ab2b024a8a742c6b6a6b0141027a6b6e0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "latticeColor",
+      "type": "color",
+      "label": "牢笼光栅绯色",
+      "default": {
+        "r": 0.9,
+        "g": 0.2,
+        "b": 0.3,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "prismColor",
+      "type": "color",
+      "label": "菱晶冷月色",
+      "default": {
+        "r": 0.88,
+        "g": 0.84,
+        "b": 0.98,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "emberColor",
+      "type": "color",
+      "label": "绯金余烬色",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "latticeOpacity",
+      "type": "number",
+      "label": "后景光栅透明度",
+      "default": 0.56,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "碎晶与余烬密度",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 1.8
+    },
+    {
+      "id": "prismSpectrum",
+      "type": "number",
+      "label": "七彩棱镜着色度",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "enableAudioPulse",
+      "type": "boolean",
+      "label": "联动音频光栅呼吸",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "lunatic-prism-overlay",
+      "kind": "controller",
+      "name": "月狂晶狱与绯烬",
+      "entryType": "LunaticPrismOverlay",
+      "parameters": [
+        "latticeColor",
+        "prismColor",
+        "emberColor",
+        "latticeOpacity",
+        "density",
+        "prismSpectrum",
+        "enableAudioPulse"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "shard_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ember_cursor",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "lattice_behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "crystals_behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "shards_above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "embers_above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "timeline.index",
+    "particles.burst",
+    "particles.continuous",
+    "visuals.segments",
+    "visuals.sprites",
+    "visuals.dots",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "shard_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 2200000
+    },
+    {
+      "id": "ember_cursor",
+      "kind": "cursor",
+      "maxLifetimeUs": 1400000
+    }
+  ]
+}

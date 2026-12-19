@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.hanabi-ember-cursor",
-  "name": "花火余烬轨迹（扫字线粒子）",
+  "name": "花火余烬",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:b8a4b7b8fbe3ba0682ce4c1ebe9abc6197cec9fd2ab7bd5bd2c5403994cc1935",
-  "archiveSizeBytes": 9056,
-  "archiveSha256": "dc8ea7ffd2ec7efe9031ab988b77cab246479b5d5f03bb5d7ff84ae7cf18d1ee",
+  "revision": "sha256:17d932f55479886f9c47e19fadeb2e1c0e9f6b869bb8255b07a88a94ac61d917",
+  "archiveSizeBytes": 9059,
+  "archiveSha256": "d054946852d9f8a971faab9340e95f0800838ad63bb748ba5657189ae9ae6407",
   "lineExitDurationUs": 0,
   "requires": [
     "timeline.index",
@@ -207,7 +207,7 @@
       "default": 1.85,
       "id": "drag",
       "label": "空气阻尼系数",
-      "max": 5,
+      "max": 5.0,
       "min": 0.2,
       "type": "number"
     },
@@ -224,7 +224,7 @@
         "a": 0.98,
         "b": 0.38,
         "g": 0.78,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorA",
       "label": "花火主色（暖金）",
@@ -235,7 +235,7 @@
         "a": 0.96,
         "b": 0.52,
         "g": 0.48,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorB",
       "label": "花火辅色（暮霞绯）",
@@ -246,7 +246,7 @@
         "a": 0.98,
         "b": 0.88,
         "g": 0.97,
-        "r": 1
+        "r": 1.0
       },
       "id": "coreColor",
       "label": "星火亮芯色",

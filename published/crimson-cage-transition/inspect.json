@@ -1,0 +1,234 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.crimson-cage-transition",
+  "name": "绯笼裂影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:6dd1179d51d40d63169e6f66d09964d29cb8c7e6cb7e8f68423e269f57b23c9e",
+  "archiveSizeBytes": 10549,
+  "archiveSha256": "88dc13613a5965bcef3251a919fdb47e27ecbceef66afa15cb731568f2b99224",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "token.affine",
+    "cluster.affine",
+    "token.opacity",
+    "style.glow",
+    "style.wipe",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "blood-cage-choreo",
+      "kind": "controller",
+      "name": "血界裂笼入退场",
+      "entryType": "BloodCageChoreo",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "cageColor",
+        "slashColor",
+        "lineOpacity",
+        "enterOffsetPx",
+        "slashAngleDeg",
+        "exitBlurPx",
+        "enableGlow",
+        "enableWipe",
+        "enableAudioPulse"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "cluster_transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "cage_lines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "slash_traces",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "spark_nodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "逐字柔散模糊图",
+      "graph": "graphs/token-blur.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.32,
+        "g": 0.22,
+        "r": 0.88
+      },
+      "id": "cageColor",
+      "label": "牢笼细线色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.84,
+        "g": 0.88,
+        "r": 1.0
+      },
+      "id": "slashColor",
+      "label": "裂切微光色",
+      "type": "color"
+    },
+    {
+      "default": 0.62,
+      "id": "lineOpacity",
+      "label": "线痕透明度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 16.0,
+      "id": "enterOffsetPx",
+      "label": "入场狭缝聚拢距",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 24.0,
+      "id": "slashAngleDeg",
+      "label": "退场斩裂倾角",
+      "max": 45.0,
+      "min": -45.0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 4.6,
+      "id": "exitBlurPx",
+      "label": "退场柔散模糊",
+      "max": 14.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": true,
+      "id": "enableGlow",
+      "label": "启用克制起唱柔光",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "enableWipe",
+      "label": "启用柔羽化扫字",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "enableAudioPulse",
+      "label": "联动音频节拍微律动",
+      "type": "boolean"
+    },
+    {
+      "default": 0.0,
+      "id": "blurSigmaPx",
+      "label": "图节点模糊半径",
+      "max": 16.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1149,
+      "sha256": "79823870734c7cc1b43ac45bf9ca39f2f0e262dc795c8b4440419127d16d238f"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sizeBytes": 1355,
+      "sha256": "16ace8f48684789dc8a3144771d5402b7dad7974ef602c143e36ffff1d0fa637"
+    },
+    {
+      "path": "src/BloodCageChoreo.cs",
+      "role": "csharp",
+      "sizeBytes": 31348,
+      "sha256": "191c9da78048014a3c4dcdac2bf22bf3b7fc000c139bb8f40e9a150e311e8107"
+    }
+  ],
+  "readme": "# 血界裂笼入退场 (`makokara.official.crimson-cage-transition`)\n\n面向《滲色血界、月狂ノ獄》打造的原子级混合入退场与演唱律动效果包（SDK v2 `hybrid`：`controller` + 防裁切局部 `ImageGraph` + 轻量即逝光痕）。\n\n## 视觉设计与原子特性\n- **狭缝收束入场**：逐字轻微聚拢、局部微模糊快速聚焦，字框上下外缘闪过即灭的极细暗绯牢笼短杠；针对 C 段 0.3s 级短句（「暗い」「狭い」「苦しい」）自动压缩入场耗时，确保极速连唱清晰不糊。\n- **克制演唱律动**：正在唱的字柔和微抬与聚焦放大，联动音频节拍微呼吸，支持可选柔羽化扫字与低调暖绯柔光；同时完整支持分段与未分段 Ruby 字簇独立微动。\n- **斜切裂散退场 (`lineExit`)**：进入退场副本后，奇偶字符沿斜切斩痕倾角微幅分离滑移、局部高斯柔散淡出，并掠过一道迅速收细淡出的绯白斜切斩痕。\n- **原子级零冲突**：绝不覆写文字填充与描边颜色，可自由搭配《滲色血琉璃材质》或任意自带字体/其他材质与纯画布叠层。\n"
+}

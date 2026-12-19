@@ -1,0 +1,10 @@
+{
+  "svgResourceVersion": 1,
+  "id": "cross-star",
+  "source": "assets/cross-star.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "vector",
+  "viewport": { "width": 128, "height": 128 },
+  "fonts": [],
+  "images": []
+}

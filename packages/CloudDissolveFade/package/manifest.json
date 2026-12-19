@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.cloud-dissolve-fade",
-  "name": "云雾晕散出入场",
+  "name": "云雾晕散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",

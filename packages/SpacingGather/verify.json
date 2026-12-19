@@ -19,13 +19,21 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2120, 2300, 2500, 3250, 5180, 5420, 5750],
+      "timesMs": [
+        2120,
+        2300,
+        2500,
+        3250,
+        5180,
+        5420,
+        5750
+      ],
       "background": "sakura-stage",
       "preview": {
         "startMs": 1900,
         "durationMs": 4500,
         "coverMs": 2450,
-        "background": "sakura-stage"
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
       }
     },
     {
@@ -36,7 +44,13 @@
       "preset": "ja-ruby",
       "ruby": true,
       "overrides": {},
-      "timesMs": [2120, 2320, 2560, 5180, 5460],
+      "timesMs": [
+        2120,
+        2320,
+        2560,
+        5180,
+        5460
+      ],
       "background": "aurora-stage"
     },
     {
@@ -47,7 +61,13 @@
       "preset": "zh-workshop",
       "ruby": true,
       "overrides": {},
-      "timesMs": [2120, 2320, 3250, 5180, 5460],
+      "timesMs": [
+        2120,
+        2320,
+        3250,
+        5180,
+        5460
+      ],
       "background": "daylight-paper"
     },
     {
@@ -60,7 +80,13 @@
         "exitDirection": "expandBack",
         "glidePx": 42.0
       },
-      "timesMs": [2120, 2320, 3250, 5180, 5460],
+      "timesMs": [
+        2120,
+        2320,
+        3250,
+        5180,
+        5460
+      ],
       "background": "prism-studio"
     }
   ]

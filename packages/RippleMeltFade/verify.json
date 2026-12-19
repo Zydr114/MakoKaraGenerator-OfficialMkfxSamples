@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "aurora-stage",
@@ -15,12 +19,21 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2120, 2260, 2420, 3250, 5160, 5340, 5500, 5620],
+      "timesMs": [
+        2120,
+        2260,
+        2420,
+        3250,
+        5160,
+        5340,
+        5500,
+        5620
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 5150,
-        "background": "aurora-stage"
+        "background": "../../assets/preview-backgrounds/water-caustic-dark.png"
       }
     },
     {
@@ -32,7 +45,13 @@
       "ruby": true,
       "background": "prism-studio",
       "overrides": {},
-      "timesMs": [2150, 2320, 3250, 5220, 5440]
+      "timesMs": [
+        2150,
+        2320,
+        3250,
+        5220,
+        5440
+      ]
     },
     {
       "name": "zh-daylight",
@@ -42,8 +61,15 @@
       "preset": "zh-workshop",
       "ruby": true,
       "background": "daylight-paper",
-      "overrides": { "refractPx": 12.0 },
-      "timesMs": [2150, 2320, 5220, 5440]
+      "overrides": {
+        "refractPx": 12.0
+      },
+      "timesMs": [
+        2150,
+        2320,
+        5220,
+        5440
+      ]
     }
   ]
 }

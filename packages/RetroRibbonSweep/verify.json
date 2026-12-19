@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "../../assets/preview-backgrounds/sunbeam-mist.png",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "retro-karaoke",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        3250,
+        4100,
+        4800,
+        6200
+      ],
+      "ruby": false,
+      "audioAnalysis": "none",
+      "background": "../../assets/preview-backgrounds/sunbeam-mist.png",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3300,
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
+      }
+    }
+  ]
+}

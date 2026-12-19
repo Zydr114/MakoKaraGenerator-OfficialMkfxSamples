@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "slice-glitch",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "glitchIntensity",
+    "sliceShiftPx",
+    "rgbSplitPx",
+    "bandDensity",
+    "burstFrequency"
+  ],
+  "nodes": [
+    {
+      "id": "glitch",
+      "op": "RuntimeShader",
+      "program": "shaders/slice-glitch.program.json",
+      "children": {
+        "image": "input:original"
+      },
+      "uniforms": {
+        "glitchIntensity": "parameter:glitchIntensity",
+        "sliceShiftPx": "parameter:sliceShiftPx",
+        "rgbSplitPx": "parameter:rgbSplitPx",
+        "bandDensity": "parameter:bandDensity",
+        "burstFrequency": "parameter:burstFrequency",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 64,
+        "maxExpandPx": 64,
+        "maxSampleOffsetPx": 64
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:glitch",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 64 },
+  "composite": { "mode": "sourceOver" }
+}

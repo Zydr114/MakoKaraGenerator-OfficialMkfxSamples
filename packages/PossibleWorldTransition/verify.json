@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "aurora-stage",
@@ -16,12 +20,19 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2240, 2480, 3400, 5260, 5580, 6200],
+      "timesMs": [
+        2240,
+        2480,
+        3400,
+        5260,
+        5580,
+        6200
+      ],
       "preview": {
         "startMs": 1950,
         "durationMs": 4500,
         "coverMs": 2340,
-        "background": "aurora-stage"
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
       }
     },
     {
@@ -37,7 +48,12 @@
         "exitOrder": "center",
         "shardsPerToken": 12
       },
-      "timesMs": [2250, 2550, 5350, 5650]
+      "timesMs": [
+        2250,
+        2550,
+        5350,
+        5650
+      ]
     }
   ]
 }

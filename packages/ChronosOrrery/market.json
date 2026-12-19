@@ -1,0 +1,36 @@
+{
+  "slug": "chronos-orrery",
+  "packageId": "makokara.official.chronos-orrery",
+  "title": "神代机巧",
+  "subtitle": "Chronos Orrery",
+  "summary": "多齿轮反向传动、表框翻入与珐琅变色星盘演出，支持关键词递进点亮（需 Vulkan GPU）。",
+  "category": "hybrid",
+  "tags": [
+    "实验性",
+    "星盘",
+    "齿轮",
+    "Vulkan"
+  ],
+  "uses": [
+    "experimental"
+  ],
+  "looks": [
+    "clock",
+    "metal",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 91,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "蒸汽朋克",
+    "奇幻主题曲",
+    "概念PV"
+  ],
+  "verifiedAt": "2026-12-19"
+}

@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.petal-stardust-particles",
+  "name": "花屑双舞",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:5816aec842920c9cd4ba7b72ceb15da963a6e2394ab28a4762258ae4089f1305",
+  "archiveSizeBytes": 8302,
+  "archiveSha256": "d937a1f50b87f5d060bfb810b028f306018a79871e0f90bb512a765b60c3f0dd",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "particles.burst",
+    "visuals.sprites",
+    "visuals.segments",
+    "resources.svg.atlas",
+    "timeline.index"
+  ],
+  "emitters": [
+    {
+      "id": "cursor",
+      "kind": "cursor",
+      "maxLifetimeUs": 1200000
+    },
+    {
+      "id": "burst",
+      "kind": "burst",
+      "maxLifetimeUs": 1800000
+    }
+  ],
+  "exports": [
+    {
+      "id": "divergence-dual-particles",
+      "kind": "controller",
+      "name": "花瓣与星屑·双态粒子",
+      "entryType": "DivergenceDualParticles",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "burstCount",
+        "cursorRate",
+        "particleSizePx",
+        "dualChorusBlend",
+        "showTrails"
+      ],
+      "outputs": [
+        {
+          "id": "cursor",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "sprites",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "trails",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.74,
+        "g": 0.34,
+        "r": 0.96
+      },
+      "id": "primaryFallback",
+      "label": "主兜底色（花瓣）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.62,
+        "r": 0.24
+      },
+      "id": "secondaryFallback",
+      "label": "副兜底色（星屑）",
+      "type": "color"
+    },
+    {
+      "default": 9,
+      "id": "burstCount",
+      "label": "逐字爆发颗数",
+      "max": 20,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 28.0,
+      "id": "cursorRate",
+      "label": "播放头发射速率",
+      "max": 80.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 42.0,
+      "id": "particleSizePx",
+      "label": "粒子基准尺寸",
+      "max": 72.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": true,
+      "id": "dualChorusBlend",
+      "label": "合唱双形态混喷",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "showTrails",
+      "label": "显示流光拖尾",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 898,
+      "sha256": "543fcf770606f3a7cb29f9e8129a084cf6e30cebf8f20f9621f38d624afbcc66"
+    },
+    {
+      "path": "assets/prism-shard.svg",
+      "role": "svg",
+      "sizeBytes": 1358,
+      "sha256": "b4d6893a3610e76a901a3451dadd994ca510ce3c85cb1f550eacae9a62c7e215"
+    },
+    {
+      "path": "assets/sakura-petal.svg",
+      "role": "svg",
+      "sizeBytes": 1206,
+      "sha256": "cce01b70df6380f5cb1cbc39442dc0f05717d08d7998ab581449a45df9b0d5fe"
+    },
+    {
+      "path": "resources/prism-shard.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "901a00b83b6388f27b705e05f9791401ee4a6fb6e535550a6f5989765764cfc7"
+    },
+    {
+      "path": "resources/sakura-petal.json",
+      "role": "svgResource",
+      "sizeBytes": 412,
+      "sha256": "0b0cddfa7249dc29d4aecd1fc2ec76f6133e44827680fd4430a6d602c98916ac"
+    },
+    {
+      "path": "src/DivergenceDualParticles.cs",
+      "role": "csharp",
+      "sizeBytes": 16249,
+      "sha256": "38f189230ce1212c6aeaeefb98d123ad6939ca232187bd4809d41c0e5c4b4a89"
+    }
+  ],
+  "readme": "# 花瓣与星屑·双态粒子（DivergenceDualParticles）\n\n为『divergence ―ゆめみるふたり―』打造的双形态 SVG 图集粒子系统与流光拖尾效果包。\n\n## 特性\n- **双 SVG 图集资源**（`mako-svg-static-1`，显式 `gradientUnits=\"objectBoundingBox\"`，64/128 双档 mipmap）：\n  - `sakura-petal`：透光樱花花瓣（柔缓飘落与摇曳）\n  - `prism-shard`：切面镂空菱晶（轻盈上扬与闪烁）\n- **演唱者分色 API 联动**：按 `SourceOrder % 2` 切换主喷形态与物理轨迹，合唱行（`IsChorus`）同时混喷花瓣与菱晶，全部使用白底透明精灵 + 演唱者色动态染色。\n- **零分配流光尾迹**：播放头连续发射粒子并基于 `Segment` 结构体绘制渐细流光尾迹，全部图层位于字形背后（`OverlayLayer.BehindText`）不遮挡歌词，通过 `mkfx check --compile --strict` 零警告。\n"
+}

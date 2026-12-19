@@ -1,0 +1,77 @@
+uniform shader coverage;
+layout(color) uniform float4 primaryColor;
+layout(color) uniform float4 secondaryColor;
+uniform float scale;
+uniform float contrast;
+uniform float speckleAmount;
+uniform float flowSpeed;
+uniform float timeSeconds;
+
+float hash21(float2 p) {
+    float2 q = fract(p * float2(123.34, 456.21));
+    q += dot(q, q + 45.32);
+    return fract(q.x * q.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.5;
+    float2 shift = float2(19.7, 37.3);
+    for (int i = 0; i < 4; i++) {
+        sum += amp * valueNoise(p);
+        p = float2(p.x * 1.62 - p.y * 1.18, p.x * 1.18 + p.y * 1.62) + shift;
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float invScale = 1.0 / max(scale, 0.15);
+    float2 uv = coord * (0.015 * invScale);
+    float t = timeSeconds * flowSpeed;
+
+    // Domain-warped ink wash pools
+    float2 warp = float2(
+        fbm(uv + float2(0.0, t * 0.22)),
+        fbm(uv + float2(5.2, 1.3) - float2(t * 0.16, 0.0))
+    );
+    float washRaw = fbm(uv + 1.9 * warp + float2(1.7, 9.2));
+    float detail = valueNoise(uv * 5.2 + warp * 2.1);
+
+    // Subtle watercolor edge pooling (darker ring near mid-value boundary)
+    float edgeBand = 1.0 - smoothstep(0.0, 0.26, abs(washRaw - 0.52));
+    float wash = clamp(0.5 + (washRaw - 0.5) * contrast + (detail - 0.5) * 0.22, 0.0, 1.0);
+
+    float3 inkRgb = mix(primaryColor.rgb, secondaryColor.rgb, wash);
+    inkRgb *= (1.0 - 0.14 * edgeBand);
+
+    // Paper fiber micro-grain + mineral/dry-brush bright speckles
+    float microGrain = valueNoise(coord * (0.13 * invScale) + warp * 0.8);
+    float fleckNoise = valueNoise(coord * (0.28 * invScale) + float2(13.4, 7.1));
+    float fleckMask = smoothstep(0.76, 0.92, fleckNoise) * smoothstep(0.45, 0.85, detail);
+    float3 paperHighlight = mix(secondaryColor.rgb, float3(0.98, 0.97, 0.95), 0.72);
+
+    float sp = clamp(speckleAmount, 0.0, 1.0);
+    inkRgb *= mix(1.0, mix(0.88, 1.08, microGrain), sp * 0.75);
+    inkRgb = mix(inkRgb, paperHighlight, fleckMask * sp * 0.72);
+
+    float baseAlpha = clamp(mix(primaryColor.a, secondaryColor.a, wash), 0.0, 1.0);
+    half alpha = clamp(cov * half(baseAlpha), 0.0, 1.0);
+    return half4(clamp(half3(inkRgb), 0.0, 1.0) * alpha, alpha);
+}

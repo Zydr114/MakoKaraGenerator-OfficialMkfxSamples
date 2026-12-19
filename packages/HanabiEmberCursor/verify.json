@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "dark-stage",
@@ -16,12 +20,17 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2250, 3150, 4250, 6200],
+      "timesMs": [
+        2250,
+        3150,
+        4250,
+        6200
+      ],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 3350,
-        "background": "dark-stage"
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
       }
     },
     {
@@ -35,10 +44,24 @@
       "overrides": {
         "gravityPx": -75,
         "layer": "mixed",
-        "colorA": { "r": 0.44, "g": 0.88, "b": 1.0, "a": 0.98 },
-        "colorB": { "r": 1.0, "g": 0.82, "b": 0.54, "a": 0.96 }
+        "colorA": {
+          "r": 0.44,
+          "g": 0.88,
+          "b": 1.0,
+          "a": 0.98
+        },
+        "colorB": {
+          "r": 1.0,
+          "g": 0.82,
+          "b": 0.54,
+          "a": 0.96
+        }
       },
-      "timesMs": [2300, 3300, 4400]
+      "timesMs": [
+        2300,
+        3300,
+        4400
+      ]
     }
   ]
 }

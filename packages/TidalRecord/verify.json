@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "../../assets/preview-backgrounds/water-caustic-dark.png",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "潮汐回声",
+        "startMs": 1000,
+        "endMs": 6000
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "tide",
+      "mount": "instance",
+      "binding": "branch",
+      "overrides": {},
+      "timesMs": [
+        1500,
+        2400,
+        3200,
+        4000,
+        4800
+      ],
+      "ruby": false,
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "../../assets/preview-backgrounds/water-caustic-dark.png",
+      "preview": {
+        "startMs": 1200,
+        "durationMs": 4200,
+        "coverMs": 2800,
+        "background": "../../assets/preview-backgrounds/water-caustic-dark.png"
+      }
+    }
+  ]
+}

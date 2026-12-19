@@ -1,0 +1,36 @@
+{
+  "slug": "constellation-echo",
+  "packageId": "makokara.official.constellation-echo",
+  "title": "星轨回声",
+  "subtitle": "Constellation Echo",
+  "summary": "星芒沿椭圆轨迹绕行并配星座连线与流星拖尾，融合入退场与音频亮度脉冲。",
+  "category": "controller",
+  "tags": [
+    "复合特效",
+    "星轨",
+    "连线",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "cosmos",
+    "star",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 84,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "星空抒情",
+    "慢歌主歌",
+    "夜色主题"
+  ],
+  "verifiedAt": "2026-12-19"
+}

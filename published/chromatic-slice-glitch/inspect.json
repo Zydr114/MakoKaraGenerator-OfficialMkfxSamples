@@ -1,0 +1,206 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.chromatic-slice-glitch",
+  "name": "切片故障",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b6659e4d6b47e77eff5b798331782cd801b9293b0dd00916962d90e8c788c137",
+  "archiveSizeBytes": 6296,
+  "archiveSha256": "98d136864bbace14a1a187c4a6568cf02e8ae2d4014bc029d0fd3ec9965bd0e8",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "chromatic-slice-glitch",
+      "kind": "controller",
+      "name": "横向切片色散故障（起唱与重音触发）",
+      "entryType": "ChromaticSliceGlitch",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glitchIntensity",
+        "sliceShiftPx",
+        "rgbSplitPx",
+        "bandDensity",
+        "burstDuration",
+        "beatSensitivity"
+      ],
+      "outputs": [
+        {
+          "id": "glitch",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "slice-glitch",
+      "kind": "graph",
+      "name": "横向切片色散图效（整行独立图）",
+      "graph": "graphs/slice-glitch.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glitchIntensity",
+        "sliceShiftPx",
+        "rgbSplitPx",
+        "bandDensity",
+        "burstFrequency"
+      ],
+      "outputs": [
+        {
+          "id": "glitch",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "token-slice-glitch",
+      "kind": "graph",
+      "name": "字族切片色散子图",
+      "graph": "graphs/token-slice-glitch.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glitchIntensity",
+        "sliceShiftPx",
+        "rgbSplitPx",
+        "bandDensity",
+        "burstFrequency"
+      ],
+      "outputs": [
+        {
+          "id": "glitch",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.9,
+      "id": "glitchIntensity",
+      "label": "故障强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 18.0,
+      "id": "sliceShiftPx",
+      "label": "最大切片横移",
+      "max": 40.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 7.0,
+      "id": "rgbSplitPx",
+      "label": "RGB 色散偏移",
+      "max": 20.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 6.5,
+      "id": "bandDensity",
+      "label": "切片条带密度",
+      "max": 20.0,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 280000,
+      "id": "burstDuration",
+      "label": "起唱脉冲时长",
+      "max": 1000000,
+      "min": 60000,
+      "type": "duration"
+    },
+    {
+      "default": 0.7,
+      "id": "beatSensitivity",
+      "label": "音频重音灵敏度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 2.4,
+      "id": "burstFrequency",
+      "label": "独立图间歇频率",
+      "max": 12.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "Hz"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 723,
+      "sha256": "4b94544c4e7670837de5efdc89941042e7df39bfc7412749e7c16d2a0870a09f"
+    },
+    {
+      "path": "graphs/slice-glitch.graph.json",
+      "role": "graph",
+      "sizeBytes": 1507,
+      "sha256": "6cdb66ede51ec09feca7c029d5a2db5d1a96061c69b6fd3a7563f84d6930e499"
+    },
+    {
+      "path": "graphs/token-slice-glitch.graph.json",
+      "role": "graph",
+      "sizeBytes": 1774,
+      "sha256": "70468bd38a90524d24c0b5ec78184c56dd45aabfdff4a205ffc4361cf213f61a"
+    },
+    {
+      "path": "shaders/slice-glitch.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 483,
+      "sha256": "98ef92693ec7b80af702d64ee109559d26fc5374f5808342faf59add05e0e907"
+    },
+    {
+      "path": "shaders/slice-glitch.sksl",
+      "role": "shader",
+      "sizeBytes": 2321,
+      "sha256": "26f330742d957e08ac5e308cdc902b6d5c95b5a8f4fc74178e16d7a45a021706"
+    },
+    {
+      "path": "src/ChromaticSliceGlitch.cs",
+      "role": "csharp",
+      "sizeBytes": 4753,
+      "sha256": "893c3dafef44e773771d2b3ce74a8df6843ad643cc35a4bd6ac4ab6617f79ef5"
+    }
+  ],
+  "readme": "# 横向切片色散故障（`makokara.official.chromatic-slice-glitch`）\n\n纯图像后处理级的横向切片错位与 RGB 通道色散效果包（轻量 `hybrid`），完全保留歌词原有色彩、描边、材质与运动：\n\n- **`chromatic-slice-glitch`（主控制器）**：平时文字保持清晰可读，在每个字**起唱瞬间**与**音频低频/脉冲重音**触发短促利落的电子断层抽搐与红青色散；通过 `Declare` 预建 32 档量化绑定表实现热路径零分配，并自动全画布外扩防裁切同行其余文字。\n- **`slice-glitch`（独立图导出）**：零 C# 图像图，可直接挂载按 `burstFrequency` 产生周期性间歇故障（设为 `0` 时持续生效）。\n"
+}

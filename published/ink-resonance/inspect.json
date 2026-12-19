@@ -1,0 +1,315 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-resonance",
+  "name": "墨韵留白",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:60dcdfa54cbcd6be9c2235e379fda6914e6391c0b74ee10a492298be38ccd423",
+  "archiveSizeBytes": 8044,
+  "archiveSha256": "149414052d11866b52b4a8b316da942dde77d8bc8866afb8a5374028f4a70bcd",
+  "lineExitDurationUs": 650000,
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "timeline.index",
+    "line.affine",
+    "image.graph",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ink",
+      "kind": "controller",
+      "name": "墨韵留白",
+      "entryType": "Ink",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "intro",
+        "outro",
+        "accent",
+        "decor",
+        "enterMs",
+        "exitMs",
+        "stagger",
+        "density",
+        "first",
+        "second",
+        "opacity",
+        "intensity",
+        "direction",
+        "rough",
+        "fiber"
+      ],
+      "outputs": [
+        {
+          "id": "fade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "hide",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "specks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "wash",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "wash",
+      "kind": "graph",
+      "name": "水墨遮罩（内部）",
+      "graph": "graphs/wash.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "front",
+        "mode",
+        "rough",
+        "fiber",
+        "reverse"
+      ],
+      "outputs": [
+        {
+          "id": "wash",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "intro",
+      "label": "入场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "outro",
+      "label": "退场动画",
+      "type": "boolean"
+    },
+    {
+      "default": false,
+      "id": "accent",
+      "label": "演唱时轻提示",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "decor",
+      "label": "字后装饰",
+      "type": "boolean"
+    },
+    {
+      "default": 500,
+      "id": "enterMs",
+      "label": "入场时长（毫秒）",
+      "max": 800,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 420,
+      "id": "exitMs",
+      "label": "退场时长（毫秒）",
+      "max": 650,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 18,
+      "id": "stagger",
+      "label": "逐字间隔（毫秒）",
+      "max": 55,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 25,
+      "id": "density",
+      "label": "装饰密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.53,
+        "g": 0.45,
+        "r": 0.24
+      },
+      "id": "first",
+      "label": "装饰主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.24,
+        "g": 0.36,
+        "r": 0.91
+      },
+      "id": "second",
+      "label": "装饰辅色",
+      "type": "color"
+    },
+    {
+      "default": 0.49,
+      "id": "opacity",
+      "label": "装饰不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "standard",
+      "id": "intensity",
+      "label": "动效强度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "标准",
+          "value": "standard"
+        },
+        {
+          "label": "简约",
+          "value": "quiet"
+        },
+        {
+          "label": "华丽",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "default": "flow",
+      "id": "direction",
+      "label": "落墨方式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "从左向右",
+          "value": "flow"
+        },
+        {
+          "label": "从上向下",
+          "value": "vertical"
+        },
+        {
+          "label": "中心洇开",
+          "value": "center"
+        },
+        {
+          "label": "多点渗透",
+          "value": "bloom"
+        }
+      ]
+    },
+    {
+      "default": 0.68,
+      "id": "rough",
+      "label": "纸纹粗糙度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.76,
+      "id": "fiber",
+      "label": "纤维细节",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "front",
+      "label": "墨锋位置",
+      "max": 3,
+      "min": -2,
+      "type": "number"
+    },
+    {
+      "default": 0,
+      "id": "mode",
+      "label": "墨锋模式",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0,
+      "id": "reverse",
+      "label": "退墨",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1035,
+      "sha256": "7d3946bb9318d5dddd540e6613dc78ecf211f392d292e37d4afe0ac7b83c2da4"
+    },
+    {
+      "path": "graphs/wash.json",
+      "role": "graph",
+      "sizeBytes": 1778,
+      "sha256": "cbe886bea9832f3a996d1e01a67c41c6e21bb6c96e57fea241a87c4a26c6ac83"
+    },
+    {
+      "path": "shaders/ink.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 547,
+      "sha256": "97edcb5aea5b672105ac6a89104a9773b39e1cd345b0fbe22dd5f4a0fafa0f23"
+    },
+    {
+      "path": "shaders/ink.sksl",
+      "role": "shader",
+      "sizeBytes": 1270,
+      "sha256": "d4285384b653f7144c874acfacd80ab77755a45886c6cf88409e814cd62673a1"
+    },
+    {
+      "path": "src/Ink.cs",
+      "role": "csharp",
+      "sizeBytes": 12090,
+      "sha256": "f3c5c7308f9421a5e358930a0386768c25abc3503dd73eeaad61674d94a68c24"
+    }
+  ],
+  "readme": "# 墨韵留白\n\n在 MakoKaraGenerator 中导入 .mkfx，选择「墨韵留白」控制器，挂到工程或指定歌词。建议同一句只挂一套入退场效果。\n\n水墨遮罩在入退场阶段改变原图透明度。简约档仅用淡入淡出，标准档和华丽档每行最多同时处理 10 个字的水墨遮罩。纸纹粗糙度和纤维细节可调，支持横向、纵向、中心和多点。请挂载控制器，勿单独挂载内部遮罩。演唱轻提示默认关闭。\n\n原歌词的待唱色、已唱色、描边等由宿主设置。装饰主色、辅色和透明度单独设置。密度取 0–100，0 关闭字后装饰并保留文字过渡。长句、密集换行或低性能设备建议使用简约档，关闭演唱轻提示并将密度设为 8–12。\n\n默认按歌词时序缩短过渡，已起唱的字优先显示。完整入退场需要预显时间和换行间隙。同位置直接接唱时优先显示新句。装饰按水平歌词的实际墨迹高度布置，建议为注音及行间距预留空间。\n"
+}

@@ -1,0 +1,312 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Ink",
+      "id": "ink",
+      "kind": "controller",
+      "name": "墨韵留白",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "fade",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "hide",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "line"
+        },
+        {
+          "dependsOn": [],
+          "id": "specks",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.dots"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "wash",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "tokenFamily"
+        }
+      ],
+      "parameters": [
+        "intro",
+        "outro",
+        "accent",
+        "decor",
+        "enterMs",
+        "exitMs",
+        "stagger",
+        "density",
+        "first",
+        "second",
+        "opacity",
+        "intensity",
+        "direction",
+        "rough",
+        "fiber"
+      ]
+    },
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/wash.json",
+      "id": "wash",
+      "kind": "graph",
+      "name": "水墨遮罩（内部）",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "wash",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "tokenFamily"
+        }
+      ],
+      "parameters": [
+        "front",
+        "mode",
+        "rough",
+        "fiber",
+        "reverse"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7d3946bb9318d5dddd540e6613dc78ecf211f392d292e37d4afe0ac7b83c2da4"
+    },
+    {
+      "path": "graphs/wash.json",
+      "role": "graph",
+      "sha256": "cbe886bea9832f3a996d1e01a67c41c6e21bb6c96e57fea241a87c4a26c6ac83"
+    },
+    {
+      "path": "shaders/ink.program.json",
+      "role": "shaderProgram",
+      "sha256": "97edcb5aea5b672105ac6a89104a9773b39e1cd345b0fbe22dd5f4a0fafa0f23"
+    },
+    {
+      "path": "shaders/ink.sksl",
+      "role": "shader",
+      "sha256": "d4285384b653f7144c874acfacd80ab77755a45886c6cf88409e814cd62673a1"
+    },
+    {
+      "path": "src/Ink.cs",
+      "role": "csharp",
+      "sha256": "f3c5c7308f9421a5e358930a0386768c25abc3503dd73eeaad61674d94a68c24"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 650000
+  },
+  "name": "墨韵留白",
+  "packageId": "makokara.official.ink-resonance",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": true,
+      "id": "intro",
+      "label": "入场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "outro",
+      "label": "退场动画",
+      "type": "boolean"
+    },
+    {
+      "default": false,
+      "id": "accent",
+      "label": "演唱时轻提示",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "decor",
+      "label": "字后装饰",
+      "type": "boolean"
+    },
+    {
+      "default": 500,
+      "id": "enterMs",
+      "label": "入场时长（毫秒）",
+      "max": 800,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 420,
+      "id": "exitMs",
+      "label": "退场时长（毫秒）",
+      "max": 650,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 18,
+      "id": "stagger",
+      "label": "逐字间隔（毫秒）",
+      "max": 55,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 25,
+      "id": "density",
+      "label": "装饰密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.53,
+        "g": 0.45,
+        "r": 0.24
+      },
+      "id": "first",
+      "label": "装饰主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.24,
+        "g": 0.36,
+        "r": 0.91
+      },
+      "id": "second",
+      "label": "装饰辅色",
+      "type": "color"
+    },
+    {
+      "default": 0.49,
+      "id": "opacity",
+      "label": "装饰不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "standard",
+      "id": "intensity",
+      "label": "动效强度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "标准",
+          "value": "standard"
+        },
+        {
+          "label": "简约",
+          "value": "quiet"
+        },
+        {
+          "label": "华丽",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "default": "flow",
+      "id": "direction",
+      "label": "落墨方式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "从左向右",
+          "value": "flow"
+        },
+        {
+          "label": "从上向下",
+          "value": "vertical"
+        },
+        {
+          "label": "中心洇开",
+          "value": "center"
+        },
+        {
+          "label": "多点渗透",
+          "value": "bloom"
+        }
+      ]
+    },
+    {
+      "default": 0.68,
+      "id": "rough",
+      "label": "纸纹粗糙度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.76,
+      "id": "fiber",
+      "label": "纤维细节",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "front",
+      "label": "墨锋位置",
+      "max": 3,
+      "min": -2,
+      "type": "number"
+    },
+    {
+      "default": 0,
+      "id": "mode",
+      "label": "墨锋模式",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0,
+      "id": "reverse",
+      "label": "退墨",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "timeline.index",
+    "line.affine",
+    "image.graph",
+    "visuals.dots"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

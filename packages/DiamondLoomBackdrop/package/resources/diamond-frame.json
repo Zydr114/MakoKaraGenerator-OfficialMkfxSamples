@@ -1,0 +1,10 @@
+{
+  "svgResourceVersion": 1,
+  "id": "diamond-frame",
+  "source": "assets/diamond-frame.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "vector",
+  "viewport": { "width": 256, "height": 256 },
+  "fonts": [],
+  "images": []
+}

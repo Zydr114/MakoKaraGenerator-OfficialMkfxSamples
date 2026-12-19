@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "prism-studio",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "いくつもの輝きが",
+        "startMs": 1500,
+        "endMs": 4500
+      },
+      {
+        "text": "いくつもの煌きが",
+        "startMs": 4500,
+        "endMs": 7500
+      },
+      {
+        "text": "ゆめをみてふたり",
+        "startMs": 7500,
+        "endMs": 10500
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "divergence-prism-slice",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        1680,
+        2600,
+        4700,
+        5600,
+        7700,
+        8600
+      ],
+      "background": "prism-studio",
+      "seed": 7,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 7800,
+        "coverMs": 7700,
+        "background": "prism-studio"
+      }
+    },
+    {
+      "name": "neon",
+      "exportId": "divergence-prism-slice",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        1720,
+        4750,
+        8600
+      ],
+      "background": "neon-stage",
+      "seed": 7
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "svgResourceVersion": 1,
+  "id": "crystal-shard",
+  "source": "assets/crystal-shard.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": { "width": 100, "height": 100 },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      { "id": "small", "width": 48, "height": 48 },
+      { "id": "large", "width": 96, "height": 96 }
+    ],
+    "paddingPx": 4,
+    "mipmaps": true
+  }
+}

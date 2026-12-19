@@ -5,50 +5,56 @@
 		{
 			"id": "sakura-base",
 			"query": "樱花",
-			"expectedCount": 2,
-			"expectedSlugsUnordered": ["scanline-sakura", "sakura-petal-shower"]
+			"expectedCount": 5,
+			"mustIncludeSlugs": ["scanline-sakura", "sakura-petal-shower", "petal-drift-exit", "petal-stardust-particles", "petal-whisper"]
 		},
 		{
-			"id": "sakura-cursor-segmented",
-			"query": "樱花扫字",
-			"expectedCount": 1,
-			"expectedSlugs": ["scanline-sakura"]
+			"id": "sakura-particle-segmented",
+			"query": "樱花粒子",
+			"expectedCount": 3,
+			"expectedSlugsUnordered": ["scanline-sakura", "sakura-petal-shower", "petal-stardust-particles"]
 		},
 		{
-			"id": "sakura-accent-multi",
-			"query": "樱花 起唱",
-			"expectedCount": 1,
-			"expectedSlugs": ["sakura-petal-shower"]
+			"id": "experimental-facet",
+			"filters": { "uses": ["experimental"] },
+			"expectedCount": 3,
+			"expectedSlugsUnordered": ["celestial-collapse", "chronos-orrery", "prismatic-requiem"]
 		},
 		{
-			"id": "material-facet-and-hybrid",
+			"id": "material-facet-all",
 			"filters": { "uses": ["material"] },
-			"expectedCount": 6,
-			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "frosted-glass-material"]
+			"expectedCount": 11,
+			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "crimson-stained-glass-material", "ink-wash-patina-material"]
 		},
 		{
 			"id": "material-and-glass",
 			"filters": { "uses": ["material"], "looks": ["glass"] },
-			"expectedCount": 2,
-			"expectedSlugsUnordered": ["liquid-glass-material", "frosted-glass-material"]
+			"expectedCount": 4,
+			"expectedSlugsUnordered": ["liquid-glass-material", "frosted-glass-material", "prism-crystal-material", "crimson-stained-glass-material"]
 		},
 		{
-			"id": "cursor-or-accent-dedupe",
-			"filters": { "uses": ["cursor", "accent"] },
-			"expectedCount": 11,
-			"mustIncludeSlugs": ["hanabi-ember-cursor"]
+			"id": "transition-facet-all",
+			"filters": { "uses": ["transition"] },
+			"expectedCount": 16,
+			"mustIncludeSlugs": ["directional-fade-transition", "petal-drift-exit", "crimson-cage-transition", "wind-particle-transition"]
 		},
 		{
-			"id": "cursor-or-accent-plus-sakura",
-			"filters": { "uses": ["cursor", "accent"], "looks": ["sakura"] },
-			"expectedCount": 2,
-			"expectedSlugsUnordered": ["scanline-sakura", "sakura-petal-shower"]
+			"id": "particle-facet-all",
+			"filters": { "uses": ["particle"] },
+			"expectedCount": 14,
+			"mustIncludeSlugs": ["scanline-sakura", "hanabi-ember-cursor", "petal-stardust-particles", "feather-butterfly-overlay"]
 		},
 		{
-			"id": "transition-particle-explicit-constraint",
-			"query": "入场粒子",
-			"expectedCount": 1,
-			"expectedSlugs": ["wind-particle-transition"]
+			"id": "transform-facet-all",
+			"filters": { "uses": ["transform"] },
+			"expectedCount": 6,
+			"expectedSlugsUnordered": ["pop-scale-emphasis", "wave-scale-emphasis", "karaoke-tilt-pulse", "cross-sparkle-accent", "chromatic-slice-glitch", "retro-ribbon-sweep"]
+		},
+		{
+			"id": "composite-facet-all",
+			"filters": { "uses": ["composite"] },
+			"expectedCount": 9,
+			"mustIncludeSlugs": ["geometric-weave", "neon-vaporwave", "tidal-record", "constellation-echo"]
 		},
 		{
 			"id": "has-transparent-preview",

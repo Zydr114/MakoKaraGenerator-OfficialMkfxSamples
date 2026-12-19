@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.cluster-flip-transition",
-  "name": "逐字簇翻转出入场",
+  "name": "逐字翻转",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:59e6a8117d06455c5a63c7972cd6b85773c2473d182382a1320becf5d3b0c65c",
-  "archiveSizeBytes": 6632,
-  "archiveSha256": "3b217a2c163f9599b1ce0d281bbb891c119629f1cc7a4ac929ad3c9ff5bd18db",
+  "revision": "sha256:18107e27d8d41ab591253944b91accdd13b80a3853fcd7f737f4c15db7377056",
+  "archiveSizeBytes": 6636,
+  "archiveSha256": "560aafb1ded0b37586cbf74a34f21f6db904ce17caf5322a8d20b14c389e0e22",
   "lineExitDurationUs": 2000000,
   "requires": [
     "cluster.affine",
@@ -108,7 +108,7 @@
         "kind": "cubicBezier",
         "second": [
           0.35,
-          1
+          1.0
         ]
       },
       "id": "enterCurve",
@@ -124,7 +124,7 @@
         "kind": "cubicBezier",
         "second": [
           0.25,
-          1
+          1.0
         ]
       },
       "id": "enterOpacityCurve",
@@ -169,7 +169,7 @@
       "default": {
         "first": [
           0.55,
-          0
+          0.0
         ],
         "kind": "cubicBezier",
         "second": [
@@ -185,7 +185,7 @@
       "default": {
         "first": [
           0.75,
-          0
+          0.0
         ],
         "kind": "cubicBezier",
         "second": [
@@ -231,10 +231,10 @@
       "unit": "deg"
     },
     {
-      "default": 1,
+      "default": 1.0,
       "id": "edgeScale",
       "label": "边缘态缩放比例",
-      "max": 2,
+      "max": 2.0,
       "min": 0.2,
       "type": "number",
       "unit": "倍"

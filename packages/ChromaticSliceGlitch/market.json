@@ -1,0 +1,36 @@
+{
+  "slug": "chromatic-slice-glitch",
+  "packageId": "makokara.official.chromatic-slice-glitch",
+  "title": "切片故障",
+  "subtitle": "Slice Glitch",
+  "summary": "轻量后处理级横向切片错位与 RGB 通道色散故障变换，保留原有配色与运动。",
+  "category": "hybrid",
+  "tags": [
+    "故障风",
+    "切片",
+    "色散",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "glitch",
+    "prism",
+    "rhythm"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 54,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "赛博电音",
+    "Hyperpop",
+    "强节拍段落"
+  ],
+  "verifiedAt": "2026-12-19"
+}

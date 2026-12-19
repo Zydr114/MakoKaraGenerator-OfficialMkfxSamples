@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.raindrop-ripple-cursor",
-  "name": "细雨涟漪轨迹（扫字线粒子）",
+  "name": "细雨涟漪",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:e95075171bf8adb1a01ba1d3afeed88ecc2fab8c3c9f9ee26e40bc679d27de61",
-  "archiveSizeBytes": 9448,
-  "archiveSha256": "677fa7b4605ecc02151bc85638a15365e3bbf24115667407ff0e6b701d1c4e4f",
+  "revision": "sha256:4a08e2b521eaafc03afdbe0dd3e708ee73b08e32de2dd191bb81d6bee5336112",
+  "archiveSizeBytes": 9449,
+  "archiveSha256": "a35d5a2fa3d600992c6b814cbc3676725c8a477f240f134cc9d71b4a4655dbbd",
   "lineExitDurationUs": 0,
   "requires": [
     "timeline.index",
@@ -232,7 +232,7 @@
     {
       "default": {
         "a": 0.96,
-        "b": 1,
+        "b": 1.0,
         "g": 0.87,
         "r": 0.45
       },
@@ -243,7 +243,7 @@
     {
       "default": {
         "a": 0.92,
-        "b": 1,
+        "b": 1.0,
         "g": 0.97,
         "r": 0.92
       },
@@ -256,7 +256,7 @@
         "a": 0.88,
         "b": 0.56,
         "g": 0.8,
-        "r": 1
+        "r": 1.0
       },
       "id": "accentColor",
       "label": "水面暮金反光",

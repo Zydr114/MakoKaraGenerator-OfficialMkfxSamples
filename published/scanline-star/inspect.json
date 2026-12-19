@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.scanline-star",
-  "name": "扫字星光（扫字线粒子）",
+  "name": "扫字·星光",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:312a54d73b8f5556f50cc4469df07cb3ea255258ce888e3f89e555cb01d31099",
-  "archiveSizeBytes": 6105,
-  "archiveSha256": "f91e9c750ae27b17d0a7987636b16828baff4368c8707f2ebd14b84e34b05ca3",
+  "revision": "sha256:35048c94198b43b999b21aed7f66f9ddb1834f47bfba807adbd8f33902083231",
+  "archiveSizeBytes": 6109,
+  "archiveSha256": "7beab18c81c4624e53c911520ee465b623fd64b30cde06b989b5788b8dae4945",
   "lineExitDurationUs": 0,
   "requires": [
     "particles.continuous",
@@ -78,11 +78,11 @@
   ],
   "parameters": [
     {
-      "default": 16,
+      "default": 16.0,
       "id": "rate",
       "label": "发射速率",
-      "max": 80,
-      "min": 1,
+      "max": 80.0,
+      "min": 1.0,
       "type": "number",
       "unit": "颗/秒"
     },
@@ -96,11 +96,11 @@
       "unit": "us"
     },
     {
-      "default": 22,
+      "default": 22.0,
       "id": "sizePx",
       "label": "基础尺寸",
-      "max": 80,
-      "min": 4,
+      "max": 80.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
@@ -108,7 +108,7 @@
       "default": 1.8,
       "id": "travelScale",
       "label": "行程倍率",
-      "max": 6,
+      "max": 6.0,
       "min": 0.5,
       "type": "number",
       "unit": "×尺寸"
@@ -118,7 +118,7 @@
         "a": 0.98,
         "b": 0.839,
         "g": 0.969,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorA",
       "label": "主题色 A",
@@ -129,7 +129,7 @@
         "a": 0.96,
         "b": 0.29,
         "g": 0.824,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorB",
       "label": "主题色 B",
@@ -139,8 +139,8 @@
       "default": 0.55,
       "id": "colorRatio",
       "label": "颜色 A 占比",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {

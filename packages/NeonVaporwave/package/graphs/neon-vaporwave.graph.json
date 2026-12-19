@@ -1,0 +1,163 @@
+{
+  "graphVersion": 1,
+  "id": "neon-vaporwave-graph",
+  "inputs": [
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "neonStrokeWidthPx",
+    "neonGlowBlurPx",
+    "stripeCount",
+    "scanlineStrength",
+    "scanlineDensity",
+    "sungStrokeColor"
+  ],
+  "nodes": [
+    {
+      "id": "glowSrc",
+      "op": "RuntimeShader",
+      "program": "shaders/neon-glow-source.program.json",
+      "children": {
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "neonColor": { "r": 0.0, "g": 1.0, "b": 0.64, "a": 1.0 },
+        "neonStrokeWidthPx": "parameter:neonStrokeWidthPx",
+        "hasSungGlow": 1.0
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": "ceil(2 * parameter:neonStrokeWidthPx)",
+        "maxExpandPx": 20,
+        "maxSampleOffsetPx": 12
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "bloom",
+      "op": "Blur",
+      "input": "node:glowSrc",
+      "sigmaPx": "parameter:neonGlowBlurPx",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:neonGlowBlurPx)",
+        "maxExpandPx": 108,
+        "maxSampleOffsetPx": 108
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "crisp",
+      "op": "RuntimeShader",
+      "program": "shaders/vaporwave-crisp.program.json",
+      "children": {
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "neonColor": { "r": 0.0, "g": 1.0, "b": 0.64, "a": 1.0 },
+        "sungStrokeColor": "parameter:sungStrokeColor",
+        "neonStrokeWidthPx": "parameter:neonStrokeWidthPx",
+        "stripeCount": "parameter:stripeCount",
+        "scanlineStrength": "parameter:scanlineStrength",
+        "scanlineDensity": "parameter:scanlineDensity",
+        "lineYRange": [0.0, 120.0],
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": "ceil(2 * parameter:neonStrokeWidthPx)",
+        "maxExpandPx": 20,
+        "maxSampleOffsetPx": 12
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "merged",
+      "op": "Blend",
+      "foreground": "node:crisp",
+      "background": "node:bloom",
+      "mode": "sourceOver",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 124,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "fade",
+      "op": "RuntimeShader",
+      "program": "shaders/opacity-fade.program.json",
+      "children": {
+        "image": "node:merged"
+      },
+      "uniforms": {
+        "opacity": 1.0
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 124,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:fade",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 128
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

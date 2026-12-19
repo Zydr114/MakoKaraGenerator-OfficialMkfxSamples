@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-ruby",
+    "background": "../../assets/preview-backgrounds/sunbeam-mist.png",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": true
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "chronos",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800,
+        5300,
+        5800
+      ],
+      "ruby": true,
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "../../assets/preview-backgrounds/sunbeam-mist.png",
+      "preview": {
+        "startMs": 1800,
+        "durationMs": 5200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/crimson-moon-silk-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "baseColor", "type": "color" },
+    { "name": "secondaryColor", "type": "color" },
+    { "name": "sheenColor", "type": "color" },
+    { "name": "silkSheen", "type": "float" },
+    { "name": "weaveDepth", "type": "float" },
+    { "name": "flowSpeed", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

@@ -1,0 +1,148 @@
+uniform shader coverage;
+layout(color) uniform float4 porcelainColor;
+layout(color) uniform float4 bloodColor;
+layout(color) uniform float4 ironShadowColor;
+uniform float seepAmount;
+uniform float prismCrack;
+uniform float flowSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 34.53);
+    return fract(p.x * p.y);
+}
+
+float2 hash22(float2 p) {
+    float n = hash21(p);
+    float m = hash21(p + float2(19.19, 47.73));
+    return float2(n, m);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm3(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.62 - p.y * 0.94, p.x * 0.94 + p.y * 1.62) + float2(5.7, 11.3);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+// Restrained seven-prism stained-glass spectral reflection (jewel-toned, non-glaring)
+float3 prismPalette(float t) {
+    float3 a = float3(0.72, 0.68, 0.78);
+    float3 b = float3(0.28, 0.27, 0.26);
+    float3 c = float3(1.0, 1.0, 1.0);
+    float3 d = float3(0.00, 0.33, 0.67);
+    return clamp(a + b * cos(6.2831853 * (c * t + d)), 0.0, 1.0);
+}
+
+half4 main(float2 p) {
+    float cov = coverage.eval(p).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(flowSpeed, 0.0, 2.0);
+    float seep = clamp(seepAmount, 0.0, 1.0);
+    float crackAmt = clamp(prismCrack, 0.0, 1.0);
+
+    // 1. Organic blood-ink seepage ("滲色血界 / 滲む鉄の色")
+    float2 warpOffset = float2(
+        fbm3(float2(p.x * 0.011 + t * 0.12, p.y * 0.011 - t * 0.08)) - 0.5,
+        fbm3(float2(p.x * 0.013 - t * 0.07, p.y * 0.014 + t * 0.11) + float2(9.2, 4.1)) - 0.5
+    );
+    float2 warpedP = p + warpOffset * 34.0;
+    float fluidField = fbm3(float2(warpedP.x * 0.015 + t * 0.06, warpedP.y * 0.018 - t * 0.14));
+
+    // Gentle band wave tuned to typical karaoke glyph height so every line shows porcelain + crimson seep balance
+    float bandBias = 0.5 + 0.5 * sin(warpedP.y * 0.042 + warpedP.x * 0.006 - t * 0.28);
+    float seepField = fluidField * 0.62 + bandBias * 0.38;
+
+    // Keep core upper strokes crisp porcelain while seeping blood richly blooms in fluid veins
+    float threshold = mix(0.95, 0.28, seep);
+    float bloodMask = smoothstep(threshold - 0.16, threshold + 0.22, seepField);
+    float deepCoreMask = smoothstep(threshold + 0.08, threshold + 0.38, seepField);
+
+    // Capillary dark iron-wine edge right where blood meets porcelain
+    float capillaryRim = smoothstep(0.14, 0.0, abs(seepField - threshold)) * seep;
+
+    float3 baseRgb = mix(porcelainColor.rgb, bloodColor.rgb, bloodMask * (0.52 + 0.44 * seep));
+    baseRgb = mix(baseRgb, ironShadowColor.rgb, clamp(deepCoreMask * 0.46 + capillaryRim * 0.34, 0.0, 0.62));
+
+    // 2. Shattered stained-glass Voronoi facets & restrained prismatic hairline fractures ("割れたグラスの先")
+    float2 glassCoord = p / 30.0;
+    float2 cellId = floor(glassCoord);
+    float2 cellLocal = fract(glassCoord);
+
+    float d1 = 8.0;
+    float d2 = 8.0;
+    float bestHash = 0.5;
+    float2 bestVec = float2(0.0);
+
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 neighbor = float2(float(i), float(j));
+            float2 rnd = hash22(cellId + neighbor);
+            float2 pt = neighbor + 0.16 + 0.68 * rnd;
+            float2 diff = pt - cellLocal;
+            float dist = length(diff);
+            if (dist < d1) {
+                d2 = d1;
+                d1 = dist;
+                bestHash = rnd.x;
+                bestVec = diff;
+            } else if (dist < d2) {
+                d2 = dist;
+            }
+        }
+    }
+
+    float edgeDist = d2 - d1;
+    // Ultra-subtle cut-glass facet shade (keeps letter strokes crisp)
+    float facetTilt = (bestHash - 0.5) * 0.16 * crackAmt;
+    baseRgb *= (1.0 + facetTilt);
+
+    // Hairline stained-glass bevel & restrained 7-color prism glint strictly along crack edge
+    float hairlineDark = smoothstep(0.075, 0.014, edgeDist);
+    float prismSeam = smoothstep(0.165, 0.028, edgeDist) * (1.0 - smoothstep(0.022, 0.0, edgeDist) * 0.35);
+    float sweepPhase = uv.x * 2.4 - uv.y * 0.95 - t * 0.38 + bestHash * 0.45;
+    float sweepGlint = pow(0.5 + 0.5 * cos(sweepPhase * 6.2831853), 2.2);
+
+    float3 prismRgb = prismPalette(uv.x * 1.85 + bestHash * 0.85 + bestVec.y * 0.25 - t * 0.18);
+    baseRgb = mix(baseRgb, ironShadowColor.rgb * 0.65, hairlineDark * 0.45 * crackAmt);
+    float prismBoost = mix(0.45, 0.85, bloodMask);
+    baseRgb = mix(baseRgb, mix(porcelainColor.rgb, prismRgb, 0.82), prismSeam * (0.34 + 0.62 * sweepGlint) * crackAmt * prismBoost);
+
+    // 3. Soft moonlight diagonal glass glaze ("月狂ノ獄" cool porcelain gleam)
+    float glazeCoord = uv.x * 1.85 - uv.y * 0.75 - t * 0.32 + (fluidField - 0.5) * 0.20;
+    float moonGlaze = pow(0.5 + 0.5 * cos(glazeCoord * 6.2831853), 4.0);
+    float3 moonTint = mix(porcelainColor.rgb, float3(1.0, 0.97, 0.95), 0.5);
+    float3 finalRgb = mix(baseRgb, moonTint, moonGlaze * 0.24);
+
+    // Subtle specular glint at glass crack intersections when glaze passes
+    float crackSpark = smoothstep(0.08, 0.01, edgeDist) * pow(moonGlaze, 2.0) * crackAmt;
+    finalRgb = mix(finalRgb, float3(1.0, 0.96, 0.94), clamp(crackSpark * 0.42, 0.0, 0.42));
+
+    // Clamp ceiling to avoid harsh blown-out glare on dark or bright PV frames
+    finalRgb = clamp(finalRgb, float3(0.02), float3(0.97));
+
+    float outAlpha = clamp(cov * porcelainColor.a, 0.0, 1.0);
+    return half4(finalRgb * outAlpha, outAlpha);
+}

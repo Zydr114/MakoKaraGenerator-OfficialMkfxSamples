@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "いくつもの輝きが",
+        "startMs": 1500,
+        "endMs": 4500
+      },
+      {
+        "text": "いくつもの煌きが",
+        "startMs": 4500,
+        "endMs": 7500
+      },
+      {
+        "text": "ゆめをみてふたり",
+        "startMs": 7500,
+        "endMs": 10500
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "divergence-dual-particles",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3200,
+        4200,
+        5600,
+        6800,
+        8600,
+        9600
+      ],
+      "background": "sakura-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 7800,
+        "coverMs": 8600,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "cosmic",
+      "exportId": "divergence-dual-particles",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        5200,
+        6400,
+        8900
+      ],
+      "background": "aurora-stage",
+      "seed": 13
+    }
+  ]
+}

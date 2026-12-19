@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "逃げられない蝶のように",
+        "startMs": 1500,
+        "endMs": 5000
+      },
+      {
+        "text": "この翅を精一杯広げて",
+        "startMs": 5100,
+        "endMs": 8600
+      },
+      {
+        "text": "きっと飛び立てるの",
+        "startMs": 8700,
+        "endMs": 12200
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "liberation-wings-overlay",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3200,
+        4400,
+        6200,
+        7400,
+        10200
+      ],
+      "background": "aurora-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1600,
+        "durationMs": 4800,
+        "coverMs": 3200,
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
+      }
+    },
+    {
+      "name": "audio-pulse",
+      "exportId": "liberation-wings-overlay",
+      "mount": "instance",
+      "binding": "project",
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {
+        "density": 1.25,
+        "overlayOpacity": 0.85
+      },
+      "timesMs": [
+        2400,
+        3600,
+        6400,
+        10000
+      ],
+      "background": "sunset-stage",
+      "seed": 7
+    },
+    {
+      "name": "daylight-readability",
+      "exportId": "liberation-wings-overlay",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "featherColor": {
+          "r": 0.32,
+          "g": 0.48,
+          "b": 0.72,
+          "a": 0.86
+        },
+        "butterflyColor": {
+          "r": 0.22,
+          "g": 0.36,
+          "b": 0.66,
+          "a": 0.82
+        },
+        "emberColor": {
+          "r": 0.82,
+          "g": 0.56,
+          "b": 0.22,
+          "a": 0.78
+        },
+        "overlayOpacity": 0.68
+      },
+      "timesMs": [
+        2500,
+        3600,
+        6400
+      ],
+      "background": "daylight-paper",
+      "seed": 7
+    }
+  ]
+}

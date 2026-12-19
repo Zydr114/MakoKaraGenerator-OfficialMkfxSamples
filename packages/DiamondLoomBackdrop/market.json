@@ -1,0 +1,35 @@
+{
+  "slug": "diamond-loom-backdrop",
+  "packageId": "makokara.official.diamond-loom-backdrop",
+  "title": "菱阵点纹",
+  "subtitle": "Diamond Loom",
+  "summary": "位于歌词正后方的几何菱形阵与点阵衬底图腾，入场绽放、驻留静态、退场收敛。",
+  "category": "controller",
+  "tags": [
+    "背景衬底",
+    "几何",
+    "点阵",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "rhythm"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 82,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "现代电子",
+    "未来感PV",
+    "双人合唱"
+  ],
+  "verifiedAt": "2026-12-19"
+}

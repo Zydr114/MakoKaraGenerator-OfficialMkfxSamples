@@ -1,0 +1,135 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.horizon-split-transition",
+  "name": "双界地平",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DivergenceHorizonChoreo.cs",
+      "role": "csharp",
+      "sha256": "cc0a80ddc47e6cf4edc2f2209f2f453c67b0c82009710727d377ed59a3ebecb4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "62a12374787d452e083faaa7087e5db609557076ef50ec7f94b2cf1373976846"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "单字入场时长",
+      "default": 480000,
+      "min": 120000,
+      "max": 1200000
+    },
+    {
+      "id": "stagger",
+      "type": "duration",
+      "label": "逐字错峰间隔",
+      "default": 48000,
+      "min": 0,
+      "max": 200000
+    },
+    {
+      "id": "driftPx",
+      "type": "number",
+      "label": "分歧位移幅度",
+      "default": 44.0,
+      "min": 0.0,
+      "max": 160.0,
+      "unit": "px"
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "演唱峰值缩放",
+      "default": 1.16,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "演唱上浮高度",
+      "default": 9.0,
+      "min": -30.0,
+      "max": 45.0,
+      "unit": "px"
+    },
+    {
+      "id": "breathAmount",
+      "type": "number",
+      "label": "音频呼吸强度",
+      "default": 0.05,
+      "min": 0.0,
+      "max": 0.2
+    },
+    {
+      "id": "foldExit",
+      "type": "boolean",
+      "label": "退场菱折翻页",
+      "default": true
+    },
+    {
+      "id": "staggerEnabled",
+      "type": "boolean",
+      "label": "启用错位入退场",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "divergence-horizon-choreo",
+      "kind": "controller",
+      "name": "分歧地平线·入退场",
+      "entryType": "DivergenceHorizonChoreo",
+      "parameters": [
+        "enterDuration",
+        "stagger",
+        "driftPx",
+        "peakScale",
+        "liftPx",
+        "breathAmount",
+        "foldExit",
+        "staggerEnabled"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

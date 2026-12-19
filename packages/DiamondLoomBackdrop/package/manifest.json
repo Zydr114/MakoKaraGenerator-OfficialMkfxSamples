@@ -1,0 +1,218 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.diamond-loom-backdrop",
+  "name": "菱阵点纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DivergenceDiamondLoom.cs",
+      "role": "csharp",
+      "sha256": "6f41669b7d8eb228035a7d28a0943f9570bfe29f4ccb0425ac3e9f7698df2398"
+    },
+    {
+      "path": "assets/diamond-fill.svg",
+      "role": "svg",
+      "sha256": "b9ad1e1f961a65a4861ba264bed67f02a7f0be41efcd7e23044a06ea74151c14"
+    },
+    {
+      "path": "assets/diamond-frame.svg",
+      "role": "svg",
+      "sha256": "43eaa81a47129b7fd41e921b5c8af1848d84f5cb0f2902fc1dd355fb5ca8ab90"
+    },
+    {
+      "path": "resources/diamond-fill.json",
+      "role": "svgResource",
+      "sha256": "a8b8a3289f26d4c00d0f55aff1e15b017c52298c8e149b4c1dda31ae4531b73d"
+    },
+    {
+      "path": "resources/diamond-frame.json",
+      "role": "svgResource",
+      "sha256": "da90aece4beacbf10fd915d9320cfa738f18b6579bba909b50dc70b50636b7fa"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4a7de61552bc0869f4e8ed4f5e47887b3dbf73685656094dbfc34a7c71b96994"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "primaryFallback",
+      "type": "color",
+      "label": "主兜底色",
+      "default": {
+        "r": 0.94,
+        "g": 0.28,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryFallback",
+      "type": "color",
+      "label": "副兜底色",
+      "default": {
+        "r": 0.16,
+        "g": 0.48,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "portalScale",
+      "type": "number",
+      "label": "菱形主框缩放",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 1.8
+    },
+    {
+      "id": "chainOpacity",
+      "type": "number",
+      "label": "连锁菱形不透明度",
+      "default": 0.46,
+      "min": 0.0,
+      "max": 0.95
+    },
+    {
+      "id": "showDotMatrix",
+      "type": "boolean",
+      "label": "显示像素点阵",
+      "default": true
+    },
+    {
+      "id": "adaptiveContrast",
+      "type": "number",
+      "label": "亮暗背景自适应",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 420000,
+      "min": 100000,
+      "max": 1200000
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 520000,
+      "min": 100000,
+      "max": 900000
+    }
+  ],
+  "mediaQueries": [
+    {
+      "id": "lyricBand",
+      "space": "canvasPixels",
+      "window": {
+        "kind": "literal",
+        "durationUs": 300000
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "divergence-diamond-loom",
+      "kind": "controller",
+      "name": "菱形阵与点阵·衬底图腾",
+      "entryType": "DivergenceDiamondLoom",
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "portalScale",
+        "chainOpacity",
+        "showDotMatrix",
+        "adaptiveContrast",
+        "enterDuration",
+        "exitDuration"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "mediaQueries": [
+        {
+          "query": "lyricBand",
+          "fallback": {
+            "pending": {
+              "kind": "authorBranch",
+              "outputs": [
+                "diamonds",
+                "lines",
+                "dots"
+              ]
+            },
+            "unavailable": {
+              "kind": "authorBranch",
+              "outputs": [
+                "diamonds",
+                "lines",
+                "dots"
+              ]
+            },
+            "noMedia": {
+              "kind": "authorBranch",
+              "outputs": [
+                "diamonds",
+                "lines",
+                "dots"
+              ]
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "id": "diamonds",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "lines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.paths",
+    "visuals.segments",
+    "visuals.dots",
+    "resources.svg.vector",
+    "media.features",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

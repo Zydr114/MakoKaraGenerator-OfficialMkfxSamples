@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.ember-burn-fade",
-  "name": "余烬灼蚀出入场",
+  "name": "余烬灼蚀",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:dddc31028263e19500daf0e6f96e273d935dc2e47637eca76c44843a40c33ef8",
-  "archiveSizeBytes": 7454,
-  "archiveSha256": "95367b7a1e13661eb6a69ba8e6360a749bb6fad669b48513580938cbffdfe30f",
+  "revision": "sha256:c2b52066ffd6ca782208c9585e8a56f70e9a9e5a8d334f3408d23ff9f0e483c5",
+  "archiveSizeBytes": 7453,
+  "archiveSha256": "b369a0629b8f468ca1f224b5a7682a0755f308ec52ce05a26148f03f4952e638",
   "lineExitDurationUs": 1500000,
   "requires": [
     "token.opacity",
@@ -115,11 +115,11 @@
       "unit": "us"
     },
     {
-      "default": 52,
+      "default": 52.0,
       "id": "burnScalePx",
       "label": "燃点斑块尺度",
-      "max": 140,
-      "min": 18,
+      "max": 140.0,
+      "min": 18.0,
       "type": "number",
       "unit": "px"
     },
@@ -133,10 +133,10 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.102,
         "g": 0.415,
-        "r": 1
+        "r": 1.0
       },
       "id": "emberColor",
       "label": "外缘余烬火色",
@@ -144,10 +144,10 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.541,
         "g": 0.886,
-        "r": 1
+        "r": 1.0
       },
       "id": "coreColor",
       "label": "内芯炽亮高光",
@@ -158,7 +158,7 @@
       "id": "sparkDensity",
       "label": "上升火星密度",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {

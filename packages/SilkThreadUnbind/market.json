@@ -1,0 +1,36 @@
+{
+  "slug": "silk-thread-unbind",
+  "packageId": "makokara.official.silk-thread-unbind",
+  "title": "断丝解缚",
+  "subtitle": "Silk Thread Unbind",
+  "summary": "丝线缠绕入场与骤然断丝解缚的叙事型入退场动画。",
+  "category": "hybrid",
+  "tags": [
+    "入退场",
+    "丝线",
+    "叙事",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "silk",
+    "crimson",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 24,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风暗黑",
+    "叙事OP",
+    "情绪转折"
+  ],
+  "verifiedAt": "2026-12-19"
+}

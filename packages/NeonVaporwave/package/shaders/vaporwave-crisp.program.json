@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/vaporwave-crisp.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "neonColor", "type": "color" },
+    { "name": "sungStrokeColor", "type": "color" },
+    { "name": "neonStrokeWidthPx", "type": "float" },
+    { "name": "stripeCount", "type": "float" },
+    { "name": "scanlineStrength", "type": "float" },
+    { "name": "scanlineDensity", "type": "float" },
+    { "name": "lineYRange", "type": "float2" },
+    { "name": "timeSeconds", "type": "float" }
+  ],
+  "children": [
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

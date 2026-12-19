@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.ripple-melt-fade",
-  "name": "涟漪溶散出入场",
+  "name": "涟漪溶散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
@@ -91,7 +91,7 @@
         "r": 0.549,
         "g": 0.922,
         "b": 1.0,
-        "a": 0.80
+        "a": 0.8
       }
     },
     {

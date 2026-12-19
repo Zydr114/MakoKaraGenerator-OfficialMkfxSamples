@@ -1,0 +1,96 @@
+uniform shader glyph;
+uniform shader sung;
+layout(color) uniform float4 neonColor;
+layout(color) uniform float4 sungStrokeColor;
+uniform float neonStrokeWidthPx;
+uniform float stripeCount;
+uniform float scanlineStrength;
+uniform float scanlineDensity;
+uniform float2 lineYRange;
+uniform float timeSeconds;
+
+float3 vaporwavePalette(float t) {
+    float3 c0 = float3(1.00, 0.18, 0.58); // Vivid Hot Pink
+    float3 c1 = float3(0.45, 0.28, 1.00); // Deep Electric Violet
+    float3 c2 = float3(0.12, 0.92, 1.00); // Electric Cyan
+    float3 c3 = float3(1.00, 0.28, 0.72); // Neon Magenta-Rose
+    float3 c4 = float3(1.00, 0.78, 0.34); // Warm Vaporwave Gold
+    float3 c5 = float3(0.18, 0.95, 1.00); // Bright Ice Cyan
+
+    float s = clamp(t, 0.0, 1.0) * 5.0;
+    if (s < 1.0) return mix(c0, c1, smoothstep(0.12, 0.88, s));
+    if (s < 2.0) return mix(c1, c2, smoothstep(0.12, 0.88, s - 1.0));
+    if (s < 3.0) return mix(c2, c3, smoothstep(0.12, 0.88, s - 2.0));
+    if (s < 4.0) return mix(c3, c4, smoothstep(0.12, 0.88, s - 3.0));
+    return mix(c4, c5, smoothstep(0.12, 0.88, s - 4.0));
+}
+
+half4 main(float2 p) {
+    float c = glyph.eval(p).a;
+    float s = smoothstep(0.02, 0.98, clamp(sung.eval(p).a, 0.0, 1.0));
+
+    float w = clamp(neonStrokeWidthPx, 1.0, 8.0);
+    float rOuter = w * 0.72;
+    float rInner = w * 0.45;
+    float rCoreOut = max(0.7, w * 0.32);
+    float rCoreIn = max(0.45, w * 0.20);
+
+    float maxOuter = c;
+    float minInner = c;
+    float maxCore = c;
+    float minCore = c;
+    float maxSungRim = c;
+
+    for (int k = 0; k < 12; k++) {
+        float ang = float(k) * 0.5235987756;
+        float2 dir = float2(cos(ang), sin(ang));
+        maxOuter = max(maxOuter, glyph.eval(p + dir * rOuter).a);
+        minInner = min(minInner, glyph.eval(p + dir * rInner).a);
+        maxCore = max(maxCore, glyph.eval(p + dir * rCoreOut).a);
+        minCore = min(minCore, glyph.eval(p + dir * rCoreIn).a);
+        maxSungRim = max(maxSungRim, glyph.eval(p + dir * 0.95).a);
+    }
+
+    // 1. 未唱态：连续形态学轮廓 (dilate - erode) 实现无缝镂空霓虹灯管
+    float tubeBand = clamp(maxOuter - minInner, 0.0, 1.0);
+    float coreBand = smoothstep(0.15, 0.85, clamp(maxCore - minCore, 0.0, 1.0));
+
+    float3 hotWhiteCore = mix(neonColor.rgb, float3(1.0, 1.0, 1.0), 0.78);
+    float unsungAlpha = clamp(max(tubeBand * 0.96, coreBand), 0.0, 1.0) * neonColor.a;
+    float3 unsungRgb = mix(neonColor.rgb, hotWhiteCore, coreBand * 0.92);
+
+    // 2. 已唱态：饱和度更高的蒸汽波横向色带 + 轻微 CRT 扫描线 + 细锐冰青外描边
+    float h = max(lineYRange.y, 1.0);
+    float v = clamp((p.y - lineYRange.x) / h, 0.0, 1.0);
+    float n = max(stripeCount, 2.0);
+    float bandPos = v * n;
+    float bandIdx = floor(bandPos);
+    float bandFrac = fract(bandPos);
+
+    float tCenter = clamp((bandIdx + 0.5) / n, 0.0, 1.0);
+    float tNext = clamp((bandIdx + 1.5) / n, 0.0, 1.0);
+    float edgeBlend = smoothstep(0.78, 1.0, bandFrac);
+    float3 bandRgb = mix(vaporwavePalette(tCenter), vaporwavePalette(tNext), edgeBlend * 0.55);
+
+    // 细微的色带顶缘高光线，增强条状层次
+    float bandLip = smoothstep(0.14, 0.02, bandFrac) * 0.16;
+    bandRgb = clamp(bandRgb + float3(bandLip), 0.0, 1.0);
+
+    // 轻微 CRT 横向扫描线
+    float scanWave = 0.5 + 0.5 * sin(p.y * scanlineDensity * 1.65 - timeSeconds * 3.0);
+    float scanFactor = 1.0 - scanlineStrength * (1.0 - smoothstep(0.22, 0.78, scanWave));
+    bandRgb *= scanFactor;
+
+    // 仅贴在字形外缘的 1px 冰青高光轮廓，不遮挡细笔画内部色带
+    float sungRim = clamp(maxSungRim - c, 0.0, 1.0);
+    float sungAlpha = clamp(max(c, sungRim * 0.90), 0.0, 1.0);
+    float3 sungRgb = mix(bandRgb, sungStrokeColor.rgb, clamp(sungRim * sungStrokeColor.a, 0.0, 1.0));
+
+    // 3. 扫字边界微弱白青提亮，并按预乘 Alpha 合成两态
+    float wipeGlow = 4.0 * s * (1.0 - s) * 0.24 * max(c, coreBand);
+    float outAlpha = mix(unsungAlpha, sungAlpha, s);
+    float3 outPremul = mix(unsungRgb * unsungAlpha, sungRgb * sungAlpha, s);
+    outPremul = clamp(outPremul + float3(0.75, 1.0, 1.0) * wipeGlow, 0.0, outAlpha);
+
+    return half4(outPremul, outAlpha);
+}

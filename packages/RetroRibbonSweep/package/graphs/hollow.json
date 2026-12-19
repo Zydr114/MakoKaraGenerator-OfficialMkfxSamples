@@ -1,0 +1,20 @@
+{
+  "graphVersion":1,"id":"hollow","parameters":[],
+  "inputs":[
+    {"id":"image","source":"TargetColor","type":"color","availability":"required","backgroundRequirement":"none","space":"canvas",
+     "capture":{"includeRuby":true,"includeStroke":true,"includeGlow":true,"includeShadow":true,"includeDescendantGroups":false,"includeOwnedOverlay":false,"region":"fillAndStroke"}},
+    {"id":"glyph","source":"GlyphCoverage","type":"coverage","availability":"required","backgroundRequirement":"none","space":"canvas",
+     "capture":{"includeRuby":true,"includeStroke":false,"includeGlow":false,"includeShadow":false,"includeDescendantGroups":false,"includeOwnedOverlay":false,"region":"fill"}},
+    {"id":"sung","source":"SungCoverage","type":"coverage","availability":"required","backgroundRequirement":"none","space":"canvas",
+     "capture":{"includeRuby":true,"includeStroke":false,"includeGlow":false,"includeShadow":false,"includeDescendantGroups":false,"includeOwnedOverlay":false,"region":"fill"}}
+  ],
+  "nodes":[
+    {"id":"outline","op":"RuntimeShader","program":"shaders/hollow.program.json",
+     "children":{"image":"input:image","glyph":"input:glyph","sung":"input:sung"},
+     "uniforms":{"timeSeconds":"host:timeSeconds","canvasSize":"host:canvasSize"},"outputType":"color",
+     "bounds":{"expandPx":0,"maxExpandPx":0,"maxSampleOffsetPx":0},"edge":"transparent"},
+    {"id":"fit","op":"Transform","input":"node:outline","matrix":[1,0,0,1,0,0],"outputBounds":[0,0,1,1],
+     "bounds":{"expandPx":0,"maxExpandPx":0,"maxSampleOffsetPx":0},"edge":"transparent"}
+  ],
+  "output":"node:fit","anchorMode":"ColorOnly","bounds":{"space":"canvas","source":"targetRegion","maxExpandPx":0},"composite":{"mode":"sourceOver"}
+}

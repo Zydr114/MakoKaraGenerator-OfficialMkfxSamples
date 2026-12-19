@@ -1,0 +1,218 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.silk-thread-unbind",
+  "name": "断丝解缚",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:00645fc7b34edcf71d5d199c3eaf13af25768897695ac93adebffccc77befcf0",
+  "archiveSizeBytes": 11027,
+  "archiveSha256": "939d541af3a4f2764ecdbce78e38f0e9e8a89c7c6f07c2c08d2c1a8206cf1bcb",
+  "lineExitDurationUs": 950000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "cluster.affine",
+    "style.glow",
+    "style.wipe",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "spider-thread-unbind",
+      "kind": "controller",
+      "name": "蛛丝解缚入退场",
+      "entryType": "SpiderThreadUnbind",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "threadColor",
+        "accentColor",
+        "threadOpacity",
+        "dropDistancePx",
+        "liftScale",
+        "exitBlurPx",
+        "enableGlow",
+        "enableWipe"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "cluster_transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "threads",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "knots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族柔散模糊图",
+      "graph": "graphs/token-blur.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.5,
+        "g": 0.42,
+        "r": 0.9
+      },
+      "id": "threadColor",
+      "label": "蛛丝色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.72,
+        "g": 0.9,
+        "r": 1.0
+      },
+      "id": "accentColor",
+      "label": "解缚微光色",
+      "type": "color"
+    },
+    {
+      "default": 0.68,
+      "id": "threadOpacity",
+      "label": "蛛丝不透明度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 20.0,
+      "id": "dropDistancePx",
+      "label": "入场垂落距离",
+      "max": 60.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.045,
+      "id": "liftScale",
+      "label": "起唱舒展缩放",
+      "max": 1.15,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 4.8,
+      "id": "exitBlurPx",
+      "label": "退场柔散模糊",
+      "max": 14.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": true,
+      "id": "enableGlow",
+      "label": "启用柔和起唱微光",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "enableWipe",
+      "label": "启用柔羽化扫字",
+      "type": "boolean"
+    },
+    {
+      "default": 0.0,
+      "id": "blurSigmaPx",
+      "label": "图节点模糊半径",
+      "max": 16.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 985,
+      "sha256": "8f132762a2225699ffa946a6caa36cd42e6513bafde59e800d78367152c99e7d"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sizeBytes": 1297,
+      "sha256": "96cdbec9a169b489bd8492fae64134f601ff11a24230b29b7156a32dd5234b50"
+    },
+    {
+      "path": "src/SpiderThreadUnbind.cs",
+      "role": "csharp",
+      "sizeBytes": 32391,
+      "sha256": "ab57ae058cd7b153b41c0afbbf8f9f31d2591cad4334965944a4b9bf0836ddbe"
+    }
+  ],
+  "readme": "# 蛛丝解缚入退场（SpiderThreadUnbind）\n\n灵感源自《月影のシミュラクル -解放の羽-》OP「自由の翅」中「絡みつくこの糸が / どれほど命 縛ろうとも / ――これは蜘蛛の糸に」的叙事弧线。\n\n## 特点\n- **完整生命周期叙事**：\n  - **入场（提线垂落）**：逐字从左至右错峰轻缓垂落至基线，字顶上方外侧牵出渐隐极细蛛丝与微弱悬网；\n  - **起唱（断丝解缚）**：唱到该字瞬间顶部提线断开回弹并化作弯曲微光丝屑飘散，字形轻盈舒展上抬，并精细同步分段与未分段 Ruby 注音；\n  - **退场（解丝升空）**：`ExitReplica` 阶段向夜空错峰轻扬淡散，配合全画布防裁切 `token-blur` 局部柔散模糊。\n- **高可读与正交组合**：绝不覆盖文字填充/描边颜色，可无缝叠装《绯月丝锦材质》或任意字体样式；所有丝线均绘制于 `BehindText` 且严格避开笔画与注音区域。\n"
+}

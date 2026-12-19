@@ -1,0 +1,18 @@
+uniform shader image;
+uniform shader glyph;
+uniform shader sung;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+half4 main(float2 p) {
+    half ink = glyph.eval(p).a;
+    half painted = min(ink, sung.eval(p).a);
+    half4 color = image.eval(p) * (1.0 - (ink - painted));
+
+    // Shared canvas phase keeps the highlight aligned across adjacent glyphs.
+    float d = abs(fract(8.0 * p.y / canvasSize.y - timeSeconds * 0.8) - 0.5);
+    float light = 0.30 * (1.0 - smoothstep(0.008, 0.035, d))
+                + 0.11 * (1.0 - smoothstep(0.0, 0.115, d));
+    color.rgb += (color.aaa - color.rgb) * (light * painted);
+    return color;
+}

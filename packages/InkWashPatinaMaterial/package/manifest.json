@@ -1,0 +1,149 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-wash-patina-material",
+  "name": "水墨斑驳",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/ink-wash-patina-material.graph.json",
+      "role": "graph",
+      "sha256": "d96065a5e30defdf175fdf883c770f2ef31d46f078f7c3f751a8b832a8a3adc2"
+    },
+    {
+      "path": "shaders/ink-wash-patina-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "748c0e9bff169e12fee6f03c2eec45b61c340d32f27a9d4769bba5e916611a60"
+    },
+    {
+      "path": "shaders/ink-wash-patina-material.sksl",
+      "role": "shader",
+      "sha256": "c24cef224f4d22a13c7141772ed471ed03da80377429c278ea47aa2cfb9353f9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "217cd15ac0571c5671082a3dbcbad618836fee5de9fdcfde36a6a88995a5162b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "主颜料色",
+      "default": {
+        "r": 0.2,
+        "g": 0.14,
+        "b": 0.34,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "晕染副色",
+      "default": {
+        "r": 0.62,
+        "g": 0.72,
+        "b": 0.89,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "scale",
+      "type": "number",
+      "label": "肌理缩放",
+      "default": 1.0,
+      "min": 0.25,
+      "max": 4.0
+    },
+    {
+      "id": "contrast",
+      "type": "number",
+      "label": "斑驳对比度",
+      "default": 2.2,
+      "min": 0.5,
+      "max": 5.0
+    },
+    {
+      "id": "speckleAmount",
+      "type": "number",
+      "label": "飞白与颗粒感",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "墨色流动速度",
+      "default": 0.18,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "ink-wash-patina-material",
+      "kind": "material",
+      "name": "斑驳水墨颜料材质",
+      "graph": "graphs/ink-wash-patina-material.graph.json",
+      "parameters": [
+        "primaryColor",
+        "secondaryColor",
+        "scale",
+        "contrast",
+        "speckleAmount",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 120,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#332457FF"
+            },
+            {
+              "offset": 1,
+              "color": "#9EB8E3FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

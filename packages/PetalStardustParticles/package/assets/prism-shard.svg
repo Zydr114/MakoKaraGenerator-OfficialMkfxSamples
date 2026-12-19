@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="shardHalo" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="shardFace" x1="15%" y1="10%" x2="85%" y2="90%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="url(#shardHalo)" opacity="0.45"/>
+  <polygon points="64,12 104,64 64,116 24,64" fill="url(#shardFace)" opacity="0.92"/>
+  <polygon points="64,26 88,64 64,102 40,64" fill="#FFFFFF" opacity="0.25"/>
+  <polygon points="64,12 104,64 64,64" fill="#FFFFFF" opacity="0.38"/>
+  <polygon points="64,12 64,116 24,64" fill="#FFFFFF" opacity="0.18"/>
+  <path d="M64 12 L104 64 L64 116 L24 64 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.96"/>
+  <path d="M64 36 L82 64 L64 92 L46 64 Z" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.85"/>
+</svg>

@@ -1,0 +1,189 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.petal-stardust-particles",
+  "name": "花屑双舞",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DivergenceDualParticles.cs",
+      "role": "csharp",
+      "sha256": "38f189230ce1212c6aeaeefb98d123ad6939ca232187bd4809d41c0e5c4b4a89"
+    },
+    {
+      "path": "assets/sakura-petal.svg",
+      "role": "svg",
+      "sha256": "cce01b70df6380f5cb1cbc39442dc0f05717d08d7998ab581449a45df9b0d5fe"
+    },
+    {
+      "path": "assets/prism-shard.svg",
+      "role": "svg",
+      "sha256": "b4d6893a3610e76a901a3451dadd994ca510ce3c85cb1f550eacae9a62c7e215"
+    },
+    {
+      "path": "resources/sakura-petal.json",
+      "role": "svgResource",
+      "sha256": "0b0cddfa7249dc29d4aecd1fc2ec76f6133e44827680fd4430a6d602c98916ac"
+    },
+    {
+      "path": "resources/prism-shard.json",
+      "role": "svgResource",
+      "sha256": "901a00b83b6388f27b705e05f9791401ee4a6fb6e535550a6f5989765764cfc7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "543fcf770606f3a7cb29f9e8129a084cf6e30cebf8f20f9621f38d624afbcc66"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "primaryFallback",
+      "type": "color",
+      "label": "主兜底色（花瓣）",
+      "default": {
+        "r": 0.96,
+        "g": 0.34,
+        "b": 0.74,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryFallback",
+      "type": "color",
+      "label": "副兜底色（星屑）",
+      "default": {
+        "r": 0.24,
+        "g": 0.62,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "burstCount",
+      "type": "integer",
+      "label": "逐字爆发颗数",
+      "default": 9,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "cursorRate",
+      "type": "number",
+      "label": "播放头发射速率",
+      "default": 28.0,
+      "min": 0.0,
+      "max": 80.0,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "particleSizePx",
+      "type": "number",
+      "label": "粒子基准尺寸",
+      "default": 42.0,
+      "min": 8.0,
+      "max": 72.0,
+      "unit": "px"
+    },
+    {
+      "id": "dualChorusBlend",
+      "type": "boolean",
+      "label": "合唱双形态混喷",
+      "default": true
+    },
+    {
+      "id": "showTrails",
+      "type": "boolean",
+      "label": "显示流光拖尾",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "divergence-dual-particles",
+      "kind": "controller",
+      "name": "花瓣与星屑·双态粒子",
+      "entryType": "DivergenceDualParticles",
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "burstCount",
+        "cursorRate",
+        "particleSizePx",
+        "dualChorusBlend",
+        "showTrails"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cursor",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sprites",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trails",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "particles.burst",
+    "visuals.sprites",
+    "visuals.segments",
+    "resources.svg.atlas",
+    "timeline.index"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "cursor",
+      "kind": "cursor",
+      "maxLifetimeUs": 1200000
+    },
+    {
+      "id": "burst",
+      "kind": "burst",
+      "maxLifetimeUs": 1800000
+    }
+  ]
+}

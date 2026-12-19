@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="frameGlow" x1="0%" y1="0%" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <polygon points="128,14 242,128 128,242 14,128" fill="none" stroke="url(#frameGlow)" stroke-width="3.2"/>
+  <polygon points="128,32 224,128 128,224 32,128" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.78"/>
+  <polygon points="128,48 208,128 128,208 48,128" fill="#FFFFFF" opacity="0.06"/>
+  <line x1="128" y1="2" x2="128" y2="26" stroke="#FFFFFF" stroke-width="2.4" opacity="0.95"/>
+  <line x1="128" y1="230" x2="128" y2="254" stroke="#FFFFFF" stroke-width="2.4" opacity="0.95"/>
+  <line x1="2" y1="128" x2="26" y2="128" stroke="#FFFFFF" stroke-width="2.4" opacity="0.95"/>
+  <line x1="230" y1="128" x2="254" y2="128" stroke="#FFFFFF" stroke-width="2.4" opacity="0.95"/>
+</svg>

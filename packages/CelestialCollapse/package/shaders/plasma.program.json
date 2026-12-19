@@ -1,0 +1,45 @@
+{
+  "programVersion": 1,
+  "source": "shaders/plasma.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "clockSec",
+      "type": "float"
+    },
+    {
+      "name": "dims",
+      "type": "float2"
+    },
+    {
+      "name": "glow",
+      "type": "float"
+    },
+    {
+      "name": "detail",
+      "type": "float"
+    }
+  ],
+  "children": [
+    {
+      "name": "body",
+      "type": "color"
+    },
+    {
+      "name": "sung",
+      "type": "coverage"
+    },
+    {
+      "name": "mist",
+      "type": "color"
+    },
+    {
+      "name": "heat",
+      "type": "color"
+    },
+    {
+      "name": "corona",
+      "type": "color"
+    }
+  ]
+}

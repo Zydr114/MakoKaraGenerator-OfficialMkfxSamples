@@ -1,20 +1,26 @@
 [
 	{
+		"id": "experimental-showcase",
+		"title": "实验性演出三部曲",
+		"summary": "从星穹吸积盘、齿轮星盘到折射晶格，探索 MKFX 引擎的演出边界。",
+		"slugs": ["celestial-collapse", "chronos-orrery", "prismatic-requiem"]
+	},
+	{
 		"id": "after-rain",
 		"title": "雨后水光",
-		"summary": "从扫字时落下的雨滴，到歌词退场时散开的涟漪。",
+		"summary": "从扫字时落下的细雨涟漪，到雨霁焦散材质与退场时的波纹溶散。",
 		"slugs": ["raindrop-ripple-cursor", "rainlight-caustic-material", "ripple-melt-fade"]
 	},
 	{
 		"id": "spring-blossom",
 		"title": "春日花信",
-		"summary": "同样是樱花，沿扫字线飘散和随起唱绽放有什么不同？",
-		"slugs": ["scanline-sakura", "sakura-petal-shower", "wave-scale-emphasis"]
+		"summary": "轻盈花瓣随风飘散、伴唱起舞与花片退场的不同表达。",
+		"slugs": ["scanline-sakura", "sakura-petal-shower", "petal-drift-exit", "petal-whisper"]
 	},
 	{
-		"id": "neon-refraction",
-		"title": "霓虹折光",
-		"summary": "从玻璃折射到金属反光，对比三种文字表面质感。",
-		"slugs": ["liquid-glass-material", "metallic-foil-material", "holographic-prism-material"]
+		"id": "crimson-nocturne",
+		"title": "绯色月影",
+		"summary": "暗绯琉璃、织锦丝纹、裂笼退场与羽蝶浮光组成的哥特夜曲组合。",
+		"slugs": ["crimson-stained-glass-material", "crimson-moon-silk-material", "crimson-cage-transition", "feather-butterfly-overlay"]
 	}
 ]

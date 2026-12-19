@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "neon-stage",
@@ -16,12 +20,17 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2250, 3250, 4400, 6400],
+      "timesMs": [
+        2250,
+        3250,
+        4400,
+        6400
+      ],
       "preview": {
         "startMs": 2000,
         "durationMs": 4200,
         "coverMs": 3250,
-        "background": "neon-stage"
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
       }
     },
     {
@@ -33,19 +42,35 @@
       "ruby": true,
       "background": "daylight-paper",
       "overrides": {
-        "metalTint": { "r": 0.92, "g": 0.96, "b": 1.0, "a": 1.0 }
+        "metalTint": {
+          "r": 0.92,
+          "g": 0.96,
+          "b": 1.0,
+          "a": 1.0
+        }
       },
-      "timesMs": [2250, 3250, 4400]
+      "timesMs": [
+        2250,
+        3250,
+        4400
+      ]
     },
     {
       "name": "standalone-material",
       "exportId": "metallic-foil-material",
       "mount": "material",
       "binding": "project",
-      "materialSlots": ["unsungFill", "sungFill"],
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
       "background": "sunset-stage",
       "overrides": {},
-      "timesMs": [2250, 3250, 4400]
+      "timesMs": [
+        2250,
+        3250,
+        4400
+      ]
     }
   ]
 }

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sunset-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "blood-cage-choreo",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "audioAnalysis": "synthetic-120bpm",
+      "timesMs": [
+        2150,
+        3250,
+        4900,
+        5200,
+        5650
+      ],
+      "background": "sunset-stage",
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4500,
+        "coverMs": 5200,
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "blood-cage-choreo",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "audioAnalysis": "none",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        3250,
+        4900,
+        5200,
+        5650
+      ],
+      "background": "prism-studio"
+    },
+    {
+      "name": "subtle-dark",
+      "exportId": "blood-cage-choreo",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {
+        "slashAngleDeg": -28.0,
+        "lineOpacity": 0.78
+      },
+      "timesMs": [
+        2150,
+        3250,
+        5200,
+        5650
+      ],
+      "background": "dark-stage"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "svgResourceVersion": 1,
+  "id": "halo",
+  "source": "assets/halo.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": {
+    "width": 100,
+    "height": 100
+  },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      {
+        "id": "main",
+        "width": 192,
+        "height": 192
+      }
+    ],
+    "paddingPx": 3,
+    "mipmaps": true
+  }
+}

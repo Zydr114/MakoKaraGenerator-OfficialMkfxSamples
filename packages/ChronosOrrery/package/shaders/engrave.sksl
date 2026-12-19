@@ -1,0 +1,56 @@
+uniform shader body;
+uniform shader sung;
+uniform shader mist;
+uniform shader heat;
+uniform float clockSec;
+uniform float2 dims;
+uniform float glow;
+uniform float detail;
+
+float hash(float2 p){
+    float3 p3=fract(p.xyx*.1031);
+    p3+=dot(p3,p3.yzx+33.33);
+    return fract((p3.x+p3.y)*p3.z);
+}
+half4 main(float2 q){
+    float a=body.eval(q).a;
+    float fog=mist.eval(q).a;
+    if(fog+a<.0002)return half4(0.);
+    float sc=clamp(dims.y/720.,.43,3.);
+    float2 uv=q/sc;
+    float2 dx=float2(sc*1.48,0.),dy=dx.yx;
+    float l=body.eval(q-dx).a,r=body.eval(q+dx).a;
+    float topA=body.eval(q-dy).a,bot=body.eval(q+dy).a;
+    a=max(a,.54*max(max(l,r),max(topA,bot)));
+    float edge=1.-min(min(topA,bot),min(l,r));
+    float shade=clamp(.5+.37*(r-l)+.57*(bot-topA),0.,1.);
+    float played=smoothstep(.03,.31,max(sung.eval(q).a,heat.eval(q).a/max(fog,.001)));
+    float t=clockSec;
+    float wave=uv.y*.109+uv.x*.019+.32*cos(uv.x*.08+t*.93);
+    float reflection=.5+.5*sin(wave);
+    float3 teal=mix(float3(.085,.47,.50),float3(.73,1.,.89),.27+.73*reflection);
+    float3 gold=mix(float3(.81,.323,.044),float3(1.,.96,.61),.24+.76*reflection);
+    float3 col=mix(teal,gold,played);
+    float3 thin=mix(float3(.12,.32,.31),float3(.61,.26,.041),played);
+    float3 lip=mix(float3(.94,1.,.88),float3(1.,1.,.81),played);
+    if(detail>.5){
+        float brush=hash(floor(uv*float2(.052,1.25)));
+        col+=.12*(brush-.5);
+        float s=uv.x*.34+.065*uv.y;
+        float guilloche=abs(sin(s)+.73*cos(uv.y*.52));
+        col+=.13*(1.-smoothstep(.02,.25,guilloche));
+    }
+    if(detail>1.5){
+        float patina=hash(floor(uv*.67));
+        col=mix(col,thin,.26*smoothstep(.93,.98,patina));
+    }
+    float sheen=pow(max(0.,cos(.016*uv.x+.025*uv.y-t*2.6)),32.);
+    col=mix(col,mix(thin,lip,shade),.78*edge)+sheen*.47;
+    float stroke=max(max(l,r),max(topA,bot));
+    stroke=max(stroke,smoothstep(.035,.33,fog)*.92);
+    float ring=clamp((fog*.39+heat.eval(q).a*.71)*glow,0.,.89);
+    float3 back=mix(float3(.015,.025,.029),float3(.14,.056,.016),played);
+    float outA=a+(1.-a)*(stroke+(1.-stroke)*ring);
+    float3 rgb=a*clamp(col,0.,1.)+(1.-a)*(stroke*back+(1.-stroke)*ring*mix(teal,gold,played));
+    return half4(half3(min(float3(outA),rgb)),half(outA));
+}

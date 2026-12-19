@@ -1,0 +1,35 @@
+uniform shader background;
+uniform shader coverage;
+uniform int useDifference;
+layout(color) uniform float4 onDarkColor;
+layout(color) uniform float4 onLightColor;
+uniform float threshold;
+uniform float contrast;
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    half4 bg = background.eval(coord);
+    float3 bgRgb = bg.a > 0.001 ? clamp(float3(bg.rgb) / float(bg.a), 0.0, 1.0) : float3(0.0);
+
+    float3 outRgb;
+    float outAlpha = 1.0;
+
+    if (useDifference != 0) {
+        float3 baseRgb = onDarkColor.rgb;
+        outRgb = abs(baseRgb - bgRgb);
+        outAlpha = clamp(onDarkColor.a, 0.0, 1.0);
+    } else {
+        float luma = dot(bgRgb, float3(0.2126, 0.7152, 0.0722));
+        float halfBand = 0.5 / max(contrast, 1.0);
+        float t = smoothstep(threshold - halfBand, threshold + halfBand, luma);
+        outRgb = mix(onDarkColor.rgb, onLightColor.rgb, t);
+        outAlpha = clamp(mix(onDarkColor.a, onLightColor.a, t), 0.0, 1.0);
+    }
+
+    half alpha = clamp(cov * half(outAlpha), 0.0, 1.0);
+    return half4(half3(outRgb) * alpha, alpha);
+}

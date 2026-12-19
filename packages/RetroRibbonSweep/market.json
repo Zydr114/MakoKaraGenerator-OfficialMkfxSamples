@@ -1,0 +1,35 @@
+{
+  "slug": "retro-ribbon-sweep",
+  "packageId": "makokara.official.retro-ribbon-sweep",
+  "title": "复古彩带",
+  "subtitle": "Retro Ribbon Sweep",
+  "summary": "待唱红字转未唱空心轮廓，随播放头扫出带周期柔光扫描线的多色复古横纹彩带。",
+  "category": "hybrid",
+  "tags": [
+    "扫字变换",
+    "复古",
+    "彩带",
+    "空心轮廓"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "ribbon",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 55,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "复古流行",
+    "CityPop",
+    "经典KTV风"
+  ],
+  "verifiedAt": "2026-12-19"
+}

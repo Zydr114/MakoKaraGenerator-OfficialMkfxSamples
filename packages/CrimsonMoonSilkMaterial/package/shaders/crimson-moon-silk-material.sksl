@@ -1,0 +1,90 @@
+uniform shader coverage;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 secondaryColor;
+layout(color) uniform float4 sheenColor;
+uniform float silkSheen;
+uniform float weaveDepth;
+uniform float flowSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(234.34, 435.345));
+    p += dot(p, p + 34.23);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float silkFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.55;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.65 - p.y * 0.95, p.x * 0.95 + p.y * 1.65) + float2(7.3, 13.1);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float cov = coverage.eval(p).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(flowSpeed, 0.0, 2.0);
+
+    // 1. 丝锦柔和主副过渡：保留高可读明度，并在单行字高内呈现柔和立体褶皱
+    float foldNoise = silkFbm(float2(p.x * 0.009 + t * 0.14, p.y * 0.012 - t * 0.09));
+    float bandWave = 0.5 + 0.5 * sin(p.y * 0.036 + p.x * 0.0045 + foldNoise * 2.4);
+    float silkCrease = 0.5 + 0.5 * sin(p.x * 0.014 - p.y * 0.022 + foldNoise * 3.1 - t * 0.35);
+    float blendFactor = clamp(bandWave * 0.58 + silkCrease * 0.42, 0.0, 1.0);
+    float3 silkRgb = mix(baseColor.rgb, secondaryColor.rgb, blendFactor * 0.62);
+
+    // 2. 和风绫罗经纬暗纹 + 细腻斜向蛛丝光泽丝缕
+    float wDepth = clamp(weaveDepth, 0.0, 1.0);
+    float2 rotA = float2(p.x * 0.866 + p.y * 0.5, -p.x * 0.5 + p.y * 0.866);
+    float warp = 0.5 + 0.5 * sin(rotA.x * 0.62 + foldNoise * 1.6);
+    float weft = 0.5 + 0.5 * sin(rotA.y * 0.62 - foldNoise * 1.3);
+    float brocade = (warp * 0.55 + weft * 0.45) - 0.5;
+
+    float threadPhase1 = sin((p.x * 0.135 - p.y * 0.082) + foldNoise * 2.8);
+    float threadLine1 = pow(clamp(1.0 - abs(threadPhase1), 0.0, 1.0), 8.0);
+    float threadPhase2 = sin((p.x * 0.085 + p.y * 0.105) - foldNoise * 2.1);
+    float threadLine2 = pow(clamp(1.0 - abs(threadPhase2), 0.0, 1.0), 10.0);
+    float spiderSilk = clamp(threadLine1 * 0.72 + threadLine2 * 0.48, 0.0, 1.0);
+
+    silkRgb *= (1.0 + brocade * 0.18 * wDepth);
+    silkRgb = mix(silkRgb, mix(silkRgb, sheenColor.rgb, 0.58), spiderSilk * 0.36 * wDepth);
+
+    // 3. 宽幅缓慢流动的“差し込んだ光”月华丝绸扫辉（高级温润、绝不刺眼）
+    float sheenAmt = clamp(silkSheen, 0.0, 1.0);
+    float sweepCoord = uv.x * 2.15 - uv.y * 0.9 - t * 0.48 + (foldNoise - 0.5) * 0.24;
+    float primarySheen = pow(0.5 + 0.5 * cos(sweepCoord * 6.2831853), 3.2);
+    float softRimSheen = pow(0.5 + 0.5 * sin((uv.x * 3.4 + uv.y * 1.8 + t * 0.28) * 6.2831853), 5.0);
+
+    // 极细腻丝锦珠光金尘
+    float sparkleCell = hash21(floor(p * 0.24));
+    float sparkleMask = smoothstep(0.94, 0.992, sparkleCell) * (0.35 + 0.65 * primarySheen);
+
+    float totalSheen = clamp((primarySheen * 0.58 + softRimSheen * 0.20 + sparkleMask * 0.42) * sheenAmt, 0.0, 0.72);
+    float3 finalRgb = mix(silkRgb, sheenColor.rgb, totalSheen);
+
+    // 轻微提亮中间调同时防过曝，深底/亮底皆清晰锐利
+    finalRgb = clamp(finalRgb, float3(0.0), float3(0.98));
+
+    float outAlpha = clamp(cov * baseColor.a, 0.0, 1.0);
+    return half4(finalRgb * outAlpha, outAlpha);
+}

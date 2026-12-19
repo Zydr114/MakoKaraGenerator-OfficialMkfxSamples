@@ -1,0 +1,313 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Tide",
+      "id": "tide",
+      "kind": "controller",
+      "name": "潮汐唱片",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "aBackdrop",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "bTrace",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.segments"
+          ],
+          "target": "canvas"
+        },
+        {
+          "dependsOn": [],
+          "id": "cDetails",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.dots"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "trace",
+        "position",
+        "mint",
+        "sun",
+        "base",
+        "panel",
+        "opacity",
+        "gain",
+        "bass",
+        "beat",
+        "history",
+        "release",
+        "density",
+        "amplitude",
+        "scale",
+        "glow",
+        "absent"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "08e48b3ac67f705d1108756dabf1ef98ad89fe03500ff85812d635f7dfafdffb"
+    },
+    {
+      "path": "assets/cap.json",
+      "role": "svgResource",
+      "sha256": "3456b4cd592213bfa7681a5afbdb19f6a8f3db069f22c2dc5fa3174f73f06896"
+    },
+    {
+      "path": "assets/cap.svg",
+      "role": "svg",
+      "sha256": "c74daf6456772ec638f90bb304c87e530a1569cbde93c8af2d136ec91545271a"
+    },
+    {
+      "path": "assets/halo.json",
+      "role": "svgResource",
+      "sha256": "9488ac06bbe88f345a7f0e0984c55d1b415c1a474e7143e05de3ae1d808e1997"
+    },
+    {
+      "path": "assets/halo.svg",
+      "role": "svg",
+      "sha256": "94465a0dbca33fa27b2dd97e9a33622d09ae5cbc940c057d3e4b37faab6845c8"
+    },
+    {
+      "path": "assets/veil.json",
+      "role": "svgResource",
+      "sha256": "6aa23c41224444ed02f9940c886117f7f581c324a1edc2f191398c3eb05cc43b"
+    },
+    {
+      "path": "assets/veil.svg",
+      "role": "svg",
+      "sha256": "51bc964b61a3ed1b054c38ec25c955ff94916e8168a9e462a07b872ae71d1f07"
+    },
+    {
+      "path": "assets/vinyl.json",
+      "role": "svgResource",
+      "sha256": "363fc6898b1cfbc4b0124a13b48b90e32e7516be59de0bdf06ef8a190e293857"
+    },
+    {
+      "path": "assets/vinyl.svg",
+      "role": "svg",
+      "sha256": "40421a7e505a932eddf977b3b7e260a337ef27cdfc7374ec9617a2854d5a4572"
+    },
+    {
+      "path": "src/Tide.cs",
+      "role": "csharp",
+      "sha256": "a267cedc4269cd9ba074c857afdbd358df0370b05ce9ae1a4f3b4ab2640c2f7a"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "name": "潮汐唱片",
+  "packageId": "makokara.official.tidal-record",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": "bars",
+      "id": "trace",
+      "label": "声纹样式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "对称声纹",
+          "value": "bars"
+        },
+        {
+          "label": "双线潮汐",
+          "value": "tide"
+        },
+        {
+          "label": "点阵电平",
+          "value": "dots"
+        }
+      ]
+    },
+    {
+      "default": "auto",
+      "id": "position",
+      "label": "唱片位置",
+      "type": "enum",
+      "values": [
+        {
+          "label": "左侧优先，自适应",
+          "value": "auto"
+        },
+        {
+          "label": "右侧",
+          "value": "right"
+        },
+        {
+          "label": "隐藏唱片",
+          "value": "off"
+        }
+      ]
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.84,
+        "g": 0.96,
+        "r": 0.25
+      },
+      "id": "mint",
+      "label": "声纹主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.36,
+        "g": 0.69,
+        "r": 1
+      },
+      "id": "sun",
+      "label": "峰值与唱片标记色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.12,
+        "g": 0.054,
+        "r": 0.021
+      },
+      "id": "base",
+      "label": "底板颜色",
+      "type": "color"
+    },
+    {
+      "default": 0.73,
+      "id": "panel",
+      "label": "底板不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.92,
+      "id": "opacity",
+      "label": "装饰不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.14,
+      "id": "gain",
+      "label": "音频增益",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.57,
+      "id": "bass",
+      "label": "低频占比",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.42,
+      "id": "beat",
+      "label": "节拍强调",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1360,
+      "id": "history",
+      "label": "回看时长（毫秒）",
+      "max": 4000,
+      "min": 300,
+      "type": "integer"
+    },
+    {
+      "default": 96,
+      "id": "release",
+      "label": "余韵（毫秒）",
+      "max": 320,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 54,
+      "id": "density",
+      "label": "声纹密度（0 关闭声纹）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 0.88,
+      "id": "amplitude",
+      "label": "声纹高度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "scale",
+      "label": "唱片大小",
+      "max": 1.2,
+      "min": 0.6,
+      "type": "number"
+    },
+    {
+      "default": 0.55,
+      "id": "glow",
+      "label": "辉光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "still",
+      "id": "absent",
+      "label": "未获得音频分析时",
+      "type": "enum",
+      "values": [
+        {
+          "label": "保留静态底板与唱片",
+          "value": "still"
+        },
+        {
+          "label": "隐藏整个装饰",
+          "value": "hide"
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

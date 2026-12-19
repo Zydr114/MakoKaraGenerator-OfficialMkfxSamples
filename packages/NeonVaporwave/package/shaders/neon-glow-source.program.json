@@ -1,0 +1,14 @@
+{
+  "programVersion": 1,
+  "source": "shaders/neon-glow-source.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "neonColor", "type": "color" },
+    { "name": "neonStrokeWidthPx", "type": "float" },
+    { "name": "hasSungGlow", "type": "float" }
+  ],
+  "children": [
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.scanline-sakura",
-  "name": "扫字樱花（扫字线粒子）",
+  "name": "扫字·樱花",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
@@ -82,7 +82,7 @@
       "default": {
         "r": 1.0,
         "g": 0.875,
-        "b": 0.910,
+        "b": 0.91,
         "a": 0.94
       }
     },

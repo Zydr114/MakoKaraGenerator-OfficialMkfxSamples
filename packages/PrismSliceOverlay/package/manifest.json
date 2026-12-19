@@ -1,0 +1,186 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-slice-overlay",
+  "name": "棱镜光刃",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DivergencePrismSlice.cs",
+      "role": "csharp",
+      "sha256": "19d1c31658e362b5930e197fd25b4b2141317c39fca37e526dd47de7d834d825"
+    },
+    {
+      "path": "graphs/prism-slice.graph.json",
+      "role": "graph",
+      "sha256": "fbb43f1fd484998858339b8595ad7c1debe412b3fc05519d4a6468833212197a"
+    },
+    {
+      "path": "shaders/prism-slice.program.json",
+      "role": "shaderProgram",
+      "sha256": "ad60cba8f35ccdd2a2fc8b792eb1c2170f314c32bd15a4a557aa60d7e7ac6ca5"
+    },
+    {
+      "path": "shaders/prism-slice.sksl",
+      "role": "shader",
+      "sha256": "c743742d197a5db4a3e5d80ba2e468985a8b906e27132258a854af979f10adbc"
+    },
+    {
+      "path": "assets/cross-star.svg",
+      "role": "svg",
+      "sha256": "3810b002ae07d1feb247b074ca4881bbfc19e46cdff7c5b4945cd2bedd26dc66"
+    },
+    {
+      "path": "resources/cross-star.json",
+      "role": "svgResource",
+      "sha256": "a21511ed992668acd99b7de2c123f13d47c1e5dc1beb660b12fe4776543536b1"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7e4206297607186f412573e4dbb27757436fdf911b95b1adb10a88562fe16b2a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "primaryFallback",
+      "type": "color",
+      "label": "主兜底色",
+      "default": {
+        "r": 0.94,
+        "g": 0.3,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryFallback",
+      "type": "color",
+      "label": "副兜底色",
+      "default": {
+        "r": 0.16,
+        "g": 0.5,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sliceStrength",
+      "type": "number",
+      "label": "棱镜色散强度",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sparkleSizePx",
+      "type": "number",
+      "label": "星芒基准尺寸",
+      "default": 54.0,
+      "min": 16.0,
+      "max": 120.0,
+      "unit": "px"
+    },
+    {
+      "id": "showOrbitalArcs",
+      "type": "boolean",
+      "label": "显示合唱双星轨道弧",
+      "default": true
+    },
+    {
+      "id": "showSlashBeams",
+      "type": "boolean",
+      "label": "显示斜切转场光刃",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "divergence-prism-slice",
+      "kind": "controller",
+      "name": "棱镜斜切与星芒·前景光效",
+      "entryType": "DivergencePrismSlice",
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "sliceStrength",
+        "sparkleSizePx",
+        "showOrbitalArcs",
+        "showSlashBeams"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "prism",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "sparkles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arcs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "prism-slice",
+      "kind": "graph",
+      "name": "双色棱镜微色散图效",
+      "graph": "graphs/prism-slice.graph.json",
+      "parameters": [
+        "primaryFallback",
+        "secondaryFallback",
+        "sliceStrength"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "prism",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "visuals.paths",
+    "visuals.segments",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

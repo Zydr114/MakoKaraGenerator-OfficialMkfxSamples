@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "daylight-paper",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ink-wash-patina-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800,
+        6400
+      ],
+      "background": "daylight-paper",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
+      }
+    },
+    {
+      "name": "crimson-vermilion",
+      "exportId": "ink-wash-patina-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "primaryColor": {
+          "r": 0.45,
+          "g": 0.1,
+          "b": 0.17,
+          "a": 1.0
+        },
+        "secondaryColor": {
+          "r": 0.94,
+          "g": 0.67,
+          "b": 0.54,
+          "a": 1.0
+        },
+        "speckleAmount": 0.68
+      },
+      "timesMs": [
+        2200,
+        3250,
+        4800
+      ],
+      "background": "sunset-stage"
+    }
+  ]
+}

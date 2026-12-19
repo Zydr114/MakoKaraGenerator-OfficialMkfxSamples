@@ -1,0 +1,35 @@
+{
+  "slug": "ink-wash-patina-material",
+  "packageId": "makokara.official.ink-wash-patina-material",
+  "title": "水墨斑驳",
+  "subtitle": "Ink Wash Patina",
+  "summary": "程序化和风纸面水墨与矿物颜料斑驳质感，普通与透明通道表现完全一致。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "水墨",
+    "和风",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "ink",
+    "cloud"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 37,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "古风",
+    "和风摇滚",
+    "抒情慢歌"
+  ],
+  "verifiedAt": "2026-12-19"
+}

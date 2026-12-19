@@ -1,0 +1,300 @@
+{
+  "emitters": [],
+  "exports": [
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "entryType": "Prism",
+      "id": "prism",
+      "kind": "controller",
+      "name": "琉璃幻界 · 完整效果",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "motionfx",
+          "kind": "VisualTransform",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "style",
+          "kind": "StyleModulation",
+          "requires": [],
+          "target": "tokenFamily"
+        },
+        {
+          "dependsOn": [],
+          "id": "optics",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        },
+        {
+          "dependsOn": [],
+          "id": "jewels",
+          "kind": "Overlay",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "target": "canvas"
+        }
+      ],
+      "parameters": [
+        "density",
+        "lift",
+        "bend",
+        "fire",
+        "halo",
+        "motion",
+        "quality"
+      ]
+    },
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/refract.json",
+      "id": "refract",
+      "kind": "graph",
+      "name": "琉璃 · 环境折射",
+      "outputs": [
+        {
+          "bypass": {
+            "input": "input:body",
+            "kind": "graphInput",
+            "mapping": "identity"
+          },
+          "dependsOn": [],
+          "id": "optics",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        }
+      ],
+      "parameters": [
+        "phase",
+        "fire",
+        "halo",
+        "motion",
+        "qualityLevel",
+        "bend"
+      ]
+    },
+    {
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "graph": "graphs/opal.json",
+      "id": "opal",
+      "kind": "graph",
+      "name": "琉璃 · 自发光",
+      "outputs": [
+        {
+          "dependsOn": [],
+          "id": "optics",
+          "kind": "ImageGraph",
+          "requires": [],
+          "target": "line"
+        }
+      ],
+      "parameters": [
+        "phase",
+        "fire",
+        "halo",
+        "motion",
+        "qualityLevel"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "fca7712f65523e7a360db39fcab4d6dacce0f5fcc0d686c88980245ff02fece7"
+    },
+    {
+      "path": "assets/lens.json",
+      "role": "svgResource",
+      "sha256": "0de31d698f681570e9b8aba424e0423d4012377525ec1d6ef0bef7099a6fb418"
+    },
+    {
+      "path": "assets/lens.svg",
+      "role": "svg",
+      "sha256": "bd4871b9a4cd7d177ed2384de94aac75fcf4df148bf1bb92618b5a5991b072da"
+    },
+    {
+      "path": "assets/shard.json",
+      "role": "svgResource",
+      "sha256": "5565a0695475635dd56b8f30e5759f25c6bf59fb09b8c396c0f845f5c4419e19"
+    },
+    {
+      "path": "assets/shard.svg",
+      "role": "svg",
+      "sha256": "399aaa451a663d68a999b3992a57782a5d6f1d99b5cd6f992a14dcd83414b53a"
+    },
+    {
+      "path": "assets/star.json",
+      "role": "svgResource",
+      "sha256": "c6814642177e1eb40593930b30dbf867c3f819f443728027d407f976634e24a9"
+    },
+    {
+      "path": "assets/star.svg",
+      "role": "svg",
+      "sha256": "5945a0cd26e63cf9b4eee9c8019d6eb1f725b78d9a5fc56eba2ebc53c36871ea"
+    },
+    {
+      "path": "graphs/opal.json",
+      "role": "graph",
+      "sha256": "02f0d3250a3d99123e6d22c77e882fdff4fd0a8cb452be99c15e96537e750d89"
+    },
+    {
+      "path": "graphs/refract.json",
+      "role": "graph",
+      "sha256": "5350e7e6ce2e6c27747d1a609452afe3413152675ab734e77b83f5c0cfb2b27c"
+    },
+    {
+      "path": "shaders/opal.program.json",
+      "role": "shaderProgram",
+      "sha256": "822eda01e69fa2b05950ce2c13523c892a86d4a378f8970eaaa57ac602c174be"
+    },
+    {
+      "path": "shaders/opal.sksl",
+      "role": "shader",
+      "sha256": "78b3aa26db89dd58c76801d7ca72c0d3fdd598226893dfab0a0091405c52d4a1"
+    },
+    {
+      "path": "shaders/refract.program.json",
+      "role": "shaderProgram",
+      "sha256": "b96f991d7279a6a0e3315019a9b9a6980ac97157d9b5d188309cfc9729595ad8"
+    },
+    {
+      "path": "shaders/refract.sksl",
+      "role": "shader",
+      "sha256": "c2b289f1c2a77fb25b43496e88fb2a6271d034cecbfb062e7225564ce809d2ea"
+    },
+    {
+      "path": "src/Prism.cs",
+      "role": "csharp",
+      "sha256": "6577b7724f445c93f91ef7f9d9f2e47d1a5e83fe53095862a52d07b46691f9d6"
+    }
+  ],
+  "lineExit": {
+    "durationUs": 850000
+  },
+  "name": "琉璃幻界",
+  "packageId": "makokara.official.prismatic-requiem",
+  "packageVersion": 3,
+  "parameters": [
+    {
+      "default": 25,
+      "id": "density",
+      "label": "粒子密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 0.085,
+      "id": "lift",
+      "label": "演唱上浮（字高比例）",
+      "max": 0.25,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "bend",
+      "label": "折射强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.8,
+      "id": "fire",
+      "label": "晶面闪光",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "halo",
+      "label": "柔光",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "motion",
+      "label": "碎裂幅度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "ultra",
+      "id": "quality",
+      "label": "画质",
+      "type": "enum",
+      "values": [
+        {
+          "label": "轻量",
+          "value": "balanced"
+        },
+        {
+          "label": "精细",
+          "value": "ultra"
+        },
+        {
+          "label": "电影",
+          "value": "cinematic"
+        }
+      ]
+    },
+    {
+      "default": 0,
+      "id": "phase",
+      "label": "结晶与碎裂时相",
+      "max": 1,
+      "min": -1,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "qualityLevel",
+      "label": "晶面细节",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.stroke",
+    "image.graph",
+    "line.exit",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "version": "1.0.0"
+}

@@ -1,0 +1,310 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.neon-vaporwave",
+  "name": "霓虹蒸汽",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/NeonVaporwave.cs",
+      "role": "csharp",
+      "sha256": "e7e003cedcc0c614edc80b4b6d41e5174d17e705d12e22429bf2ee2d8df449bc"
+    },
+    {
+      "path": "graphs/neon-vaporwave.graph.json",
+      "role": "graph",
+      "sha256": "62f4def90ced6a38889493d0891ed6c5d5fdfdbf0b25c30b077c49eaf72800a1"
+    },
+    {
+      "path": "shaders/neon-glow-source.program.json",
+      "role": "shaderProgram",
+      "sha256": "129ad42135936de196af13763ae40c7121adb32eb3221eec42ce6d7a749ba940"
+    },
+    {
+      "path": "shaders/neon-glow-source.sksl",
+      "role": "shader",
+      "sha256": "1d4676185179866edbeb36b9b38a2bbc2460e4a95badc57264b4acd00ff0c618"
+    },
+    {
+      "path": "shaders/vaporwave-crisp.program.json",
+      "role": "shaderProgram",
+      "sha256": "ce251a2bd2d469f191282ef8ae1de8553ed443a371687e5cebd4df39ebea0794"
+    },
+    {
+      "path": "shaders/vaporwave-crisp.sksl",
+      "role": "shader",
+      "sha256": "44cad7ec29bb75311c13b44cc8ef91636be5cd556a886049f04a032e056f6474"
+    },
+    {
+      "path": "shaders/opacity-fade.program.json",
+      "role": "shaderProgram",
+      "sha256": "29030f35604715c6733c2ad9b620cedc33d371d5c54e160bbc0f467e5c56b01d"
+    },
+    {
+      "path": "shaders/opacity-fade.sksl",
+      "role": "shader",
+      "sha256": "6c535ed569fc9e93062e60011fb0ac836ebe1a1189cfab87c4ddda237044eef7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ffd78fa8537757ff33618d615c940d86f1c6ba06938b5f56de62c5e22346556b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "neonMode",
+      "type": "enum",
+      "label": "未唱霓虹配色模式",
+      "default": "dual",
+      "values": [
+        {
+          "value": "dual",
+          "label": "奇偶行双色交替（青绿 / 朱橙）"
+        },
+        {
+          "value": "single",
+          "label": "统一单色霓虹"
+        }
+      ]
+    },
+    {
+      "id": "neonColorA",
+      "type": "color",
+      "label": "主霓虹灯色（奇数行 / 单色）",
+      "default": {
+        "r": 0.0,
+        "g": 1.0,
+        "b": 0.64,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "neonColorB",
+      "type": "color",
+      "label": "副霓虹灯色（偶数行）",
+      "default": {
+        "r": 1.0,
+        "g": 0.3,
+        "b": 0.1,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "neonStrokeWidthPx",
+      "type": "number",
+      "label": "霓虹灯管粗细",
+      "default": 3.2,
+      "min": 1.0,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "neonGlowBlurPx",
+      "type": "number",
+      "label": "霓虹外发光半径",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "stripeCount",
+      "type": "number",
+      "label": "已唱色带层数",
+      "default": 6.0,
+      "min": 2.0,
+      "max": 16.0
+    },
+    {
+      "id": "scanlineStrength",
+      "type": "number",
+      "label": "扫描线对比度",
+      "default": 0.28,
+      "min": 0.0,
+      "max": 0.65
+    },
+    {
+      "id": "scanlineDensity",
+      "type": "number",
+      "label": "扫描线密度",
+      "default": 1.35,
+      "min": 0.4,
+      "max": 3.0
+    },
+    {
+      "id": "sungStrokeColor",
+      "type": "color",
+      "label": "已唱边缘高光色",
+      "default": {
+        "r": 0.91,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "wipeFeather",
+      "type": "number",
+      "label": "扫字羽化宽度",
+      "default": 0.04,
+      "min": 0.0,
+      "max": 0.4
+    },
+    {
+      "id": "showSweepBeam",
+      "type": "boolean",
+      "label": "显示扫字激光束",
+      "default": true
+    },
+    {
+      "id": "showBrackets",
+      "type": "boolean",
+      "label": "显示行首尾霓虹括号",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场点亮时长",
+      "default": 420000,
+      "min": 0,
+      "max": 1500000
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场熄灭时长",
+      "default": 280000,
+      "min": 0,
+      "max": 1500000
+    }
+  ],
+  "exports": [
+    {
+      "id": "neon-vaporwave",
+      "kind": "controller",
+      "name": "霓虹蒸汽波",
+      "entryType": "NeonVaporwave",
+      "parameters": [
+        "neonMode",
+        "neonColorA",
+        "neonColorB",
+        "neonStrokeWidthPx",
+        "neonGlowBlurPx",
+        "stripeCount",
+        "scanlineStrength",
+        "scanlineDensity",
+        "sungStrokeColor",
+        "wipeFeather",
+        "showSweepBeam",
+        "showBrackets",
+        "enterDuration",
+        "exitDuration"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "graph",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "beam",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "beamFlare",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "brackets",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "neon-vaporwave-graph",
+      "kind": "graph",
+      "name": "霓虹蒸汽波字族着色图",
+      "graph": "graphs/neon-vaporwave.graph.json",
+      "parameters": [
+        "neonStrokeWidthPx",
+        "neonGlowBlurPx",
+        "stripeCount",
+        "scanlineStrength",
+        "scanlineDensity",
+        "sungStrokeColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.wipe",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 1000000
+  },
+  "emitters": []
+}

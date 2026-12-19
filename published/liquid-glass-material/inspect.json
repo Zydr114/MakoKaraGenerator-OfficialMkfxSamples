@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.liquid-glass-material",
-  "name": "液态玻璃材质",
+  "name": "液态玻璃",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:b97544f57d4ffbe7ee582afbd8117181254a8ff3f1749a2e799a0b5f88cfa17b",
-  "archiveSizeBytes": 6848,
-  "archiveSha256": "df29f1d3fd67933384229dd75451e0c499872ba379a154030a928906d2d3ab3c",
+  "revision": "sha256:dd12737c84c66bd45a9a3280ce99febe39547ae98d517a9b37f2596e4aa14331",
+  "archiveSizeBytes": 6849,
+  "archiveSha256": "25cc5b52ee404ca993f923416836b4b07a9b959c6b51045d04fc34787addad06",
   "lineExitDurationUs": 0,
   "requires": [],
   "emitters": [],
@@ -65,17 +65,17 @@
       "default": 3.2,
       "id": "blurPx",
       "label": "透射柔焦半径",
-      "max": 16,
-      "min": 0,
+      "max": 16.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 12,
+      "default": 12.0,
       "id": "refractionPx",
       "label": "液态折射偏移",
-      "max": 24,
-      "min": 0,
+      "max": 24.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -83,16 +83,16 @@
       "default": 0.58,
       "id": "dispersion",
       "label": "棱镜色散强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.55,
       "id": "flowHz",
       "label": "液面流动频率",
-      "max": 6,
-      "min": 0,
+      "max": 6.0,
+      "min": 0.0,
       "type": "number",
       "unit": "Hz"
     },
@@ -101,13 +101,13 @@
       "id": "highlight",
       "label": "镜面与焦散高光",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.95,
         "r": 0.84
       },
@@ -119,15 +119,15 @@
       "default": 0.2,
       "id": "tintStrength",
       "label": "玻璃染色浓度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.96,
       "id": "opacity",
       "label": "材质不透明度",
-      "max": 1,
+      "max": 1.0,
       "min": 0.2,
       "type": "number"
     }

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "prism-studio",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "prism",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800,
+        5300,
+        5750
+      ],
+      "ruby": false,
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "prism-studio",
+      "preview": {
+        "startMs": 1800,
+        "durationMs": 5200,
+        "coverMs": 3400,
+        "background": "prism-studio"
+      }
+    }
+  ]
+}

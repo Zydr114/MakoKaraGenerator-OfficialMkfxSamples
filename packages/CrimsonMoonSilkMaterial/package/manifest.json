@@ -1,0 +1,156 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.crimson-moon-silk-material",
+  "name": "绯月织锦",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/crimson-moon-silk-material.graph.json",
+      "role": "graph",
+      "sha256": "a1837f20d9744c9d9a99e8045343bdb898906c0164190cdc9c2668f55d2eafee"
+    },
+    {
+      "path": "shaders/crimson-moon-silk-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "885db24b5a45f50dd34ce87425a2635019d8afa68dbbbc8ee9ca53944c4efd51"
+    },
+    {
+      "path": "shaders/crimson-moon-silk-material.sksl",
+      "role": "shader",
+      "sha256": "84114dccc4b173a8a07bdb42ad8f84288c51a7acfd9ae4d648ced72f83439b46"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7004292eda1eae1f930c97e62c8354c634abdcf6b9035f009ebca1014f4b2904"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "丝锦主色",
+      "default": {
+        "r": 0.92,
+        "g": 0.3,
+        "b": 0.38,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "暗锦过渡色",
+      "default": {
+        "r": 0.54,
+        "g": 0.15,
+        "b": 0.3,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "月华流光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.92,
+        "b": 0.78,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "silkSheen",
+      "type": "number",
+      "label": "丝绸流光强度",
+      "default": 0.52,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "weaveDepth",
+      "type": "number",
+      "label": "织锦与蛛丝暗纹",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流光速度",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "crimson-moon-silk-material",
+      "kind": "material",
+      "name": "绯月丝锦材质",
+      "graph": "graphs/crimson-moon-silk-material.graph.json",
+      "parameters": [
+        "baseColor",
+        "secondaryColor",
+        "sheenColor",
+        "silkSheen",
+        "weaveDepth",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 115,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#EB4D61FF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#BA2D47FF"
+            },
+            {
+              "offset": 1,
+              "color": "#8A264DFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

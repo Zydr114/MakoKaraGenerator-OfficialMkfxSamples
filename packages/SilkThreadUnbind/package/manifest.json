@@ -1,0 +1,219 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.silk-thread-unbind",
+  "name": "断丝解缚",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SpiderThreadUnbind.cs",
+      "role": "csharp",
+      "sha256": "ab57ae058cd7b153b41c0afbbf8f9f31d2591cad4334965944a4b9bf0836ddbe"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sha256": "96cdbec9a169b489bd8492fae64134f601ff11a24230b29b7156a32dd5234b50"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8f132762a2225699ffa946a6caa36cd42e6513bafde59e800d78367152c99e7d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "threadColor",
+      "type": "color",
+      "label": "蛛丝色调",
+      "default": {
+        "r": 0.9,
+        "g": 0.42,
+        "b": 0.5,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "解缚微光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.9,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "threadOpacity",
+      "type": "number",
+      "label": "蛛丝不透明度",
+      "default": 0.68,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "dropDistancePx",
+      "type": "number",
+      "label": "入场垂落距离",
+      "default": 20.0,
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "liftScale",
+      "type": "number",
+      "label": "起唱舒展缩放",
+      "default": 1.045,
+      "min": 1.0,
+      "max": 1.15
+    },
+    {
+      "id": "exitBlurPx",
+      "type": "number",
+      "label": "退场柔散模糊",
+      "default": 4.8,
+      "min": 0.0,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "enableGlow",
+      "type": "boolean",
+      "label": "启用柔和起唱微光",
+      "default": true
+    },
+    {
+      "id": "enableWipe",
+      "type": "boolean",
+      "label": "启用柔羽化扫字",
+      "default": true
+    },
+    {
+      "id": "blurSigmaPx",
+      "type": "number",
+      "label": "图节点模糊半径",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 16.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "spider-thread-unbind",
+      "kind": "controller",
+      "name": "蛛丝解缚入退场",
+      "entryType": "SpiderThreadUnbind",
+      "parameters": [
+        "threadColor",
+        "accentColor",
+        "threadOpacity",
+        "dropDistancePx",
+        "liftScale",
+        "exitBlurPx",
+        "enableGlow",
+        "enableWipe"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "cluster_transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "threads",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "knots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族柔散模糊图",
+      "graph": "graphs/token-blur.graph.json",
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "cluster.affine",
+    "style.glow",
+    "style.wipe",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 950000
+  },
+  "emitters": []
+}

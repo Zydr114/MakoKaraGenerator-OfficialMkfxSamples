@@ -1,0 +1,139 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-crystal-material",
+  "name": "彩晶碎面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/prism-crystal-material.graph.json",
+      "role": "graph",
+      "sha256": "22344c4f338d03e807e5f7b10eae65f37f333bf17672a5c25ba61a63940e4ed6"
+    },
+    {
+      "path": "shaders/prism-crystal-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "191ea82f23a34dd7e6bacacdaf8704c5883651d4e890ccb9f7015aef3669b1c4"
+    },
+    {
+      "path": "shaders/prism-crystal-material.sksl",
+      "role": "shader",
+      "sha256": "6d458d154c1e7c6bff8ab509c3dbb84999bb64e540eb158c235d9c91c1279da9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9ea02880acbdc65187cb8e532e064498be4949dd3d02ea7ea3df939cae5905b6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "facetSize",
+      "type": "number",
+      "label": "晶面尺度",
+      "default": 26.0,
+      "min": 8.0,
+      "max": 96.0,
+      "unit": "px"
+    },
+    {
+      "id": "saturation",
+      "type": "number",
+      "label": "彩晶饱和度",
+      "default": 0.86,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "hueShift",
+      "type": "number",
+      "label": "色相偏移",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "shimmerSpeed",
+      "type": "number",
+      "label": "折光掠过速度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 4.0
+    },
+    {
+      "id": "edgeHighlight",
+      "type": "number",
+      "label": "棱线高光强度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "prism-crystal-material",
+      "kind": "material",
+      "name": "棱镜彩晶碎面材质",
+      "graph": "graphs/prism-crystal-material.graph.json",
+      "parameters": [
+        "facetSize",
+        "saturation",
+        "hueShift",
+        "shimmerSpeed",
+        "edgeHighlight"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#5CE6FFFF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#FF75C8FF"
+            },
+            {
+              "offset": 1,
+              "color": "#FFE066FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

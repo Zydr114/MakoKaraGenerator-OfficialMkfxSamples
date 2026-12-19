@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "../../assets/preview-backgrounds/nebula-deep.png",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "collapse",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800,
+        5350,
+        5900
+      ],
+      "ruby": false,
+      "audioAnalysis": "synthetic-120bpm",
+      "background": "../../assets/preview-backgrounds/nebula-deep.png",
+      "preview": {
+        "startMs": 1800,
+        "durationMs": 5400,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
+      }
+    }
+  ]
+}

@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.possible-world-transition",
-  "name": "世界线折光记忆出入场",
+  "name": "折光记忆",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:99c2cac78a5f0797dd4631f8e5ed8c6ca600061f5842317ef4c4d47c2a6431b1",
-  "archiveSizeBytes": 17020,
-  "archiveSha256": "1f75e815fbfcad6f34546347b5adde049bb067a2a4c7f155b806dd42d861cc1d",
+  "revision": "sha256:c1fcbc9e8c852df39a47354cb6882cafe1e32bb071bb710c58fd8deda3e83f0c",
+  "archiveSizeBytes": 17026,
+  "archiveSha256": "e38da2d8fe966001753f52d2eff294199eeed015dedc312e56474c567bf47b59",
   "lineExitDurationUs": 1800000,
   "requires": [
     "token.affine",
@@ -277,7 +277,7 @@
         "a": 0.98,
         "b": 0.44,
         "g": 0.72,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorA",
       "label": "暮霞暖金色",
@@ -286,7 +286,7 @@
     {
       "default": {
         "a": 0.98,
-        "b": 1,
+        "b": 1.0,
         "g": 0.84,
         "r": 0.36
       },
@@ -297,7 +297,7 @@
     {
       "default": {
         "a": 0.96,
-        "b": 1,
+        "b": 1.0,
         "g": 0.97,
         "r": 0.98
       },

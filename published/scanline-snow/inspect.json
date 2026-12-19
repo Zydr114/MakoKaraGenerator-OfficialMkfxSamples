@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.scanline-snow",
-  "name": "扫字雪花（扫字线粒子）",
+  "name": "扫字·雪花",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:8ab83df914e5b654744fb5f9459f1f3e76be4bfd5423e7b944699daa889f0e0d",
-  "archiveSizeBytes": 6219,
-  "archiveSha256": "6c68a7cd7fe8ab9a99f4d52de2d0e96dbcc7275c633f8284c0a141a54803082a",
+  "revision": "sha256:f2fb8d3826ae90745343a6f34bb43ae63118ab2b721726f935bf59c887fa123b",
+  "archiveSizeBytes": 6225,
+  "archiveSha256": "2c8e52b343b56405684c7d74f9a87f267e908dbac1a2b3755d896a7f5330408c",
   "lineExitDurationUs": 0,
   "requires": [
     "particles.continuous",
@@ -78,11 +78,11 @@
   ],
   "parameters": [
     {
-      "default": 14,
+      "default": 14.0,
       "id": "rate",
       "label": "发射速率",
-      "max": 80,
-      "min": 1,
+      "max": 80.0,
+      "min": 1.0,
       "type": "number",
       "unit": "颗/秒"
     },
@@ -96,11 +96,11 @@
       "unit": "us"
     },
     {
-      "default": 24,
+      "default": 24.0,
       "id": "sizePx",
       "label": "基础尺寸",
-      "max": 80,
-      "min": 4,
+      "max": 80.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
@@ -108,7 +108,7 @@
       "default": 2.3,
       "id": "travelScale",
       "label": "行程倍率",
-      "max": 6,
+      "max": 6.0,
       "min": 0.5,
       "type": "number",
       "unit": "×尺寸"
@@ -116,7 +116,7 @@
     {
       "default": {
         "a": 0.96,
-        "b": 1,
+        "b": 1.0,
         "g": 0.973,
         "r": 0.949
       },
@@ -127,7 +127,7 @@
     {
       "default": {
         "a": 0.94,
-        "b": 1,
+        "b": 1.0,
         "g": 0.875,
         "r": 0.749
       },
@@ -139,8 +139,8 @@
       "default": 0.55,
       "id": "colorRatio",
       "label": "颜色 A 占比",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {

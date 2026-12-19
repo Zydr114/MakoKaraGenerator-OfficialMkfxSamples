@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.scanline-snow-solid",
-  "name": "扫字实心雪（扫字线粒子）",
+  "name": "扫字·素雪",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",

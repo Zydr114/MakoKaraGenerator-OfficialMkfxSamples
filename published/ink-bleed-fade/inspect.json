@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.ink-bleed-fade",
-  "name": "水墨渗化出入场",
+  "name": "水墨渗化",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:37d39ad38332d6e82a9cb57361d55d1551a2af682dfdc2a4f82c0cc4e0065363",
-  "archiveSizeBytes": 6225,
-  "archiveSha256": "10881b2dc1a21c6bc3179b4feb02b837f1a92d38edc607810ff99f2f46441107",
+  "revision": "sha256:21b302d4a65ec17214cd5fedf4837fdd01033daba4280a9c2d6c4df2d101f744",
+  "archiveSizeBytes": 6226,
+  "archiveSha256": "21754e71e91c0d0e62bb3a8b015a796844634d74c832badbb6f9a81704637da2",
   "lineExitDurationUs": 1500000,
   "requires": [
     "token.opacity",
@@ -104,20 +104,20 @@
       "unit": "us"
     },
     {
-      "default": 48,
+      "default": 48.0,
       "id": "patchScalePx",
       "label": "墨斑扩散尺度",
-      "max": 140,
-      "min": 16,
+      "max": 140.0,
+      "min": 16.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 10,
+      "default": 10.0,
       "id": "bleedRadiusPx",
       "label": "毛细渗晕半径",
-      "max": 24,
-      "min": 0,
+      "max": 24.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -125,8 +125,8 @@
       "default": 0.65,
       "id": "fiberDetail",
       "label": "纸纹纤维毛边",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "petal-drift-exit",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        2850,
+        3250,
+        3850,
+        4900,
+        5250,
+        5650
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4800,
+        "coverMs": 3350,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "checkerboard-tech",
+      "exportId": "petal-drift-exit",
+      "mount": "instance",
+      "binding": "project",
+      "background": "checkerboard",
+      "overrides": {},
+      "timesMs": [
+        2850,
+        3250,
+        5250,
+        5650
+      ]
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "petal-drift-exit",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "overrides": {},
+      "timesMs": [
+        2400,
+        3250,
+        4900,
+        5400
+      ]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "petal-drift-exit",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {},
+      "timesMs": [
+        2850,
+        3550,
+        5350,
+        6400
+      ]
+    }
+  ]
+}

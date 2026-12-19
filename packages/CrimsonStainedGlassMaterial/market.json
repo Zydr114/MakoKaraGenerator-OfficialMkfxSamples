@@ -1,0 +1,35 @@
+{
+  "slug": "crimson-stained-glass-material",
+  "packageId": "makokara.official.crimson-stained-glass-material",
+  "title": "绯晶琉璃",
+  "subtitle": "Crimson Stained Glass",
+  "summary": "哥特暗绯与彩色琉璃渗色纹理材质，零 C#，透明导出一致稳定。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "琉璃",
+    "暗绯",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "crimson"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 39,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "暗黑哥特",
+    "交响摇滚",
+    "剧场版主题曲"
+  ],
+  "verifiedAt": "2026-12-19"
+}

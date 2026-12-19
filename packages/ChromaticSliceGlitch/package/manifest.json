@@ -1,0 +1,200 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.chromatic-slice-glitch",
+  "name": "切片故障",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ChromaticSliceGlitch.cs",
+      "role": "csharp",
+      "sha256": "893c3dafef44e773771d2b3ce74a8df6843ad643cc35a4bd6ac4ab6617f79ef5"
+    },
+    {
+      "path": "graphs/slice-glitch.graph.json",
+      "role": "graph",
+      "sha256": "6cdb66ede51ec09feca7c029d5a2db5d1a96061c69b6fd3a7563f84d6930e499"
+    },
+    {
+      "path": "graphs/token-slice-glitch.graph.json",
+      "role": "graph",
+      "sha256": "70468bd38a90524d24c0b5ec78184c56dd45aabfdff4a205ffc4361cf213f61a"
+    },
+    {
+      "path": "shaders/slice-glitch.program.json",
+      "role": "shaderProgram",
+      "sha256": "98ef92693ec7b80af702d64ee109559d26fc5374f5808342faf59add05e0e907"
+    },
+    {
+      "path": "shaders/slice-glitch.sksl",
+      "role": "shader",
+      "sha256": "26f330742d957e08ac5e308cdc902b6d5c95b5a8f4fc74178e16d7a45a021706"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4b94544c4e7670837de5efdc89941042e7df39bfc7412749e7c16d2a0870a09f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "glitchIntensity",
+      "type": "number",
+      "label": "故障强度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sliceShiftPx",
+      "type": "number",
+      "label": "最大切片横移",
+      "default": 18.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "rgbSplitPx",
+      "type": "number",
+      "label": "RGB 色散偏移",
+      "default": 7.0,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "bandDensity",
+      "type": "number",
+      "label": "切片条带密度",
+      "default": 6.5,
+      "min": 1.0,
+      "max": 20.0
+    },
+    {
+      "id": "burstDuration",
+      "type": "duration",
+      "label": "起唱脉冲时长",
+      "default": 280000,
+      "min": 60000,
+      "max": 1000000
+    },
+    {
+      "id": "beatSensitivity",
+      "type": "number",
+      "label": "音频重音灵敏度",
+      "default": 0.7,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "burstFrequency",
+      "type": "number",
+      "label": "独立图间歇频率",
+      "default": 2.4,
+      "min": 0.0,
+      "max": 12.0,
+      "unit": "Hz"
+    }
+  ],
+  "exports": [
+    {
+      "id": "chromatic-slice-glitch",
+      "kind": "controller",
+      "name": "横向切片色散故障（起唱与重音触发）",
+      "entryType": "ChromaticSliceGlitch",
+      "parameters": [
+        "glitchIntensity",
+        "sliceShiftPx",
+        "rgbSplitPx",
+        "bandDensity",
+        "burstDuration",
+        "beatSensitivity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "glitch",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "slice-glitch",
+      "kind": "graph",
+      "name": "横向切片色散图效（整行独立图）",
+      "graph": "graphs/slice-glitch.graph.json",
+      "parameters": [
+        "glitchIntensity",
+        "sliceShiftPx",
+        "rgbSplitPx",
+        "bandDensity",
+        "burstFrequency"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "glitch",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "token-slice-glitch",
+      "kind": "graph",
+      "name": "字族切片色散子图",
+      "graph": "graphs/token-slice-glitch.graph.json",
+      "parameters": [
+        "glitchIntensity",
+        "sliceShiftPx",
+        "rgbSplitPx",
+        "bandDensity",
+        "burstFrequency"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "glitch",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

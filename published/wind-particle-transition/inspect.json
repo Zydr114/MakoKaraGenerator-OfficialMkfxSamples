@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.wind-particle-transition",
-  "name": "风粒子聚散出入场",
+  "name": "风沙聚散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:99514a3f4c110f6f4e98e6bb84c03c4a231cc7840cd72c4e30b58d9e819381dd",
-  "archiveSizeBytes": 18079,
-  "archiveSha256": "362126979ba50bba5eb168794023972f5b4a180ce0cf4bef6503800210a8f8fa",
+  "revision": "sha256:66dc9864df8aa8c7b9440ed32870305751a471c092d1edae6c73bd16c2768a55",
+  "archiveSizeBytes": 18084,
+  "archiveSha256": "deff742b27beec7ee40c20008d06068b0a197333d7e4602c076fd2d3806bafc2",
   "lineExitDurationUs": 1800000,
   "requires": [
     "token.affine",
@@ -266,7 +266,7 @@
     {
       "default": {
         "a": 0.96,
-        "b": 1,
+        "b": 1.0,
         "g": 0.86,
         "r": 0.45
       },
@@ -279,7 +279,7 @@
         "a": 0.92,
         "b": 0.92,
         "g": 0.98,
-        "r": 1
+        "r": 1.0
       },
       "id": "accentColor",
       "label": "粒子高光辅色",

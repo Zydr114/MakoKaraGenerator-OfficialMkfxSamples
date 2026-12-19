@@ -20,7 +20,14 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2120, 2650, 3150, 4150, 5150, 6200],
+      "timesMs": [
+        2120,
+        2650,
+        3150,
+        4150,
+        5150,
+        6200
+      ],
       "audioAnalysis": "synthetic-120bpm",
       "background": "aurora-stage",
       "seed": 7,
@@ -28,7 +35,7 @@
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 3400,
-        "background": "aurora-stage"
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
       }
     },
     {
@@ -41,7 +48,12 @@
       "audioAnalysis": "synthetic-120bpm",
       "background": "aurora-stage",
       "overrides": {},
-      "timesMs": [2200, 3250, 4250, 5300]
+      "timesMs": [
+        2200,
+        3250,
+        4250,
+        5300
+      ]
     },
     {
       "name": "zh-dense",
@@ -55,7 +67,12 @@
         "maxActiveUnits": 4,
         "circleScale": 1.15
       },
-      "timesMs": [2300, 3500, 4700, 5400]
+      "timesMs": [
+        2300,
+        3500,
+        4700,
+        5400
+      ]
     },
     {
       "name": "no-audio-tech",
@@ -66,7 +83,11 @@
       "audioAnalysis": "none",
       "background": "checkerboard",
       "overrides": {},
-      "timesMs": [2200, 3350, 5250]
+      "timesMs": [
+        2200,
+        3350,
+        5250
+      ]
     }
   ]
 }

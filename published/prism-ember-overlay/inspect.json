@@ -1,0 +1,239 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-ember-overlay",
+  "name": "晶狱绯烬",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ebe78288d23ffe54350bcc176725ee44b6ac2b4f30f2d92e468f5ac7b6cffe7b",
+  "archiveSizeBytes": 16373,
+  "archiveSha256": "45575ae53700f6f92c2c933aeafcd0321e21d31051cc1932229547742a827450",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "timeline.index",
+    "particles.burst",
+    "particles.continuous",
+    "visuals.segments",
+    "visuals.sprites",
+    "visuals.dots",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "shard_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 2200000
+    },
+    {
+      "id": "ember_cursor",
+      "kind": "cursor",
+      "maxLifetimeUs": 1400000
+    }
+  ],
+  "exports": [
+    {
+      "id": "lunatic-prism-overlay",
+      "kind": "controller",
+      "name": "月狂晶狱与绯烬",
+      "entryType": "LunaticPrismOverlay",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "latticeColor",
+        "prismColor",
+        "emberColor",
+        "latticeOpacity",
+        "density",
+        "prismSpectrum",
+        "enableAudioPulse"
+      ],
+      "outputs": [
+        {
+          "id": "shard_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "ember_cursor",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "lattice_behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "crystals_behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "shards_above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "embers_above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.3,
+        "g": 0.2,
+        "r": 0.9
+      },
+      "id": "latticeColor",
+      "label": "牢笼光栅绯色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.98,
+        "g": 0.84,
+        "r": 0.88
+      },
+      "id": "prismColor",
+      "label": "菱晶冷月色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.48,
+        "g": 0.78,
+        "r": 1.0
+      },
+      "id": "emberColor",
+      "label": "绯金余烬色",
+      "type": "color"
+    },
+    {
+      "default": 0.56,
+      "id": "latticeOpacity",
+      "label": "后景光栅透明度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 1.0,
+      "id": "density",
+      "label": "碎晶与余烬密度",
+      "max": 1.8,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 0.55,
+      "id": "prismSpectrum",
+      "label": "七彩棱镜着色度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "enableAudioPulse",
+      "label": "联动音频光栅呼吸",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1375,
+      "sha256": "ef74ce28cfe629a66fe586b31e12110ab2b024a8a742c6b6a6b0141027a6b6e0"
+    },
+    {
+      "path": "assets/crimson-petal.svg",
+      "role": "svg",
+      "sizeBytes": 1030,
+      "sha256": "2c336a7f3e5b647d58564749f15ce8f795e39ea7dae8805854ce8d428e412ea5"
+    },
+    {
+      "path": "assets/crystal-shard.svg",
+      "role": "svg",
+      "sizeBytes": 1212,
+      "sha256": "860ee3d503ab885d8887de0a3f2444e1973c6a421f946cf5a831ceffd1bd98c0"
+    },
+    {
+      "path": "assets/gothic-crest.svg",
+      "role": "svg",
+      "sizeBytes": 2587,
+      "sha256": "67c41f0ebcee1e87047c9d95655ba32f538e15b85aeb68e89a77a76bd0ff8bd5"
+    },
+    {
+      "path": "assets/prism-cage.svg",
+      "role": "svg",
+      "sizeBytes": 2409,
+      "sha256": "89ed32d01af9e4c5289193eefa2df410e5303da15fca9431f56bb9ee9f8bbbb6"
+    },
+    {
+      "path": "resources/crimson-petal.json",
+      "role": "svgResource",
+      "sizeBytes": 412,
+      "sha256": "592d8598cfefb3d96f601923e63d2365475fed6a410ee32b4441a739f27c70ad"
+    },
+    {
+      "path": "resources/crystal-shard.json",
+      "role": "svgResource",
+      "sizeBytes": 412,
+      "sha256": "47031c15c1f06944314d1cc136b43ec75e613cf7deb76cb45a05e2d999163257"
+    },
+    {
+      "path": "resources/gothic-crest.json",
+      "role": "svgResource",
+      "sizeBytes": 412,
+      "sha256": "6daee88a95e91a99d46a72f5f950f3eb9af16a778e1cfa9977267e5be87bed33"
+    },
+    {
+      "path": "resources/prism-cage.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "f9c8965c07e4d401f7197801317a6aeda92142cc9a18d8f0d5becdc08c85bd86"
+    },
+    {
+      "path": "src/LunaticPrismOverlay.cs",
+      "role": "csharp",
+      "sizeBytes": 39334,
+      "sha256": "ea4ebc1a1f9a1166450cd119b8f9edd72ff6b78b37fe095cc4a7e40e1f3eacd2"
+    }
+  ],
+  "readme": "# 月狂晶狱与绯烬 (`makokara.official.prism-ember-overlay`)\n\n面向《滲色血界、月狂ノ獄》打造的原子级纯画布前/后景装饰视觉效果包（SDK v2 `IPureVisualEffect` + 粒子计划 + 自绘 SVG 图集）。\n\n## 视觉层次与字号自适应设计\n- **严格贴合 `1.2×` 字高的哥特彩窗丝带 (`BehindText`)**：依据单行基础字框（不含 Ruby）实时测量字高，上下严格收窄在 `1.2×` 字高带内，双行并排绝不串行遮挡注音；所有线宽、菱格步距、端饰、纹章与粒子散布半径均随字号等比自适应。\n- **丰富哥特建筑纹样**：双轨花边边框 + 两侧尖角矛形燕尾端饰 + 连续彩窗菱格密织网格 + 细锐菱形铆钉 + 严格裁剪在丝带内的斜交绯红光束。\n- **哥特血月棘菱纹章 & 八面体菱晶 (`SVG Atlas`)**：中央与黄金分割位柔印半透明哥特月相玫瑰窗纹章，两侧护翼悬浮八面体晶体牢狱。\n- **碎晶爆发与金绯余烬 (`ParticleSchedule` + `AboveText`)**：`TokenStarted` 事件沿字框外沿抛散七彩暗调碎晶与绯瓣，播放头沿基线洒落细密金绯火星余烬，所有偏移与尺寸按字号自适应，绝不遮挡字心。\n- **纯粹原子叠层**：零文字变换、零透明度/填充/描边干预、零 `lineExit` 占用，可与任意材质与入退场控制器自由组合。\n"
+}

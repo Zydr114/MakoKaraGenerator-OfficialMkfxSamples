@@ -1,0 +1,255 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.silken-light",
+  "name": "流光织羽",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d9b58d22eecc1b54a7f7518694ef9b86d421634289d3e7b4af438e25f4eb7808",
+  "archiveSizeBytes": 7361,
+  "archiveSha256": "faca2a25a09f68c309d995b462612b53ce8dbfd405de071c707d90f904f429ca",
+  "lineExitDurationUs": 650000,
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "timeline.index",
+    "line.affine",
+    "token.affine",
+    "visuals.segments",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "silk",
+      "kind": "controller",
+      "name": "流光织羽",
+      "entryType": "Silk",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "intro",
+        "outro",
+        "accent",
+        "decor",
+        "enterMs",
+        "exitMs",
+        "stagger",
+        "density",
+        "first",
+        "second",
+        "opacity",
+        "intensity",
+        "strands",
+        "weave"
+      ],
+      "outputs": [
+        {
+          "id": "fade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "hide",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "step",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "lines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "motifs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "intro",
+      "label": "入场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "outro",
+      "label": "退场动画",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "accent",
+      "label": "演唱时轻提示",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "decor",
+      "label": "字后装饰",
+      "type": "boolean"
+    },
+    {
+      "default": 380,
+      "id": "enterMs",
+      "label": "入场时长（毫秒）",
+      "max": 800,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 300,
+      "id": "exitMs",
+      "label": "退场时长（毫秒）",
+      "max": 650,
+      "min": 80,
+      "type": "integer"
+    },
+    {
+      "default": 25,
+      "id": "stagger",
+      "label": "逐字间隔（毫秒）",
+      "max": 55,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 25,
+      "id": "density",
+      "label": "装饰密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.82,
+        "r": 0.31
+      },
+      "id": "first",
+      "label": "装饰主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.49,
+        "g": 0.83,
+        "r": 1
+      },
+      "id": "second",
+      "label": "装饰辅色",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "opacity",
+      "label": "装饰不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "standard",
+      "id": "intensity",
+      "label": "动效强度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "标准",
+          "value": "standard"
+        },
+        {
+          "label": "简约",
+          "value": "quiet"
+        },
+        {
+          "label": "华丽",
+          "value": "rich"
+        }
+      ]
+    },
+    {
+      "default": 5,
+      "id": "strands",
+      "label": "每束光丝数",
+      "max": 8,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 0.85,
+      "id": "weave",
+      "label": "交织幅度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 851,
+      "sha256": "9d2073a7fb32434f9f1719825633008e17557b4a37dd33a4ae26fed54f64daba"
+    },
+    {
+      "path": "assets/glint.json",
+      "role": "svgResource",
+      "sizeBytes": 383,
+      "sha256": "61da1e1234c277086aba58f2048392f96a8b7f7756506e68917f86f352503ca0"
+    },
+    {
+      "path": "assets/glint.svg",
+      "role": "svg",
+      "sizeBytes": 530,
+      "sha256": "891585946624cc7f4c785d876c0604d6d3d97fb77ab87f72044afe686dc7bb87"
+    },
+    {
+      "path": "assets/glow.json",
+      "role": "svgResource",
+      "sizeBytes": 381,
+      "sha256": "01f36da15412ff8281b8cdf505b394e6499997758a98914f40f47b4dc511d5b2"
+    },
+    {
+      "path": "assets/glow.svg",
+      "role": "svg",
+      "sizeBytes": 402,
+      "sha256": "5bb979dc2a245405fc53029ea44efa554ced696268b5270b8f14ecc33f58fded"
+    },
+    {
+      "path": "src/Silk.cs",
+      "role": "csharp",
+      "sizeBytes": 11953,
+      "sha256": "517f9fb7ec901779f3a67a97c7527f7f75e9cddcc908d0dac07f6c3b35af0b7e"
+    }
+  ],
+  "readme": "# 流光织羽\n\n在 MakoKaraGenerator 中导入 .mkfx，选择「流光织羽」控制器，挂到工程或指定歌词。建议同一句只挂一套入退场效果。\n\n光丝随字舒展，再向字心收拢。可调光丝数和交织幅度。演唱轻提示默认开启，关闭可去掉行中游丝。\n\n原歌词的待唱色、已唱色、描边等由宿主设置。装饰主色、辅色和透明度单独设置。密度取 0–100，0 关闭字后装饰并保留文字过渡。长句、密集换行或低性能设备建议使用简约档，关闭演唱轻提示并将密度设为 8–12。\n\n默认按歌词时序缩短过渡，已起唱的字优先显示。完整入退场需要预显时间和换行间隙。同位置直接接唱时优先显示新句。装饰按水平歌词的实际墨迹高度布置，建议为注音及行间距预留空间。\n"
+}

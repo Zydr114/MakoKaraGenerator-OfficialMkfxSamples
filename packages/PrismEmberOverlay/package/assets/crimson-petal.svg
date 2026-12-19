@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="petalGrad" x1="0.2" y1="0" x2="0.8" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#FFE6EA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#E8B8C4" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="petalCore" cx="0.5" cy="0.38" r="0.52" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+  <!-- Slender gothic petal / ember feather -->
+  <path d="M50,8 C66,26 70,54 54,88 C51,93 49,93 46,88 C30,54 34,26 50,8 Z" fill="url(#petalGrad)"/>
+  <path d="M50,16 C59,30 61,52 50,78 C39,52 41,30 50,16 Z" fill="url(#petalCore)"/>
+  <line x1="50" y1="12" x2="50" y2="84" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.0"/>
+</svg>

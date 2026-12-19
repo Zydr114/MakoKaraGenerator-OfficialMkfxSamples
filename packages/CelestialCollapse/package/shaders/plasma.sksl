@@ -1,0 +1,74 @@
+uniform shader body;
+uniform shader mist;
+uniform shader sung;
+uniform shader heat;
+uniform shader corona;
+uniform float clockSec;
+uniform float2 dims;
+uniform float glow;
+uniform float detail;
+float hash(float2 x) {
+    float3 p=fract(x.xyx*float3(.1031,.103,.0973));
+    p+=dot(p,p.yzx+33.33);
+    return fract((p.x+p.y)*p.z);
+}
+float noise(float2 p) {
+    float2 v=fract(p),i=floor(p);v=v*v*(3.-2.*v);
+    return mix(mix(hash(i),hash(i+float2(1,0)),v.x),mix(hash(i+float2(0,1)),hash(i+1.),v.x),v.y);
+}
+float field(float2 p){
+    float f=.54*noise(p);
+    p=float2(p.x*1.64+p.y*1.23,-p.x*1.23+p.y*1.64);
+    f+=.28*noise(p+2.19);
+    if(detail>.5) f+=.135*noise(p*2.18);
+    if(detail>1.5) f+=.07*noise(p*4.2);
+    return f;
+}
+half4 main(float2 xy){
+    float sc=clamp(dims.y/720.,.45,2.7);
+    float t=clockSec;
+    float2 p=xy/sc;
+    float m=mist.eval(xy).a;
+    float h=heat.eval(xy).a;
+    float c=corona.eval(xy).a;
+    if(m+c+body.eval(xy).a<.001)return half4(0.);
+    float v=h/max(.001,m);
+    float k=smoothstep(.035,.32,v);
+    float surge=4.*k*(1.-k);
+    float2 d=float2(sin(p.y*.135-t*6.),cos(p.x*.091+t*4.5))*(.13+surge*1.8)*sc;
+    float2 q=xy+d;
+    float a=body.eval(q).a;
+    float fire=max(k,smoothstep(.05,.8,sung.eval(q).a));
+    float2 sx=float2(1.6*sc,0.),sy=sx.yx;
+    float l=body.eval(q-sx).a,r=body.eval(q+sx).a;
+    float up=body.eval(q-sy).a,dn=body.eval(q+sy).a;
+    float edge=1.-min(min(up,dn),min(l,r));
+    float outline=max(max(up,dn),max(l,r));
+    float3 ion=float3(.22,.40,1.);
+    float3 amber=float3(1.,.245,.018);
+    float3 shadow=float3(.018,.009,.08);
+    float3 col=float3(0.);
+    if(a>0.){
+        float2 z=p*float2(.029,.043)+float2(-t*.76,t*.93);
+        float lift=field(z+float2(0.,sin(t)*.66));
+        float flow=field(z*1.87+lift*3.45-t*.38);
+        float f=clamp(.18+flow*.87+.14*sin(p.y*.086+t*2.+lift*4.),0.,1.);
+        float fil=pow(max(0.,1.-abs(flow-.49)*5.),4.);
+        float3 cold=mix(float3(.19,.092,.66),float3(.35,.85,1.),f);
+        cold=mix(cold,float3(.94,.90,1.),.66*smoothstep(.48,.8,f));
+        float3 hot=mix(float3(.98,.10,.012),float3(1.,.91,.28),f);
+        hot+=float3(.1,.24,.51)*smoothstep(.54,.88,f);
+        col=mix(cold,hot,fire)+fil*float3(.37,.29,.42);
+        float3 rim=mix(float3(.78,.86,1.),float3(1.,.98,.69),fire);
+        col=mix(col,rim,edge*.8)+.18*(dn-up)+.42*surge;
+        float star=hash(floor(p*.54));
+        col+=smoothstep(.976,.999,star)*(.5+.5*sin(t*4.+star*68.));
+    }
+    float3 tint=mix(ion,amber,fire);
+    float3 fringe=float3(body.eval(q+sx*1.62).a,0.,body.eval(q-sx*1.62).a)*.28;
+    float aura=clamp((m*.68+h*.56+c*1.15)*glow,0.,.95);
+    float stroke=clamp(outline*.93+max(fringe.r,fringe.b),0.,1.);
+    float alpha=a+(1.-a)*(stroke+(1.-stroke)*aura);
+    float3 rgb=clamp(col,0.,1.)*a+(1.-a)*(min(float3(stroke),shadow*stroke+fringe)+(1.-stroke)*aura*tint);
+    return half4(half3(min(rgb,float3(alpha))),half(alpha));
+}

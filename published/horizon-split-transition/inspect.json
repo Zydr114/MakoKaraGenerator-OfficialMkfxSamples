@@ -1,0 +1,138 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.horizon-split-transition",
+  "name": "双界地平",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:67d71f77e575bcfd9003577dde43ac2c817372e3f8ba4154db4dca48ab003624",
+  "archiveSizeBytes": 5647,
+  "archiveSha256": "eb7cd73e06f05fd0222925e751dceb704478e3f5e942d31d5eafdb9f98f2129e",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "divergence-horizon-choreo",
+      "kind": "controller",
+      "name": "分歧地平线·入退场",
+      "entryType": "DivergenceHorizonChoreo",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterDuration",
+        "stagger",
+        "driftPx",
+        "peakScale",
+        "liftPx",
+        "breathAmount",
+        "foldExit",
+        "staggerEnabled"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 480000,
+      "id": "enterDuration",
+      "label": "单字入场时长",
+      "max": 1200000,
+      "min": 120000,
+      "type": "duration"
+    },
+    {
+      "default": 48000,
+      "id": "stagger",
+      "label": "逐字错峰间隔",
+      "max": 200000,
+      "min": 0,
+      "type": "duration"
+    },
+    {
+      "default": 44.0,
+      "id": "driftPx",
+      "label": "分歧位移幅度",
+      "max": 160.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.16,
+      "id": "peakScale",
+      "label": "演唱峰值缩放",
+      "max": 1.6,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 9.0,
+      "id": "liftPx",
+      "label": "演唱上浮高度",
+      "max": 45.0,
+      "min": -30.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.05,
+      "id": "breathAmount",
+      "label": "音频呼吸强度",
+      "max": 0.2,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "foldExit",
+      "label": "退场菱折翻页",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "staggerEnabled",
+      "label": "启用错位入退场",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 773,
+      "sha256": "62a12374787d452e083faaa7087e5db609557076ef50ec7f94b2cf1373976846"
+    },
+    {
+      "path": "src/DivergenceHorizonChoreo.cs",
+      "role": "csharp",
+      "sizeBytes": 15143,
+      "sha256": "cc0a80ddc47e6cf4edc2f2209f2f453c67b0c82009710727d377ed59a3ebecb4"
+    }
+  ],
+  "readme": "# 分歧地平线·入退场（DivergenceHorizonChoreo）\n\n专为双人合唱曲目『divergence ―ゆめみるふたり―』设计的入场、演唱律动与退场编排效果包。\n\n## 特性\n- 独占 `token.affine`、`token.opacity`、`line.exit`，不覆盖填充/描边/辉光/扫字，可与材质、粒子、图案绘制包无冲突叠加。\n- 读取 SDK v2 演唱者元数据（`PerformerIds`、`IsChorus`、`SamePerformers`）：\n  - 两位独唱者分别从左上与右下对角方向斜入、反向漂散退场；\n  - 合唱行奇偶字对称合流进入、分向散开退场；\n  - 未标注演唱者的工程自动按行序交替兜底，保留完整双边分歧节奏。\n- 退场支持带安全行列式保护的 3D 菱折翻页（`ExitReplica` 900ms）。\n"
+}

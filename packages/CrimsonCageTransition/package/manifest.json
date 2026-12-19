@@ -1,0 +1,236 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.crimson-cage-transition",
+  "name": "绯笼裂影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/BloodCageChoreo.cs",
+      "role": "csharp",
+      "sha256": "191c9da78048014a3c4dcdac2bf22bf3b7fc000c139bb8f40e9a150e311e8107"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sha256": "16ace8f48684789dc8a3144771d5402b7dad7974ef602c143e36ffff1d0fa637"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "79823870734c7cc1b43ac45bf9ca39f2f0e262dc795c8b4440419127d16d238f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "cageColor",
+      "type": "color",
+      "label": "牢笼细线色",
+      "default": {
+        "r": 0.88,
+        "g": 0.22,
+        "b": 0.32,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "slashColor",
+      "type": "color",
+      "label": "裂切微光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.88,
+        "b": 0.84,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "lineOpacity",
+      "type": "number",
+      "label": "线痕透明度",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "enterOffsetPx",
+      "type": "number",
+      "label": "入场狭缝聚拢距",
+      "default": 16.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "slashAngleDeg",
+      "type": "number",
+      "label": "退场斩裂倾角",
+      "default": 24.0,
+      "min": -45.0,
+      "max": 45.0,
+      "unit": "deg"
+    },
+    {
+      "id": "exitBlurPx",
+      "type": "number",
+      "label": "退场柔散模糊",
+      "default": 4.6,
+      "min": 0.0,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "enableGlow",
+      "type": "boolean",
+      "label": "启用克制起唱柔光",
+      "default": true
+    },
+    {
+      "id": "enableWipe",
+      "type": "boolean",
+      "label": "启用柔羽化扫字",
+      "default": true
+    },
+    {
+      "id": "enableAudioPulse",
+      "type": "boolean",
+      "label": "联动音频节拍微律动",
+      "default": true
+    },
+    {
+      "id": "blurSigmaPx",
+      "type": "number",
+      "label": "图节点模糊半径",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 16.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "blood-cage-choreo",
+      "kind": "controller",
+      "name": "血界裂笼入退场",
+      "entryType": "BloodCageChoreo",
+      "parameters": [
+        "cageColor",
+        "slashColor",
+        "lineOpacity",
+        "enterOffsetPx",
+        "slashAngleDeg",
+        "exitBlurPx",
+        "enableGlow",
+        "enableWipe",
+        "enableAudioPulse"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "cluster_transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "cage_lines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "slash_traces",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "spark_nodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "逐字柔散模糊图",
+      "graph": "graphs/token-blur.graph.json",
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "cluster.affine",
+    "token.opacity",
+    "style.glow",
+    "style.wipe",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

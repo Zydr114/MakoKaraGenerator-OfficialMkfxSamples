@@ -22,12 +22,19 @@
       "overrides": {},
       "preset": "ja-standard",
       "background": "aurora-stage",
-      "timesMs": [2350, 3050, 3750, 4450, 5600, 6400],
+      "timesMs": [
+        2350,
+        3050,
+        3750,
+        4450,
+        5600,
+        6400
+      ],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 3750,
-        "background": "aurora-stage"
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
       }
     },
     {
@@ -46,7 +53,12 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "dark-stage",
-      "timesMs": [2500, 3300, 4150, 4750]
+      "timesMs": [
+        2500,
+        3300,
+        4150,
+        4750
+      ]
     },
     {
       "name": "behind-pastel",
@@ -57,12 +69,26 @@
         "layer": "behind",
         "rate": 38,
         "starSizePx": 24,
-        "colorA": { "r": 1.0, "g": 0.62, "b": 0.86, "a": 0.98 },
-        "colorB": { "r": 0.62, "g": 0.88, "b": 1.0, "a": 0.98 }
+        "colorA": {
+          "r": 1.0,
+          "g": 0.62,
+          "b": 0.86,
+          "a": 0.98
+        },
+        "colorB": {
+          "r": 0.62,
+          "g": 0.88,
+          "b": 1.0,
+          "a": 0.98
+        }
       },
       "preset": "zh-workshop",
       "background": "checkerboard",
-      "timesMs": [2600, 3500, 4400]
+      "timesMs": [
+        2600,
+        3500,
+        4400
+      ]
     }
   ]
 }

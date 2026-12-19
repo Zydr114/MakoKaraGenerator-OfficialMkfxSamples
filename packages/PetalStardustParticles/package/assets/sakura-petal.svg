@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="petalGlow" cx="50%" cy="46%" r="52%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="86%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="petalCore" x1="20%" y1="10%" x2="80%" y2="95%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1.0"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="54" fill="url(#petalGlow)" opacity="0.28"/>
+  <path d="M64 110 C42 94, 22 68, 28 40 C32 22, 48 16, 59 29 L64 38 L69 29 C80 16, 96 22, 100 40 C106 68, 86 94, 64 110 Z" fill="url(#petalCore)"/>
+  <path d="M64 98 C50 86, 38 66, 42 46 C45 36, 53 33, 60 41 L64 49 L68 41 C75 33, 83 36, 86 46 C90 66, 78 86, 64 98 Z" fill="#FFFFFF" opacity="0.52"/>
+</svg>

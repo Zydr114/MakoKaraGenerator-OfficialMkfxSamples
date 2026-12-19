@@ -1,0 +1,37 @@
+{
+  "programVersion": 1,
+  "source": "shaders/ink.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "dims",
+      "type": "float2"
+    },
+    {
+      "name": "front",
+      "type": "float"
+    },
+    {
+      "name": "mode",
+      "type": "float"
+    },
+    {
+      "name": "rough",
+      "type": "float"
+    },
+    {
+      "name": "fiber",
+      "type": "float"
+    },
+    {
+      "name": "reverse",
+      "type": "float"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    }
+  ]
+}

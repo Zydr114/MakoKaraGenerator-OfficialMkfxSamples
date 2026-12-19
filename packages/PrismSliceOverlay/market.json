@@ -1,0 +1,36 @@
+{
+  "slug": "prism-slice-overlay",
+  "packageId": "makokara.official.prism-slice-overlay",
+  "title": "棱镜光刃",
+  "subtitle": "Prism Slice",
+  "summary": "结合行级双色棱镜微色散与前景十字星芒、轨道弧、斜切光刃的混合光效。",
+  "category": "hybrid",
+  "tags": [
+    "复合光效",
+    "棱镜",
+    "星芒",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "prism",
+    "star",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 83,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子舞曲",
+    "未来流行",
+    "高燃副歌"
+  ],
+  "verifiedAt": "2026-12-19"
+}

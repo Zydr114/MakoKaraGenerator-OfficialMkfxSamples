@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "ja-standard",
     "background": "neon-stage",
@@ -15,12 +19,21 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2100, 2220, 2360, 3250, 5140, 5260, 5400, 5520],
+      "timesMs": [
+        2100,
+        2220,
+        2360,
+        3250,
+        5140,
+        5260,
+        5400,
+        5520
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 5260,
-        "background": "neon-stage"
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
       }
     },
     {
@@ -32,7 +45,13 @@
       "ruby": true,
       "background": "prism-studio",
       "overrides": {},
-      "timesMs": [2120, 2280, 3250, 5180, 5340]
+      "timesMs": [
+        2120,
+        2280,
+        3250,
+        5180,
+        5340
+      ]
     },
     {
       "name": "zh-daylight",
@@ -42,8 +61,16 @@
       "preset": "zh-workshop",
       "ruby": true,
       "background": "daylight-paper",
-      "overrides": { "cellSizePx": 16.0, "chromaGlitchPx": 6.0 },
-      "timesMs": [2120, 2280, 5180, 5340]
+      "overrides": {
+        "cellSizePx": 16.0,
+        "chromaGlitchPx": 6.0
+      },
+      "timesMs": [
+        2120,
+        2280,
+        5180,
+        5340
+      ]
     }
   ]
 }

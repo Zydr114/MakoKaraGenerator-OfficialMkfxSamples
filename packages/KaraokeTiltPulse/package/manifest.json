@@ -1,0 +1,223 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.karaoke-tilt-pulse",
+  "name": "微倾脉冲",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/KaraokeTiltPulse.cs",
+      "role": "csharp",
+      "sha256": "807807c5f586789f7bd961c9af85a7af6d817f1264ce3cae2faf82990d357de2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7ebab0a8d513662d28e7cc4b7f0f49c2e4df69bb045cd36d8e2d99f1c1302e2a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "峰值缩放",
+      "default": 1.24,
+      "min": 0.8,
+      "max": 2.2
+    },
+    {
+      "id": "maxTiltDeg",
+      "type": "number",
+      "label": "最大微倾角度",
+      "default": 8.5,
+      "min": 0.0,
+      "max": 30.0,
+      "unit": "deg"
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "上浮像素",
+      "default": 6.0,
+      "min": -60.0,
+      "max": 80.0,
+      "unit": "px"
+    },
+    {
+      "id": "attackDuration",
+      "type": "duration",
+      "label": "脉冲起弹时长",
+      "default": 90000,
+      "min": 10000,
+      "max": 600000
+    },
+    {
+      "id": "tailDecayDuration",
+      "type": "duration",
+      "label": "唱后回落时长",
+      "default": 180000,
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "preserveAfterSung",
+      "type": "boolean",
+      "label": "唱完保留高亮色",
+      "default": false
+    },
+    {
+      "id": "enablePulseFill",
+      "type": "boolean",
+      "label": "启用脉冲填充着色",
+      "default": true
+    },
+    {
+      "id": "baseFillColor",
+      "type": "color",
+      "label": "回落基线填充色",
+      "default": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "pulseFillColor",
+      "type": "color",
+      "label": "脉冲樱粉填充色",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.9,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "rimBlurPx",
+      "type": "number",
+      "label": "脉冲轮廓羽化",
+      "default": 2.5,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "rimSpreadPx",
+      "type": "number",
+      "label": "脉冲轮廓外扩",
+      "default": 2.8,
+      "min": 0.0,
+      "max": 12.0,
+      "unit": "px"
+    },
+    {
+      "id": "rimOpacity",
+      "type": "number",
+      "label": "脉冲轮廓强度",
+      "default": 0.95,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "rimColor",
+      "type": "color",
+      "label": "脉冲樱红轮廓色",
+      "default": {
+        "r": 0.86,
+        "g": 0.14,
+        "b": 0.52,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "auraBlurPx",
+      "type": "number",
+      "label": "外围柔光半径",
+      "default": 16.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "auraOpacity",
+      "type": "number",
+      "label": "外围柔光强度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "auraColor",
+      "type": "color",
+      "label": "外围柔光颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.42,
+        "b": 0.78,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "karaoke-tilt-pulse",
+      "kind": "controller",
+      "name": "逐字微倾脉冲高亮",
+      "entryType": "KaraokeTiltPulse",
+      "parameters": [
+        "peakScale",
+        "maxTiltDeg",
+        "liftPx",
+        "attackDuration",
+        "tailDecayDuration",
+        "preserveAfterSung",
+        "enablePulseFill",
+        "baseFillColor",
+        "pulseFillColor",
+        "rimBlurPx",
+        "rimSpreadPx",
+        "rimOpacity",
+        "rimColor",
+        "auraBlurPx",
+        "auraOpacity",
+        "auraColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "style.fill",
+    "style.glow",
+    "style.shadow"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

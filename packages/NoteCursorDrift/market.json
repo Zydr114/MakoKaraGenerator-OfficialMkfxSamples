@@ -1,7 +1,7 @@
 {
   "slug": "note-cursor-drift",
   "packageId": "makokara.official.note-cursor-drift",
-  "title": "音符飘出（扫字线粒子）",
+  "title": "音符飘迹",
   "subtitle": "Note Cursor Drift",
   "summary": "随扫字线在文字前/后轻盈飘出的双色音符粒子，同时包含单音符（🎵）与连音符（🎶）双造型，全面可调轨迹与数量。",
   "description": "灵感源自经典动画 OP/ED 乐谱字幕的官方扫字线音符粒子效果包。随着卡拉 OK 播放头推进，单八分音符与双连音符从文字后方、前方或前后穿插升起并伴随轻快摇摆渐隐，支持双色自定义与完整物理轨迹调节。",
@@ -14,18 +14,18 @@
     "透明安全"
   ],
   "uses": [
-    "cursor"
+    "particle"
   ],
   "looks": [
-    "particle",
-    "note"
+    "note",
+    "trail"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 3,
+  "featuredOrder": 66,
   "verified": true,
   "verifiedAt": "2026-12-06",
   "transparentSafe": true,

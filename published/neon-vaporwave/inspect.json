@@ -1,0 +1,315 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.neon-vaporwave",
+  "name": "霓虹蒸汽",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:976857472be0a954ad30864f757675aceaf7ce183119b9d63c395233e2a7385c",
+  "archiveSizeBytes": 12851,
+  "archiveSha256": "8c43075260fa965b68ebb616b825ce154073e1d15cf2a708600939da5ad72665",
+  "lineExitDurationUs": 1000000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.wipe",
+    "image.graph",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "neon-vaporwave",
+      "kind": "controller",
+      "name": "霓虹蒸汽波",
+      "entryType": "NeonVaporwave",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "neonMode",
+        "neonColorA",
+        "neonColorB",
+        "neonStrokeWidthPx",
+        "neonGlowBlurPx",
+        "stripeCount",
+        "scanlineStrength",
+        "scanlineDensity",
+        "sungStrokeColor",
+        "wipeFeather",
+        "showSweepBeam",
+        "showBrackets",
+        "enterDuration",
+        "exitDuration"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "graph",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "beam",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "beamFlare",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "brackets",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neon-vaporwave-graph",
+      "kind": "graph",
+      "name": "霓虹蒸汽波字族着色图",
+      "graph": "graphs/neon-vaporwave.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "neonStrokeWidthPx",
+        "neonGlowBlurPx",
+        "stripeCount",
+        "scanlineStrength",
+        "scanlineDensity",
+        "sungStrokeColor"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "dual",
+      "id": "neonMode",
+      "label": "未唱霓虹配色模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "奇偶行双色交替（青绿 / 朱橙）",
+          "value": "dual"
+        },
+        {
+          "label": "统一单色霓虹",
+          "value": "single"
+        }
+      ]
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.64,
+        "g": 1.0,
+        "r": 0.0
+      },
+      "id": "neonColorA",
+      "label": "主霓虹灯色（奇数行 / 单色）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.1,
+        "g": 0.3,
+        "r": 1.0
+      },
+      "id": "neonColorB",
+      "label": "副霓虹灯色（偶数行）",
+      "type": "color"
+    },
+    {
+      "default": 3.2,
+      "id": "neonStrokeWidthPx",
+      "label": "霓虹灯管粗细",
+      "max": 8.0,
+      "min": 1.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14.0,
+      "id": "neonGlowBlurPx",
+      "label": "霓虹外发光半径",
+      "max": 36.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 6.0,
+      "id": "stripeCount",
+      "label": "已唱色带层数",
+      "max": 16.0,
+      "min": 2.0,
+      "type": "number"
+    },
+    {
+      "default": 0.28,
+      "id": "scanlineStrength",
+      "label": "扫描线对比度",
+      "max": 0.65,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 1.35,
+      "id": "scanlineDensity",
+      "label": "扫描线密度",
+      "max": 3.0,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 0.91
+      },
+      "id": "sungStrokeColor",
+      "label": "已唱边缘高光色",
+      "type": "color"
+    },
+    {
+      "default": 0.04,
+      "id": "wipeFeather",
+      "label": "扫字羽化宽度",
+      "max": 0.4,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "showSweepBeam",
+      "label": "显示扫字激光束",
+      "type": "boolean"
+    },
+    {
+      "default": true,
+      "id": "showBrackets",
+      "label": "显示行首尾霓虹括号",
+      "type": "boolean"
+    },
+    {
+      "default": 420000,
+      "id": "enterDuration",
+      "label": "入场点亮时长",
+      "max": 1500000,
+      "min": 0,
+      "type": "duration"
+    },
+    {
+      "default": 280000,
+      "id": "exitDuration",
+      "label": "退场熄灭时长",
+      "max": 1500000,
+      "min": 0,
+      "type": "duration"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 830,
+      "sha256": "ffd78fa8537757ff33618d615c940d86f1c6ba06938b5f56de62c5e22346556b"
+    },
+    {
+      "path": "graphs/neon-vaporwave.graph.json",
+      "role": "graph",
+      "sizeBytes": 4077,
+      "sha256": "62f4def90ced6a38889493d0891ed6c5d5fdfdbf0b25c30b077c49eaf72800a1"
+    },
+    {
+      "path": "shaders/neon-glow-source.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 387,
+      "sha256": "129ad42135936de196af13763ae40c7121adb32eb3221eec42ce6d7a749ba940"
+    },
+    {
+      "path": "shaders/neon-glow-source.sksl",
+      "role": "shader",
+      "sizeBytes": 1235,
+      "sha256": "1d4676185179866edbeb36b9b38a2bbc2460e4a95badc57264b4acd00ff0c618"
+    },
+    {
+      "path": "shaders/opacity-fade.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 232,
+      "sha256": "29030f35604715c6733c2ad9b620cedc33d371d5c54e160bbc0f467e5c56b01d"
+    },
+    {
+      "path": "shaders/opacity-fade.sksl",
+      "role": "shader",
+      "sizeBytes": 147,
+      "sha256": "6c535ed569fc9e93062e60011fb0ac836ebe1a1189cfab87c4ddda237044eef7"
+    },
+    {
+      "path": "shaders/vaporwave-crisp.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 639,
+      "sha256": "ce251a2bd2d469f191282ef8ae1de8553ed443a371687e5cebd4df39ebea0794"
+    },
+    {
+      "path": "shaders/vaporwave-crisp.sksl",
+      "role": "shader",
+      "sizeBytes": 4200,
+      "sha256": "44cad7ec29bb75311c13b44cc8ef91636be5cd556a886049f04a032e056f6474"
+    },
+    {
+      "path": "src/NeonVaporwave.cs",
+      "role": "csharp",
+      "sizeBytes": 23754,
+      "sha256": "e7e003cedcc0c614edc80b4b6d41e5174d17e705d12e22429bf2ee2d8df449bc"
+    }
+  ],
+  "readme": "# 霓虹蒸汽波（Neon Vaporwave）\n\n参考香港霓虹灯管与复古蒸汽波（Vaporwave）美学制作的 SDK v2 双态卡拉 OK 效果包：\n\n- **未唱态（香港霓虹空心灯管）**：文字内部完全镂空，采用“白热灯芯 + 高饱和彩色灯壁”双层描边与外发光，默认奇偶行双色交替（翠青绿 `#00FFA3` / 朱橙 `#FF4D1A`），可切换为单色并自由调色。\n- **已唱态（蒸汽波色带 + CRT 扫描线）**：随扫字进度由镂空霓虹切换为横向分层蒸汽波渐变色带（粉紫、靛蓝、电青、暖金），叠加轻微 CRT 横向扫描线纹理与冰青边缘高光。\n- **扫字激光束 & 霓虹括号**：扫字交界处附带随动垂直霓虹激光束，行首尾可选配 `[ ]` 霓虹框装饰，入场伴随通电轻闪点亮，退场熄灭淡出。\n"
+}

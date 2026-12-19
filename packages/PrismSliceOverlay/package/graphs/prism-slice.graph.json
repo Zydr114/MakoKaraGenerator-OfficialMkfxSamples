@@ -1,0 +1,61 @@
+{
+  "graphVersion": 1,
+  "id": "prism-slice",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "primaryFallback",
+    "secondaryFallback",
+    "sliceStrength"
+  ],
+  "nodes": [
+    {
+      "id": "slice",
+      "op": "RuntimeShader",
+      "program": "shaders/prism-slice.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "singerA": "parameter:primaryFallback",
+        "singerB": "parameter:secondaryFallback",
+        "sliceStrength": "parameter:sliceStrength",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 24,
+        "maxExpandPx": 24,
+        "maxSampleOffsetPx": 24
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:slice",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 24
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

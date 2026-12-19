@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
   "fixture": {
     "preset": "zh-workshop",
     "background": "daylight-paper",
@@ -15,12 +19,21 @@
       "mount": "instance",
       "binding": "project",
       "overrides": {},
-      "timesMs": [2120, 2260, 2420, 3250, 5140, 5300, 5450, 5560],
+      "timesMs": [
+        2120,
+        2260,
+        2420,
+        3250,
+        5140,
+        5300,
+        5450,
+        5560
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 5300,
-        "background": "daylight-paper"
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
       }
     },
     {
@@ -32,7 +45,13 @@
       "ruby": true,
       "background": "sakura-stage",
       "overrides": {},
-      "timesMs": [2150, 2320, 3250, 5200, 5400]
+      "timesMs": [
+        2150,
+        2320,
+        3250,
+        5200,
+        5400
+      ]
     },
     {
       "name": "prism-check",
@@ -42,8 +61,16 @@
       "preset": "ja-standard",
       "ruby": false,
       "background": "prism-studio",
-      "overrides": { "bleedRadiusPx": 16.0, "fiberDetail": 0.9 },
-      "timesMs": [2150, 2320, 5200, 5400]
+      "overrides": {
+        "bleedRadiusPx": 16.0,
+        "fiberDetail": 0.9
+      },
+      "timesMs": [
+        2150,
+        2320,
+        5200,
+        5400
+      ]
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "slug": "sparkle-cursor-trail",
   "packageId": "makokara.official.sparkle-cursor-trail",
-  "title": "星芒轨迹（扫字线粒子）",
-  "subtitle": "Sparkle Cursor Trail",
+  "title": "星芒拖尾",
+  "subtitle": "Sparkle Trail",
   "summary": "随扫字线在完整字形高度内轻盈闪烁的双色四角星芒（✦）轨迹，支持尾迹长度、闪烁强度与文字前后层级调节。",
   "description": "还原清透动画卡拉 OK 字幕质感的官方星芒尾迹粒子效果包。沿播放头在字形顶缘至底缘间均匀绽放冰青与暖橙双色纤巧星芒，近乎原地停留并伴随轻柔闪烁随尾迹渐隐，透明通道安全且可与任意字体样式组合。",
   "category": "controller",
@@ -14,18 +14,18 @@
     "透明安全"
   ],
   "uses": [
-    "cursor"
+    "particle"
   ],
   "looks": [
-    "particle",
-    "star"
+    "star",
+    "trail"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 4,
+  "featuredOrder": 67,
   "verified": true,
   "verifiedAt": "2026-12-06",
   "transparentSafe": true,

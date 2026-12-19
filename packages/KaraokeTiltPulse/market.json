@@ -1,0 +1,36 @@
+{
+  "slug": "karaoke-tilt-pulse",
+  "packageId": "makokara.official.karaoke-tilt-pulse",
+  "title": "微倾脉冲",
+  "subtitle": "Tilt Pulse",
+  "summary": "起唱瞬间触发弹出放大、随机微倾与发光脉冲，唱后平滑回落至基础样式。",
+  "category": "controller",
+  "tags": [
+    "逐字强调",
+    "微倾",
+    "脉冲",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale",
+    "bounce",
+    "flip"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 52,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "活力流行",
+    "偶像曲",
+    "欢快副歌"
+  ],
+  "verifiedAt": "2026-12-19"
+}

@@ -22,12 +22,19 @@
       "overrides": {},
       "preset": "ja-standard",
       "background": "sunset-stage",
-      "timesMs": [2400, 3100, 3850, 4650, 5600, 6400],
+      "timesMs": [
+        2400,
+        3100,
+        3850,
+        4650,
+        5600,
+        6400
+      ],
       "preview": {
         "startMs": 1950,
         "durationMs": 4200,
         "coverMs": 3850,
-        "background": "sunset-stage"
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
       }
     },
     {
@@ -39,15 +46,30 @@
         "layer": "mixed",
         "rate": 22,
         "sizePx": 32,
-        "colorA": { "r": 0.96, "g": 0.18, "b": 0.34, "a": 0.98 },
-        "colorB": { "r": 0.96, "g": 0.97, "b": 1.0, "a": 0.96 },
+        "colorA": {
+          "r": 0.96,
+          "g": 0.18,
+          "b": 0.34,
+          "a": 0.98
+        },
+        "colorB": {
+          "r": 0.96,
+          "g": 0.97,
+          "b": 1.0,
+          "a": 0.96
+        },
         "emitAngleDeg": -105,
         "speedPx": 110
       },
       "preset": "ja-ruby",
       "ruby": true,
       "background": "dark-stage",
-      "timesMs": [2600, 3400, 4200, 4800]
+      "timesMs": [
+        2600,
+        3400,
+        4200,
+        4800
+      ]
     },
     {
       "name": "fountain-gravity",
@@ -67,7 +89,11 @@
       },
       "preset": "zh-workshop",
       "background": "checkerboard",
-      "timesMs": [2600, 3500, 4400]
+      "timesMs": [
+        2600,
+        3500,
+        4400
+      ]
     }
   ]
 }

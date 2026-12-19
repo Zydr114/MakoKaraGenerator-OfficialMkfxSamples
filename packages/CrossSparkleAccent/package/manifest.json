@@ -1,0 +1,122 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.cross-sparkle-accent",
+  "name": "星芒微闪",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CrossSparkleAccent.cs",
+      "role": "csharp",
+      "sha256": "91a23e74a86ace6eaa7a1805d99ddb5fbbd22a7a031a148489578e522ce6ffd9"
+    },
+    {
+      "path": "assets/sparkle-4pt.svg",
+      "role": "svg",
+      "sha256": "b9ccfda3034d2b3c1ec4743427086c6935b4788c871287edad4a797e4a212cfc"
+    },
+    {
+      "path": "resources/sparkle-4pt.json",
+      "role": "svgResource",
+      "sha256": "a054d3587732192b477bf8c1c0c2838f01a68a784fd790191a6ef0eb5a33b32a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e2ef79683ea54dc5c7b3831fef802c7b32e013934836406a621e9400fe0c767f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "主星芒色",
+      "default": {
+        "r": 1.0,
+        "g": 0.3,
+        "b": 0.45,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "副星芒色",
+      "default": {
+        "r": 1.0,
+        "g": 0.91,
+        "b": 0.65,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "sparklesPerToken",
+      "type": "integer",
+      "label": "每字星芒数",
+      "default": 3,
+      "min": 1,
+      "max": 6
+    },
+    {
+      "id": "starSizePx",
+      "type": "number",
+      "label": "星芒基准尺寸",
+      "default": 30.0,
+      "min": 6.0,
+      "max": 72.0,
+      "unit": "px"
+    },
+    {
+      "id": "twinkleDuration",
+      "type": "duration",
+      "label": "单次闪烁时长",
+      "default": 620000,
+      "min": 180000,
+      "max": 1800000
+    }
+  ],
+  "exports": [
+    {
+      "id": "cross-sparkle-accent",
+      "kind": "controller",
+      "name": "逐字星芒微闪点缀",
+      "entryType": "CrossSparkleAccent",
+      "parameters": [
+        "primaryColor",
+        "secondaryColor",
+        "sparklesPerToken",
+        "starSizePx",
+        "twinkleDuration"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "sparkles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

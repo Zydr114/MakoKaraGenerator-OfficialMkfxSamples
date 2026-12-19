@@ -1,0 +1,258 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.celestial-collapse",
+  "name": "天穹终焉",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ac35e2d9133649ff3ce6a6b4a5d80f02887b98c0c8c1b1efa5a3d36d1f4ba585",
+  "archiveSizeBytes": 1343818,
+  "archiveSha256": "0107056afd459ceb8e8c2089ee7c31953676416a896864b0c41372cf44c3b771",
+  "lineExitDurationUs": 1350000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit",
+    "timeline.index",
+    "token.warp",
+    "visuals.sprites"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "collapse",
+      "kind": "controller",
+      "name": "天穹终焉 · 完整效果",
+      "entryType": "Collapse",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "density",
+        "quality",
+        "size",
+        "strength",
+        "pulse",
+        "motion",
+        "glow",
+        "bpm"
+      ],
+      "outputs": [
+        {
+          "id": "geometry",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "fade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "light",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "orbit",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites"
+          ]
+        },
+        {
+          "id": "flares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma",
+      "kind": "graph",
+      "name": "恒星等离子",
+      "graph": "graphs/plasma.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glow",
+        "detail"
+      ],
+      "outputs": [
+        {
+          "id": "light",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 25,
+      "id": "density",
+      "label": "粒子密度（0 关闭）",
+      "max": 100,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": "ultra",
+      "id": "quality",
+      "label": "画质",
+      "type": "enum",
+      "values": [
+        {
+          "label": "轻量",
+          "value": "balanced"
+        },
+        {
+          "label": "精细",
+          "value": "ultra"
+        },
+        {
+          "label": "电影",
+          "value": "cinematic"
+        }
+      ]
+    },
+    {
+      "default": 1,
+      "id": "size",
+      "label": "吸积盘尺寸",
+      "max": 1.45,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.91,
+      "id": "strength",
+      "label": "装饰层亮度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "pulse",
+      "label": "节拍响应",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "motion",
+      "label": "引力形变",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "glow",
+      "label": "辉光强度",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 120,
+      "id": "bpm",
+      "label": "无音频时的 BPM",
+      "max": 220,
+      "min": 40,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "detail",
+      "label": "材质细节",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1759,
+      "sha256": "7f87f334d495eb17c780755b88e97832093e19c33050fa57098f9eefa5296e41"
+    },
+    {
+      "path": "assets/disc.png",
+      "role": "image",
+      "sizeBytes": 779521,
+      "sha256": "8bcbf4661687e28d84c773af5b2dbd4f7e7c89ca1c810664a4d55a7e3f04c82c"
+    },
+    {
+      "path": "assets/flare.png",
+      "role": "image",
+      "sizeBytes": 21042,
+      "sha256": "fd3ecf58fa218fee09d81ac5b1ef0cf317cceb446a30261802a33e45b401dc09"
+    },
+    {
+      "path": "assets/ring.png",
+      "role": "image",
+      "sizeBytes": 202606,
+      "sha256": "67dc6a4986d4c0c73c0b799e3a5061cc14e2c9844a787c72bbac0772824af1b8"
+    },
+    {
+      "path": "assets/streak.png",
+      "role": "image",
+      "sizeBytes": 1233,
+      "sha256": "d5eaecdad92b6c519e62e648719c550c90e8c67b933bcf90c8fc6c2b6114a291"
+    },
+    {
+      "path": "assets/stream.png",
+      "role": "image",
+      "sizeBytes": 356463,
+      "sha256": "0e3ed5bf055d44bddaea6ea6b3c4ea66d7de008f977764123317b9773bac9243"
+    },
+    {
+      "path": "graphs/plasma.json",
+      "role": "graph",
+      "sizeBytes": 2820,
+      "sha256": "d0b30ef3608c784e4d9ffb2f357b2b5855b7fb6f37dfae26375cc0ddab1d2bb3"
+    },
+    {
+      "path": "shaders/plasma.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 665,
+      "sha256": "a6b30ccd508bb9f533f281fd95983dbed9a303ad2f78de098553a980c1e18e83"
+    },
+    {
+      "path": "shaders/plasma.sksl",
+      "role": "shader",
+      "sizeBytes": 2941,
+      "sha256": "b150dc598a701dbf417c7fe5bbe142a4d408a95bdc24a4dd428b38ac60de688f"
+    },
+    {
+      "path": "src/Collapse.cs",
+      "role": "csharp",
+      "sizeBytes": 12504,
+      "sha256": "0ac0b0e52b4e559511955189ff09ddd7b42322f87a3df43c994401da4c0f2d57"
+    }
+  ],
+  "readme": "# 天穹终焉 · Celestial Collapse 1.0.0\n\n选择「天穹终焉 · 完整效果」，挂载到工程、分支、行、片段或文字节点。需要 Vulkan GPU。「恒星等离子」是控制器调用的行级着色图，单独挂载时只显示字面材质。\n\n逐字点燃时，吸积盘沿最终演唱路径移动，近轨星尘运动更快。低音能量与脉冲控制盘径、冲击环和拉丝。行隐藏后，旧字向行末上方的奇点收拢，旧盘缩成光点，并在 1.35 秒内熄灭。透明输出保留这些层。演示星空只在预览工程中出现。\n\n## 参数\n\n- 粒子密度 density 默认为 25，可选 0–100。0 不创建星尘种子，不画散射粒子。固定轨道、轨道上的定位星和核闪不受此项控制。每个实例共用上限，向上取整。轻量、精细、电影档在 100 时分别最多 360、960、1800 颗，在 25 时是 90、240、450 颗。\n- 画质 quality 默认为精细。轻量关闭网格并减少星轨和着色采样，电影增加轨道与噪声细节。渲染较慢时建议轻量、密度 10。多实例的成本会累计。单实例最多装饰同时显示的前 6 行，前 48 个几何项可用退场网格。\n- 吸积盘尺寸 size 默认为 1。装饰层亮度 strength 默认为 0.91，设 0 隐藏全部星体和星尘。空间有限或双排歌词可适当调小。\n- 节拍响应 pulse 默认为 0.78。BPM 默认为 120，供音频分析缺失或节拍相位不可靠时使用。\n- 引力形变 motion 默认为 0.85，控制旋转、拉伸和网格波幅。辉光强度 glow 默认为 0.9。\n\n采用二维程序化纹理、解析轨道、仿射和网格变形近似天体运动。逐字变形依照实际字族，无独立变形能力的连字沿用宿主布局。\n"
+}

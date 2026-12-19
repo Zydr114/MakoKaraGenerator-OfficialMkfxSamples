@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.halftone-dots-material",
-  "name": "半色调点材质",
+  "name": "半调网点",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:9868f007a87ba687a54a1fab8884d33d3677789f39bf93d495124484c234823e",
-  "archiveSizeBytes": 7056,
-  "archiveSha256": "f6e25fb83ada66e51e02d580c2140f93530734d757daa450ff9c65b5d8a72a5d",
+  "revision": "sha256:48010f84d781502b2c6691bbd3f68022a61c8cce335953997e34f0b29273c349",
+  "archiveSizeBytes": 7065,
+  "archiveSha256": "a4c83789a7c992b71f273100818d7c604f87ba331a4a35b7af5b0aed12d6be6c",
   "lineExitDurationUs": 0,
   "requires": [],
   "emitters": [],
@@ -51,17 +51,17 @@
       "default": 5.6,
       "id": "dotPitchPx",
       "label": "网点间距（720p基准）",
-      "max": 18,
-      "min": 3,
+      "max": 18.0,
+      "min": 3.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 32,
+      "default": 32.0,
       "id": "angleDeg",
       "label": "网屏旋转角度",
-      "max": 90,
-      "min": -90,
+      "max": 90.0,
+      "min": -90.0,
       "type": "number",
       "unit": "deg"
     },
@@ -85,16 +85,16 @@
       "default": 0.72,
       "id": "gradientContrast",
       "label": "网点疏密反差",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 1.6,
       "id": "chromaticOffsetPx",
       "label": "错色双网屏偏移",
-      "max": 10,
-      "min": 0,
+      "max": 10.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -102,17 +102,17 @@
       "default": 0.85,
       "id": "pulseSpeed",
       "label": "波浪律动速度",
-      "max": 4,
-      "min": 0,
+      "max": 4.0,
+      "min": 0.0,
       "type": "number",
       "unit": "Hz"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.88,
         "g": 0.97,
-        "r": 1
+        "r": 1.0
       },
       "id": "baseColor",
       "label": "纸面基底色",
@@ -120,7 +120,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.48,
         "g": 0.15,
         "r": 0.98
@@ -131,7 +131,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.98,
         "g": 0.74,
         "r": 0.05
@@ -144,8 +144,8 @@
       "default": 0.22,
       "id": "edgeRim",
       "label": "字形边缘墨线补强",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     }
   ],

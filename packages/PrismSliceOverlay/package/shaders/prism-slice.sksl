@@ -1,0 +1,42 @@
+uniform shader original;
+layout(color) uniform float4 singerA;
+layout(color) uniform float4 singerB;
+uniform float sliceStrength;
+uniform float timeSeconds;
+
+half4 main(float2 coord) {
+    float s = clamp(sliceStrength, 0.0, 1.0);
+    if (s <= 0.004) {
+        return original.eval(coord);
+    }
+
+    // Subtle horizontal prism band jitter
+    float band = floor(coord.y / 14.0);
+    float bandHash = fract(sin(band * 12.9898 + floor(timeSeconds * 16.0) * 78.233) * 43758.5453);
+    float glitchShift = (bandHash > 0.78 ? (bandHash - 0.89) * 14.0 : 0.0) * s;
+
+    float sepPx = (1.5 + 9.0 * s);
+    float2 offsetA = float2(-sepPx + glitchShift, -sepPx * 0.22);
+    float2 offsetB = float2(sepPx + glitchShift, sepPx * 0.22);
+
+    half4 mainSample = original.eval(coord + float2(glitchShift * 0.35, 0.0));
+    half4 sampleA = original.eval(coord + offsetA);
+    half4 sampleB = original.eval(coord + offsetB);
+
+    // Build performer-tinted dual chromatic ghost fringes
+    half fringeA = sampleA.a * half(0.42 * s);
+    half fringeB = sampleB.a * half(0.42 * s);
+
+    half3 ghostRgb = half3(singerA.rgb) * fringeA + half3(singerB.rgb) * fringeB;
+    half ghostAlpha = clamp(fringeA + fringeB, 0.0, 1.0);
+
+    // Composite main text crisp over the dual chromatic echoes
+    half invMainA = 1.0 - mainSample.a;
+    half3 outRgb = mainSample.rgb + ghostRgb * invMainA;
+    half outA = clamp(mainSample.a + ghostAlpha * invMainA, 0.0, 1.0);
+
+    // Add gentle screen tint sheen along peak edges
+    half edgeSheen = clamp((sampleA.a + sampleB.a - 2.0 * mainSample.a) * 0.25 * half(s), 0.0, 0.35);
+    outRgb = clamp(outRgb + half3(mix(singerA.rgb, singerB.rgb, 0.5)) * edgeSheen, 0.0, outA);
+    return half4(outRgb, outA);
+}

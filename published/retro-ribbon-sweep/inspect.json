@@ -1,0 +1,176 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.retro-ribbon-sweep",
+  "name": "复古彩带",
+  "version": "1.1.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7411c047b4452801c3abbf82eb188b6ef0e40dc74ce21927f62559b8cef098a3",
+  "archiveSizeBytes": 4586,
+  "archiveSha256": "82dc1a4f2f80bef1867299943b4b98aae0e219dcfd8e3e842fec04b58792f479",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "style.fill",
+    "style.stroke",
+    "style.shadow",
+    "style.glow",
+    "style.wipe"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "retro-karaoke",
+      "kind": "controller",
+      "name": "复古彩带扫字",
+      "entryType": "RetroKaraoke",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "waiting",
+        "ready",
+        "pink",
+        "bands",
+        "shine",
+        "width"
+      ],
+      "outputs": [
+        {
+          "id": "outline",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "paint",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "hollow",
+      "kind": "graph",
+      "name": "未唱镂空",
+      "graph": "graphs/hollow.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "outline",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.07,
+        "g": 0.12,
+        "r": 0.76
+      },
+      "id": "waiting",
+      "label": "待唱行",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.07,
+        "g": 0.12,
+        "r": 0.76
+      },
+      "id": "ready",
+      "label": "当前行未唱",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.54,
+        "g": 0.12,
+        "r": 0.98
+      },
+      "id": "pink",
+      "label": "已唱主色",
+      "type": "color"
+    },
+    {
+      "default": 12,
+      "id": "bands",
+      "label": "彩带数量",
+      "max": 18,
+      "min": 6,
+      "type": "integer"
+    },
+    {
+      "default": 0.72,
+      "id": "shine",
+      "label": "高光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 3,
+      "id": "width",
+      "label": "描边宽度",
+      "max": 8,
+      "min": 0.5,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 394,
+      "sha256": "a9c73ef95edf60f840190d667b9ed304e15da5f7a32ba30fa991be0c98d9c959"
+    },
+    {
+      "path": "graphs/hollow.json",
+      "role": "graph",
+      "sizeBytes": 1731,
+      "sha256": "9f81868ec459015b0b120570152538861456ff3cdcf55137cf1a173a1a442466"
+    },
+    {
+      "path": "shaders/hollow.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 300,
+      "sha256": "119c262accc7a16efab507e0cdaa716cd44de72182f54e3efcc7787e64032aa0"
+    },
+    {
+      "path": "shaders/hollow.sksl",
+      "role": "shader",
+      "sizeBytes": 640,
+      "sha256": "b60342a978a7b0eaf566dc1a793ecd3575aec4bce286d0628d17120790f46ab5"
+    },
+    {
+      "path": "src/RetroKaraoke.cs",
+      "role": "csharp",
+      "sizeBytes": 4259,
+      "sha256": "c301d203d0245fd60ca225ebd988a8ef3387b701dbd891fa68f9baa9c4e88aff"
+    }
+  ],
+  "readme": "# 复古彩带扫字\n\n已唱彩带上有一道自上而下循环移动的柔光扫描线，每 1.25 秒一轮。\n\n挂载控制器到歌词。待唱行使用实心红字，进入演唱时未唱区域变为红色空心轮廓，按工程时间轴扫出多色横纹。待唱行需在工程中提前显示。字体和排版沿用工程，建议使用粗黑体。无入场、退场或附加图形。\n"
+}

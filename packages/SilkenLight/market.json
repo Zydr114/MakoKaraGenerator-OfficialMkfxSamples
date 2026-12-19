@@ -1,0 +1,36 @@
+{
+  "slug": "silken-light",
+  "packageId": "makokara.official.silken-light",
+  "title": "流光织羽",
+  "subtitle": "Silken Light",
+  "summary": "柔美光丝随字舒展交织并在退场时向字心收拢，可调光丝数量与幅度。",
+  "category": "controller",
+  "tags": [
+    "复合特效",
+    "光丝",
+    "柔美",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "silk",
+    "wave",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 87,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "空灵抒情",
+    "弦乐流行",
+    "动漫ED"
+  ],
+  "verifiedAt": "2026-12-19"
+}

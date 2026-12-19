@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "checkerboard",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "backdrop-invert-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800,
+        6400
+      ],
+      "background": "checkerboard",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3250,
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
+      }
+    },
+    {
+      "name": "daylight-invert",
+      "exportId": "backdrop-invert-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3250,
+        4800
+      ],
+      "background": "daylight-paper"
+    },
+    {
+      "name": "difference-neon",
+      "exportId": "backdrop-invert-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "useDifference": true
+      },
+      "timesMs": [
+        2200,
+        3250,
+        4800
+      ],
+      "background": "neon-stage"
+    }
+  ]
+}

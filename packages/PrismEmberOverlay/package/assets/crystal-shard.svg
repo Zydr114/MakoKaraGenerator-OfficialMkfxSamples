@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="shardBright" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#FFF0F4" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E4D4F0" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="shardDim" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+  <!-- Asymmetric slender shattered crystal shard -->
+  <polygon points="52,6 72,46 48,94 32,54" fill="url(#shardBright)" stroke="#FFFFFF" stroke-opacity="0.82" stroke-width="1.4"/>
+  <polygon points="52,6 72,46 50,52" fill="url(#shardDim)"/>
+  <polygon points="50,52 48,94 32,54" fill="#FFFFFF" fill-opacity="0.22"/>
+  <line x1="52" y1="6" x2="50" y2="52" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="1.2"/>
+  <line x1="50" y1="52" x2="48" y2="94" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="1.0"/>
+</svg>

@@ -175,11 +175,14 @@ export function buildQueryIndex(
 		}
 	}
 	// 高频简称映射到规范用途词（与原型规则一致）
-	if (taxonomy.uses?.cursor && !explicitMap.has('扫字')) {
-		explicitMap.set('扫字', { group: 'uses', id: 'cursor' });
+	if (taxonomy.uses?.particle && !explicitMap.has('扫字')) {
+		explicitMap.set('扫字', { group: 'uses', id: 'particle' });
 	}
 	if (taxonomy.uses?.material && !explicitMap.has('材质')) {
 		explicitMap.set('材质', { group: 'uses', id: 'material' });
+	}
+	if (taxonomy.uses?.transform && !explicitMap.has('强调')) {
+		explicitMap.set('强调', { group: 'uses', id: 'transform' });
 	}
 
 	const dictTerms = Array.from(dictSet).sort((a, b) => b.length - a.length);

@@ -1,0 +1,36 @@
+{
+  "slug": "tidal-record",
+  "packageId": "makokara.official.tidal-record",
+  "title": "潮汐唱片",
+  "subtitle": "Tidal Record",
+  "summary": "专为左上角歌名/歌手常驻角标设计的黑胶唱片与实时音频声纹背景装饰。",
+  "category": "controller",
+  "tags": [
+    "背景角标",
+    "声纹",
+    "唱片",
+    "音频驱动"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "rhythm",
+    "water",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 88,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "歌名角标",
+    "音乐PV",
+    "全曲常驻"
+  ],
+  "verifiedAt": "2026-12-19"
+}

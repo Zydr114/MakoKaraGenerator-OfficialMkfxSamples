@@ -92,29 +92,29 @@
   ],
   "parameters": [
     {
-      "default": 34,
+      "default": 34.0,
       "id": "glidePx",
       "label": "逐字滑移聚散距离",
-      "max": 120,
-      "min": 0,
+      "max": 120.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 9,
+      "default": 9.0,
       "id": "maxBlurSigmaPx",
       "label": "最大模糊半径",
-      "max": 24,
-      "min": 0,
+      "max": 24.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 0,
+      "default": 0.0,
       "id": "blurSigmaPx",
       "label": "图节点模糊半径",
-      "max": 24,
-      "min": 0,
+      "max": 24.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -191,7 +191,7 @@
         "kind": "cubicBezier",
         "second": [
           0.25,
-          1
+          1.0
         ]
       },
       "id": "motionCurve",
@@ -202,12 +202,12 @@
       "default": {
         "first": [
           0.42,
-          0
+          0.0
         ],
         "kind": "cubicBezier",
         "second": [
           0.58,
-          1
+          1.0
         ]
       },
       "id": "fadeCurve",

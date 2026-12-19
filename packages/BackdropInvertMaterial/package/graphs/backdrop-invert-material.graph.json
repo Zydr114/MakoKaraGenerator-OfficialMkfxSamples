@@ -1,0 +1,68 @@
+{
+  "graphVersion": 1,
+  "id": "backdrop-invert-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "background",
+      "source": "parameter:backdropSource",
+      "choices": {
+        "below": "BackdropBelow",
+        "media": "BackgroundMedia"
+      },
+      "type": "color",
+      "availability": "optional",
+      "backgroundRequirement": "media",
+      "space": "canvas"
+    }
+  ],
+  "parameters": [
+    "backdropSource",
+    "useDifference",
+    "onDarkColor",
+    "onLightColor",
+    "threshold",
+    "contrast"
+  ],
+  "nodes": [
+    {
+      "id": "invert",
+      "op": "RuntimeShader",
+      "program": "shaders/backdrop-invert-material.program.json",
+      "children": {
+        "background": "input:background",
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "useDifference": "parameter:useDifference",
+        "onDarkColor": "parameter:onDarkColor",
+        "onLightColor": "parameter:onLightColor",
+        "threshold": "parameter:threshold",
+        "contrast": "parameter:contrast"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:invert",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

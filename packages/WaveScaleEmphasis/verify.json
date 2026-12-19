@@ -23,12 +23,21 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "sakura-stage",
-      "timesMs": [2250, 2480, 2650, 2980, 3250, 3480, 3650, 4120],
+      "timesMs": [
+        2250,
+        2480,
+        2650,
+        2980,
+        3250,
+        3480,
+        3650,
+        4120
+      ],
       "preview": {
         "startMs": 1900,
         "durationMs": 4200,
         "coverMs": 3580,
-        "background": "sakura-stage"
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
       }
     },
     {
@@ -46,7 +55,15 @@
       "preset": "ja-ruby",
       "ruby": true,
       "background": "aurora-stage",
-      "timesMs": [2100, 2500, 3000, 3300, 3750, 4400, 5120]
+      "timesMs": [
+        2100,
+        2500,
+        3000,
+        3300,
+        3750,
+        4400,
+        5120
+      ]
     },
     {
       "name": "zh-token-wave",
@@ -64,7 +81,14 @@
       "preset": "zh-workshop",
       "ruby": true,
       "background": "daylight-paper",
-      "timesMs": [2200, 2450, 2700, 3150, 3480, 3800]
+      "timesMs": [
+        2200,
+        2450,
+        2700,
+        3150,
+        3480,
+        3800
+      ]
     }
   ]
 }

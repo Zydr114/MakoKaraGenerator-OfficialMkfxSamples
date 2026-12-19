@@ -2,13 +2,13 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "makokara.official.sparkle-cursor-trail",
-  "name": "星芒轨迹（扫字线粒子）",
+  "name": "星芒拖尾",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:bb2ecac378817208e972d1eaad026f608fa4ff1be9d41261681c1cdae41b6570",
-  "archiveSizeBytes": 8570,
-  "archiveSha256": "6205514d39132fd41f60942099e041fd87c8d05771dd19cde7980d88eada1da3",
+  "revision": "sha256:11fc0ad747af24f456addb7844245c276460c0d72c4b516d0ac7846e819ccd08",
+  "archiveSizeBytes": 8573,
+  "archiveSha256": "b3a01571e2de708f04c824688ce43e65d76096194ba686b36bb0476eeadbd9e8",
   "lineExitDurationUs": 0,
   "requires": [
     "particles.continuous",
@@ -176,7 +176,7 @@
     {
       "default": {
         "a": 0.98,
-        "b": 1,
+        "b": 1.0,
         "g": 0.88,
         "r": 0.36
       },
@@ -189,7 +189,7 @@
         "a": 0.98,
         "b": 0.24,
         "g": 0.64,
-        "r": 1
+        "r": 1.0
       },
       "id": "colorB",
       "label": "星芒颜色 B",

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "prism-studio",
+    "font": "embedded",
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "chromatic-slice-glitch",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "audioAnalysis": "synthetic-120bpm",
+      "timesMs": [
+        2050,
+        2560,
+        3050,
+        3400,
+        5060
+      ],
+      "background": "prism-studio",
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3060,
+        "background": "neon-stage"
+      }
+    },
+    {
+      "name": "standalone-graph",
+      "exportId": "slice-glitch",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "burstFrequency": 0.0,
+        "glitchIntensity": 0.85
+      },
+      "timesMs": [
+        2200,
+        3250,
+        4800
+      ],
+      "background": "prism-studio"
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "chromatic-slice-glitch",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preset": "ja-ruby",
+      "ruby": true,
+      "audioAnalysis": "synthetic-120bpm",
+      "timesMs": [
+        2060,
+        3060,
+        3560
+      ],
+      "background": "neon-stage"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "packageVersion": 3,
   "packageId": "makokara.official.rainlight-caustic-material",
-  "name": "雨霁水光焦散材质",
+  "name": "雨霁焦散",
   "version": "1.0.0",
   "sdkVersion": "2.0.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
@@ -67,7 +67,7 @@
       "default": {
         "r": 0.25,
         "g": 0.44,
-        "b": 0.90,
+        "b": 0.9,
         "a": 1.0
       }
     },

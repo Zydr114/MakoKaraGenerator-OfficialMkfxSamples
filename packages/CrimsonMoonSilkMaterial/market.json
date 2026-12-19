@@ -1,0 +1,36 @@
+{
+  "slug": "crimson-moon-silk-material",
+  "packageId": "makokara.official.crimson-moon-silk-material",
+  "title": "绯月织锦",
+  "subtitle": "Crimson Moon Silk",
+  "summary": "暗红织锦绸缎与穿透暗夜的月华微光材质，兼具华丽纹理与柔和光泽。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "织锦",
+    "绯红",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "silk",
+    "crimson",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 40,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风幻想",
+    "暗夜抒情",
+    "OP字幕"
+  ],
+  "verifiedAt": "2026-12-19"
+}
