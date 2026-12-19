@@ -1,0 +1,182 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.chroma-ghost-burst",
+  "name": "色散重影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:755f7322a028ff73a5da8c9b32ac8ef08db6546f5d6bdea1c70133fffbbd9ce5",
+  "archiveSizeBytes": 6170,
+  "archiveSha256": "28de652c176dfded89873fd63c04c53ae258b4b07b39c75425984f577ca41598",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "chroma-ghost-burst",
+      "kind": "controller",
+      "name": "色散重影",
+      "entryType": "ChromaGhostBurst",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "burstDistancePx",
+        "ghostOpacity",
+        "snapBackPower",
+        "microShake",
+        "cyanColor",
+        "magentaColor",
+        "goldColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "burst",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "chroma-ghost-graph",
+      "kind": "graph",
+      "name": "色散重影图",
+      "graph": "graphs/chroma-ghost-burst.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 36,
+      "id": "burstDistancePx",
+      "label": "重影爆散位移",
+      "max": 68,
+      "min": 8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.82,
+      "id": "ghostOpacity",
+      "label": "色散重影不透明度",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 1.65,
+      "id": "snapBackPower",
+      "label": "回弹收束锐度",
+      "max": 3.2,
+      "min": 0.8,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "microShake",
+      "label": "起唱瞬时微颤",
+      "type": "boolean"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.94,
+        "r": 0.08
+      },
+      "id": "cyanColor",
+      "label": "青色重影色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.72,
+        "g": 0.2,
+        "r": 1
+      },
+      "id": "magentaColor",
+      "label": "品红重影色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.2,
+        "g": 0.84,
+        "r": 1
+      },
+      "id": "goldColor",
+      "label": "琥珀金重影色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "爆散时间曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 951,
+      "sha256": "7110cbc5b33c6cf442516861bef49d8bf0fb9ee33a6c977939775c0bc76352c8"
+    },
+    {
+      "path": "graphs/chroma-ghost-burst.graph.json",
+      "role": "graph",
+      "sizeBytes": 1718,
+      "sha256": "ca718bdffe519d46aa876f35f2db5d5eebe02516961a8a6d616693fa5ecbfcec"
+    },
+    {
+      "path": "shaders/chroma-ghost-burst.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 617,
+      "sha256": "eaa0514efebe31db2ca15054a5105d460c033054354822a5e232c22bdf316be4"
+    },
+    {
+      "path": "shaders/chroma-ghost-burst.sksl",
+      "role": "shader",
+      "sizeBytes": 3382,
+      "sha256": "77eee9e272e4e51e8cbeb28e2530428fb3611a48b39f153ce0e3fc43710ed5f7"
+    },
+    {
+      "path": "src/ChromaGhostBurst.cs",
+      "role": "csharp",
+      "sizeBytes": 5249,
+      "sha256": "0a31cb51f8fa58aeb0b9fbf04c5b6d6e82307d1fb6eaeb1b873a89c3356f9537"
+    }
+  ],
+  "readme": "# 色散重影（Chroma Ghost Burst）\n\n在每个歌词字符起唱瞬间，沿着三向斜角爆散出青色、品红、琥珀金三路 RGB 分离的真实字形重影（含注音），并叠加起唱微颤与淡雅外环残影，随后随演唱进度利落回弹贴合原字。原字始终置于顶层保持锐利可读。\n\n## 参数说明\n\n- **重影爆散位移（`burstDistancePx`）**：峰值时刻各色重影相对原字的最大偏移像素距离。\n- **色散重影不透明度（`ghostOpacity`）**：色散重影层的最大不透明度。\n- **回弹收束锐度（`snapBackPower`）**：数值越大，爆散后回弹收束得越快越利落。\n- **起唱瞬时微颤（`microShake`）**：在起唱前段加入高频微小抖动增强打击感。\n- **青色 / 品红 / 琥珀金重影色**：可自由自定义三路色散重影的配色方案。\n- **爆散时间曲线（`motionCurve`）**：控制单字进度映射的时间曲线。\n"
+}

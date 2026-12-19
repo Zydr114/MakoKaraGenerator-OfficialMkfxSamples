@@ -1,0 +1,79 @@
+uniform float mode;
+uniform float progress;
+uniform float waveAmpPx;
+uniform float silkFreq;
+uniform float sheenStrength;
+uniform float seedOffset;
+layout(color) uniform float4 sheenColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+    float dissolve = (isExit > 0.5) ? u : (1.0 - u);
+
+    float env = smoothstep(0.0, 0.08, dissolve) * (1.0 - smoothstep(0.92, 1.0, dissolve));
+    float freq = clamp(silkFreq, 0.4, 2.4);
+    float amp = clamp(waveAmpPx, 0.0, 28.0);
+    float seed = seedOffset * 2.13;
+
+    // 低频平滑层流斜向相位，呈现绸缎舒展折痕感
+    float diagPhase = (p.x * 0.0085 + p.y * 0.0145) * freq + seed;
+    float crossPhase = (p.x * 0.0155 - p.y * 0.0090) * freq - seed * 0.7;
+    float travel = (isExit > 0.5 ? 1.0 : -1.0) * dissolve * 4.4;
+
+    float fold1 = sin(diagPhase - travel);
+    float fold2 = sin(crossPhase + travel * 0.65);
+    float laminar = fold1 * 0.68 + fold2 * 0.32;
+
+    // 切向柔顺流线偏移：轻微横向飘荡 + 垂向绸缎波浪
+    float dirSign = (isExit > 0.5) ? 1.0 : -1.0;
+    float waveWeight = pow(dissolve, 1.15);
+    float2 disp = float2(
+        dirSign * waveWeight * amp * (0.58 + 0.34 * fold1),
+        waveWeight * amp * 0.72 * laminar
+    );
+
+    float dispLen = length(disp);
+    if (dispLen > 30.0) {
+        disp *= (30.0 / dispLen);
+    }
+
+    // 沿层流切线方向的三点柔滑采样，制造丝绸薄纱晕柔拖尾
+    float2 tangent = normalize(float2(1.0, 0.32 * cos(diagPhase - travel)));
+    float smearPx = min(6.0, env * (2.2 + amp * 0.16));
+
+    half4 c0 = original.eval(p - disp);
+    half4 c1 = original.eval(p - disp - tangent * smearPx);
+    half4 c2 = original.eval(p - disp + tangent * smearPx);
+    half4 sampled = c0 * half(0.56) + c1 * half(0.24) + c2 * half(0.20);
+
+    if (sampled.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    // 丝绸斜向柔和透明纱幕：随褶皱微微起伏而不是平直硬切
+    float ribbonBand = fract((p.x * 0.0022 + p.y * 0.0042) * 0.55 + 0.08 * fold1 + 0.04 * fold2 + seedOffset * 0.11);
+    float veilEdge = 0.28 + 0.10 * (0.5 + 0.5 * fold1);
+    float veilField = 0.35 * (0.5 + 0.5 * fold1) + 0.20 * (0.5 + 0.5 * fold2) + 0.45 * ribbonBand;
+    // 主导淡出由平滑 dissolve 控制，局部褶皱叠加丝绒层次
+    float globalFade = 1.0 - smoothstep(0.18, 0.98, dissolve);
+    float localVeil = smoothstep(dissolve * 1.15 - veilEdge, dissolve * 1.15 + veilEdge * 0.75, veilField * 0.78 + 0.28);
+    float keep = clamp(mix(globalFade, globalFade * (0.45 + 0.55 * localVeil) + localVeil * 0.22 * (1.0 - dissolve), 0.75), 0.0, 1.0);
+    keep *= (1.0 - smoothstep(0.90, 1.0, dissolve));
+
+    float outAlpha = float(sampled.a) * keep;
+    if (outAlpha <= 0.001) {
+        return half4(0.0);
+    }
+
+    // 丝缎折痕波峰珠光光泽
+    float foldCrest = pow(clamp(0.5 + 0.5 * sin(diagPhase * 1.8 - travel * 1.1), 0.0, 1.0), 4.0);
+    float edgeSheen = 4.0 * keep * (1.0 - keep);
+    float sheen = clamp((foldCrest * 0.65 + edgeSheen * 0.55) * env * clamp(sheenStrength, 0.0, 1.0) * sheenColor.a, 0.0, 0.78);
+
+    float3 straight = float3(sampled.rgb) / max(0.001, float(sampled.a));
+    float3 satinRgb = mix(straight, sheenColor.rgb, sheen * 0.72);
+    return half4(half3(satinRgb * outAlpha), half(outAlpha));
+}

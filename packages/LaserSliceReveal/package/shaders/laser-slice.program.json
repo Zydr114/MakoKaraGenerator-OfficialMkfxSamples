@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/laser-slice.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "cutX", "type": "float" },
+    { "name": "splitAmount", "type": "float" },
+    { "name": "bladeSlope", "type": "float" },
+    { "name": "shearPx", "type": "float" },
+    { "name": "glowWidthPx", "type": "float" },
+    { "name": "laserColor", "type": "color" },
+    { "name": "prismColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

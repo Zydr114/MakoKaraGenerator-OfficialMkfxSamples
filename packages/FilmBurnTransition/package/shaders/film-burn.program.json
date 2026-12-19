@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/film-burn.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "lineRect", "type": "float4" },
+    { "name": "burnIntensity", "type": "float" },
+    { "name": "grainStrength", "type": "float" },
+    { "name": "jitterPx", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "amberColor", "type": "color" },
+    { "name": "crimsonColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

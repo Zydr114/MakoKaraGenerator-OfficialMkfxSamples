@@ -1,0 +1,19 @@
+{
+  "slug": "cinnabar-gold-ink-material",
+  "packageId": "makokara.official.cinnabar-gold-ink-material",
+  "title": "朱砂泥金",
+  "subtitle": "Cinnabar Gold Ink",
+  "summary": "矿物朱砂大漆墨韵材质，细腻砂粒沉淀中悬浮缓缓闪烁的多尺度泥金碎箔。",
+  "category": "material",
+  "tags": ["文字材质", "朱砂", "泥金", "透明安全"],
+  "uses": ["material"],
+  "looks": ["ink", "metal", "crimson"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 101,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["国风华丽", "节庆喜曲", "和风幻想", "古装OP"]
+}

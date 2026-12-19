@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "朱に舞う金箔の雫", "startMs": 1500, "endMs": 4800 },
+      { "text": "燈籠揺れる宵の祭", "startMs": 5000, "endMs": 8600 },
+      { "text": "古の祈りよ響け", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cinnabar-gold-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 43,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
+      }
+    },
+    {
+      "name": "black-lacquer-gold",
+      "exportId": "cinnabar-gold-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "cinnabarColor": { "r": 0.24, "g": 0.14, "b": 0.12, "a": 1.0 },
+        "deepInkColor": { "r": 0.08, "g": 0.06, "b": 0.06, "a": 1.0 },
+        "goldDensity": 0.92
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "sunset-stage",
+      "seed": 43
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "cinnabar-gold-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "goldDensity": 0.78,
+        "lacquerGloss": 0.65
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 43
+    }
+  ]
+}

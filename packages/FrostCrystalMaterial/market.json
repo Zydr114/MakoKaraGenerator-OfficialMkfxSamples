@@ -1,0 +1,37 @@
+{
+  "slug": "frost-crystal-material",
+  "packageId": "makokara.official.frost-crystal-material",
+  "title": "霜晶磨砂",
+  "subtitle": "Frost Crystal",
+  "summary": "寒冬窗花 Voronoi 冰晶切面与霜蕨暗纹，叠合冷冽冰蓝磨砂透光与细碎星芒冰屑。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "冰晶",
+    "磨砂",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "snow",
+    "glass",
+    "blur"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 53,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬日抒情",
+    "冰系幻想",
+    "透明感女声",
+    "圣诞歌单"
+  ]
+}

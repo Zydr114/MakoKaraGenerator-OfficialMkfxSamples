@@ -1,0 +1,191 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-current-transition",
+  "name": "墨流卷散",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/InkCurrentTransition.cs",
+      "role": "csharp",
+      "sha256": "3aa38971af600025377a5747d8678880a0e7b94e9a91490d0cbf8d502a313dcf"
+    },
+    {
+      "path": "graphs/ink-current.graph.json",
+      "role": "graph",
+      "sha256": "e76ec561a6cf4ce78f553741ac8591eaacec730b49e390f6afe4b87f61dec602"
+    },
+    {
+      "path": "shaders/ink-current.program.json",
+      "role": "shaderProgram",
+      "sha256": "ce2e024e42ecf6cf99e11155b2478179b5f02b89819a7e1bea8dd1bb3a74743f"
+    },
+    {
+      "path": "shaders/ink-current.sksl",
+      "role": "shader",
+      "sha256": "887899e7e6c710902ebd9208b4c086521379e61e7d26484518477986db949db2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7d80e5a28e2238378f405e246ed3c3432678f0a18e0778adc5e61e46643a1763"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用墨缕凝聚入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 720000,
+      "min": 120000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 900000,
+      "min": 120000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "currentPx",
+      "type": "number",
+      "label": "水流卷散距离",
+      "default": 28.0,
+      "min": 6.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "angleDeg",
+      "type": "number",
+      "label": "墨流漂散方向角",
+      "default": -16.0,
+      "min": -60.0,
+      "max": 60.0,
+      "unit": "deg"
+    },
+    {
+      "id": "curlStrength",
+      "type": "number",
+      "label": "涡流卷曲度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.2
+    },
+    {
+      "id": "staggerRatio",
+      "type": "number",
+      "label": "逐字卷散错峰比例",
+      "default": 0.34,
+      "min": 0.0,
+      "max": 0.6
+    },
+    {
+      "id": "inkColor",
+      "type": "color",
+      "label": "余墨洇染色调",
+      "default": {
+        "r": 0.1,
+        "g": 0.14,
+        "b": 0.2,
+        "a": 0.42
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "ink-current-transition",
+      "kind": "controller",
+      "name": "墨流卷散出入场",
+      "entryType": "InkCurrentTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "currentPx",
+        "angleDeg",
+        "curlStrength",
+        "staggerRatio",
+        "inkColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "inkCurrent",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "ink-current",
+      "kind": "graph",
+      "name": "定向水流墨缕图",
+      "graph": "graphs/ink-current.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

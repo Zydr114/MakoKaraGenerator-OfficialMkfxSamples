@@ -1,0 +1,197 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-shard-transition",
+  "name": "棱晶碎合",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:852a272c5b1aa68f7c18c3673e1af944fac09573cebdaf5bbd425a755fe7b155",
+  "archiveSizeBytes": 8464,
+  "archiveSha256": "d335a72d7ab427951912c31ee4bd34e4f76ba868149a27033cf891b0d02921cf",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "prism-shard-transition",
+      "kind": "controller",
+      "name": "棱晶碎合出入场",
+      "entryType": "PrismShardTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "shardSizePx",
+        "scatterPx",
+        "dispersionPx",
+        "edgeGlint",
+        "prismColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "shard",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "prism-shard",
+      "kind": "graph",
+      "name": "棱晶碎合光学图",
+      "graph": "graphs/prism-shard.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用棱晶碎合入场",
+      "type": "boolean"
+    },
+    {
+      "default": 720000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 920000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 36,
+      "id": "shardSizePx",
+      "label": "碎片尺寸",
+      "max": 84,
+      "min": 22,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 48,
+      "id": "scatterPx",
+      "label": "爆裂飞散幅度",
+      "max": 68,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 6,
+      "id": "dispersionPx",
+      "label": "棱镜色散偏移",
+      "max": 12,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.95,
+      "id": "edgeGlint",
+      "label": "切面高光强度",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 1,
+        "g": 0.93,
+        "r": 0.62
+      },
+      "id": "prismColor",
+      "label": "棱镜高光色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 936,
+      "sha256": "bae05bf87b0bc59148490a84b4daffc2a3c89823527de49fd0b2b4f3fd50e9f4"
+    },
+    {
+      "path": "graphs/prism-shard.graph.json",
+      "role": "graph",
+      "sizeBytes": 1641,
+      "sha256": "d728a0c49dcb50c2bb031b459772e75c6a11ac88c71c94d4411494d459be769c"
+    },
+    {
+      "path": "shaders/prism-shard.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 605,
+      "sha256": "b8de6c13437962c2f0b8e2a3676af166372122c66739054b33ab6aef58318c7e"
+    },
+    {
+      "path": "shaders/prism-shard.sksl",
+      "role": "shader",
+      "sizeBytes": 7787,
+      "sha256": "5d846e69fadcec2922259757d96e970fb2533c8a8373820e19293f3748ea9d54"
+    },
+    {
+      "path": "src/PrismShardTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10291,
+      "sha256": "999924ec1b9d4b3b734763382a769c064524fb0f7b25f1c0a58c289187d5f826"
+    }
+  ],
+  "readme": "# 棱晶碎合（Prism Shard）\n\nVoronoi 多边形棱镜玻璃碎片出入场过渡效果包：\n\n- **入场**：碎片沿行中心周围带旋转与位移飞入，切面边缘闪现冷白高光与 RGB 棱镜色散，锁定后还原为锐利原字。\n- **演唱中**：静止帧完全跳过着色器绑定（Δ0px 零损耗）。\n- **退场**：逐碎片错峰沿径向爆裂飞散并旋转分离，伴随色散光边衰减消散。\n- **透明安全**：高光与色散严格受原文字 Alpha 遮罩约束，绝不污染透明背景。\n\n## 核心参数\n\n- `enterEnabled`：是否启用棱晶飞入入场\n- `enterDuration` / `exitDuration`：入场与退场时长\n- `shardSizePx`：Voronoi 玻璃碎片尺寸（px）\n- `scatterPx`：碎片位移扩散幅度（px）\n- `dispersionPx`：切面 RGB 色散偏移量（px）\n- `edgeGlint`：切面高光锋利强度\n- `prismColor`：棱镜边锋高光色\n- `motionCurve`：过渡缓动曲线\n"
+}

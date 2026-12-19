@@ -1,0 +1,38 @@
+{
+  "slug": "mercury-pour-transition",
+  "packageId": "makokara.official.mercury-pour-transition",
+  "title": "水银流淌",
+  "subtitle": "Mercury Pour",
+  "summary": "高对比液态金属以融球阈值向上汇聚成字，退场时拉出粘稠银铬垂丝向下滴落融散。",
+  "description": "模拟液态水银与镀铬金属的出入场过渡：利用邻域融球（Metaball）平滑阈值收缩与法线地平线高光反射，入场时银珠向上凝聚定格，退场时受重力牵引拉成粘稠银丝垂落消散，透明通道导出锐利干净。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "液态金属",
+    "水银融球",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "metal",
+    "water",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "赛博科幻与未来感电子曲",
+    "冷冽摇滚与暗黑金属风 MV",
+    "高对比银铬视觉系 OP/ED"
+  ],
+  "previewNotes": "预览于深空星云背景展现液态水银向上凝聚为锐利字形，以及退场时拉出银铬垂丝向下滴落的全过程。"
+}

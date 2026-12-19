@@ -1,0 +1,196 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.scroll-unroll-transition",
+  "name": "卷轴展开",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7ba43bc6b626fecdbe17ef399b6e3d8f5d40688a3f3ef6277a036f6b3bb41373",
+  "archiveSizeBytes": 7026,
+  "archiveSha256": "71d6a628544a3655e0850afc5193182a1239d5c4c271e60aea49e4898b3e1012",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "scroll-unroll-transition",
+      "kind": "controller",
+      "name": "卷轴展开出入场",
+      "entryType": "ScrollUnrollTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "rollRadiusPx",
+        "curlBrightness",
+        "creaseShadow",
+        "paperColor",
+        "rimColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "scroll",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "scroll-unroll",
+      "kind": "graph",
+      "name": "卷轴圆柱投影图",
+      "graph": "graphs/scroll-unroll.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用卷轴展开入场",
+      "type": "boolean"
+    },
+    {
+      "default": 640000,
+      "id": "enterDuration",
+      "label": "展开时长",
+      "max": 1800000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 660000,
+      "id": "exitDuration",
+      "label": "卷收时长",
+      "max": 1400000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 42,
+      "id": "rollRadiusPx",
+      "label": "卷轴半径",
+      "max": 80,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "curlBrightness",
+      "label": "纸卷高光强度",
+      "max": 1.4,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "creaseShadow",
+      "label": "折痕投影深度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 0.77,
+        "g": 0.9,
+        "r": 0.96
+      },
+      "id": "paperColor",
+      "label": "宣纸卷面底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 0.16,
+        "g": 0.27,
+        "r": 0.42
+      },
+      "id": "rimColor",
+      "label": "轴边晕染色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "卷展缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 589,
+      "sha256": "07b74dccb3e064b3af604e9ea333b23691e9ba63ba63daf59497f988d4b7b3a1"
+    },
+    {
+      "path": "graphs/scroll-unroll.graph.json",
+      "role": "graph",
+      "sizeBytes": 1594,
+      "sha256": "61a7880bc745e5771815b340e3a55ce156385cf817ed8152af810fa8a0de92d1"
+    },
+    {
+      "path": "shaders/scroll-unroll.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 476,
+      "sha256": "1fe139107e5e337dba0459781b34a16e71a1adb5669ef298cb72f3bdc7c2f7af"
+    },
+    {
+      "path": "shaders/scroll-unroll.sksl",
+      "role": "shader",
+      "sizeBytes": 3743,
+      "sha256": "d8107e5ae2c5cb3aedb0eaeeec03cee3cd7872c44405fd3ec0ce3a142f4c44f6"
+    },
+    {
+      "path": "src/ScrollUnrollTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 8002,
+      "sha256": "f893e530f22ff5b4e44b341ecfa1232404a8848a1db8332e97103a526d76170a"
+    }
+  ],
+  "readme": "# 卷轴展开（Scroll Unroll）\n\n模拟宣纸卷轴自左向右平稳展开、退场时自右向左重新卷收的整行圆柱投影过渡效果。\n\n- **无缝整行卷面**：按行实时计算真实字形与注音的画布包围盒，驱动 160 档零分配卷轴位置查找表，整行连续展开无字缝撕裂。\n- **真实圆柱光影**：使用 SkSL 圆柱弧面映射呈现暖色卷纸受光高光、轴内折痕投影与纸背透墨质感。\n- **透明通道安全**：卷纸可见范围贴合实际文字/注音垂直区域，透明导出下无悬空色块或裁切残留。\n"
+}

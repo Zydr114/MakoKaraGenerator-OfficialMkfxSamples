@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "青い空に染まる街並み", "startMs": 1500, "endMs": 4800 },
+      { "text": "色褪せた日々を抱えて", "startMs": 5000, "endMs": 8600 },
+      { "text": "風に吹かれ歩き出そう", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "denim-twill-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 23,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
+      }
+    },
+    {
+      "name": "vintage-black",
+      "exportId": "denim-twill-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "indigoColor": { "r": 0.22, "g": 0.23, "b": 0.26, "a": 1.0 },
+        "weftColor": { "r": 0.80, "g": 0.79, "b": 0.76, "a": 1.0 },
+        "washColor": { "r": 0.50, "g": 0.52, "b": 0.55, "a": 1.0 }
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "sunset-stage",
+      "seed": 23
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "denim-twill-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "stoneWash": 0.58,
+        "edgeFade": 0.72
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 23
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.linen-weave-material",
+  "name": "粗织亚麻",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8c92ffdad2b1751b2a959d234e3e396a069f7024e2b5641791c825c88ae403a4",
+  "archiveSizeBytes": 5861,
+  "archiveSha256": "b6cb06f3e4f3b40e134cea0d2b4769504981812a6330ad567a43b195d5214afd",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "linen-weave-material",
+      "kind": "material",
+      "name": "粗织亚麻材质",
+      "graph": "graphs/linen-weave-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "weftColor",
+        "shadowColor",
+        "weaveScale",
+        "slubStrength",
+        "sheenStrength"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.75,
+        "g": 0.86,
+        "r": 0.92
+      },
+      "id": "baseColor",
+      "label": "经线暖麦色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.89,
+        "g": 0.95,
+        "r": 0.98
+      },
+      "id": "weftColor",
+      "label": "纬线象牙白",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.41,
+        "g": 0.53,
+        "r": 0.62
+      },
+      "id": "shadowColor",
+      "label": "织隙麻褐色",
+      "type": "color"
+    },
+    {
+      "default": 1,
+      "id": "weaveScale",
+      "label": "织纹疏密",
+      "max": 2.4,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.74,
+      "id": "slubStrength",
+      "label": "粗节肌理",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.38,
+      "id": "sheenStrength",
+      "label": "柔麻光泽",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 477,
+      "sha256": "bcec41e8fd72bcb42778b338a6cafa3043eef34978dc3034a6013fb639d127b9"
+    },
+    {
+      "path": "graphs/linen-weave-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2159,
+      "sha256": "807370ac4e8aa068447a634f8480745a8d5f236751c41af93dcaf39e4c8b936c"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/linen-weave-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 626,
+      "sha256": "554fe0b5d3dd8cec8313030c72ecac695d4bfeaa770d02fcbdb7574542850541"
+    },
+    {
+      "path": "shaders/linen-weave-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6608,
+      "sha256": "3428b4a17e83769dfd361434a0424bab8cb07e0fa7a54397924177c56baf2c4f"
+    }
+  ],
+  "readme": "# 粗织亚麻 (Linen Weave)\n\n零 C# 纯 SkSL 文字材质包：呈现温润暖麦与象牙白交织的平纹粗织亚麻质感。\n\n- **经纬凹凸织纹**：采用上下交错的平纹编织高度场与解析法线光照，清晰展现纱线起伏与织隙暗影。\n- **自然粗节肌理**：经纬纱线内置随机粗细竹节变化与亚麻碎屑斑点，告别生硬数码网格。\n- **透明安全**：不读取背景，普通与透明通道导出效果完全一致。\n"
+}

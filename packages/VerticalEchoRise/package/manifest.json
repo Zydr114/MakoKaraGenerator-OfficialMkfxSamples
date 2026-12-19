@@ -1,0 +1,175 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.vertical-echo-rise",
+  "name": "升腾叠影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VerticalEchoRise.cs",
+      "role": "csharp",
+      "sha256": "aa94a86a9a88fb8947b8a3909a03c7841b9f947da0739799bf92d0dd6f4c7b55"
+    },
+    {
+      "path": "graphs/vertical-echo-rise.graph.json",
+      "role": "graph",
+      "sha256": "b91a40ac1e052903b75d2709e1b5b5f720e1742a5d7fb607800e08d6d64bcffc"
+    },
+    {
+      "path": "shaders/vertical-echo-rise.program.json",
+      "role": "shaderProgram",
+      "sha256": "da6509fb0b85fe69c7d17abb385096f09fa2c3d7bbf8193143bf3b215cb36d55"
+    },
+    {
+      "path": "shaders/vertical-echo-rise.sksl",
+      "role": "shader",
+      "sha256": "4b00f72021f61200682bb62b9df8a4b88449c02a9550ecf5231916ac188c8077"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6209685941fdbb522a1b510d682006a83f61d3982b1e8d59819dd18a0edc113a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "echoCount",
+      "type": "integer",
+      "label": "升腾叠影层数",
+      "default": 4,
+      "min": 2,
+      "max": 5
+    },
+    {
+      "id": "riseHeightPx",
+      "type": "number",
+      "label": "最大上升高度",
+      "default": 74.0,
+      "min": 20.0,
+      "max": 86.0,
+      "unit": "px"
+    },
+    {
+      "id": "swayPx",
+      "type": "number",
+      "label": "水平摇曳幅度",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 22.0,
+      "unit": "px"
+    },
+    {
+      "id": "widenPx",
+      "type": "number",
+      "label": "柔和拓宽幅度",
+      "default": 3.2,
+      "min": 0.0,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "echoOpacity",
+      "type": "number",
+      "label": "叠影峰值不透明度",
+      "default": 0.74,
+      "min": 0.15,
+      "max": 0.9
+    },
+    {
+      "id": "echoTintColor",
+      "type": "color",
+      "label": "叠影薄雾色调",
+      "default": {
+        "r": 0.78,
+        "g": 0.9,
+        "b": 1.0,
+        "a": 0.55
+      }
+    },
+    {
+      "id": "tailDuration",
+      "type": "duration",
+      "label": "升腾余韵时长",
+      "default": 280000,
+      "min": 0,
+      "max": 600000,
+      "unit": "us"
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "升腾缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "vertical-echo-rise",
+      "kind": "controller",
+      "name": "升腾叠影",
+      "entryType": "VerticalEchoRise",
+      "parameters": [
+        "echoCount",
+        "riseHeightPx",
+        "swayPx",
+        "widenPx",
+        "echoOpacity",
+        "echoTintColor",
+        "tailDuration",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "rise",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "vertical-echo-graph",
+      "kind": "graph",
+      "name": "升腾叠影图",
+      "graph": "graphs/vertical-echo-rise.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

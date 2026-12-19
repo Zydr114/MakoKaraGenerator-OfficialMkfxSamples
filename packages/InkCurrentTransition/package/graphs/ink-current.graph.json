@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "ink-current",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "inkCurrent",
+      "op": "RuntimeShader",
+      "program": "shaders/ink-current.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "currentPx": 28.0,
+        "angleRad": -0.27925,
+        "curlStrength": 0.72,
+        "seedOffset": 0.0,
+        "inkColor": { "r": 0.1, "g": 0.14, "b": 0.2, "a": 0.42 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 46, "maxExpandPx": 46, "maxSampleOffsetPx": 46 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:inkCurrent",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 46 },
+  "composite": { "mode": "sourceOver" }
+}

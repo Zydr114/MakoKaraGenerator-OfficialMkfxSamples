@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.royal-velvet-material",
+  "name": "丝绒绒面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/royal-velvet-material.graph.json",
+      "role": "graph",
+      "sha256": "6bb7b2eaa3338825e5e747fd96dc460688c1ef73e601c02462c08c69c4b36903"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/royal-velvet-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "f6082cece29c0cc3acb5349164f3bdcdcb3bad6def1b452b592eb1ac480dfee2"
+    },
+    {
+      "path": "shaders/royal-velvet-material.sksl",
+      "role": "shader",
+      "sha256": "d8c9ca23b5b7e597a01374e24a05a613b01d623334811117cb2581e0184e9a80"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4babf758998b87cda3c9f012893493ebb072f3718ad7ef1966077156972ace5a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "coreColor",
+      "type": "color",
+      "label": "酒红绒心色",
+      "default": {
+        "r": 0.58,
+        "g": 0.12,
+        "b": 0.26,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "crushColor",
+      "type": "color",
+      "label": "暗褶绛紫色",
+      "default": {
+        "r": 0.26,
+        "g": 0.05,
+        "b": 0.14,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "pileSheenColor",
+      "type": "color",
+      "label": "掠角绒光色",
+      "default": {
+        "r": 0.98,
+        "g": 0.68,
+        "b": 0.78,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "rimSheen",
+      "type": "number",
+      "label": "边缘绒光强度",
+      "default": 0.92,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "crushContrast",
+      "type": "number",
+      "label": "压绒折皱对比",
+      "default": 0.76,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "driftSpeed",
+      "type": "number",
+      "label": "绒光流转速度",
+      "default": 0.36,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "royal-velvet-material",
+      "kind": "material",
+      "name": "丝绒绒面材质",
+      "graph": "graphs/royal-velvet-material.graph.json",
+      "parameters": [
+        "coreColor",
+        "crushColor",
+        "pileSheenColor",
+        "rimSheen",
+        "crushContrast",
+        "driftSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 125,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#B8496DFF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#6B1430FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#30081AFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

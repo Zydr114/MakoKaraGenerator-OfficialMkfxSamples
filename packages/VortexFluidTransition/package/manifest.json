@@ -1,0 +1,194 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.vortex-fluid-transition",
+  "name": "漩涡流散",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VortexFluidTransition.cs",
+      "role": "csharp",
+      "sha256": "3d914062e19846ce6cb6b9d14e9ac24118d04dc89dfcb4464a7d4ab0edda7d04"
+    },
+    {
+      "path": "graphs/vortex-fluid.graph.json",
+      "role": "graph",
+      "sha256": "8373a59e49e5e7de8fa8ae878b5c59b3be1f8edeeb67fdc0e07ac80f5ab044c3"
+    },
+    {
+      "path": "shaders/vortex-fluid.program.json",
+      "role": "shaderProgram",
+      "sha256": "eb3d17e6cac51d197d1642b0e40ef4017ee8d54802722ea5f235b189ca8c4da9"
+    },
+    {
+      "path": "shaders/vortex-fluid.sksl",
+      "role": "shader",
+      "sha256": "1725e4fdcb4c28da5ea9d157b499f432870366cebfdb56ba76bd2b80ba775669"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1745c451d8c452751541b2d77cb9c1dd8a6bc2c50870409cafa806792b2514de"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用漩涡舒展入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 620000,
+      "min": 150000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 920000,
+      "min": 200000,
+      "max": 1300000,
+      "unit": "us"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错落延迟",
+      "default": 26.0,
+      "min": 0.0,
+      "max": 80.0,
+      "unit": "ms"
+    },
+    {
+      "id": "swirlTurns",
+      "type": "number",
+      "label": "漩涡扭转圈数",
+      "default": 1.15,
+      "min": 0.35,
+      "max": 2.2
+    },
+    {
+      "id": "vortexRadiusPx",
+      "type": "number",
+      "label": "涡环作用半径",
+      "default": 84.0,
+      "min": 44.0,
+      "max": 120.0,
+      "unit": "px"
+    },
+    {
+      "id": "foamColor",
+      "type": "color",
+      "label": "涡环泡沫高光",
+      "default": {
+        "r": 0.50,
+        "g": 0.93,
+        "b": 1.0,
+        "a": 0.86
+      }
+    },
+    {
+      "id": "deepColor",
+      "type": "color",
+      "label": "深水涡流色调",
+      "default": {
+        "r": 0.08,
+        "g": 0.44,
+        "b": 0.82,
+        "a": 0.62
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "vortex-fluid-transition",
+      "kind": "controller",
+      "name": "漩涡流散出入场",
+      "entryType": "VortexFluidTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "staggerMs",
+        "swirlTurns",
+        "vortexRadiusPx",
+        "foamColor",
+        "deepColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "vortex",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "vortex-fluid",
+      "kind": "graph",
+      "name": "漩涡流散图像图",
+      "graph": "graphs/vortex-fluid.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

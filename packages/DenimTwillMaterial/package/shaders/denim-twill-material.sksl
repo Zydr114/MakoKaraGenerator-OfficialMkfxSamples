@@ -1,0 +1,121 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 indigoColor;
+layout(color) uniform float4 weftColor;
+layout(color) uniform float4 washColor;
+uniform float twillScale;
+uniform float stoneWash;
+uniform float edgeFade;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.66 - p.y * 0.96, p.x * 0.96 + p.y * 1.66) + float2(6.4, 12.2);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float scale = clamp(twillScale, 0.4, 2.4);
+    float wash = clamp(stoneWash, 0.0, 1.0);
+    float eFade = clamp(edgeFade, 0.0, 1.0);
+
+    // Classic 3x1 right-hand twill weave rotated cleanly to 45° diagonal ribs
+    float pitch = 4.6 * scale;
+    float2 grid = p / pitch;
+    float2 cell = floor(grid);
+    float2 f = fract(grid);
+
+    // In 3x1 twill: every 4th cell shifts diagonally so bright ecru weft peeks in crisp 45° steps
+    float twillPhase = mod(cell.x - cell.y, 4.0);
+    float weftOnTop = step(twillPhase, 0.99); // 1 out of 4 cells exposes pale cotton weft
+
+    // Prominent 45° diagonal rib ridge shading for immediate denim readability at 104px
+    float diagCoord = (p.x - p.y) / (pitch * 1.4142135);
+    float diagRib = 0.5 + 0.5 * cos(diagCoord * 6.2831853 * 0.5);
+    float ribRidge = pow(diagRib, 0.85);
+
+    // Cylindrical yarn cross-sections for warp (indigo) and weft (raw cotton ecru)
+    float warpYarn = 1.0 - smoothstep(0.18, 0.50, abs(f.x - 0.5));
+    float weftYarn = 1.0 - smoothstep(0.18, 0.50, abs(f.y - 0.5));
+    float yarnMask = mix(warpYarn, weftYarn, weftOnTop);
+
+    // Slight cotton ring-spun slub streaking along warp direction
+    float warpStreak = valueNoise(float2(cell.x * 1.43, p.y * 0.045));
+    float weftSlub = valueNoise(float2(p.x * 0.055, cell.y * 1.71));
+    float cottonGrain = valueNoise(p * 0.58) - 0.5;
+
+    // Bevel field for authentic stone-washed seam / stroke-edge fading
+    float bC = float(bevel.eval(p).a);
+    float bL = float(bevel.eval(p - float2(1.8, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(1.8, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 1.8)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 1.8)).a);
+    float2 bGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bGrad);
+    float slope = clamp(bLen * 2.2, 0.0, 1.0);
+
+    // Stone-wash mottling + subtle horizontal wear whiskering
+    float washMottle = fbm(p * 0.017 + float2(2.3, 8.7));
+    float whisker = pow(0.5 + 0.5 * sin(p.y * 0.11 + washMottle * 4.5), 2.4) * 0.35;
+    float edgeWear = (1.0 - smoothstep(0.16, 0.72, bC)) * eFade;
+    float wearFactor = clamp((washMottle * 0.65 + whisker) * wash + edgeWear * 0.78, 0.0, 1.0);
+
+    // Deep indigo warp yarn fades toward stone-washed sky denim along ridges & worn edges
+    float3 dyedWarp = mix(indigoColor.rgb, washColor.rgb, clamp(wearFactor * 0.78 + warpStreak * 0.24 * wash, 0.0, 0.92));
+    // Bright raw-cotton ecru weft yarn stays clearly visible against indigo warp
+    float3 rawWeft = mix(weftColor.rgb * 0.88, weftColor.rgb, clamp(0.45 + 0.35 * weftSlub + 0.25 * edgeWear, 0.0, 1.0));
+
+    float3 fabricRgb = mix(dyedWarp, rawWeft, weftOnTop * (0.68 + 0.26 * weftYarn));
+    // Interlace crevice shadowing between yarns
+    float crevice = mix(0.78, 1.06, yarnMask) * mix(0.88, 1.10, ribRidge);
+    fabricRgb *= crevice;
+    fabricRgb += float3(cottonGrain * 0.035);
+
+    // Subtle crisp selvedge rim highlight along the very edge so dark indigo never sinks into dark stages
+    float outerRim = (1.0 - smoothstep(0.08, 0.34, bC)) * (0.45 + 0.55 * eFade);
+    fabricRgb = mix(fabricRgb, mix(washColor.rgb, weftColor.rgb, 0.45), outerRim * 0.64);
+
+    // Soft cotton directional bevel lighting
+    float2 nXY = (bLen > 0.0008 ? (bGrad / bLen) * slope * 0.65 : float2(0.0)) + float2(ribRidge - 0.5, -(ribRidge - 0.5)) * 0.26;
+    float nZ = sqrt(max(0.12, 1.0 - min(dot(nXY, nXY), 0.88)));
+    float3 N = normalize(float3(nXY, nZ));
+    float3 L = normalize(float3(-0.48 + sin(timeSeconds * 0.26) * 0.14, -0.64, 0.60));
+    float diff = clamp((dot(N, L) + 0.42) / 1.42, 0.0, 1.0);
+    fabricRgb *= (0.76 + 0.32 * diff);
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float topLight = 1.0 - clamp(p.y / safeCanvas.y, 0.0, 1.0);
+    fabricRgb *= (0.94 + 0.08 * topLight);
+
+    fabricRgb = clamp(fabricRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * indigoColor.a, 0.0, 1.0);
+    return half4(fabricRgb * outAlpha, outAlpha);
+}

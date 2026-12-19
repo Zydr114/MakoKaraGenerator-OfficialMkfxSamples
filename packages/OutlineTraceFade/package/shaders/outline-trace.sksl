@@ -1,0 +1,160 @@
+uniform float mode;
+uniform float progress;
+uniform float2 centerPx;
+uniform float2 halfSizePx;
+uniform float outlineWidthPx;
+uniform float dashSegments;
+uniform float glowIntensity;
+uniform float seedOffset;
+layout(color) uniform float4 primaryColor;
+layout(color) uniform float4 secondaryColor;
+
+uniform shader original;
+uniform shader glyph;
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+
+    float c = glyph.eval(p).a;
+    float w = clamp(outlineWidthPx, 1.0, 5.5);
+    float glowAmt = clamp(glowIntensity, 0.0, 1.5);
+    float segCount = max(2.0, dashSegments);
+
+    // 紧贴字形边界的形态学线框轮廓（零描边基线同样锐利清晰）
+    float rOut = max(0.85, w * 0.60);
+    float rIn = max(0.75, w * 0.76);
+    float rHalo = max(2.0, w * 1.9);
+
+    float maxOuter = c;
+    float minInner = c;
+    float haloAccum = 0.0;
+
+    for (int k = 0; k < 12; k++) {
+        float ang = float(k) * 0.5235987756; // 2*PI / 12
+        float2 dir = float2(cos(ang), sin(ang));
+        float gOut = glyph.eval(p + dir * rOut).a;
+        float gIn = glyph.eval(p + dir * rIn).a;
+        maxOuter = max(maxOuter, gOut);
+        minInner = min(minInner, gIn);
+
+        if (glowAmt > 0.01) {
+            haloAccum += glyph.eval(p + dir * rHalo).a;
+        }
+    }
+
+    float rawRing = clamp(maxOuter - minInner, 0.0, 1.0);
+    float sharpRing = smoothstep(0.08, 0.72, rawRing);
+    float outerEdgeMask = clamp(1.0 - minInner * 0.88, 0.0, 1.0);
+    float halo = clamp((haloAccum / 12.0) * 1.45, 0.0, 1.0) * outerEdgeMask;
+
+    // 围绕单字独立中心的极角坐标
+    float2 hs = max(float2(18.0), halfSizePx);
+    float2 uv = (p - centerPx) / hs;
+    float rawAngle = atan(uv.y, uv.x); // [-PI, PI]
+    // 从正上方 (-PI/2) 作为双弧对称起点
+    float symAngle = abs(atan(sin(rawAngle + 1.5707963), cos(rawAngle + 1.5707963))); // [0, PI]
+    float arcT = clamp(symAngle / 3.14159265, 0.0, 1.0); // 0=顶部, 1=底部
+
+    // 分段虚线制图节奏（随单字种子微调相位）
+    float normFull = (rawAngle + 3.14159265) / 6.2831853; // [0, 1]
+    float segPhase = fract(normFull * segCount + seedOffset * 0.25);
+
+    // 冰蓝 -> 紫罗兰 双色沿极角与对角过渡
+    float gradT = clamp(0.5 + 0.5 * sin(rawAngle + seedOffset * 0.7 + uv.x * 0.6), 0.0, 1.0);
+    float3 wireGrad = mix(primaryColor.rgb, secondaryColor.rgb, gradT);
+    float3 whiteTint = mix(wireGrad, float3(1.0, 1.0, 1.0), 0.70);
+
+    half4 orig = original.eval(p);
+    float origA = float(orig.a);
+    float3 origRgb = (origA > 0.001) ? (float3(orig.rgb) / origA) : float3(1.0);
+
+    if (isExit < 0.5) {
+        // ===== ENTER: 分段虚线极角绘入 → 合并成完整线框 → 原色填充柔和浮现 =====
+        float segDraw = clamp(u / 0.54, 0.0, 1.0);
+        // 每段从段起点绘向段尾，在 segDraw->1 时首尾闭合为完整轮廓
+        float dashReveal = 1.0 - smoothstep(segDraw - 0.14, segDraw + 0.03, segPhase);
+        // 同步叠加对称极角包络，让顶部先亮、向底部双弧汇合
+        float arcEnv = 1.0 - smoothstep(segDraw * 1.18 - 0.18, segDraw * 1.18 + 0.06, arcT);
+        float drawMask = clamp(max(dashReveal * 0.85, arcEnv * step(0.35, segDraw)), 0.0, 1.0);
+        // 完整闭合过渡（保证在 u≈0.50 左右呈现完整鲜明的双色线框）
+        drawMask = mix(drawMask, 1.0, smoothstep(0.42, 0.58, u));
+
+        // 活跃段首发光点
+        float tipDist = abs(segPhase - segDraw);
+        float tipActive = smoothstep(0.0, 0.06, segDraw) * (1.0 - smoothstep(0.88, 1.0, segDraw));
+        float tipCore = exp(-tipDist * tipDist * 280.0) * tipActive;
+        float tipGlow = exp(-tipDist * tipDist * 95.0) * tipActive;
+
+        // 阶段 2（0.48 -> 1.0）：保留用户原始填充/描边/扫字颜色平滑浮现
+        float fillReveal = smoothstep(0.46, 0.96, u);
+        float outlineFade = 1.0 - smoothstep(0.70, 1.0, u);
+        float outlineBoost = smoothstep(0.0, 0.08, u) * outlineFade;
+
+        float bodyA = origA * fillReveal;
+        float strokeA = clamp(sharpRing * drawMask * outlineBoost, 0.0, 1.0);
+        float glowA = clamp(halo * drawMask * outlineBoost * 0.48 * glowAmt, 0.0, 0.68);
+        float tipRim = 0.40 + 0.60 * sharpRing;
+        float tipA = clamp((sharpRing * tipCore * 1.15 + halo * tipRim * tipGlow * 0.58) * glowAmt * outlineFade, 0.0, 1.0);
+
+        float3 strokeRgb = mix(wireGrad, whiteTint, clamp(0.28 + tipCore * 0.72, 0.0, 1.0));
+        float3 tipRgb = float3(0.95, 0.97, 1.0);
+
+        float3 outP = wireGrad * glowA;
+        float outA = glowA;
+
+        outP = origRgb * bodyA + outP * (1.0 - bodyA);
+        outA = bodyA + outA * (1.0 - bodyA);
+
+        outP = strokeRgb * strokeA + outP * (1.0 - strokeA);
+        outA = strokeA + outA * (1.0 - strokeA);
+
+        outP = tipRgb * tipA + outP * (1.0 - tipA);
+        outA = tipA + outA * (1.0 - tipA);
+
+        return half4(half3(clamp(outP, 0.0, 1.0)), half(clamp(outA, 0.0, 1.0)));
+    } else {
+        // ===== EXIT: 原色填充褪去留下双色发光线框 → 反向双极角弧线收束消散 =====
+        float fillKeep = 1.0 - smoothstep(0.02, 0.34, u);
+        float outlineIgnite = smoothstep(0.0, 0.14, u);
+
+        // 阶段 2（0.24 -> 0.96）：从底部两侧沿对称极角弧线向顶部收束消失
+        float retractP = clamp((u - 0.22) / 0.72, 0.0, 1.0);
+        float remainLimit = 1.0 - retractP;
+        // 附加轻量虚线切口，退场时呈现精致的断线循迹感
+        float dashCut = smoothstep(retractP * 0.45 - 0.08, retractP * 0.45 + 0.05, segPhase);
+        float arcKeep = 1.0 - smoothstep(remainLimit - 0.07, remainLimit + 0.05, arcT);
+        float endFade = 1.0 - smoothstep(0.90, 1.0, u);
+        float remainMask = arcKeep * mix(1.0, dashCut, smoothstep(0.10, 0.55, retractP)) * endFade;
+
+        // 两条对称收束弧线尖端的高亮尾点
+        float tipDist = abs(arcT - remainLimit);
+        float tipActive = smoothstep(0.02, 0.10, retractP) * (1.0 - smoothstep(0.92, 1.0, retractP));
+        float tipCore = exp(-tipDist * tipDist * 290.0) * tipActive;
+        float tipGlow = exp(-tipDist * tipDist * 100.0) * tipActive;
+
+        float bodyA = origA * fillKeep;
+        float strokeA = clamp(sharpRing * remainMask * outlineIgnite, 0.0, 1.0);
+        float glowStrength = (0.50 + 0.28 * (1.0 - fillKeep)) * glowAmt;
+        float glowA = clamp(halo * remainMask * outlineIgnite * glowStrength * 0.56, 0.0, 0.72);
+        float tipRim = 0.40 + 0.60 * sharpRing;
+        float tipA = clamp((sharpRing * tipCore * 1.2 + halo * tipRim * tipGlow * 0.60) * glowAmt * endFade, 0.0, 1.0);
+
+        float3 strokeRgb = mix(wireGrad, whiteTint, clamp(0.22 + tipCore * 0.78, 0.0, 1.0));
+        float3 tipRgb = float3(0.97, 0.96, 1.0);
+
+        float3 outP = wireGrad * glowA;
+        float outA = glowA;
+
+        outP = origRgb * bodyA + outP * (1.0 - bodyA);
+        outA = bodyA + outA * (1.0 - bodyA);
+
+        outP = strokeRgb * strokeA + outP * (1.0 - strokeA);
+        outA = strokeA + outA * (1.0 - strokeA);
+
+        outP = tipRgb * tipA + outP * (1.0 - tipA);
+        outA = tipA + outA * (1.0 - tipA);
+
+        return half4(half3(clamp(outP, 0.0, 1.0)), half(clamp(outA, 0.0, 1.0)));
+    }
+}

@@ -1,0 +1,119 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 inkBaseColor;
+layout(color) uniform float4 poolColor;
+layout(color) uniform float4 sheenColor;
+uniform float sheenIntensity;
+uniform float wetGloss;
+uniform float shimmerSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.65 - p.y * 0.95, p.x * 0.95 + p.y * 1.65) + float2(7.3, 13.7);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float sInt = clamp(sheenIntensity, 0.0, 1.0);
+    float gloss = clamp(wetGloss, 0.0, 1.0);
+    float t = timeSeconds * clamp(shimmerSpeed, 0.0, 2.0);
+
+    // Bevel field for liquid meniscus curvature and edge ink pooling
+    float bC = float(bevel.eval(p).a);
+    float bL1 = float(bevel.eval(p - float2(1.2, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.2, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.2)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.2)).a);
+    float bL2 = float(bevel.eval(p - float2(2.6, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(2.6, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 2.6)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 2.6)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.45 + float2(bL2 - bR2, bU2 - bD2) * 0.55;
+    float gLen = length(grad);
+    float slope = clamp(gLen * 2.5, 0.0, 1.0);
+
+    // Fountain pen ink nib flow & shading pools (lower part of stroke pools denser)
+    float flowNoise = fbm(p * 0.016 + float2(2.1, 5.4));
+    float shadeRipple = fbm(p * 0.036 + float2(flowNoise * 1.6, -flowNoise * 1.2));
+    // Strong dye concentration accumulates near stroke borders (surface-tension coffee-ring effect)
+    float edgePool = 1.0 - smoothstep(0.18, 0.72, bC);
+    float interiorPool = smoothstep(0.38, 0.85, flowNoise * 0.65 + shadeRipple * 0.35);
+    float inkDensity = clamp(interiorPool * 0.56 + edgePool * 0.72, 0.0, 1.0);
+
+    // Rich translucent peacock-teal transitioning into deep Prussian blue-black pools
+    float3 inkRgb = mix(inkBaseColor.rgb, poolColor.rgb, smoothstep(0.22, 0.88, inkDensity));
+
+    // Very fine fountain-pen paper tooth absorption (keeps it crisp & wet, not chalky)
+    float microTooth = valueNoise(p * 0.55);
+    inkRgb *= (0.94 + 0.11 * microTooth);
+
+    // Meniscus bevel normal for glossy wet sheen reflection
+    float2 nXY = (gLen > 0.0008 ? (grad / gLen) * slope * 0.88 : float2(0.0));
+    float nZ = sqrt(max(0.08, 1.0 - min(dot(nXY, nXY), 0.92)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+
+    // Slow drifting light angle reveals iridescent copper-magenta sheen along pooled rims!
+    float3 L = normalize(float3(-0.38 + sin(t * 0.65) * 0.34, -0.68 + cos(t * 0.45) * 0.16, 0.62));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 H = normalize(L + V);
+
+    float specTight = pow(max(dot(N, H), 0.0), 26.0);
+    float specBroad = pow(max(dot(N, H), 0.0), 8.0);
+    float angleShift = 0.5 + 0.5 * sin(uv.x * 5.2 - uv.y * 2.4 - t * 1.15 + flowNoise * 2.8);
+
+    // Vivid metallic copper-magenta sheen blooms STRICTLY along high-density edge pools
+    // and select dense interior ridges — classic fountain pen "sheen monster" signature!
+    float edgeHalo = 1.0 - smoothstep(0.12, 0.48, bC);
+    float denseRidge = smoothstep(0.54, 0.88, inkDensity) * (0.52 + 0.48 * angleShift);
+    float sheenMask = clamp(max(edgeHalo * (0.72 + 0.28 * angleShift), denseRidge * 0.78) * sInt, 0.0, 0.98);
+
+    // Iridescent copper-gold to vivid magenta-crimson sheen shift
+    float3 warmCopper = mix(sheenColor.rgb, float3(1.0, 0.56, 0.28), 0.45);
+    float3 iridescentSheen = mix(sheenColor.rgb, warmCopper, clamp(angleShift * 0.52 + specBroad * 0.48, 0.0, 1.0));
+    inkRgb = mix(inkRgb, iridescentSheen, sheenMask * 0.94);
+
+    // Liquid glossy wet-ink specular highlight along upper bevel meniscus
+    float3 glossCol = mix(float3(0.90, 0.98, 1.0), iridescentSheen, sheenMask * 0.62);
+    inkRgb = mix(inkRgb, glossCol, clamp((specTight * 0.78 + specBroad * 0.14) * gloss, 0.0, 0.78));
+
+    // Ultra-crisp metallic rim edge sparkle ensures high readability on dark stages
+    float outerRim = (1.0 - smoothstep(0.08, 0.34, bC)) * sInt;
+    inkRgb = mix(inkRgb, iridescentSheen * 1.12, outerRim * 0.66);
+
+    inkRgb = clamp(inkRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * inkBaseColor.a, 0.0, 1.0);
+    return half4(inkRgb * outAlpha, outAlpha);
+}

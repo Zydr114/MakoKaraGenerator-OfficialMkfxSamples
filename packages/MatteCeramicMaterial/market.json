@@ -1,0 +1,36 @@
+{
+  "slug": "matte-ceramic-material",
+  "packageId": "makokara.official.matte-ceramic-material",
+  "title": "雾面素瓷",
+  "subtitle": "Matte Ceramic",
+  "summary": "温润米白素烧陶土与矿物斑点质感，结合柔和漫反射倒角光照，呈现克制优雅的哑光手作器物感。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "素瓷",
+    "哑光",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "blur",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 51,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情民谣",
+    "日系治愈",
+    "独立原声",
+    "文艺MV"
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.kinetic-trail-echo",
+  "name": "动感拖影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/KineticTrailEcho.cs",
+      "role": "csharp",
+      "sha256": "a74657ecdb12e11f24115d51196e5ddcb5d33e89a286d8c94f30f1684e6fdeb1"
+    },
+    {
+      "path": "graphs/kinetic-trail.graph.json",
+      "role": "graph",
+      "sha256": "3b6639a3e26322184bf2485e764a12ae5108642ceb8f1909e59b98041a0ca0f2"
+    },
+    {
+      "path": "shaders/kinetic-trail.program.json",
+      "role": "shaderProgram",
+      "sha256": "bd3a829cede07da9b93f8de62063a71649745fb881551aa3c524a3f99f6f755e"
+    },
+    {
+      "path": "shaders/kinetic-trail.sksl",
+      "role": "shader",
+      "sha256": "248ead4815944d4ddc457be0dc1597bab7e7071d1b0ee62b68f2b983187c5074"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "689dde6afcd0cebdbff449f7a86ad52453fefcd4564df268553c1bfe158ce787"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "trailSpreadPx",
+      "type": "number",
+      "label": "拖影间距",
+      "default": 19.0,
+      "min": 6.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "echoOpacity",
+      "type": "number",
+      "label": "拖影强度",
+      "default": 0.72,
+      "min": 0.15,
+      "max": 1.0
+    },
+    {
+      "id": "kickPx",
+      "type": "number",
+      "label": "起唱冲击位移",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "trailTailDuration",
+      "type": "duration",
+      "label": "余影收拢时长",
+      "default": 240000,
+      "min": 60000,
+      "max": 600000,
+      "unit": "us"
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "动态模糊宽度",
+      "default": 3.5,
+      "min": 0.0,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "warmColor",
+      "type": "color",
+      "label": "近端暖色拖影",
+      "default": {
+        "r": 1.0,
+        "g": 0.56,
+        "b": 0.28,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "coolColor",
+      "type": "color",
+      "label": "远端冷色拖影",
+      "default": {
+        "r": 0.22,
+        "g": 0.85,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "trailRight",
+      "type": "boolean",
+      "label": "向右拖曳残影",
+      "default": false
+    }
+  ],
+  "exports": [
+    {
+      "id": "kinetic-trail-echo",
+      "kind": "controller",
+      "name": "动感拖影",
+      "entryType": "KineticTrailEcho",
+      "parameters": [
+        "trailSpreadPx",
+        "echoOpacity",
+        "kickPx",
+        "trailTailDuration",
+        "blurPx",
+        "warmColor",
+        "coolColor",
+        "trailRight"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "echo",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "kinetic-trail",
+      "kind": "graph",
+      "name": "动感四重残影图",
+      "graph": "graphs/kinetic-trail.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

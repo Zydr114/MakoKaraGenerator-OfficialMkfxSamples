@@ -1,0 +1,198 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.film-burn-transition",
+  "name": "胶片漏光",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f41f26d16717f59ee098fc960e80c353d81712aa5de51e6e720dfeb7edc8782b",
+  "archiveSizeBytes": 8048,
+  "archiveSha256": "8ba005f9502a8106a67f5908a5be11c3afa30e5be028ffa429edcae6a53ca824",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "film-burn-transition",
+      "kind": "controller",
+      "name": "胶片漏光出入场",
+      "entryType": "FilmBurnTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "burnIntensity",
+        "grainStrength",
+        "jitterPx",
+        "amberColor",
+        "crimsonColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "burn",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "film-burn",
+      "kind": "graph",
+      "name": "胶片漏光光学图",
+      "graph": "graphs/film-burn.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用胶片漏光入场",
+      "type": "boolean"
+    },
+    {
+      "default": 720000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 920000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 1,
+      "id": "burnIntensity",
+      "label": "漏光过曝强度",
+      "max": 1.6,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 0.16,
+      "id": "grainStrength",
+      "label": "胶片颗粒强度",
+      "max": 0.45,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 5,
+      "id": "jitterPx",
+      "label": "胶片门抖幅度",
+      "max": 14,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 0.16,
+        "g": 0.56,
+        "r": 1
+      },
+      "id": "amberColor",
+      "label": "琥珀漏光色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.14,
+        "g": 0.2,
+        "r": 0.92
+      },
+      "id": "crimsonColor",
+      "label": "绯红光渗余烬色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 954,
+      "sha256": "9eb092177a761481cd36d1c4d831824e03d7b67e845b94c10fab0eee1308d8d6"
+    },
+    {
+      "path": "graphs/film-burn.graph.json",
+      "role": "graph",
+      "sizeBytes": 1681,
+      "sha256": "ffe03f1a56abb173f64b01ee92c8392b29dd2daa4aacb452f38574e473cb17ed"
+    },
+    {
+      "path": "shaders/film-burn.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 608,
+      "sha256": "1a608074d60cbbbf86bfa23dd78a5de3f24a78672ac88cd08402c609087f9c39"
+    },
+    {
+      "path": "shaders/film-burn.sksl",
+      "role": "shader",
+      "sizeBytes": 5720,
+      "sha256": "28f58bd79092a8a371a359532809addb95f59662b789ac9df24311c69b7729ea"
+    },
+    {
+      "path": "src/FilmBurnTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10108,
+      "sha256": "7cb50ef3cb44b681348a818eb966af52602849e5c01f7a7a3a6070ecf5619f7b"
+    }
+  ],
+  "readme": "# 胶片漏光（Film Burn）\n\n模拟 35mm 胶片漏光过曝灼烧出入场效果包：\n\n- **入场**：有机暖琥珀、绯红与过曝奶白光斑涌现，伴随柔和光渗与胶片颗粒，顺滑显影定格为清晰原字。\n- **演唱中**：静止帧完全跳过着色器绑定（Δ0px 零损耗）。\n- **退场**：琥珀炽白漏光骤然闪烧并叠加轻微步进门抖位移，随即化作暗红余烬柔和消散。\n- **透明安全**：光斑、光渗与颗粒均严格受原始文字轮廓及其紧邻扩展 Alpha 遮罩约束，绝不产生整块橙色矩形底污。\n\n## 核心参数\n\n- `enterEnabled`：是否启用胶片显影入场\n- `enterDuration` / `exitDuration`：入场与退场时长\n- `burnIntensity`：漏光灼烧强度\n- `grainStrength`：模拟胶片颗粒强度\n- `jitterPx`：门抖瞬移幅度（px）\n- `amberColor`：暖琥珀漏光色\n- `crimsonColor`：绯红光渗余烬色\n- `motionCurve`：过渡缓动曲线\n"
+}

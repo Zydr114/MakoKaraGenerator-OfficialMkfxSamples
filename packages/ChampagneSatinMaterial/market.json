@@ -1,0 +1,19 @@
+{
+  "slug": "champagne-satin-material",
+  "packageId": "makokara.official.champagne-satin-material",
+  "title": "香槟缎面",
+  "subtitle": "Champagne Satin",
+  "summary": "暖香槟金斜向丝缎垂褶材质，融合各向异性丝光带、细腻斜纹微丝与柔和滚边倒角。",
+  "category": "material",
+  "tags": ["文字材质", "丝缎", "香槟金", "透明安全"],
+  "uses": ["material"],
+  "looks": ["silk", "reflect"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 41,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["抒情流行", "爵士复古", "华丽OP"]
+}

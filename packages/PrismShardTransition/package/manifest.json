@@ -1,0 +1,192 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.prism-shard-transition",
+  "name": "棱晶碎合",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PrismShardTransition.cs",
+      "role": "csharp",
+      "sha256": "999924ec1b9d4b3b734763382a769c064524fb0f7b25f1c0a58c289187d5f826"
+    },
+    {
+      "path": "graphs/prism-shard.graph.json",
+      "role": "graph",
+      "sha256": "d728a0c49dcb50c2bb031b459772e75c6a11ac88c71c94d4411494d459be769c"
+    },
+    {
+      "path": "shaders/prism-shard.program.json",
+      "role": "shaderProgram",
+      "sha256": "b8de6c13437962c2f0b8e2a3676af166372122c66739054b33ab6aef58318c7e"
+    },
+    {
+      "path": "shaders/prism-shard.sksl",
+      "role": "shader",
+      "sha256": "5d846e69fadcec2922259757d96e970fb2533c8a8373820e19293f3748ea9d54"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bae05bf87b0bc59148490a84b4daffc2a3c89823527de49fd0b2b4f3fd50e9f4"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用棱晶碎合入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 720000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 920000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "shardSizePx",
+      "type": "number",
+      "label": "碎片尺寸",
+      "default": 36.0,
+      "min": 22.0,
+      "max": 84.0,
+      "unit": "px"
+    },
+    {
+      "id": "scatterPx",
+      "type": "number",
+      "label": "爆裂飞散幅度",
+      "default": 48.0,
+      "min": 12.0,
+      "max": 68.0,
+      "unit": "px"
+    },
+    {
+      "id": "dispersionPx",
+      "type": "number",
+      "label": "棱镜色散偏移",
+      "default": 6.0,
+      "min": 0.0,
+      "max": 12.0,
+      "unit": "px"
+    },
+    {
+      "id": "edgeGlint",
+      "type": "number",
+      "label": "切面高光强度",
+      "default": 0.95,
+      "min": 0.0,
+      "max": 1.6
+    },
+    {
+      "id": "prismColor",
+      "type": "color",
+      "label": "棱镜高光色调",
+      "default": {
+        "r": 0.62,
+        "g": 0.93,
+        "b": 1.0,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "prism-shard-transition",
+      "kind": "controller",
+      "name": "棱晶碎合出入场",
+      "entryType": "PrismShardTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "shardSizePx",
+        "scatterPx",
+        "dispersionPx",
+        "edgeGlint",
+        "prismColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "shard",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "prism-shard",
+      "kind": "graph",
+      "name": "棱晶碎合光学图",
+      "graph": "graphs/prism-shard.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

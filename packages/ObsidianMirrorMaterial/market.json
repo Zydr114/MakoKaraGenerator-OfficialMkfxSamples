@@ -1,0 +1,19 @@
+{
+  "slug": "obsidian-mirror-material",
+  "packageId": "makokara.official.obsidian-mirror-material",
+  "title": "黑曜镜面",
+  "subtitle": "Obsidian Mirror",
+  "summary": "深邃火山黑曜石琉璃镜面材质，墨蓝光面内芯配冷蓝暖琥珀双色刃光与微斜角高光。",
+  "category": "material",
+  "tags": ["文字材质", "黑曜石", "镜面", "琉璃", "透明安全"],
+  "uses": ["material"],
+  "looks": ["reflect", "glass"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 45,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["暗黑摇滚", "悬疑剧场", "高级片头"]
+}

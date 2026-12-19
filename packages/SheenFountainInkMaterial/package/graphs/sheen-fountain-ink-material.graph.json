@@ -1,0 +1,77 @@
+{
+  "graphVersion": 1,
+  "id": "sheen-fountain-ink-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "inkBaseColor",
+    "poolColor",
+    "sheenColor",
+    "sheenIntensity",
+    "wetGloss",
+    "shimmerSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": { "coverage": "input:coverage" },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.3,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fountainInk",
+      "op": "RuntimeShader",
+      "program": "shaders/sheen-fountain-ink-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "inkBaseColor": "parameter:inkBaseColor",
+        "poolColor": "parameter:poolColor",
+        "sheenColor": "parameter:sheenColor",
+        "sheenIntensity": "parameter:sheenIntensity",
+        "wetGloss": "parameter:wetGloss",
+        "shimmerSpeed": "parameter:shimmerSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 4 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fountainInk",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 10 },
+  "composite": { "mode": "sourceOver" }
+}

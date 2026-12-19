@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "青い空見上げ", "startMs": 1000, "endMs": 4200 },
+      { "text": "風の声を聞く", "startMs": 6100, "endMs": 9300 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "outline-trace-fade",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        1180,
+        1380,
+        1620,
+        2800,
+        4440,
+        4680,
+        4940,
+        5260
+      ],
+      "preview": {
+        "startMs": 950,
+        "durationMs": 4900,
+        "coverMs": 4680,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "outline-trace-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2200,
+        2440,
+        3250,
+        5300,
+        5580,
+        5880
+      ]
+    },
+    {
+      "name": "custom-gold-rose",
+      "exportId": "outline-trace-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "background": "neon-stage",
+      "overrides": {
+        "dashSegments": 10.0,
+        "outlineWidthPx": 3.0,
+        "primaryColor": { "r": 1.0, "g": 0.85, "b": 0.45, "a": 1.0 },
+        "secondaryColor": { "r": 1.0, "g": 0.42, "b": 0.72, "a": 1.0 }
+      },
+      "timesMs": [
+        2220,
+        2450,
+        5340,
+        5620
+      ]
+    }
+  ]
+}

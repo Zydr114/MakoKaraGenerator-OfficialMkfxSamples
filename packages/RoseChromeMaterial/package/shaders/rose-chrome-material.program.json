@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/rose-chrome-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "skyColor", "type": "color" },
+    { "name": "horizonColor", "type": "color" },
+    { "name": "lowerColor", "type": "color" },
+    { "name": "chromeContrast", "type": "float" },
+    { "name": "bevelStrength", "type": "float" },
+    { "name": "glintSpeed", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

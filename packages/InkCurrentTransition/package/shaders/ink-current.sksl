@@ -1,0 +1,139 @@
+uniform float mode;
+uniform float progress;
+uniform float currentPx;
+uniform float angleRad;
+uniform float curlStrength;
+uniform float seedOffset;
+layout(color) uniform float4 inkColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.52;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 3; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.05 + float2(13.7, 5.9);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+float2 clampDisp(float2 d, float maxLen) {
+    float len = length(d);
+    if (len > maxLen) {
+        return d * (maxLen / len);
+    }
+    return d;
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+    float dissolve = (isExit > 0.5) ? u : (1.0 - u);
+
+    float env = smoothstep(0.0, 0.05, dissolve) * (1.0 - smoothstep(0.93, 1.0, dissolve));
+    float maxFlow = clamp(currentPx, 0.0, 36.0);
+    float curlAmt = clamp(curlStrength, 0.0, 1.2);
+    float seed = seedOffset * 19.3;
+
+    float2 dir = float2(cos(angleRad), sin(angleRad));
+    float2 perp = float2(-dir.y, dir.x);
+    // 沿水流方向与法线方向投影坐标，形成拉长的墨流丝缕场
+    float along = dot(p, dir);
+    float across = dot(p, perp);
+
+    float advectSign = (isExit > 0.5) ? 1.0 : -1.0;
+    float2 streamUv = float2(along * 0.011 - advectSign * dissolve * 1.15, across * 0.028) + float2(seed, seed * 0.43);
+
+    // 近似旋度（Curl）偏移：垂直于水流方向产生柔和卷曲墨丝
+    float n0 = fbm(streamUv);
+    float n1 = fbm(streamUv + float2(0.0, 0.35));
+    float n2 = fbm(streamUv + float2(0.45, -0.25));
+    float curlWave = (n1 - n0) * 3.1 * curlAmt;
+    float wispDensity = clamp((n0 * 0.65 + n2 * 0.35 - 0.14) / 0.68, 0.0, 1.0);
+
+    // 主漂移距离（退出向下游拖出墨缕，入场由上游墨丝收拢）
+    float baseDist = pow(dissolve, 1.08) * maxFlow * (0.45 + 0.85 * wispDensity);
+    float2 baseDisp = dir * (advectSign * baseDist) + perp * (curlWave * dissolve * (8.0 + maxFlow * 0.42));
+
+    // 密集七点拉格朗日流线羽尾采样 + 微幅法向弥散，避免薄笔画出现离散重影条纹
+    float trailSpan = env * (5.5 + maxFlow * 0.42) * (0.60 + 0.55 * wispDensity);
+    float crossSpread = env * (1.2 + curlAmt * 1.6);
+    half4 acc = half4(0.0);
+    float wSum = 0.0;
+
+    float2 d0 = clampDisp(baseDisp, 44.0);
+    acc += original.eval(p - d0) * half(1.25);
+    wSum += 1.25;
+
+    float2 d1 = clampDisp(baseDisp - dir * (advectSign * trailSpan * 0.16) - perp * (curlWave * 1.6 * env + crossSpread * 0.45), 44.0);
+    acc += original.eval(p - d1) * half(1.05);
+    wSum += 1.05;
+
+    float2 d2 = clampDisp(baseDisp - dir * (advectSign * trailSpan * 0.32) - perp * (curlWave * 3.1 * env - crossSpread * 0.35), 44.0);
+    acc += original.eval(p - d2) * half(0.88);
+    wSum += 0.88;
+
+    float2 d3 = clampDisp(baseDisp - dir * (advectSign * trailSpan * 0.48) - perp * (curlWave * 4.8 * env + crossSpread * 0.65), 44.0);
+    acc += original.eval(p - d3) * half(0.72 * (0.55 + 0.45 * wispDensity));
+    wSum += 0.72 * (0.55 + 0.45 * wispDensity);
+
+    float2 d4 = clampDisp(baseDisp - dir * (advectSign * trailSpan * 0.66) - perp * (curlWave * 6.8 * env - crossSpread * 0.55), 44.0);
+    acc += original.eval(p - d4) * half(0.56 * (0.50 + 0.50 * wispDensity));
+    wSum += 0.56 * (0.50 + 0.50 * wispDensity);
+
+    float2 d5 = clampDisp(baseDisp + dir * (advectSign * trailSpan * 0.18) + perp * (curlWave * 2.0 * env), 44.0);
+    acc += original.eval(p - d5) * half(0.76 * (0.50 + 0.50 * n2));
+    wSum += 0.76 * (0.50 + 0.50 * n2);
+
+    float2 d6 = clampDisp(baseDisp + dir * (advectSign * trailSpan * 0.36) + perp * (curlWave * 4.1 * env + crossSpread * 0.4), 44.0);
+    acc += original.eval(p - d6) * half(0.50 * (0.45 + 0.55 * n2));
+    wSum += 0.50 * (0.45 + 0.55 * n2);
+
+    half4 plume = acc / half(max(0.001, wSum));
+    if (plume.a <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 游丝墨羽阈值：顺水流由浓转淡缓缓化入清水
+    float wispField = clamp(wispDensity * 0.76 + (0.5 + 0.5 * sin(across * 0.10 + n0 * 4.5)) * 0.24, 0.0, 1.0);
+    float feather = 0.22;
+    float thresh = mix(-feather, 1.0 + feather, dissolve);
+    float keep = smoothstep(thresh - feather, thresh + feather * 0.90, wispField);
+
+    // 尾部轻盈羽化，避免骤然截断
+    float outAlpha = float(plume.a) * pow(keep, 0.82) * (1.0 - smoothstep(0.92, 1.0, dissolve));
+    if (outAlpha <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 仅在扩散烟缕前缘轻混一点青灰墨韵，浅色纸底墨感更醇厚，深色舞台亦保留字形亮度
+    float front = 4.0 * keep * (1.0 - keep);
+    float3 straight = float3(plume.rgb) / max(0.001, float(plume.a));
+    float luma = dot(straight, float3(0.299, 0.587, 0.114));
+    // 对深色字（宣纸）适度染浓墨青；对亮色字（夜幕）轻微混入冷烟灰蓝保留可读性
+    float3 targetWash = mix(inkColor.rgb, mix(straight, float3(0.68, 0.76, 0.86), 0.42), smoothstep(0.35, 0.78, luma));
+    float tintMix = clamp(front * env * inkColor.a * 1.15, 0.0, 0.65);
+    float3 finalRgb = mix(straight, targetWash, tintMix);
+
+    return half4(half3(finalRgb * outAlpha), half(outAlpha));
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "outline-trace-fade",
+  "packageId": "makokara.official.outline-trace-fade",
+  "title": "轮廓循迹",
+  "subtitle": "Outline Trace Fade",
+  "summary": "通用双色极角虚线空心轮廓出入场过渡，完全保留原文字填充与扫字色彩，退场对称双弧收束消隐。",
+  "description": "面向通用曲风与自定义配色的线框轮廓过渡效果：在入场阶段围绕每个字符自身中心以冰蓝至紫罗兰（可调）分段虚线极角弧勾勒空心线框，随后无缝显现宿主原始字色；退场先褪去填充留下双色发光线框，再沿对称极角弧线配合高亮尾点收束消失，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "空心线框",
+    "极角虚线",
+    "双色渐变",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "geometry",
+    "fade",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 32,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子、未来感与科技蓝图主题 MV",
+    "希望保留原有文字配色的通用出入场",
+    "清爽几何风格 OP/ED 歌词字幕"
+  ],
+  "previewNotes": "展示冰蓝紫罗兰双色分段虚线极角描入、保留原字色静置演唱、以及退场双弧收束消隐的全过程。"
+}

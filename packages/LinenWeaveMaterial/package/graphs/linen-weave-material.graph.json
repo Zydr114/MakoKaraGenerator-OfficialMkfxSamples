@@ -1,0 +1,77 @@
+{
+  "graphVersion": 1,
+  "id": "linen-weave-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "baseColor",
+    "weftColor",
+    "shadowColor",
+    "weaveScale",
+    "slubStrength",
+    "sheenStrength"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": { "coverage": "input:coverage" },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.2,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "linen",
+      "op": "RuntimeShader",
+      "program": "shaders/linen-weave-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "baseColor": "parameter:baseColor",
+        "weftColor": "parameter:weftColor",
+        "shadowColor": "parameter:shadowColor",
+        "weaveScale": "parameter:weaveScale",
+        "slubStrength": "parameter:slubStrength",
+        "sheenStrength": "parameter:sheenStrength",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 3 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:linen",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 10 },
+  "composite": { "mode": "sourceOver" }
+}

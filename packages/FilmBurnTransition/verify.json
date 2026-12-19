@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sunset-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "film-burn-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2080,
+        2240,
+        2420,
+        3250,
+        5140,
+        5320,
+        5540,
+        5820
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "film-burn-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2120,
+        2300,
+        3250,
+        5240,
+        5520
+      ]
+    },
+    {
+      "name": "intense-burn",
+      "exportId": "film-burn-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "sunset-stage",
+      "overrides": {
+        "burnIntensity": 1.3,
+        "grainStrength": 0.26,
+        "jitterPx": 9.0
+      },
+      "timesMs": [
+        2140,
+        2340,
+        5280,
+        5600
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.denim-twill-material",
+  "name": "斜纹丹宁",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/denim-twill-material.graph.json",
+      "role": "graph",
+      "sha256": "f3ddeea834f9370a6d286a968f851b44024eed31d637a892534c9d14d38c8411"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/denim-twill-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "cb7ca3fa9d608366ce8aa8607dcdceddc5a5b9ec3ceff6fc42ff7beda4e54d49"
+    },
+    {
+      "path": "shaders/denim-twill-material.sksl",
+      "role": "shader",
+      "sha256": "600a16fc56cd179e4e89e5f1a4f4038e019e2acfe2389a71025e8210005b53ae"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7ac5f2bdf6225bd0db25a8bf0cf89f9d077a390f5dff13be0258480c13dcd7c8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "indigoColor",
+      "type": "color",
+      "label": "靛蓝经线色",
+      "default": {
+        "r": 0.25,
+        "g": 0.42,
+        "b": 0.68,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "weftColor",
+      "type": "color",
+      "label": "本白纬纱色",
+      "default": {
+        "r": 0.88,
+        "g": 0.91,
+        "b": 0.95,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "washColor",
+      "type": "color",
+      "label": "石洗浅蓝",
+      "default": {
+        "r": 0.56,
+        "g": 0.72,
+        "b": 0.88,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "twillScale",
+      "type": "number",
+      "label": "斜纹疏密",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.4
+    },
+    {
+      "id": "stoneWash",
+      "type": "number",
+      "label": "石洗磨白程度",
+      "default": 0.66,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "edgeFade",
+      "type": "number",
+      "label": "边缘落色强度",
+      "default": 0.8,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "denim-twill-material",
+      "kind": "material",
+      "name": "斜纹丹宁材质",
+      "graph": "graphs/denim-twill-material.graph.json",
+      "parameters": [
+        "indigoColor",
+        "weftColor",
+        "washColor",
+        "twillScale",
+        "stoneWash",
+        "edgeFade"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#88AACBFF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#385B8FFF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#233C66FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,16 @@
+{
+  "programVersion": 1,
+  "source": "shaders/crt-power.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "openAmount", "type": "float" },
+    { "name": "lineRect", "type": "float4" },
+    { "name": "scanlineStrength", "type": "float" },
+    { "name": "rgbSplitPx", "type": "float" },
+    { "name": "beamGlow", "type": "float" },
+    { "name": "phosphorColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

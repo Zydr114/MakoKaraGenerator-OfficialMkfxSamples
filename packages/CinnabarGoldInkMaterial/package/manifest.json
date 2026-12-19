@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.cinnabar-gold-ink-material",
+  "name": "朱砂泥金",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/cinnabar-gold-ink-material.graph.json",
+      "role": "graph",
+      "sha256": "e94365b4722ff41cc9487f5bba82118f273e73de239aa05698b087d0c98245fa"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/cinnabar-gold-ink-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "bffad8e0a1577117ae2d173972cf2111e0e8015c26b371d25a2b2469f6119498"
+    },
+    {
+      "path": "shaders/cinnabar-gold-ink-material.sksl",
+      "role": "shader",
+      "sha256": "67be0935eb841e0c30021bad0351d54dc7fed75c7fa0f0ea290537562b0684db"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "197ebf7ae38fd7f0034e8deb3cf99972958b17ebba7a020088775d3bf5112777"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "cinnabarColor",
+      "type": "color",
+      "label": "朱砂主色",
+      "default": {
+        "r": 0.85,
+        "g": 0.24,
+        "b": 0.19,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "deepInkColor",
+      "type": "color",
+      "label": "绛漆沉淀色",
+      "default": {
+        "r": 0.48,
+        "g": 0.09,
+        "b": 0.08,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldLeafColor",
+      "type": "color",
+      "label": "泥金碎箔色",
+      "default": {
+        "r": 0.96,
+        "g": 0.80,
+        "b": 0.38,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldDensity",
+      "type": "number",
+      "label": "金箔悬浮密度",
+      "default": 0.80,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "mineralGrain",
+      "type": "number",
+      "label": "矿物朱砂颗粒",
+      "default": 0.68,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "lacquerGloss",
+      "type": "number",
+      "label": "漆面湿润光泽",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "cinnabar-gold-ink-material",
+      "kind": "material",
+      "name": "朱砂泥金材质",
+      "graph": "graphs/cinnabar-gold-ink-material.graph.json",
+      "parameters": [
+        "cinnabarColor",
+        "deepInkColor",
+        "goldLeafColor",
+        "goldDensity",
+        "mineralGrain",
+        "lacquerGloss"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F5CC62FF"
+            },
+            {
+              "offset": 0.42,
+              "color": "#D93D30FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#7A1714FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

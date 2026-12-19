@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/flag-wave.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "strength", "type": "float" },
+    { "name": "waveAmpPx", "type": "float" },
+    { "name": "wavelengthPx", "type": "float" },
+    { "name": "windSpeed", "type": "float" },
+    { "name": "sheenStrength", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "sheenColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

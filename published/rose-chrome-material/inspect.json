@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.rose-chrome-material",
+  "name": "玫瑰镀铬",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b53852d724c3872fdc84cfecfb899f676fab745e1adbd648d4d255030c5d34b1",
+  "archiveSizeBytes": 6548,
+  "archiveSha256": "b3f70647d12dc1d48f7a9e3e96426ac7448af6c9fa4cac000963ddad4baffcc2",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "rose-chrome-material",
+      "kind": "material",
+      "name": "玫瑰镀铬材质",
+      "graph": "graphs/rose-chrome-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "skyColor",
+        "horizonColor",
+        "lowerColor",
+        "chromeContrast",
+        "bevelStrength",
+        "glintSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.64,
+        "g": 0.79,
+        "r": 1
+      },
+      "id": "skyColor",
+      "label": "天光暖金",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.13,
+        "g": 0.04,
+        "r": 0.22
+      },
+      "id": "horizonColor",
+      "label": "地平线暗酒红",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.85,
+        "g": 0.56,
+        "r": 0.66
+      },
+      "id": "lowerColor",
+      "label": "下反射丁香紫",
+      "type": "color"
+    },
+    {
+      "default": 0.8,
+      "id": "chromeContrast",
+      "label": "镀铬对比度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.82,
+      "id": "bevelStrength",
+      "label": "3D 倒角强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.48,
+      "id": "glintSpeed",
+      "label": "流光扫掠速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 782,
+      "sha256": "15374c26fadc46739b7fc814b471eb75291d360e11c17c41b18bf7f15b03b567"
+    },
+    {
+      "path": "graphs/rose-chrome-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2294,
+      "sha256": "b08196d7dfe2eddb842b104eca5f9ef43219c526faa77826e0035f320408f757"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/rose-chrome-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 629,
+      "sha256": "1aa9983612d81cd3cfc2dd790edddbe0acb76598b5442fd81178cf4c9a5aed27"
+    },
+    {
+      "path": "shaders/rose-chrome-material.sksl",
+      "role": "shader",
+      "sizeBytes": 8038,
+      "sha256": "c0cd8ba1e3d76068f9217f3613f18ca8bb3aeadec84f811f002c05881dbdf54c"
+    }
+  ],
+  "readme": "# 玫瑰镀铬材质（RoseChromeMaterial）\n\n经典液态玫瑰金镀铬天际线反射材质，以超高反差暗酒红地平线分隔暖蜜桃金天光与冷丁香紫下反射，结合 3D 倒角法线高光与利落扫掠星芒。\n\n## 特点\n- **纯 SkSL 零 C# 原子材质**：完全自包含，不依赖背景画面，普通背景与透明通道导出效果 100% 一致。\n- **物理启发 3D 倒角反射**：通过 `TargetRegionCoverage` 生成平滑覆盖场计算法线，让天际线反射与边缘棱光自动贴合每一笔笔画形态。\n- **高反差复古未来感**：支持自由切换玫瑰金、冷银蓝等金属天际线色板。\n- **深浅背景通吃**：内置金属边缘轮廓压暗与高光分离，无论深色舞台还是明亮纸面都清晰锐利。\n"
+}

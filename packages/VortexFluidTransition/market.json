@@ -1,0 +1,39 @@
+{
+  "slug": "vortex-fluid-transition",
+  "packageId": "makokara.official.vortex-fluid-transition",
+  "title": "漩涡流散",
+  "subtitle": "Vortex Fluid",
+  "summary": "以逐字中心为涡眼、卷起水光漩涡将字符旋出定格或扭转吸入渐隐涡环的流体出入场过渡效果。",
+  "description": "在准备阶段通过基础布局索引预计算每个字符的真实世界坐标中心，全程零分配驱动逐字极坐标涡流畸变：入场时字符从旋转的水波涡眼中舒展凝聚成清晰字形，退场时伴随螺旋水花臂与淡青涡环光晕向中心收束消散。兼容透明通道导出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "漩涡流体",
+    "逐字涡眼",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "water",
+    "flip",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 92,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "幻想与奇幻主题 OP/ED",
+    "电音、Future Bass 与氛围电子",
+    "水下与时空穿越场景"
+  ],
+  "previewNotes": "预览于深邃星云舞台展示逐字从旋转水波涡眼中舒展浮现，以及退场时拧转收束入发光涡环的全过程。"
+}

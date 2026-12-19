@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.linen-weave-material",
+  "name": "粗织亚麻",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/linen-weave-material.graph.json",
+      "role": "graph",
+      "sha256": "807370ac4e8aa068447a634f8480745a8d5f236751c41af93dcaf39e4c8b936c"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/linen-weave-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "554fe0b5d3dd8cec8313030c72ecac695d4bfeaa770d02fcbdb7574542850541"
+    },
+    {
+      "path": "shaders/linen-weave-material.sksl",
+      "role": "shader",
+      "sha256": "3428b4a17e83769dfd361434a0424bab8cb07e0fa7a54397924177c56baf2c4f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bcec41e8fd72bcb42778b338a6cafa3043eef34978dc3034a6013fb639d127b9"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "经线暖麦色",
+      "default": {
+        "r": 0.92,
+        "g": 0.86,
+        "b": 0.75,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "weftColor",
+      "type": "color",
+      "label": "纬线象牙白",
+      "default": {
+        "r": 0.98,
+        "g": 0.95,
+        "b": 0.89,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "shadowColor",
+      "type": "color",
+      "label": "织隙麻褐色",
+      "default": {
+        "r": 0.62,
+        "g": 0.53,
+        "b": 0.41,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "weaveScale",
+      "type": "number",
+      "label": "织纹疏密",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.4
+    },
+    {
+      "id": "slubStrength",
+      "type": "number",
+      "label": "粗节肌理",
+      "default": 0.74,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sheenStrength",
+      "type": "number",
+      "label": "柔麻光泽",
+      "default": 0.38,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "linen-weave-material",
+      "kind": "material",
+      "name": "粗织亚麻材质",
+      "graph": "graphs/linen-weave-material.graph.json",
+      "parameters": [
+        "baseColor",
+        "weftColor",
+        "shadowColor",
+        "weaveScale",
+        "slubStrength",
+        "sheenStrength"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F3EADBFF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#DECDB2FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#A38D70FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

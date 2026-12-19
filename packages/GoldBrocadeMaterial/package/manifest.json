@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.gold-brocade-material",
+  "name": "金线刺绣",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/gold-brocade-material.graph.json",
+      "role": "graph",
+      "sha256": "3fc2480e841978ef1b47ddcb3a59404200a0d57d8e4184328f9092437a3bd6ae"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/gold-brocade-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "07be5cd05e7ca181bf88b6ab0e877cb7987fa26e8127e975314dfdeb0ce9c343"
+    },
+    {
+      "path": "shaders/gold-brocade-material.sksl",
+      "role": "shader",
+      "sha256": "606ae91a90e1fba110177960d81d4253eaaaa086d56a4d4855669a56aa0ff921"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e2891fb277d27505f84137abcd060695e6dffe565ae78fbae7098cc5f89cd108"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "groundColor",
+      "type": "color",
+      "label": "绀青缎底色",
+      "default": {
+        "r": 0.14,
+        "g": 0.26,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldColor",
+      "type": "color",
+      "label": "织金丝线色",
+      "default": {
+        "r": 0.93,
+        "g": 0.72,
+        "b": 0.29,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "glintColor",
+      "type": "color",
+      "label": "流金高光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.95,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "patternScale",
+      "type": "number",
+      "label": "纹样疏密",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.4
+    },
+    {
+      "id": "goldStrength",
+      "type": "number",
+      "label": "金线织显度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glintSpeed",
+      "type": "number",
+      "label": "流光速度",
+      "default": 0.48,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "gold-brocade-material",
+      "kind": "material",
+      "name": "金线刺绣材质",
+      "graph": "graphs/gold-brocade-material.graph.json",
+      "parameters": [
+        "groundColor",
+        "goldColor",
+        "glintColor",
+        "patternScale",
+        "goldStrength",
+        "glintSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F0CA6BFF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#1E3259FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#14223DFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

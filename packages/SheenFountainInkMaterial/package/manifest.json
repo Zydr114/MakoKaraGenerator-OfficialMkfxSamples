@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.sheen-fountain-ink-material",
+  "name": "钢笔彩墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/sheen-fountain-ink-material.graph.json",
+      "role": "graph",
+      "sha256": "446d89856e306433cc8b5e8ebb9bf15680f599103af143e4c811106c13b92b84"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "a3f3585ccf8e79a92e159ed8536c189e256dee00dcfecb756470f5dccf9e8d8d"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink-material.sksl",
+      "role": "shader",
+      "sha256": "69ad58fb5d757f2c4b8916d52dab0cfda3a17f70c42a1d132714bae1fd800743"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bccf50ee2c55d9bbf565816ca363e5e1cc759383c730b31e96d208768050e0e1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "inkBaseColor",
+      "type": "color",
+      "label": "孔雀青主墨",
+      "default": {
+        "r": 0.09,
+        "g": 0.56,
+        "b": 0.64,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "poolColor",
+      "type": "color",
+      "label": "普鲁士积墨色",
+      "default": {
+        "r": 0.05,
+        "g": 0.2,
+        "b": 0.34,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "金属紫红Sheen",
+      "default": {
+        "r": 0.96,
+        "g": 0.3,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sheenIntensity",
+      "type": "number",
+      "label": "Sheen偏光强度",
+      "default": 0.92,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "wetGloss",
+      "type": "number",
+      "label": "湿润液面反光",
+      "default": 0.8,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "shimmerSpeed",
+      "type": "number",
+      "label": "流光角度速度",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "sheen-fountain-ink-material",
+      "kind": "material",
+      "name": "钢笔彩墨材质",
+      "graph": "graphs/sheen-fountain-ink-material.graph.json",
+      "parameters": [
+        "inkBaseColor",
+        "poolColor",
+        "sheenColor",
+        "sheenIntensity",
+        "wetGloss",
+        "shimmerSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 130,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F04D73FF"
+            },
+            {
+              "offset": 0.48,
+              "color": "#147D8FFF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#0A2B4AFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

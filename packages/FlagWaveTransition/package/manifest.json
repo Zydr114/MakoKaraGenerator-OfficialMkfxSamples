@@ -1,0 +1,219 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.flag-wave-transition",
+  "name": "风旗波展",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FlagWaveTransition.cs",
+      "role": "csharp",
+      "sha256": "5bf5203460d77c682333044c1026b0e77087fd67c2488d819d72657758b462be"
+    },
+    {
+      "path": "graphs/flag-wave.graph.json",
+      "role": "graph",
+      "sha256": "af793b8a1d6385be36a5976ee7b6ccf3007e054a473459ea4b183564202b36cd"
+    },
+    {
+      "path": "shaders/flag-wave.program.json",
+      "role": "shaderProgram",
+      "sha256": "b4d8a1242c65b92a11fb177f14a1081e648de41e1f51ce9c66b6b31acddf9d8c"
+    },
+    {
+      "path": "shaders/flag-wave.sksl",
+      "role": "shader",
+      "sha256": "f61b0a3bcab746bc945f54787f7c0f1c5c6a9996de18a3964b158d5cd6d05171"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c01d1056ee065ca52d801c79c9f0647920c56cc8f26cd2ecb3a4e9bb34693a44"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用迎风波展入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "单字波展时长",
+      "default": 580000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "enterStagger",
+      "type": "duration",
+      "label": "入场逐字错峰",
+      "default": 60000,
+      "min": 0,
+      "max": 220000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "单字随风退场时长",
+      "default": 560000,
+      "min": 180000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "exitStagger",
+      "type": "duration",
+      "label": "退场逐字错峰",
+      "default": 52000,
+      "min": 0,
+      "max": 200000,
+      "unit": "us"
+    },
+    {
+      "id": "waveAmpPx",
+      "type": "number",
+      "label": "绸面波浪振幅",
+      "default": 20.0,
+      "min": 4.0,
+      "max": 38.0,
+      "unit": "px"
+    },
+    {
+      "id": "wavelengthPx",
+      "type": "number",
+      "label": "风波波长",
+      "default": 195.0,
+      "min": 85.0,
+      "max": 420.0,
+      "unit": "px"
+    },
+    {
+      "id": "windSpeed",
+      "type": "number",
+      "label": "微风推进速度",
+      "default": 1.65,
+      "min": 0.4,
+      "max": 4.0
+    },
+    {
+      "id": "sheenStrength",
+      "type": "number",
+      "label": "波峰丝绸高光",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "受光丝绸色调",
+      "default": {
+        "r": 0.88,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "风波缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "flag-wave-transition",
+      "kind": "controller",
+      "name": "风旗波展出入场",
+      "entryType": "FlagWaveTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "enterStagger",
+        "exitDuration",
+        "exitStagger",
+        "waveAmpPx",
+        "wavelengthPx",
+        "windSpeed",
+        "sheenStrength",
+        "sheenColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "wind-transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "wind-opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "flag-wave",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "flag-wave",
+      "kind": "graph",
+      "name": "风旗丝波着色图",
+      "graph": "graphs/flag-wave.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

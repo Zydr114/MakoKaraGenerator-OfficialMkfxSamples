@@ -1,0 +1,210 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.caustic-tide-transition",
+  "name": "潮汐波涌",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:5f6eb506de8505755ff551f5471cda45b08be4edcdc76859d67269b36fef08d5",
+  "archiveSizeBytes": 7944,
+  "archiveSha256": "bdcd5c9c2eafe262a20660e52f9dac0bbc7cf8ed9c099c40d46fcc57b64f4a5c",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "caustic-tide-transition",
+      "kind": "controller",
+      "name": "潮汐波涌出入场",
+      "entryType": "CausticTideTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "waveAngleDeg",
+        "crestWidthPx",
+        "refractPx",
+        "prismPx",
+        "causticColor",
+        "foamColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "tide",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "caustic-tide",
+      "kind": "graph",
+      "name": "潮汐波涌图像图",
+      "graph": "graphs/caustic-tide.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用潮汐扫入场",
+      "type": "boolean"
+    },
+    {
+      "default": 680000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 900000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 16,
+      "id": "waveAngleDeg",
+      "label": "波峰倾角",
+      "max": 45,
+      "min": -45,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 92,
+      "id": "crestWidthPx",
+      "label": "焦散波带宽度",
+      "max": 180,
+      "min": 40,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14,
+      "id": "refractPx",
+      "label": "水波折射振幅",
+      "max": 26,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 4.5,
+      "id": "prismPx",
+      "label": "波峰棱镜色散",
+      "max": 6,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 1,
+        "g": 0.95,
+        "r": 0.38
+      },
+      "id": "causticColor",
+      "label": "水下焦散光色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 1,
+        "g": 0.99,
+        "r": 0.92
+      },
+      "id": "foamColor",
+      "label": "潮峰浪沫高光",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 636,
+      "sha256": "172893c482eb2db59a961c22e3403dae0d7a2cd6d05a0f1d2d0b6fe3e36bc889"
+    },
+    {
+      "path": "graphs/caustic-tide.graph.json",
+      "role": "graph",
+      "sizeBytes": 1711,
+      "sha256": "a78c2e1d709ec739311a569bc483828e7c6f66048b46da03be5b0fb0c551c7d5"
+    },
+    {
+      "path": "shaders/caustic-tide.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 653,
+      "sha256": "245dc3dcf611c96050e4d9effc82ed4050eeeabad7bfe7f129c9bf4327cf86ac"
+    },
+    {
+      "path": "shaders/caustic-tide.sksl",
+      "role": "shader",
+      "sizeBytes": 5350,
+      "sha256": "cfa696da365467ebf7f023a03f01df5109959abe8616bee0e97692147c4ff8e9"
+    },
+    {
+      "path": "src/CausticTideTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10518,
+      "sha256": "374f21f62f3e7a54cc2e32c228617a27134ff1a99b6e21b430988b8127154e8e"
+    }
+  ],
+  "readme": "# 潮汐波涌 (`CausticTideTransition`)\n\n以水下焦散光网与斜向潮汐波峰横扫为特色的流体出入场过渡效果。\n\n## 效果特点\n- **精准行宽扫掠**：在 `Declare` 阶段预计算每行包含注音在内的真实包围盒 `lineRect`，确保任意倾角下波峰都能贴合首尾字符顺畅扫过。\n- **焦散光网与棱镜色散**：纯 SkSL 合成双层水波干涉焦散丝网、浪峰正弦起伏折射与微幅 RGB 虹彩色散，浪沫高光严格随字形遮罩柔和贴合，透明导出干净无边界框。\n- **静置锐利**：入场结束后卸载图像图，保持歌词本体清晰锐利。\n"
+}

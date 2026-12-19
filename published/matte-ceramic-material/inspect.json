@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.matte-ceramic-material",
+  "name": "雾面素瓷",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:03e06a3ba354358c6aeeb5d7919feb16d8d0c254a18f896976bb2f5a5848cfb1",
+  "archiveSizeBytes": 6238,
+  "archiveSha256": "77ab0a493c831fe5ee4caa354ab1f49dc79f0d57cca56173a58d51e6a459518c",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "matte-ceramic-material",
+      "kind": "material",
+      "name": "雾面素瓷材质",
+      "graph": "graphs/matte-ceramic-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "shadowColor",
+        "rimColor",
+        "speckleDensity",
+        "matteRoughness",
+        "rimSheen"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.77,
+        "g": 0.85,
+        "r": 0.9
+      },
+      "id": "baseColor",
+      "label": "素瓷胎体色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.34,
+        "g": 0.41,
+        "r": 0.52
+      },
+      "id": "shadowColor",
+      "label": "窑变暗部色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.9,
+        "g": 0.96,
+        "r": 1
+      },
+      "id": "rimColor",
+      "label": "柔光轮廓色",
+      "type": "color"
+    },
+    {
+      "default": 0.62,
+      "id": "speckleDensity",
+      "label": "矿物铁斑密度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.66,
+      "id": "matteRoughness",
+      "label": "雾面颗粒质感",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.56,
+      "id": "rimSheen",
+      "label": "柔光倒角强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 655,
+      "sha256": "826f6a4cfdabd79beffa20658dd99321729d9a5d1016ae53ef597d9713f2cc23"
+    },
+    {
+      "path": "graphs/matte-ceramic-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2291,
+      "sha256": "b78fc802854390186e0443a8f80d025b810e4130ec0539b8c64c49263172960f"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/matte-ceramic-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 628,
+      "sha256": "4bb9957b9b3aa0eaad951c3ae780bb449d77169080dbd9f88f9c504f7a2ef89a"
+    },
+    {
+      "path": "shaders/matte-ceramic-material.sksl",
+      "role": "shader",
+      "sizeBytes": 7267,
+      "sha256": "b11c2c7db7bb118afddc1c42b32f0866f854c375acdd7b71583a70881a3e2574"
+    }
+  ],
+  "readme": "# 雾面素瓷材质（MatteCeramicMaterial）\n\n灵感源自日系手作信乐烧与美浓烧素瓷器物：温润米白陶土胎体、细碎窑变矿物铁斑、细腻哑光拉坯微纹，与完全无镜面反光的柔和漫反射倒角光照。\n\n## 特点\n- **与玻璃质感彻底区隔**：纯哑光素烧陶瓷肌理，零背景折射、零镜面高光，呈现克制温厚的触感。\n- **真实矿物铁斑与窑变边缘**：多尺度天然铁点、暖赭砂粒与边缘露胎微暗圈，让亮色陶瓷在明亮纸面上依然立体清晰。\n- **纯 SkSL 零 C# 原子材质**：完全自包含，透明通道导出与普通背景 100% 一致。\n"
+}

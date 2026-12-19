@@ -1,0 +1,37 @@
+{
+  "slug": "rose-chrome-material",
+  "packageId": "makokara.official.rose-chrome-material",
+  "title": "玫瑰镀铬",
+  "subtitle": "Rose Chrome",
+  "summary": "液态玫瑰金镀铬天际线反射材质，高反差酒红地平线与 3D 倒角扫光兼具金属雕塑感。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "镀铬",
+    "玫瑰金",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "reflect",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 50,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "蒸汽波",
+    "城市流行",
+    "电音副歌",
+    "复古未来"
+  ]
+}

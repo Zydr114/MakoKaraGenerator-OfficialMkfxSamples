@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "zh-workshop",
+    "background": "daylight-paper",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": true
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ink-current-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2080,
+        2220,
+        2380,
+        3250,
+        5140,
+        5320,
+        5520,
+        5780
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "ink-current-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "aurora-stage",
+      "overrides": {},
+      "timesMs": [
+        2120,
+        2280,
+        3250,
+        5200,
+        5460
+      ]
+    },
+    {
+      "name": "twilight-check",
+      "exportId": "ink-current-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-standard",
+      "ruby": false,
+      "background": "prism-studio",
+      "overrides": {
+        "currentPx": 34.0,
+        "angleDeg": -28.0
+      },
+      "timesMs": [
+        2120,
+        2280,
+        5200,
+        5460
+      ]
+    }
+  ]
+}

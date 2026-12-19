@@ -1,0 +1,39 @@
+{
+  "slug": "magnetic-snap-transition",
+  "packageId": "makokara.official.magnetic-snap-transition",
+  "title": "磁吸归位",
+  "subtitle": "Magnetic Snap",
+  "summary": "主字与注音字簇从轻倾离散漂浮态如磁力牵引般弹性吸附归位，退场反向散逸。",
+  "description": "纯 C# 驱动 `cluster.affine` 逐簇调度确定性离散漂浮位移、倾角与微缩放；注音字簇带额外上方浮离与归巢滞后，以弹性过冲精准落回基线对齐，退场先蓄力内收再反向散开渐隐。",
+  "category": "controller",
+  "tags": [
+    "出入场过渡",
+    "字簇联动",
+    "磁吸归位",
+    "弹性回稳",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "bounce",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "流行轻快与电子流行",
+    "多注音日系歌词",
+    "科技感简洁动效视频"
+  ],
+  "previewNotes": "预览于暮云微光背景展示主字与注音从离散倾斜态磁吸归位以及退场蓄力散逸的全过程。"
+}

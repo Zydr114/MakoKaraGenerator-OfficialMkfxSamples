@@ -1,0 +1,6 @@
+uniform shader coverage;
+
+half4 main(float2 p) {
+    half a = clamp(coverage.eval(p).a, half(0.0), half(1.0));
+    return half4(a, a, a, a);
+}

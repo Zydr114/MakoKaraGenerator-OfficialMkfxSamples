@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/vortex-fluid.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "centerPx", "type": "float2" },
+    { "name": "swirlTurns", "type": "float" },
+    { "name": "vortexRadiusPx", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "foamColor", "type": "color" },
+    { "name": "deepColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

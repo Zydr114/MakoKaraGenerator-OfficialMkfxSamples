@@ -1,0 +1,39 @@
+{
+  "slug": "split-wing-echo",
+  "packageId": "makokara.official.split-wing-echo",
+  "title": "双翼裂影",
+  "subtitle": "Split Wing Echo",
+  "summary": "起唱时向左上与右上对称裂变出一对冰蓝与绯粉双色字形翼影，轻柔羽化展翼后渐隐消散。",
+  "description": "面向抒情、空灵与动漫 OP/ED 场景的棱镜裂影混合特效：当前演唱字轻盈上浮，同步通过 ImageGraph 与 SkSL 向左上方与右上方对称裂变出冰蓝与绯粉双色真实字形翼影，附带外侧淡雅羽化副影与无灰叠棱镜融合，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "双翼裂影",
+    "棱镜双色",
+    "字形重影",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "prism",
+    "fade",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 42,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系动漫 OP/ED 副歌",
+    "空灵电音与治愈抒情曲",
+    "梦幻双色视觉演出"
+  ],
+  "previewNotes": "展示逐字演唱时冰蓝与绯粉双翼对称展开、重叠棱镜微光与羽化消散效果。"
+}

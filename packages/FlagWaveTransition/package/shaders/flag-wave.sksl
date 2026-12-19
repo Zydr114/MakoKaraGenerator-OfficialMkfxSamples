@@ -1,0 +1,49 @@
+uniform float strength;
+uniform float waveAmpPx;
+uniform float wavelengthPx;
+uniform float windSpeed;
+uniform float sheenStrength;
+uniform float timeSeconds;
+layout(color) uniform float4 sheenColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float s = clamp(strength, 0.0, 1.0);
+    if (s <= 0.001) {
+        return original.eval(p);
+    }
+
+    float wl = max(60.0, wavelengthPx);
+    float k1 = 6.2831853 / wl;
+    float k2 = 6.2831853 / (wl * 0.56);
+    float w1 = timeSeconds * windSpeed * 6.2831853;
+    float w2 = timeSeconds * windSpeed * 8.95;
+
+    // 沿画布连续推进的丝绸斜向波浪场：相邻字元共享相位，形成完整旗面涟漪
+    float phase1 = (p.x - p.y * 0.24) * k1 - w1;
+    float phase2 = (p.x + p.y * 0.18) * k2 - w2;
+
+    float waveY = (sin(phase1) * 0.78 + sin(phase2) * 0.28) * waveAmpPx * s;
+    float waveX = (cos(phase1) * 0.24 + cos(phase2) * 0.12) * waveAmpPx * s * 0.65;
+
+    half4 sampled = original.eval(p - float2(waveX, waveY));
+    if (sampled.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    // 依据波面斜率叠加丝绸波峰受光与波谷柔影
+    float slope = cos(phase1) * 0.78 + cos(phase2) * 0.34;
+    float crest = max(0.0, slope);
+    float trough = max(0.0, -slope);
+
+    float a = float(sampled.a);
+    float3 rgb = float3(sampled.rgb) / a;
+    float sheenAmt = clamp(crest * sheenStrength * sheenColor.a * s * 0.85, 0.0, 0.82);
+    float shadowAmt = clamp(trough * sheenStrength * s * 0.52, 0.0, 0.45);
+
+    float3 lit = mix(rgb, sheenColor.rgb * 1.12, sheenAmt);
+    lit = clamp(lit * (1.0 - shadowAmt), 0.0, 1.0);
+    float outA = clamp(a, 0.0, 1.0);
+    return half4(half3(lit * outA), half(outA));
+}

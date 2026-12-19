@@ -1,0 +1,192 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.laser-slice-reveal",
+  "name": "光刃斜切",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/LaserSliceReveal.cs",
+      "role": "csharp",
+      "sha256": "9bd7600c4f4340bed3183f723e7e3dfe00a1dba1867b6bffca268b509692cd21"
+    },
+    {
+      "path": "graphs/laser-slice.graph.json",
+      "role": "graph",
+      "sha256": "43ecee7b3b18469b3eadd06eced55ac357d91a5ee03f4e3e985ff0ff7942bbe1"
+    },
+    {
+      "path": "shaders/laser-slice.program.json",
+      "role": "shaderProgram",
+      "sha256": "bcd73ef47443d5658039f025a41c77ea3ba1d8a655cd0c02b42bd4eb5abe7c2e"
+    },
+    {
+      "path": "shaders/laser-slice.sksl",
+      "role": "shader",
+      "sha256": "578d4bdd1ccfcea4915191dab5a3ec19c713d7ec2ce9b8994d0a361ff06b65f7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d06785dd4a8575f9b0fdde34170e03b7aea48a3a92ba71fbf03be7dd08b95cef"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用光刃切入入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "斜切展开时长",
+      "default": 540000,
+      "min": 140000,
+      "max": 1500000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "斜切劈开退场时长",
+      "default": 620000,
+      "min": 160000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "bladeSlope",
+      "type": "number",
+      "label": "刀锋倾斜系数",
+      "default": 0.42,
+      "min": 0.1,
+      "max": 1.0
+    },
+    {
+      "id": "shearPx",
+      "type": "number",
+      "label": "切口错位幅度",
+      "default": 26.0,
+      "min": 6.0,
+      "max": 52.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowWidthPx",
+      "type": "number",
+      "label": "光刃辉光宽度",
+      "default": 34.0,
+      "min": 12.0,
+      "max": 72.0,
+      "unit": "px"
+    },
+    {
+      "id": "laserColor",
+      "type": "color",
+      "label": "主光刃颜色",
+      "default": {
+        "r": 0.28,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "prismColor",
+      "type": "color",
+      "label": "棱镜余芒色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.34,
+        "b": 0.86,
+        "a": 0.9
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "切割缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "laser-slice-reveal",
+      "kind": "controller",
+      "name": "光刃斜切出入场",
+      "entryType": "LaserSliceReveal",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "bladeSlope",
+        "shearPx",
+        "glowWidthPx",
+        "laserColor",
+        "prismColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "laser",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "laser-slice",
+      "kind": "graph",
+      "name": "光刃斜切着色图",
+      "graph": "graphs/laser-slice.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

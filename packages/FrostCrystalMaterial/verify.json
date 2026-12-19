@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "凍てつく窓の結晶たち",
+        "startMs": 1500,
+        "endMs": 4800
+      },
+      {
+        "text": "白い息が蒼くほどけて",
+        "startMs": 5000,
+        "endMs": 8600
+      },
+      {
+        "text": "冬の静けさに煌めく",
+        "startMs": 8800,
+        "endMs": 12400
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "frost-crystal-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3400,
+        4400,
+        6800,
+        10400
+      ],
+      "background": "aurora-stage",
+      "seed": 23,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
+      }
+    },
+    {
+      "name": "midnight-glacier",
+      "exportId": "frost-crystal-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "iceCoreColor": { "r": 0.42, "g": 0.72, "b": 0.94, "a": 1.0 },
+        "deepGlacierColor": { "r": 0.10, "g": 0.24, "b": 0.46, "a": 1.0 },
+        "frostRimColor": { "r": 0.88, "g": 0.97, "b": 1.0, "a": 1.0 },
+        "crystalScale": 0.84,
+        "sparkleAmount": 0.80
+      },
+      "timesMs": [
+        2400,
+        3600,
+        6800,
+        10400
+      ],
+      "background": "dark-stage",
+      "seed": 23
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "frost-crystal-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "crystalScale": 0.82,
+        "frostDensity": 0.68
+      },
+      "timesMs": [
+        2600,
+        3800,
+        6800
+      ],
+      "background": "daylight-paper",
+      "seed": 23
+    }
+  ]
+}

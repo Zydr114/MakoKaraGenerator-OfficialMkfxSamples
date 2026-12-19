@@ -1,0 +1,160 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.moon-silk-material",
+  "name": "月白素绢",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7deacf1f2a56cb95bb8f10d185597b71ab454655c2009ce94cdaaae951385981",
+  "archiveSizeBytes": 6125,
+  "archiveSha256": "b4c711bf5bf8a8ff1d0642747e5c7ecfe24d0ae2ac3f649979acd6193bdcd86f",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "moon-silk-material",
+      "kind": "material",
+      "name": "月白素绢材质",
+      "graph": "graphs/moon-silk-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "celadonColor",
+        "mistColor",
+        "rippleDepth",
+        "gauzeWeave",
+        "luminousGlow",
+        "windSpeed",
+        "opacity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.98,
+        "g": 0.97,
+        "r": 0.94
+      },
+      "id": "baseColor",
+      "label": "月白主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.74,
+        "g": 0.69,
+        "r": 0.5
+      },
+      "id": "celadonColor",
+      "label": "天青折影色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.99,
+        "g": 0.96,
+        "r": 0.86
+      },
+      "id": "mistColor",
+      "label": "清辉透光色",
+      "type": "color"
+    },
+    {
+      "default": 0.65,
+      "id": "rippleDepth",
+      "label": "轻纱风波起伏",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.48,
+      "id": "gauzeWeave",
+      "label": "素绢经纬纹理",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.6,
+      "id": "luminousGlow",
+      "label": "月华透亮柔光",
+      "max": 1.2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.42,
+      "id": "windSpeed",
+      "label": "微风流动速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.93,
+      "id": "opacity",
+      "label": "绢纱不透明度",
+      "max": 1,
+      "min": 0.35,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 697,
+      "sha256": "ed8026b374bede11c39cab852803fed434e58d04ea9a8801ed609da131602aa5"
+    },
+    {
+      "path": "graphs/moon-silk-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2291,
+      "sha256": "acbc02e0c76e0589baed076f3169609bace110974405fcd093032031b5b154f0"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/moon-silk-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 713,
+      "sha256": "bdb3e34178f352d3190e1844f6535cef7c49f207f9673e4ff499c5efd8cbc14d"
+    },
+    {
+      "path": "shaders/moon-silk-material.sksl",
+      "role": "shader",
+      "sizeBytes": 5624,
+      "sha256": "01200aeaa60924f18c1c745f369d562d17ab86382aa98c39665d32703ee47777"
+    }
+  ],
+  "readme": "# 月白素绢材质（MoonSilkMaterial）\n\n清冷月白与淡天青轻透素绢材质，伴随柔和流动的风波褶皱、细腻生绢平纹与逆光月华薄晕，空灵澄澈而不失清晰度。\n\n## 特点\n- **风拂素绢褶皱**：低频风波域扭曲构建轻盈流动的纱面起伏，月白波峰与天青波谷过渡温润。\n- **生绢经纬与竹节**：细腻正交经纬纹叠加以低频噪点模拟的天然竹节丝理，还原传统素绢触感。\n- **逆光轻透月晕**：通过平滑 `TargetRegionCoverage` 构建薄透逆光边缘与微幅褶皱透明度呼吸。\n- **透明导出安全**：纯自包含 SkSL 材质，内置月白至天青线性 RGB 渐变 `fallback`。\n"
+}

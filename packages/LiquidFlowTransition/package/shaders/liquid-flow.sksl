@@ -1,0 +1,107 @@
+uniform float mode;
+uniform float progress;
+uniform float flowPx;
+uniform float warpScalePx;
+uniform float edgeSoftness;
+uniform float seedOffset;
+layout(color) uniform float4 tintColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float sum = 0.0;
+    float amp = 0.50;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.03 + float2(19.1, 7.3);
+        amp *= 0.5;
+    }
+    return sum;
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+    float dissolve = (isExit > 0.5) ? u : (1.0 - u);
+
+    float env = smoothstep(0.0, 0.06, dissolve) * (1.0 - smoothstep(0.94, 1.0, dissolve));
+    float scale = max(24.0, warpScalePx);
+    float2 seedShift = float2(seedOffset * 17.3, seedOffset * 9.7);
+
+    // 随过渡进程整体沿水流推进的坐标偏移
+    float dirSign = (isExit > 0.5) ? 1.0 : -1.0;
+    float2 streamAdvect = float2(-dirSign * dissolve * 0.85, dissolve * 0.22);
+    float2 uv = float2(p.x / (scale * 1.15), p.y / (scale * 0.82)) + seedShift + streamAdvect;
+
+    // 两阶段 FBM Domain Warping（q -> r -> warpField）
+    float2 q = float2(
+        fbm(uv + float2(0.0, 0.0)),
+        fbm(uv + float2(5.2, 1.3))
+    );
+    float2 r = float2(
+        fbm(uv + 1.9 * q + float2(1.7, 9.2)),
+        fbm(uv + 1.9 * q + float2(8.3, 2.8))
+    );
+    float warpField = fbm(uv + 1.6 * r);
+
+    // 流体速度场：定向水流剪切 + 涡旋扰动
+    float strength = pow(dissolve, 1.15) * clamp(flowPx, 0.0, 36.0);
+    float2 swirl = (r - 0.5) * 1.65 + (q - 0.5) * 0.55;
+    float2 current = float2(dirSign * (0.68 + 0.55 * warpField), 0.14 * sin(p.x * 0.018 + seedOffset * 3.1));
+    float2 disp = (swirl + current) * strength;
+
+    float dispLen = length(disp);
+    if (dispLen > 39.0) {
+        disp *= (39.0 / dispLen);
+    }
+
+    // 主采样 + 液膜微胀折射辅助采样
+    half4 coreSample = original.eval(p - disp);
+    float2 swellStep = normalize(disp + float2(0.001, 0.0005)) * (2.6 * env);
+    half4 swellSample = original.eval(p - disp + swellStep);
+    half4 sampled = mix(coreSample, max(coreSample, swellSample), half(0.45 * env));
+
+    if (sampled.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    // 有机液体阈值侵蚀与青白液缘高光带
+    float soft = clamp(edgeSoftness, 0.08, 0.45);
+    float fieldVal = clamp((warpField * 0.78 + r.x * 0.22 - 0.16) / 0.62, 0.0, 1.0);
+    float thresh = mix(-soft, 1.0 + soft, dissolve);
+    float keep = smoothstep(thresh - soft, thresh + soft * 0.85, fieldVal);
+
+    float outAlpha = float(sampled.a) * keep;
+    if (outAlpha <= 0.001) {
+        return half4(0.0);
+    }
+
+    float front = 4.0 * keep * (1.0 - keep);
+    float caustic = clamp((r.y - 0.36) * 2.2, 0.0, 1.0);
+    float rimGlow = clamp((front * 0.92 + caustic * env * 0.38) * tintColor.a, 0.0, 0.92);
+
+    float3 straight = float3(sampled.rgb) / max(0.001, float(sampled.a));
+    // 液缘高光带向清透青白提亮并混合 tintColor，保证深浅底都有液体反光感
+    float3 liquidHighlight = mix(tintColor.rgb, float3(0.95, 0.99, 1.0), 0.35 * caustic);
+    float3 finalRgb = mix(straight, liquidHighlight, rimGlow * 0.82);
+
+    return half4(half3(finalRgb * outAlpha), half(outAlpha));
+}

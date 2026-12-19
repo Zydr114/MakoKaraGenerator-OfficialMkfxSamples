@@ -1,0 +1,209 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.mint-stroke-recall",
+  "name": "薄荷回笔",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MintStrokeRecall.cs",
+      "role": "csharp",
+      "sha256": "542e83af29b613fbd0e8910eecb2c677bf98bfa6c1097bf11081d9ea8b434b2c"
+    },
+    {
+      "path": "graphs/mint-stroke.graph.json",
+      "role": "graph",
+      "sha256": "d73db52fc10bbd45cd14099432c1c52a0025d5d64ca78603be33598098503339"
+    },
+    {
+      "path": "shaders/mint-stroke.program.json",
+      "role": "shaderProgram",
+      "sha256": "75a9f202518a1d912ac8b004173dca67f917ef338621380e325c47979fd0b5a5"
+    },
+    {
+      "path": "shaders/mint-stroke.sksl",
+      "role": "shader",
+      "sha256": "1cee3e80f9203ae00ca6c536efee9577e483a896aacd71bb241119f3d52b2cff"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "57ef009ea9a69f2df9912c21aa4c663603beff07ac90aa545d233391784c2de9"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用空心轮廓描入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "单字入场时长",
+      "default": 720000,
+      "min": 200000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "单字退场时长",
+      "default": 1050000,
+      "min": 300000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错峰间隔",
+      "default": 110.0,
+      "min": 0.0,
+      "max": 240.0,
+      "unit": "ms"
+    },
+    {
+      "id": "outlineWidthPx",
+      "type": "number",
+      "label": "空心轮廓线宽",
+      "default": 2.6,
+      "min": 1.0,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowIntensity",
+      "type": "number",
+      "label": "辉光与笔尖亮度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "mintColor",
+      "type": "color",
+      "label": "薄荷主色（已唱/轮廓）",
+      "default": {
+        "r": 0.431,
+        "g": 0.961,
+        "b": 0.871,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "deepMintColor",
+      "type": "color",
+      "label": "青薄荷渐变尾色",
+      "default": {
+        "r": 0.243,
+        "g": 0.847,
+        "b": 0.784,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "unsungColor",
+      "type": "color",
+      "label": "未唱清白色",
+      "default": {
+        "r": 0.933,
+        "g": 0.961,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "mint-stroke-recall",
+      "kind": "controller",
+      "name": "薄荷回笔出入场",
+      "entryType": "MintStrokeRecall",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "staggerMs",
+        "outlineWidthPx",
+        "glowIntensity",
+        "mintColor",
+        "deepMintColor",
+        "unsungColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "recall",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "mint-stroke-graph",
+      "kind": "graph",
+      "name": "薄荷空心轮廓回笔图",
+      "graph": "graphs/mint-stroke.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "style.fill",
+    "style.glow",
+    "style.wipe",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1800000
+  },
+  "emitters": []
+}

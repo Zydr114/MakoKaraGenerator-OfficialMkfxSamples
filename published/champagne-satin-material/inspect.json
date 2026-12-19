@@ -1,0 +1,151 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.champagne-satin-material",
+  "name": "香槟缎面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f145a9e3cd1a4d59e17cf640ec5d4371a6a1f9d8b554f94f6e27357d9704506a",
+  "archiveSizeBytes": 6415,
+  "archiveSha256": "a255756b734143af859eed4793de8804a94cd337e5f10a3147e6b1aa8288f15a",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "champagne-satin-material",
+      "kind": "material",
+      "name": "香槟缎面材质",
+      "graph": "graphs/champagne-satin-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "shadowColor",
+        "sheenColor",
+        "drapeContrast",
+        "sheenIntensity",
+        "twillStrength",
+        "flowSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.56,
+        "g": 0.76,
+        "r": 0.89
+      },
+      "id": "baseColor",
+      "label": "香槟主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.25,
+        "g": 0.41,
+        "r": 0.56
+      },
+      "id": "shadowColor",
+      "label": "琥珀折影色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.86,
+        "g": 0.96,
+        "r": 1
+      },
+      "id": "sheenColor",
+      "label": "象牙缎光色",
+      "type": "color"
+    },
+    {
+      "default": 0.72,
+      "id": "drapeContrast",
+      "label": "缎面褶皱对比",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "sheenIntensity",
+      "label": "各向异性丝光",
+      "max": 1.2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.54,
+      "id": "twillStrength",
+      "label": "斜纹织线密度感",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.38,
+      "id": "flowSpeed",
+      "label": "流光速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 718,
+      "sha256": "61aa66d75a661da24992b7a0daf8a3094b66d71a6a46f24a452231cbf19e356d"
+    },
+    {
+      "path": "graphs/champagne-satin-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2263,
+      "sha256": "a7f47018bd88817a2fa0d6dbfd943d070cd8723bd86d4121d2d88cbcbceb8a03"
+    },
+    {
+      "path": "shaders/champagne-satin-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 682,
+      "sha256": "cb8d6b0816b9ed98ee22427905ad3e6ee4f19ba0c2ef6900ba45c0194f0c8be5"
+    },
+    {
+      "path": "shaders/champagne-satin-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6498,
+      "sha256": "c2cdd63db0f82da3067938b472fae170e45160f9b910822015839a49cf850c34"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    }
+  ],
+  "readme": "# 香槟缎面材质（ChampagneSatinMaterial）\n\n暖香槟金斜向垂褶丝缎材质，结合各向异性丝光带、细腻斜纹微丝与平滑滚边倒角，呈现柔和高级的礼服绸缎质感。\n\n## 特点\n- **斜向缎面垂褶**：以域扭曲波动构建真实感斜向褶皱法线，在单行字高内呈现温润的明暗层次。\n- **各向异性丝光**：Kajiya-Kay 风格沿纤维方向拉长的缎面高光，随斜向双波峰缓慢流转。\n- **斜纹微丝与滚边**：叠加细腻斜向 Twill 织线肌理与 `TargetRegionCoverage` 滚边倒角高光，字形饱满立体。\n- **透明导出安全**：纯自包含 SkSL 材质，零背景依赖，内置暖香槟线性 RGB 渐变 `fallback`。\n"
+}

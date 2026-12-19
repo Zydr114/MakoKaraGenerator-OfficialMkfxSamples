@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/linen-weave-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "baseColor", "type": "color" },
+    { "name": "weftColor", "type": "color" },
+    { "name": "shadowColor", "type": "color" },
+    { "name": "weaveScale", "type": "float" },
+    { "name": "slubStrength", "type": "float" },
+    { "name": "sheenStrength", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "藍色に滲む雨上がりの空", "startMs": 1500, "endMs": 4800 },
+      { "text": "和紙の記憶をそっと撫でる", "startMs": 5000, "endMs": 8600 },
+      { "text": "澄んだ波音へ溶けていく", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "indigo-sumi-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 47,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
+      }
+    },
+    {
+      "name": "slate-indigo",
+      "exportId": "indigo-sumi-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "indigoColor": { "r": 0.17, "g": 0.25, "b": 0.36, "a": 1.0 },
+        "washColor": { "r": 0.42, "g": 0.56, "b": 0.68, "a": 1.0 },
+        "iceEdgeColor": { "r": 0.90, "g": 0.94, "b": 0.96, "a": 1.0 }
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "aurora-stage",
+      "seed": 47
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "indigo-sumi-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "fiberBleed": 0.80,
+        "waterBloom": 0.82
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 47
+    }
+  ]
+}

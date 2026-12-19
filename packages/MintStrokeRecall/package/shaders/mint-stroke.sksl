@@ -1,0 +1,169 @@
+uniform float mode;
+uniform float progress;
+uniform float2 centerPx;
+uniform float2 halfSizePx;
+uniform float outlineWidthPx;
+uniform float glowIntensity;
+uniform float seedOffset;
+layout(color) uniform float4 mintColor;
+layout(color) uniform float4 deepMintColor;
+
+uniform shader original;
+uniform shader glyph;
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+
+    float c = glyph.eval(p).a;
+    float w = clamp(outlineWidthPx, 1.0, 6.0);
+    float glowAmt = clamp(glowIntensity, 0.0, 1.5);
+
+    // 紧贴字形边缘的形态学空心轮廓（无须依赖宿主描边宽度，主字与注音均清晰锐利）
+    float rOut = max(0.80, w * 0.55);
+    float rIn = max(0.70, w * 0.70);
+    float rHalo = max(2.0, w * 1.85);
+    float rWide = max(3.8, w * 3.2);
+
+    float maxOuter = c;
+    float minInner = c;
+    float haloAccum = 0.0;
+    float wideAccum = 0.0;
+
+    for (int k = 0; k < 12; k++) {
+        float ang = float(k) * 0.5235987756; // 2*PI / 12
+        float2 dir = float2(cos(ang), sin(ang));
+        float gOut = glyph.eval(p + dir * rOut).a;
+        float gIn = glyph.eval(p + dir * rIn).a;
+        maxOuter = max(maxOuter, gOut);
+        minInner = min(minInner, gIn);
+
+        if (glowAmt > 0.01) {
+            haloAccum += glyph.eval(p + dir * rHalo).a;
+        }
+    }
+
+    if (glowAmt > 0.01) {
+        for (int k = 0; k < 8; k++) {
+            float ang = float(k) * 0.7853981634 + 0.3926990817; // 2*PI / 8 + offset
+            float2 dir = float2(cos(ang), sin(ang));
+            wideAccum += glyph.eval(p + dir * rWide).a;
+        }
+    }
+
+    // 锋利的空心线框环 + 柔化边缘发光晕
+    float rawRing = clamp(maxOuter - minInner, 0.0, 1.0);
+    float sharpRing = smoothstep(0.08, 0.72, rawRing);
+    float outerEdgeMask = clamp(1.0 - minInner * 0.88, 0.0, 1.0);
+    float haloNear = clamp((haloAccum / 12.0) * 1.55, 0.0, 1.0) * outerEdgeMask;
+    float haloFar = clamp((wideAccum / 8.0) * 1.4, 0.0, 1.0) * outerEdgeMask;
+    float halo = clamp(haloNear * 0.62 + haloFar * 0.32, 0.0, 1.0);
+
+    // 归一化字形局部坐标（包含注音包围盒），构造自然笔势路径标量 pathT ∈ [0, 1]
+    float2 hs = max(float2(18.0), halfSizePx);
+    float2 uv = (p - centerPx) / hs;
+    float theta = atan(uv.y, uv.x);
+
+    // 略带弧度回环的对角线推进，避免死板的直线擦除感
+    float diag = clamp(0.5 + 0.28 * uv.x + 0.34 * uv.y, 0.0, 1.0);
+    float curl = 0.5 + 0.46 * sin(theta * 1.5 + seedOffset * 2.7 + uv.x * 1.2 - uv.y * 0.9);
+    float pathT = clamp(mix(diag, curl, 0.24), 0.0, 1.0);
+
+    // 轮廓沿垂直方向的清新薄荷渐变色
+    float gradT = clamp(0.5 + 0.5 * uv.y + 0.16 * uv.x, 0.0, 1.0);
+    float3 mintGrad = mix(mintColor.rgb, deepMintColor.rgb, gradT);
+    float3 crispMintWhite = mix(mintColor.rgb, float3(1.0, 1.0, 1.0), 0.72);
+
+    half4 orig = original.eval(p);
+    float origA = float(orig.a);
+    float3 origRgb = (origA > 0.001) ? (float3(orig.rgb) / origA) : float3(0.95, 0.98, 1.0);
+
+    if (isExit < 0.5) {
+        // ===== ENTER: 空心轮廓循迹描入 → 清透白字柔和填充 =====
+        float drawP = clamp(u / 0.56, 0.0, 1.0);
+        float drawMask = 1.0 - smoothstep(drawP - 0.042, drawP + 0.018, pathT);
+
+        // 正在描绘的锋利激光笔尖（紧贴轮廓边缘，避免空白区起雾）
+        float tipDist = abs(pathT - drawP);
+        float tipActive = smoothstep(0.0, 0.05, drawP) * (1.0 - smoothstep(0.93, 1.0, drawP));
+        float tipCore = exp(-tipDist * tipDist * 300.0) * tipActive;
+        float tipGlow = exp(-tipDist * tipDist * 110.0) * tipActive;
+
+        // 阶段 2（0.48 -> 1.0）：内部实体填充柔和浮现，轮廓光收敛融入清晰静置字形
+        float fillReveal = smoothstep(0.46, 0.96, u);
+        float outlineFade = 1.0 - smoothstep(0.70, 1.0, u);
+        float outlineBoost = smoothstep(0.0, 0.08, u) * outlineFade;
+
+        float bodyA = origA * fillReveal;
+        // 填充刚出现瞬间带一丝薄荷清光
+        float fillFlash = sin(fillReveal * 3.14159265) * 0.24 * glowAmt;
+        float3 bodyRgb = mix(origRgb, crispMintWhite, fillFlash);
+
+        float strokeA = clamp(sharpRing * drawMask * outlineBoost, 0.0, 1.0);
+        float glowA = clamp(halo * drawMask * outlineBoost * 0.48 * glowAmt, 0.0, 0.68);
+        float tipRim = 0.35 + 0.65 * sharpRing;
+        float tipA = clamp((sharpRing * tipCore * 1.15 + haloNear * tipRim * tipGlow * 0.58) * glowAmt * outlineFade, 0.0, 1.0);
+
+        float3 strokeRgb = mix(mintGrad, crispMintWhite, clamp(0.46 + tipCore * 0.54, 0.0, 1.0));
+        float3 tipRgb = float3(0.96, 1.0, 0.99);
+
+        // 预乘 Alpha sourceOver 逐层合成：晕光 -> 填充 -> 锋利空心轮廓 -> 发光笔尖
+        float3 outP = mintGrad * glowA;
+        float outA = glowA;
+
+        outP = bodyRgb * bodyA + outP * (1.0 - bodyA);
+        outA = bodyA + outA * (1.0 - bodyA);
+
+        outP = strokeRgb * strokeA + outP * (1.0 - strokeA);
+        outA = strokeA + outA * (1.0 - strokeA);
+
+        outP = tipRgb * tipA + outP * (1.0 - tipA);
+        outA = tipA + outA * (1.0 - tipA);
+
+        return half4(half3(clamp(outP, 0.0, 1.0)), half(clamp(outA, 0.0, 1.0)));
+    } else {
+        // ===== EXIT: 填充先褪去显露薄荷空心轮廓 → 沿轨迹逆向回笔擦除并闪现笔尖 =====
+        // 阶段 1（0.0 -> 0.32）：内部实体快速淡出，留下璀璨清晰的薄荷空心线框
+        float fillKeep = 1.0 - smoothstep(0.02, 0.32, u);
+        float outlineIgnite = smoothstep(0.0, 0.14, u);
+
+        // 阶段 2（0.24 -> 0.96）：空心轮廓沿 pathT 方向被逐渐擦除，末尾彻底消隐
+        float eraseP = clamp((u - 0.24) / 0.70, 0.0, 1.0);
+        float eraseMask = smoothstep(eraseP - 0.042, eraseP + 0.018, pathT);
+        float endFade = 1.0 - smoothstep(0.90, 1.0, u);
+        float remainMask = eraseMask * endFade;
+
+        // 擦除前锋处的高亮薄荷白笔尖星点（紧贴剩余轮廓，锐利无雾感）
+        float tipDist = abs(pathT - eraseP);
+        float tipActive = smoothstep(0.02, 0.09, eraseP) * (1.0 - smoothstep(0.93, 1.0, eraseP));
+        float tipCore = exp(-tipDist * tipDist * 320.0) * tipActive;
+        float tipGlow = exp(-tipDist * tipDist * 115.0) * tipActive;
+
+        float bodyA = origA * fillKeep;
+        float3 bodyRgb = origRgb;
+
+        // 轮廓在填充褪去瞬间尤为明亮锋利
+        float strokeA = clamp(sharpRing * remainMask * outlineIgnite, 0.0, 1.0);
+        float glowStrength = (0.52 + 0.28 * (1.0 - fillKeep)) * glowAmt;
+        float glowA = clamp(halo * remainMask * outlineIgnite * glowStrength * 0.58, 0.0, 0.76);
+        float tipRim = 0.35 + 0.65 * sharpRing;
+        float tipA = clamp((sharpRing * tipCore * 1.2 + haloNear * tipRim * tipGlow * 0.62) * glowAmt * endFade, 0.0, 1.0);
+
+        float3 strokeRgb = mix(mintGrad, crispMintWhite, clamp(0.28 + tipCore * 0.72, 0.0, 1.0));
+        float3 tipRgb = float3(0.96, 1.0, 0.99);
+
+        float3 outP = mintGrad * glowA;
+        float outA = glowA;
+
+        outP = bodyRgb * bodyA + outP * (1.0 - bodyA);
+        outA = bodyA + outA * (1.0 - bodyA);
+
+        outP = strokeRgb * strokeA + outP * (1.0 - strokeA);
+        outA = strokeA + outA * (1.0 - strokeA);
+
+        outP = tipRgb * tipA + outP * (1.0 - tipA);
+        outA = tipA + outA * (1.0 - tipA);
+
+        return half4(half3(clamp(outP, 0.0, 1.0)), half(clamp(outA, 0.0, 1.0)));
+    }
+}

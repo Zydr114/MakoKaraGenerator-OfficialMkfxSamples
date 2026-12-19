@@ -1,0 +1,194 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.paint-drip-transition",
+  "name": "彩漆流垂",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PaintDripTransition.cs",
+      "role": "csharp",
+      "sha256": "555032d489b4d5c4b0f7f057cdd47954049eda36e5b06c944a6daffb1974ab8f"
+    },
+    {
+      "path": "graphs/paint-drip.graph.json",
+      "role": "graph",
+      "sha256": "a59f50ceffc5c684ef622ef2277dd9cf1565e232cd657419cd68903fd2dc6867"
+    },
+    {
+      "path": "shaders/paint-drip.program.json",
+      "role": "shaderProgram",
+      "sha256": "151694827a5e4e1651387d603c1423de51700897b91e847f5d30fe98ea93cb0d"
+    },
+    {
+      "path": "shaders/paint-drip.sksl",
+      "role": "shader",
+      "sha256": "12df474665baa74c3239a01933594c536ba079884b96a084b7214768b92b3357"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7bbf9bab8599fba428639b282c8620beb810408595bef21daadc7474d27b3370"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用彩漆滴落入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 620000,
+      "min": 150000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 880000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "dripLengthPx",
+      "type": "number",
+      "label": "流垂拉丝长度",
+      "default": 44.0,
+      "min": 16.0,
+      "max": 52.0,
+      "unit": "px"
+    },
+    {
+      "id": "columnWidthPx",
+      "type": "number",
+      "label": "液柱宽度",
+      "default": 24.0,
+      "min": 12.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "viscosity",
+      "type": "number",
+      "label": "黏滞错落度",
+      "default": 0.72,
+      "min": 0.1,
+      "max": 1.0
+    },
+    {
+      "id": "paintColor",
+      "type": "color",
+      "label": "彩漆釉色",
+      "default": {
+        "r": 0.28,
+        "g": 0.80,
+        "b": 1.0,
+        "a": 0.62
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "湿润高光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.99,
+        "b": 0.96,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "paint-drip-transition",
+      "kind": "controller",
+      "name": "彩漆流垂出入场",
+      "entryType": "PaintDripTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "dripLengthPx",
+        "columnWidthPx",
+        "viscosity",
+        "paintColor",
+        "sheenColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "drip",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "paint-drip",
+      "kind": "graph",
+      "name": "彩漆流垂图像图",
+      "graph": "graphs/paint-drip.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "scroll-unroll-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        2260,
+        2440,
+        3250,
+        5140,
+        5320,
+        5540,
+        5820
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "scroll-unroll-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {},
+      "timesMs": [
+        2140,
+        2320,
+        3250,
+        5220,
+        5460
+      ]
+    }
+  ]
+}

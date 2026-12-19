@@ -1,0 +1,191 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.scroll-unroll-transition",
+  "name": "卷轴展开",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ScrollUnrollTransition.cs",
+      "role": "csharp",
+      "sha256": "f893e530f22ff5b4e44b341ecfa1232404a8848a1db8332e97103a526d76170a"
+    },
+    {
+      "path": "graphs/scroll-unroll.graph.json",
+      "role": "graph",
+      "sha256": "61a7880bc745e5771815b340e3a55ce156385cf817ed8152af810fa8a0de92d1"
+    },
+    {
+      "path": "shaders/scroll-unroll.program.json",
+      "role": "shaderProgram",
+      "sha256": "1fe139107e5e337dba0459781b34a16e71a1adb5669ef298cb72f3bdc7c2f7af"
+    },
+    {
+      "path": "shaders/scroll-unroll.sksl",
+      "role": "shader",
+      "sha256": "d8107e5ae2c5cb3aedb0eaeeec03cee3cd7872c44405fd3ec0ce3a142f4c44f6"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "07b74dccb3e064b3af604e9ea333b23691e9ba63ba63daf59497f988d4b7b3a1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用卷轴展开入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "展开时长",
+      "default": 640000,
+      "min": 150000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "卷收时长",
+      "default": 660000,
+      "min": 150000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "rollRadiusPx",
+      "type": "number",
+      "label": "卷轴半径",
+      "default": 42.0,
+      "min": 16.0,
+      "max": 80.0,
+      "unit": "px"
+    },
+    {
+      "id": "curlBrightness",
+      "type": "number",
+      "label": "纸卷高光强度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.4
+    },
+    {
+      "id": "creaseShadow",
+      "type": "number",
+      "label": "折痕投影深度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "paperColor",
+      "type": "color",
+      "label": "宣纸卷面底色",
+      "default": {
+        "r": 0.96,
+        "g": 0.9,
+        "b": 0.77,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "rimColor",
+      "type": "color",
+      "label": "轴边晕染色调",
+      "default": {
+        "r": 0.42,
+        "g": 0.27,
+        "b": 0.16,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "卷展缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "scroll-unroll-transition",
+      "kind": "controller",
+      "name": "卷轴展开出入场",
+      "entryType": "ScrollUnrollTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "rollRadiusPx",
+        "curlBrightness",
+        "creaseShadow",
+        "paperColor",
+        "rimColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "scroll",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "scroll-unroll",
+      "kind": "graph",
+      "name": "卷轴圆柱投影图",
+      "graph": "graphs/scroll-unroll.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

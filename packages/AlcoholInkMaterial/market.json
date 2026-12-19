@@ -1,0 +1,19 @@
+{
+  "slug": "alcohol-ink-material",
+  "packageId": "makokara.official.alcohol-ink-material",
+  "title": "酒精流墨",
+  "subtitle": "Alcohol Ink",
+  "summary": "孔雀青、珊瑚玫与琥珀金通透分层酒精流墨材质，交界处闪烁精致金属金线水痕。",
+  "category": "material",
+  "tags": ["文字材质", "酒精墨", "金线", "透明安全"],
+  "uses": ["material"],
+  "looks": ["ink", "water", "prism"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 100,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["梦幻流行", "艺术MV", "夏日抒情", "精致手帐"]
+}

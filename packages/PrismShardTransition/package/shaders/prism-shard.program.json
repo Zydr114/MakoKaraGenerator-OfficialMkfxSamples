@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/prism-shard.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "lineRect", "type": "float4" },
+    { "name": "shardSizePx", "type": "float" },
+    { "name": "scatterPx", "type": "float" },
+    { "name": "dispersionPx", "type": "float" },
+    { "name": "edgeGlint", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "prismColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

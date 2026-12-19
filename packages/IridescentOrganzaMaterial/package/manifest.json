@@ -1,0 +1,173 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.iridescent-organza-material",
+  "name": "虹彩欧根纱",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/iridescent-organza-material.graph.json",
+      "role": "graph",
+      "sha256": "d4dad91f4ab87c7f44e1e204fc193a7c313afcbb9a4b9cb2d562672ba1110253"
+    },
+    {
+      "path": "shaders/iridescent-organza-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "c0dc04b643e82bb1c7d80c2abde277b9b494dbc0ea44a4bb693096659ce4f977"
+    },
+    {
+      "path": "shaders/iridescent-organza-material.sksl",
+      "role": "shader",
+      "sha256": "852d116c81f0aee2fe56cb7f70904f9ee8b5d4d1eb1f710b9020974f03fd1772"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "25bf155a7edcbd758000ae316281b7e900c41e8ac2ae1dd06f01d4905e6b3f09"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pearlColor",
+      "type": "color",
+      "label": "珠光底色",
+      "default": {
+        "r": 0.96,
+        "g": 0.95,
+        "b": 0.99,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "iridescence",
+      "type": "number",
+      "label": "薄膜虹彩浓度",
+      "default": 0.80,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "hueShift",
+      "type": "number",
+      "label": "虹彩相位偏移",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "foldIntensity",
+      "type": "number",
+      "label": "纱褶起伏强度",
+      "default": 0.68,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "gauzeDetail",
+      "type": "number",
+      "label": "欧根纱网纹质感",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流彩速度",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "轻纱不透明度",
+      "default": 0.92,
+      "min": 0.35,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "iridescent-organza-material",
+      "kind": "material",
+      "name": "虹彩欧根纱材质",
+      "graph": "graphs/iridescent-organza-material.graph.json",
+      "parameters": [
+        "pearlColor",
+        "iridescence",
+        "hueShift",
+        "foldIntensity",
+        "gauzeDetail",
+        "flowSpeed",
+        "opacity"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 122,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#B3ECF8EE"
+            },
+            {
+              "offset": 0.36,
+              "color": "#F3EAFCEE"
+            },
+            {
+              "offset": 0.68,
+              "color": "#F6BFE0EE"
+            },
+            {
+              "offset": 1,
+              "color": "#C7B5F8F2"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

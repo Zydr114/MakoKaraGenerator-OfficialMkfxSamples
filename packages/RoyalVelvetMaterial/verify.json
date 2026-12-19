@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "真紅の幕が静かに揺れる", "startMs": 1500, "endMs": 4800 },
+      { "text": "夜を纏った歌声が響く", "startMs": 5000, "endMs": 8600 },
+      { "text": "灯りに浮かぶ夢の余韻", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "royal-velvet-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 19,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "emerald-velvet",
+      "exportId": "royal-velvet-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "coreColor": { "r": 0.06, "g": 0.30, "b": 0.24, "a": 1.0 },
+        "crushColor": { "r": 0.02, "g": 0.12, "b": 0.10, "a": 1.0 },
+        "pileSheenColor": { "r": 0.62, "g": 0.94, "b": 0.80, "a": 1.0 }
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "aurora-stage",
+      "seed": 19
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "royal-velvet-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "rimSheen": 0.82
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 19
+    }
+  ]
+}

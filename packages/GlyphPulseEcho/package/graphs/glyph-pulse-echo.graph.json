@@ -1,0 +1,60 @@
+{
+  "graphVersion": 1,
+  "id": "glyph-pulse-graph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "pulse",
+      "op": "RuntimeShader",
+      "program": "shaders/glyph-pulse-echo.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "progress": 0.0,
+        "center": [640.0, 360.0],
+        "echoCount": 3.0,
+        "maxScale": 1.85,
+        "echoOpacity": 0.78,
+        "dispersion": 0.58,
+        "tintColor": { "r": 0.36, "g": 0.88, "b": 1.0, "a": 0.68 },
+        "maxOffsetPx": 116.0
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 116, "maxExpandPx": 116, "maxSampleOffsetPx": 116 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:pulse",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 116 },
+  "composite": { "mode": "sourceOver" }
+}

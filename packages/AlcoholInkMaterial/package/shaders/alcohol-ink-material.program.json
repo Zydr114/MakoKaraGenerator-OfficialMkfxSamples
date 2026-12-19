@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/alcohol-ink-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "tealColor", "type": "color" },
+    { "name": "coralColor", "type": "color" },
+    { "name": "goldRimColor", "type": "color" },
+    { "name": "bloomScale", "type": "float" },
+    { "name": "goldLineWidth", "type": "float" },
+    { "name": "flowSpeed", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

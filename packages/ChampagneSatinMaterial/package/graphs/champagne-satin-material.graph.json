@@ -1,0 +1,81 @@
+{
+  "graphVersion": 1,
+  "id": "champagne-satin-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "baseColor",
+    "shadowColor",
+    "sheenColor",
+    "drapeContrast",
+    "sheenIntensity",
+    "twillStrength",
+    "flowSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 3.4,
+      "bounds": { "expandPx": 12, "maxExpandPx": 12, "maxSampleOffsetPx": 12 },
+      "edge": "transparent"
+    },
+    {
+      "id": "satin",
+      "op": "RuntimeShader",
+      "program": "shaders/champagne-satin-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "baseColor": "parameter:baseColor",
+        "shadowColor": "parameter:shadowColor",
+        "sheenColor": "parameter:sheenColor",
+        "drapeContrast": "parameter:drapeContrast",
+        "sheenIntensity": "parameter:sheenIntensity",
+        "twillStrength": "parameter:twillStrength",
+        "flowSpeed": "parameter:flowSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:satin",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 16 },
+  "composite": { "mode": "sourceOver" }
+}

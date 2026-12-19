@@ -1,0 +1,77 @@
+{
+  "graphVersion": 1,
+  "id": "alcohol-ink-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "tealColor",
+    "coralColor",
+    "goldRimColor",
+    "bloomScale",
+    "goldLineWidth",
+    "flowSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": { "coverage": "input:coverage" },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.1,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "alcoholInk",
+      "op": "RuntimeShader",
+      "program": "shaders/alcohol-ink-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "tealColor": "parameter:tealColor",
+        "coralColor": "parameter:coralColor",
+        "goldRimColor": "parameter:goldRimColor",
+        "bloomScale": "parameter:bloomScale",
+        "goldLineWidth": "parameter:goldLineWidth",
+        "flowSpeed": "parameter:flowSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 3 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:alcoholInk",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 10 },
+  "composite": { "mode": "sourceOver" }
+}

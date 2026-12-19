@@ -1,0 +1,190 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.mercury-pour-transition",
+  "name": "水银流淌",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MercuryPourTransition.cs",
+      "role": "csharp",
+      "sha256": "e6e779a0f69471eb1b04dc35f8df680ff10b90e1ee17822e23e35f2c244f3414"
+    },
+    {
+      "path": "graphs/mercury-pour.graph.json",
+      "role": "graph",
+      "sha256": "dfa83b9520d43cb0384cae6dc66e03c7b2bb796c0053ac4384f7dfe45a4f4e9e"
+    },
+    {
+      "path": "shaders/mercury-pour.program.json",
+      "role": "shaderProgram",
+      "sha256": "c415e646ee2dd713ec42a7c17df1e8380aa68210a45590697baa99612f5f7d08"
+    },
+    {
+      "path": "shaders/mercury-pour.sksl",
+      "role": "shader",
+      "sha256": "dcb7c6c1ba1596df50085f846017ee4c1e32067bc71202f498b247c103380a53"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "67672615b9a32dda0b5fa54d1d98ca74f2996007a8b26d617440d54dc7b42784"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用水银凝聚入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 700000,
+      "min": 120000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 880000,
+      "min": 120000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "dripPx",
+      "type": "number",
+      "label": "液态拉丝垂落距离",
+      "default": 28.0,
+      "min": 6.0,
+      "max": 38.0,
+      "unit": "px"
+    },
+    {
+      "id": "viscosity",
+      "type": "number",
+      "label": "融球粘稠度",
+      "default": 0.68,
+      "min": 0.2,
+      "max": 1.0
+    },
+    {
+      "id": "chromeStrength",
+      "type": "number",
+      "label": "镀铬高光强度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "staggerRatio",
+      "type": "number",
+      "label": "逐字滴落错峰比例",
+      "default": 0.28,
+      "min": 0.0,
+      "max": 0.55
+    },
+    {
+      "id": "metalTint",
+      "type": "color",
+      "label": "水银银铬色调",
+      "default": {
+        "r": 0.86,
+        "g": 0.91,
+        "b": 0.98,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "mercury-pour-transition",
+      "kind": "controller",
+      "name": "水银流淌出入场",
+      "entryType": "MercuryPourTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "dripPx",
+        "viscosity",
+        "chromeStrength",
+        "staggerRatio",
+        "metalTint",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "mercury",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "mercury-pour",
+      "kind": "graph",
+      "name": "水银融球流淌图",
+      "graph": "graphs/mercury-pour.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

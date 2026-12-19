@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "月白の風に舞う", "startMs": 1500, "endMs": 4800 },
+      { "text": "淡き絹の光影よ", "startMs": 5000, "endMs": 8600 },
+      { "text": "澄んだ空へ溶けて", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "moon-silk-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6600, 10200],
+      "background": "aurora-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/aurora-clouds.png"
+      }
+    },
+    {
+      "name": "full-line",
+      "exportId": "moon-silk-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {},
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "../../assets/preview-backgrounds/nebula-deep.png",
+      "seed": 7
+    },
+    {
+      "name": "daylight-readability",
+      "exportId": "moon-silk-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "celadonColor": { "r": 0.42, "g": 0.58, "b": 0.64, "a": 1.0 },
+        "rippleDepth": 0.78
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 7
+    }
+  ]
+}

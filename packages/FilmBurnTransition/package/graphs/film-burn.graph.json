@@ -1,0 +1,61 @@
+{
+  "graphVersion": 1,
+  "id": "film-burn",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "burn",
+      "op": "RuntimeShader",
+      "program": "shaders/film-burn.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "lineRect": [200.0, 280.0, 1080.0, 440.0],
+        "burnIntensity": 1.0,
+        "grainStrength": 0.16,
+        "jitterPx": 5.0,
+        "seedOffset": 0.0,
+        "amberColor": { "r": 1.0, "g": 0.56, "b": 0.16, "a": 0.95 },
+        "crimsonColor": { "r": 0.92, "g": 0.20, "b": 0.14, "a": 0.92 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 52, "maxExpandPx": 52, "maxSampleOffsetPx": 52 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:burn",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 52 },
+  "composite": { "mode": "sourceOver" }
+}

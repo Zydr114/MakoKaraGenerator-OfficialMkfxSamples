@@ -1,0 +1,19 @@
+{
+  "slug": "denim-twill-material",
+  "packageId": "makokara.official.denim-twill-material",
+  "title": "斜纹丹宁",
+  "subtitle": "Denim Twill",
+  "summary": "经典 45° 靛蓝 3x1 斜纹丹宁布材质，展现本白纬纱交织、石洗纹理与复古磨白边缘。",
+  "category": "material",
+  "tags": ["文字材质", "丹宁", "牛仔", "透明安全"],
+  "uses": ["material"],
+  "looks": ["geometry", "fade"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 96,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["青春流行", "复古摇滚", "街拍MV", "轻快民谣"]
+}

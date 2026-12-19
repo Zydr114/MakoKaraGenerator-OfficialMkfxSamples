@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "羽ペンが描く青い夜", "startMs": 1500, "endMs": 4800 },
+      { "text": "光に滲む紅い縁取り", "startMs": 5000, "endMs": 8600 },
+      { "text": "綴った想いが輝くよ", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "sheen-fountain-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 37,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/sunbeam-mist.png"
+      }
+    },
+    {
+      "name": "emerald-copper",
+      "exportId": "sheen-fountain-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "inkBaseColor": { "r": 0.06, "g": 0.44, "b": 0.34, "a": 1.0 },
+        "poolColor": { "r": 0.03, "g": 0.16, "b": 0.12, "a": 1.0 },
+        "sheenColor": { "r": 0.96, "g": 0.56, "b": 0.24, "a": 1.0 }
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "sunset-stage",
+      "seed": 37
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "sheen-fountain-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "sheenIntensity": 0.94
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 37
+    }
+  ]
+}

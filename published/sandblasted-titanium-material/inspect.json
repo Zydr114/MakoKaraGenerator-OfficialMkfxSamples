@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.sandblasted-titanium-material",
+  "name": "喷砂钛金",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:6454d74904d08e542959c7d7b0d0e4931e0f22e8fd0c421a0e9747618ed25f42",
+  "archiveSizeBytes": 5899,
+  "archiveSha256": "6c3369d8d3b22a39bc1df73f630b25a18b32889952515fe65320bb8e078e703e",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "sandblasted-titanium-material",
+      "kind": "material",
+      "name": "喷砂钛金材质",
+      "graph": "graphs/sandblasted-titanium-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "titaniumColor",
+        "champagneColor",
+        "edgeDarkColor",
+        "blastGrain",
+        "brushSheen",
+        "chamferSharpness"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.68,
+        "g": 0.62,
+        "r": 0.58
+      },
+      "id": "titaniumColor",
+      "label": "冷灰钛金基色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.72,
+        "g": 0.83,
+        "r": 0.9
+      },
+      "id": "champagneColor",
+      "label": "暖香槟反光色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.22,
+        "g": 0.18,
+        "r": 0.16
+      },
+      "id": "edgeDarkColor",
+      "label": "CNC 暗槽基色",
+      "type": "color"
+    },
+    {
+      "default": 0.72,
+      "id": "blastGrain",
+      "label": "喷砂微粒感",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.62,
+      "id": "brushSheen",
+      "label": "拉丝各向异性",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.8,
+      "id": "chamferSharpness",
+      "label": "倒角锐利度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 705,
+      "sha256": "ea8b0feaf0ff88c0c797c9339bc8214bd84aeb37189e7d5df71676514f683984"
+    },
+    {
+      "path": "graphs/sandblasted-titanium-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2342,
+      "sha256": "ebfde3756def4e4ba3ae4d004ed78386e2ae0078b06640d87c45a9d8a6deb8b9"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/sandblasted-titanium-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 647,
+      "sha256": "25750220c3faff75f17a03f5bd9a75509aac5937be2fdd2a5784383e778b4dbe"
+    },
+    {
+      "path": "shaders/sandblasted-titanium-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6056,
+      "sha256": "6cc08641ae8927c482a7a9d0ddff2f78b91db8a59a9364a829f33d46568d24a7"
+    }
+  ],
+  "readme": "# 喷砂钛金材质（SandblastedTitaniumMaterial）\n\n航空级微珠喷砂原色钛金属质感：冷冽岩灰银与暖香槟色各向异性拉丝光泽交织，配合精密 CNC 切削倒角高光与暗槽压边。\n\n## 特点\n- **细腻微珠喷砂纹理**：双尺度高频各向同性微粒在流光扫过时呈现克制的金属微闪。\n- **冷暖交织各向异性拉丝**：细微横向拉丝结合宽幅柔和香槟高光带，区别于镜面镀铬与揉皱箔片。\n- **CNC 精密倒角**：紧致锐利的边缘切面反光与暗色倒角底边，深浅背景均具备工业级清晰度。\n- **纯 SkSL 零 C# 原子材质**：完全自包含，透明通道导出与普通背景 100% 一致。\n"
+}

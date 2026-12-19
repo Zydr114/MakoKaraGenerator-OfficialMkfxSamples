@@ -1,0 +1,129 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 celadonColor;
+layout(color) uniform float4 mistColor;
+uniform float rippleDepth;
+uniform float gauzeWeave;
+uniform float luminousGlow;
+uniform float windSpeed;
+uniform float opacity;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(211.37, 419.13));
+    p += dot(p, p + 29.71);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash21(i), hash21(i + float2(1.0, 0.0)), u.x),
+        mix(hash21(i + float2(0.0, 1.0)), hash21(i + float2(1.0, 1.0)), u.x),
+        u.y
+    );
+}
+
+float windFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.55;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.52 - p.y * 0.88, p.x * 0.88 + p.y * 1.52) + float2(5.7, 14.3);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+float silkRipple(float2 p, float t) {
+    float drift = windFbm(float2(p.x * 0.0068 - t * 0.22, p.y * 0.0095 + t * 0.08));
+    // 柔风轻拂素绢的横向微浪与斜向飘褶
+    float mainWave = sin(p.x * 0.024 - p.y * 0.015 + drift * 3.1 - t * 0.62);
+    float softVeil = cos(p.y * 0.048 + p.x * 0.012 + drift * 2.2 - t * 0.34);
+    float flutter = sin(p.x * 0.056 + p.y * 0.036 - drift * 1.7 + t * 0.85);
+    return mainWave * 0.52 + softVeil * 0.30 + flutter * 0.18;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(windSpeed, 0.0, 2.0);
+    float rDepth = clamp(rippleDepth, 0.0, 1.0);
+    float weaveAmt = clamp(gauzeWeave, 0.0, 1.0);
+    float glowAmt = clamp(luminousGlow, 0.0, 1.2);
+
+    // 1. 平滑覆盖场构建轻透柔纱逆光边缘与微曲法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL = float(bevel.eval(p - float2(2.8, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(2.8, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 2.8)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 2.8)).a);
+    float2 bGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bGrad);
+    float2 bNormal = bLen > 0.001 ? bGrad / bLen : float2(0.0, 0.0);
+    float rimCurve = pow(clamp(bLen * 2.5, 0.0, 1.0), 0.8);
+    // 逆光轻透纱边：靠近边缘处略显薄透月光晕，内芯更凝润
+    float edgeSheer = clamp(1.0 - bC * 0.92, 0.0, 1.0);
+
+    // 2. 素绢风波曲面法线
+    float wC = silkRipple(p, t);
+    float wX = silkRipple(p + float2(4.0, 0.0), t);
+    float wY = silkRipple(p + float2(0.0, 4.0), t);
+    float2 waveSlope = float2(wC - wX, wC - wY) * (1.2 + 1.8 * rDepth);
+    float2 nXY = waveSlope + bNormal * (0.48 * rimCurve);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.85) {
+        nXY *= inversesqrt(nLenSq / 0.85);
+        nLenSq = 0.85;
+    }
+    float3 N = float3(nXY, sqrt(max(0.15, 1.0 - nLenSq)));
+
+    // 3. 月白主色与淡天青褶影柔和交替（清冷雅致、绝不灰脏）
+    float foldCrest = clamp(0.5 + 0.5 * wC, 0.0, 1.0);
+    float foldMix = smoothstep(0.14, 0.86, foldCrest);
+    float3 silkRgb = mix(celadonColor.rgb, baseColor.rgb, mix(0.58, foldMix, rDepth));
+
+    // 轻微青瓷底色梯度增加单行字高层次
+    float verticalMist = clamp((p.y / safeCanvas.y - 0.35) * 1.6, 0.0, 1.0);
+    silkRgb = mix(silkRgb, mix(celadonColor.rgb, baseColor.rgb, 0.42), verticalMist * 0.14);
+
+    // 4. 古典生绢经纬平纹 + 隐约自然竹节丝（Slub）
+    float warpLine = 0.5 + 0.5 * sin(p.x * 1.18 + wC * 1.4);
+    float weftLine = 0.5 + 0.5 * sin(p.y * 1.24 - wC * 1.1);
+    float slubX = valueNoise(float2(p.x * 0.06, p.y * 0.45));
+    float slubY = valueNoise(float2(p.x * 0.42, p.y * 0.07));
+    float gauze = ((warpLine * 0.52 + weftLine * 0.48) - 0.5) * 0.72 + ((slubX + slubY) * 0.5 - 0.5) * 0.45;
+    silkRgb = clamp(silkRgb + (mistColor.rgb - 0.5 * celadonColor.rgb) * (gauze * 0.11 * weaveAmt), float3(0.0), float3(1.0));
+
+    // 5. 月华柔光与薄透散射（柔和漫射 + 逆光月边 + 微风流光）
+    float3 moonDir = normalize(float3(-0.42, -0.78, 0.46));
+    float ndl = clamp(dot(N, moonDir), 0.0, 1.0);
+    float softWrap = clamp((dot(N, moonDir) + 0.45) / 1.45, 0.0, 1.0);
+    silkRgb *= (0.84 + 0.24 * softWrap);
+
+    float breezeSweep = uv.x * 2.15 - uv.y * 0.72 - t * 0.34 + wC * 0.16;
+    float moonBand = pow(max(0.5 + 0.5 * cos(breezeSweep * 6.2831853), 0.0001), 3.0);
+    float rimGlow = pow(max(rimCurve, 0.0001), 1.25) * (0.50 + 0.50 * edgeSheer);
+
+    float innerShadow = smoothstep(0.05, 0.9, clamp(dot(-bNormal, moonDir.xy), 0.0, 1.0)) * rimCurve;
+    silkRgb = mix(silkRgb, celadonColor.rgb * 0.82, innerShadow * 0.34);
+
+    float glowFactor = clamp((moonBand * 0.44 + rimGlow * 0.56 + ndl * 0.18) * glowAmt, 0.0, 0.92);
+    float3 finalRgb = mix(silkRgb, mistColor.rgb, glowFactor * 0.56);
+    finalRgb += float3(0.95, 0.99, 1.0) * (rimGlow * 0.18 * glowAmt + moonBand * 0.12 * glowAmt);
+    finalRgb = clamp(finalRgb, float3(0.0), float3(0.99));
+
+    // 轻透褶皱透明度微变：波谷略透、波峰与边缘月晕略凝
+    float sheerVar = mix(0.86, 1.0, clamp(foldCrest * 0.55 + rimCurve * 0.45, 0.0, 1.0));
+    float outAlpha = clamp(cov * baseColor.a * clamp(opacity, 0.35, 1.0) * mix(1.0, sheerVar, 0.35), 0.0, 1.0);
+    return half4(half3(finalRgb) * outAlpha, outAlpha);
+}

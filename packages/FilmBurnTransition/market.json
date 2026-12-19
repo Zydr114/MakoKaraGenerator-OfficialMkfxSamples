@@ -1,0 +1,39 @@
+{
+  "slug": "film-burn-transition",
+  "packageId": "makokara.official.film-burn-transition",
+  "title": "胶片漏光",
+  "subtitle": "Film Burn",
+  "summary": "模拟 35mm 胶片漏光过曝灼烧过渡：琥珀绯红与炽白光斑伴随胶片颗粒与轻微门抖熔融浮现或烧蚀淡出。",
+  "description": "使用多层变形 FBM 光斑构建真实模拟 35mm 胶片漏光三段色阶（暗红→琥珀→过曝暖白），并融入胶片颗粒、红晕光渗（Halation）与步进门抖位移：入场从暖色漏光中柔和熔解显影，退场骤然过曝闪烧后渐入余烬暗淡消散。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "胶片漏光",
+    "复古颗粒",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "spark",
+    "cloud",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "怀旧复古流行与 City Pop",
+    "青春记忆与胶片感抒情 MV",
+    "独立摇滚与暖调民谣"
+  ],
+  "previewNotes": "预览于暮云微光底色展示 35mm 琥珀/绯红/炽白漏光光斑与门抖烧蚀转场质感。"
+}

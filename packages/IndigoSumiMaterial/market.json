@@ -1,0 +1,19 @@
+{
+  "slug": "indigo-sumi-material",
+  "packageId": "makokara.official.indigo-sumi-material",
+  "title": "靛蓝水墨",
+  "subtitle": "Indigo Sumi",
+  "summary": "和风蓝染湿画法水墨材质，呈现清润靛蓝水晕渐变、细腻和纸纤维渗纹与冰白通透边缘。",
+  "category": "material",
+  "tags": ["文字材质", "靛蓝", "水墨", "透明安全"],
+  "uses": ["material"],
+  "looks": ["ink", "water", "cloud"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 102,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["和风抒情", "清凉夏日", "雨夜慢歌", "文艺片尾"]
+}

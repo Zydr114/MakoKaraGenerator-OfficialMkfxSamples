@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "silk-fluid-fade",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2080,
+        2220,
+        2380,
+        3250,
+        5140,
+        5320,
+        5520,
+        5780
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "silk-fluid-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "sakura-stage",
+      "overrides": {},
+      "timesMs": [
+        2120,
+        2280,
+        3250,
+        5200,
+        5460
+      ]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "silk-fluid-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {
+        "waveAmpPx": 24.0,
+        "sheenStrength": 0.78
+      },
+      "timesMs": [
+        2120,
+        2280,
+        5200,
+        5460
+      ]
+    }
+  ]
+}

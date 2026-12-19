@@ -1,0 +1,39 @@
+{
+  "slug": "vertical-echo-rise",
+  "packageId": "makokara.official.vertical-echo-rise",
+  "title": "升腾叠影",
+  "subtitle": "Vertical Echo Rise",
+  "summary": "随逐字演唱剥离出三至四层轻盈上浮、柔波摇曳并微微拓宽渐隐的真实字形半透明叠影。",
+  "description": "使用 ImageGraph 与 SkSL 多偏移采样，在原字背后依次剥离多层真实字形（含注音）的半透明残影，沿纵轴缓升并伴随正弦轻摆与双采样柔化拓宽，如呼吸与薄雾般消散于上方。全程共享查找表零每帧分配，原字始终清晰锐利，兼容透明通道导出。",
+  "category": "hybrid",
+  "tags": [
+    "逐字强调",
+    "升腾叠影",
+    "飘散淡出",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "fade",
+    "slide",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 42,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "空灵抒情与治愈系曲目",
+    "氛围电子与 Dream Pop",
+    "片尾 ED 与慢板主歌"
+  ],
+  "previewNotes": "预览在暮色樱霞背景上呈现逐字演唱时轻盈上浮并柔和拓宽消散的多层半透明叠影。"
+}

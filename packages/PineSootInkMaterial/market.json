@@ -1,0 +1,19 @@
+{
+  "slug": "pine-soot-ink-material",
+  "packageId": "makokara.official.pine-soot-ink-material",
+  "title": "松烟徽墨",
+  "subtitle": "Pine Soot Ink",
+  "summary": "五色层次松烟书法墨材质，融合哑光炭黑墨心、枯笔飞白丝缕、边缘积墨环与温润宣纸衬边。",
+  "category": "material",
+  "tags": ["文字材质", "水墨", "书法", "透明安全"],
+  "uses": ["material"],
+  "looks": ["ink", "cloud"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 98,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["国风书法", "水墨意境", "古风慢歌", "文人叙事"]
+}

@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "split-wing",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "wings",
+      "op": "RuntimeShader",
+      "program": "shaders/split-wing.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "progress": 0.0,
+        "splitXPx": 54.0,
+        "splitYPx": 36.0,
+        "echoOpacity": 0.78,
+        "featherStrength": 0.34,
+        "leftColor": { "r": 0.36, "g": 0.88, "b": 1.0, "a": 1.0 },
+        "rightColor": { "r": 1.0, "g": 0.44, "b": 0.68, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 120, "maxExpandPx": 120, "maxSampleOffsetPx": 120 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:wings",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 120 },
+  "composite": { "mode": "sourceOver" }
+}

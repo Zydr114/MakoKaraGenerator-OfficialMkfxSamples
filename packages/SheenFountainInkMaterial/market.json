@@ -1,0 +1,19 @@
+{
+  "slug": "sheen-fountain-ink-material",
+  "packageId": "makokara.official.sheen-fountain-ink-material",
+  "title": "钢笔彩墨",
+  "subtitle": "Sheen Fountain Ink",
+  "summary": "孔雀青蓝黑湿润钢笔彩墨材质，高密度积墨边缘绽放金属紫红与古铜色双色偏光。",
+  "category": "material",
+  "tags": ["文字材质", "彩墨", "偏光", "透明安全"],
+  "uses": ["material"],
+  "looks": ["ink", "reflect", "prism"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 99,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["都市抒情", "文艺手帐", "日系流行", "清新电音"]
+}

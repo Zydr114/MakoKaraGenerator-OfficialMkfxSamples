@@ -1,0 +1,39 @@
+{
+  "slug": "iris-focus-transition",
+  "packageId": "makokara.official.iris-focus-transition",
+  "title": "光圈聚焦",
+  "subtitle": "Iris Focus",
+  "summary": "电影镜头多边形光圈开合与径向变焦散景模糊过渡，伴随暖金焦外光环由虚入实聚焦或柔和收拢隐去。",
+  "description": "以每行自身中心构建电影级多边形光圈（5～12 片叶片），配合 12 采样径向变焦模糊与微弱色散散景边缘：入场时光圈旋开并由柔和虚焦精准拉入锐利焦点，退场时径向虚焦外扩、光圈平稳收合淡出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "光圈散景",
+    "径向模糊",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "blur",
+    "scale",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电影感抒情与民谣慢歌",
+    "动漫 ED 柔和收尾转场",
+    "摄影与光影叙事主题 MV"
+  ],
+  "previewNotes": "预览于暮樱柔雾底色展现多边形镜头光圈旋开聚焦与径向散景虚化收合的电影质感。"
+}

@@ -1,0 +1,78 @@
+uniform float mode;
+uniform float progress;
+uniform float slatHeightPx;
+uniform float tiltRad;
+uniform float staggerRatio;
+uniform float sheenStrength;
+layout(color) uniform float4 highlightColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    // enter: mode < 0, openAmount 0 -> 1; exit: mode >= 0, openAmount 1 -> 0
+    float openGlobal = (mode >= 0.0) ? (1.0 - u) : u;
+    float slatH = max(8.0, slatHeightPx);
+
+    // 旋转坐标系以支持倾斜百叶窗
+    float ct = cos(tiltRad);
+    float st = sin(tiltRad);
+    float2 q = float2(p.x * ct + p.y * st, -p.x * st + p.y * ct);
+
+    float slatIdx = floor(q.y / slatH);
+    float localY = q.y - (slatIdx + 0.5) * slatH; // [-slatH/2, +slatH/2]
+    float halfH = slatH * 0.5;
+
+    // 沿垂直与水平方向组合错峰相位（模拟一格格顺序翻折）
+    float phaseWave = fract(slatIdx * 0.19) * 0.55 + clamp(q.x / 1280.0, 0.0, 1.0) * 0.45;
+    float delay = phaseWave * clamp(staggerRatio, 0.0, 0.72);
+    float span = max(0.22, 1.0 - clamp(staggerRatio, 0.0, 0.72));
+    float localOpen = clamp((openGlobal - delay) / span, 0.0, 1.0);
+
+    if (localOpen <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 翻折角：0（侧立闭合）-> 1（平铺完全展开）
+    float angle = (1.0 - localOpen) * 1.54;
+    float cosA = max(0.04, cos(angle));
+    float sinA = sin(angle);
+
+    // 透视纵向压缩 + 轻微侧倾偏移
+    float sampleLocalY = localY / cosA;
+    if (abs(sampleLocalY) > halfH) {
+        return half4(0.0);
+    }
+
+    float perspShiftX = (localY / halfH) * sinA * 6.0;
+    float2 qSample = float2(q.x - perspShiftX, (slatIdx + 0.5) * slatH + sampleLocalY);
+    float2 pSample = float2(qSample.x * ct - qSample.y * st, qSample.x * st + qSample.y * ct);
+
+    half4 sampled = original.eval(pSample);
+    if (sampled.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    // 边缘抗锯齿羽化，让百叶边缘锐利无锯齿闪烁
+    float edgeMask = 1.0 - smoothstep(halfH * 0.86, halfH, abs(sampleLocalY));
+    float tiltShade = clamp(sinA * sheenStrength, 0.0, 1.0);
+
+    // 上半叶迎光泛暖白高光，下半叶微暗形成立体翻板折角
+    float bevelDir = localY < 0.0 ? 1.0 : -1.0;
+    float a = float(sampled.a);
+    float3 rgb = float3(sampled.rgb) / a;
+    if (bevelDir > 0.0) {
+        rgb = mix(rgb, highlightColor.rgb * 1.15, tiltShade * 0.58 * highlightColor.a);
+    } else {
+        rgb *= (1.0 - tiltShade * 0.42);
+    }
+
+    // 接近侧立时加入一道锋利的高光切线
+    float glint = pow(sinA, 3.0) * (1.0 - smoothstep(0.0, 0.55, abs(localY / halfH))) * sheenStrength * 0.45;
+    rgb += highlightColor.rgb * glint;
+
+    float fade = smoothstep(0.0, 0.14, localOpen);
+    float outAlpha = clamp(a * fade * (0.28 + 0.72 * edgeMask), 0.0, 1.0);
+    float3 clampedRgb = clamp(rgb, 0.0, 1.0);
+    return half4(half3(clampedRgb * outAlpha), half(outAlpha));
+}

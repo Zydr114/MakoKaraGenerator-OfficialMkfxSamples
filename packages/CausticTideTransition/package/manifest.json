@@ -1,0 +1,205 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.caustic-tide-transition",
+  "name": "潮汐波涌",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CausticTideTransition.cs",
+      "role": "csharp",
+      "sha256": "374f21f62f3e7a54cc2e32c228617a27134ff1a99b6e21b430988b8127154e8e"
+    },
+    {
+      "path": "graphs/caustic-tide.graph.json",
+      "role": "graph",
+      "sha256": "a78c2e1d709ec739311a569bc483828e7c6f66048b46da03be5b0fb0c551c7d5"
+    },
+    {
+      "path": "shaders/caustic-tide.program.json",
+      "role": "shaderProgram",
+      "sha256": "245dc3dcf611c96050e4d9effc82ed4050eeeabad7bfe7f129c9bf4327cf86ac"
+    },
+    {
+      "path": "shaders/caustic-tide.sksl",
+      "role": "shader",
+      "sha256": "cfa696da365467ebf7f023a03f01df5109959abe8616bee0e97692147c4ff8e9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "172893c482eb2db59a961c22e3403dae0d7a2cd6d05a0f1d2d0b6fe3e36bc889"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用潮汐扫入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 680000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 900000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "waveAngleDeg",
+      "type": "number",
+      "label": "波峰倾角",
+      "default": 16.0,
+      "min": -45.0,
+      "max": 45.0,
+      "unit": "deg"
+    },
+    {
+      "id": "crestWidthPx",
+      "type": "number",
+      "label": "焦散波带宽度",
+      "default": 92.0,
+      "min": 40.0,
+      "max": 180.0,
+      "unit": "px"
+    },
+    {
+      "id": "refractPx",
+      "type": "number",
+      "label": "水波折射振幅",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 26.0,
+      "unit": "px"
+    },
+    {
+      "id": "prismPx",
+      "type": "number",
+      "label": "波峰棱镜色散",
+      "default": 4.5,
+      "min": 0.0,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "causticColor",
+      "type": "color",
+      "label": "水下焦散光色",
+      "default": {
+        "r": 0.38,
+        "g": 0.95,
+        "b": 1.0,
+        "a": 0.90
+      }
+    },
+    {
+      "id": "foamColor",
+      "type": "color",
+      "label": "潮峰浪沫高光",
+      "default": {
+        "r": 0.92,
+        "g": 0.99,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "caustic-tide-transition",
+      "kind": "controller",
+      "name": "潮汐波涌出入场",
+      "entryType": "CausticTideTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "waveAngleDeg",
+        "crestWidthPx",
+        "refractPx",
+        "prismPx",
+        "causticColor",
+        "foamColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "tide",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "caustic-tide",
+      "kind": "graph",
+      "name": "潮汐波涌图像图",
+      "graph": "graphs/caustic-tide.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

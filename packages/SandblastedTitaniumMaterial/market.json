@@ -1,0 +1,36 @@
+{
+  "slug": "sandblasted-titanium-material",
+  "packageId": "makokara.official.sandblasted-titanium-material",
+  "title": "喷砂钛金",
+  "subtitle": "Sandblasted Titanium",
+  "summary": "超细微珠喷砂钛合金颗粒与冷冽香槟各向异性拉丝光泽，搭配 CNC 精密倒角高光。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "钛金",
+    "喷砂",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "blur"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 52,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "科技感",
+    "摇滚电子",
+    "工业极简",
+    "片头标题"
+  ]
+}

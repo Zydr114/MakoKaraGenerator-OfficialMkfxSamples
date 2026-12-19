@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.pine-soot-ink-material",
+  "name": "松烟徽墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/pine-soot-ink-material.graph.json",
+      "role": "graph",
+      "sha256": "9b9e86f27a1681a0e05227639266282063b0a684bf8eb2080e02cc528b6c70bd"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/pine-soot-ink-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "ed3cc99345206bdda8ee4483e588bd864277c9c608f29d97e811922a13b0bcdf"
+    },
+    {
+      "path": "shaders/pine-soot-ink-material.sksl",
+      "role": "shader",
+      "sha256": "80cac52a20645ad4f429336c325f4f0223b7e87889c17c6af56cc2fe6861fd5b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e8e5f3ed278e246e62bc29afbb9d33b2af13a60dcce1ce132fddcc72d10d1611"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "sootColor",
+      "type": "color",
+      "label": "松烟焦墨色",
+      "default": {
+        "r": 0.24,
+        "g": 0.26,
+        "b": 0.29,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "ashColor",
+      "type": "color",
+      "label": "五色淡灰墨",
+      "default": {
+        "r": 0.62,
+        "g": 0.64,
+        "b": 0.67,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "paperEdgeColor",
+      "type": "color",
+      "label": "宣纸飞白色",
+      "default": {
+        "r": 0.95,
+        "g": 0.91,
+        "b": 0.85,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "flyingWhite",
+      "type": "number",
+      "label": "枯笔飞白强度",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "poolRing",
+      "type": "number",
+      "label": "边缘积墨环",
+      "default": 0.8,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "edgeContrast",
+      "type": "number",
+      "label": "宣纸轮廓衬边",
+      "default": 0.76,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "pine-soot-ink-material",
+      "kind": "material",
+      "name": "松烟徽墨材质",
+      "graph": "graphs/pine-soot-ink-material.graph.json",
+      "parameters": [
+        "sootColor",
+        "ashColor",
+        "paperEdgeColor",
+        "flyingWhite",
+        "poolRing",
+        "edgeContrast"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 130,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#C9C3B8FF"
+            },
+            {
+              "offset": 0.45,
+              "color": "#5C6066FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#26282EFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

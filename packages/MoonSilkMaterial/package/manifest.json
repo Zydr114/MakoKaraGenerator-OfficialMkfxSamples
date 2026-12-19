@@ -1,0 +1,184 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.moon-silk-material",
+  "name": "月白素绢",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/moon-silk-material.graph.json",
+      "role": "graph",
+      "sha256": "acbc02e0c76e0589baed076f3169609bace110974405fcd093032031b5b154f0"
+    },
+    {
+      "path": "shaders/moon-silk-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "bdb3e34178f352d3190e1844f6535cef7c49f207f9673e4ff499c5efd8cbc14d"
+    },
+    {
+      "path": "shaders/moon-silk-material.sksl",
+      "role": "shader",
+      "sha256": "01200aeaa60924f18c1c745f369d562d17ab86382aa98c39665d32703ee47777"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ed8026b374bede11c39cab852803fed434e58d04ea9a8801ed609da131602aa5"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "月白主色",
+      "default": {
+        "r": 0.94,
+        "g": 0.97,
+        "b": 0.98,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "celadonColor",
+      "type": "color",
+      "label": "天青折影色",
+      "default": {
+        "r": 0.50,
+        "g": 0.69,
+        "b": 0.74,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "mistColor",
+      "type": "color",
+      "label": "清辉透光色",
+      "default": {
+        "r": 0.86,
+        "g": 0.96,
+        "b": 0.99,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "rippleDepth",
+      "type": "number",
+      "label": "轻纱风波起伏",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "gauzeWeave",
+      "type": "number",
+      "label": "素绢经纬纹理",
+      "default": 0.48,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "luminousGlow",
+      "type": "number",
+      "label": "月华透亮柔光",
+      "default": 0.60,
+      "min": 0.0,
+      "max": 1.2
+    },
+    {
+      "id": "windSpeed",
+      "type": "number",
+      "label": "微风流动速度",
+      "default": 0.42,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "绢纱不透明度",
+      "default": 0.93,
+      "min": 0.35,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "moon-silk-material",
+      "kind": "material",
+      "name": "月白素绢材质",
+      "graph": "graphs/moon-silk-material.graph.json",
+      "parameters": [
+        "baseColor",
+        "celadonColor",
+        "mistColor",
+        "rippleDepth",
+        "gauzeWeave",
+        "luminousGlow",
+        "windSpeed",
+        "opacity"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 140,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F2F8FAEE"
+            },
+            {
+              "offset": 0.48,
+              "color": "#CBE0E2EA"
+            },
+            {
+              "offset": 1,
+              "color": "#8EB4BCF0"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

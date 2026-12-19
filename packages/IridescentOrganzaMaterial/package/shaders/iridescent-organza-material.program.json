@@ -1,0 +1,20 @@
+{
+  "programVersion": 1,
+  "source": "shaders/iridescent-organza-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "pearlColor", "type": "color" },
+    { "name": "iridescence", "type": "float" },
+    { "name": "hueShift", "type": "float" },
+    { "name": "foldIntensity", "type": "float" },
+    { "name": "gauzeDetail", "type": "float" },
+    { "name": "flowSpeed", "type": "float" },
+    { "name": "opacity", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

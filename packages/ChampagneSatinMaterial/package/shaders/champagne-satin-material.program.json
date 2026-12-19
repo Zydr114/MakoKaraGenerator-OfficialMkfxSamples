@@ -1,0 +1,20 @@
+{
+  "programVersion": 1,
+  "source": "shaders/champagne-satin-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "baseColor", "type": "color" },
+    { "name": "shadowColor", "type": "color" },
+    { "name": "sheenColor", "type": "color" },
+    { "name": "drapeContrast", "type": "float" },
+    { "name": "sheenIntensity", "type": "float" },
+    { "name": "twillStrength", "type": "float" },
+    { "name": "flowSpeed", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

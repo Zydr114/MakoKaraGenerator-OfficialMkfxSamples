@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/kinetic-trail.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "progress", "type": "float" },
+    { "name": "spreadPx", "type": "float" },
+    { "name": "echoOpacity", "type": "float" },
+    { "name": "blurPx", "type": "float" },
+    { "name": "direction", "type": "float" },
+    { "name": "warmColor", "type": "color" },
+    { "name": "coolColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

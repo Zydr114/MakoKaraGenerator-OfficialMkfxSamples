@@ -1,0 +1,179 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.obsidian-mirror-material",
+  "name": "黑曜镜面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/obsidian-mirror-material.graph.json",
+      "role": "graph",
+      "sha256": "4da1faedb3a60125e360c36cf1f5be23eee3277e6e1c5f31e6e8b38d0b34ccc4"
+    },
+    {
+      "path": "shaders/obsidian-mirror-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "a8abceb5b4ca9538e9fbc4a43eb8be52136595911bdd8ee4fa171e979d7585e8"
+    },
+    {
+      "path": "shaders/obsidian-mirror-material.sksl",
+      "role": "shader",
+      "sha256": "9c3174c5f7060e449b937ced3edf265660484ab4f2263eb7b451900abb918ad3"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "40f0a131596c70f98fea441846d6c1d13557a82b8f427ced5dc2326793e64e6e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "coreColor",
+      "type": "color",
+      "label": "黑曜主色",
+      "default": {
+        "r": 0.08,
+        "g": 0.11,
+        "b": 0.16,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "coolRimColor",
+      "type": "color",
+      "label": "冷蓝刃光色",
+      "default": {
+        "r": 0.50,
+        "g": 0.78,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "warmRimColor",
+      "type": "color",
+      "label": "暖琥珀反光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.68,
+        "b": 0.36,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "glossStrength",
+      "type": "number",
+      "label": "镜面光泽强度",
+      "default": 1.05,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "bevelDepth",
+      "type": "number",
+      "label": "琉璃斜角立体感",
+      "default": 0.80,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "internalFlow",
+      "type": "number",
+      "label": "曜石烟纹层次",
+      "default": 0.58,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sheenSpeed",
+      "type": "number",
+      "label": "流光速度",
+      "default": 0.38,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "obsidian-mirror-material",
+      "kind": "material",
+      "name": "黑曜镜面材质",
+      "graph": "graphs/obsidian-mirror-material.graph.json",
+      "parameters": [
+        "coreColor",
+        "coolRimColor",
+        "warmRimColor",
+        "glossStrength",
+        "bevelDepth",
+        "internalFlow",
+        "sheenSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 132,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#415A78FF"
+            },
+            {
+              "offset": 0.28,
+              "color": "#111620FF"
+            },
+            {
+              "offset": 0.65,
+              "color": "#18202EFF"
+            },
+            {
+              "offset": 1,
+              "color": "#5C402BFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

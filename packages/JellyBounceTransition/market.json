@@ -1,0 +1,39 @@
+{
+  "slug": "jelly-bounce-transition",
+  "packageId": "makokara.official.jelly-bounce-transition",
+  "title": "果冻回弹",
+  "subtitle": "Jelly Bounce",
+  "summary": "纯 C# 预建 GridWarp 弹性网格的果冻坠落、腹部鼓胀、顶部滞后余震与弹射退场效果。",
+  "description": "使用 125 档零分配正向 GridWarp 查找表实现底部锚定挤压、腰腹软弹鼓胀与顶部惯性滞后摇晃；入场高空坠落 Q 弹回稳，退场先蓄力下压再拉长弹射隐去，主字与注音浑然一体。",
+  "category": "controller",
+  "tags": [
+    "出入场过渡",
+    "GridWarp",
+    "果冻弹性",
+    "逐字错峰",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "bounce",
+    "scale",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "元气流行与偶像曲",
+    "轻快动画 OP",
+    "可爱俏皮风歌词视频"
+  ],
+  "previewNotes": "预览于樱霞暮雾背景展示字符高空坠落触底果冻回弹、顶部惯性余震以及退场蓄力弹射升空效果。"
+}

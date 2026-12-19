@@ -1,0 +1,181 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.iris-focus-transition",
+  "name": "光圈聚焦",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/IrisFocusTransition.cs",
+      "role": "csharp",
+      "sha256": "bdc959301e256a1de7179830b0dff439956b2908a5df7ca47b9aadf147fe8bf6"
+    },
+    {
+      "path": "graphs/iris-focus.graph.json",
+      "role": "graph",
+      "sha256": "c17c24343cdf1d1c43235976b94cbd8f6c22de8db3f7804c1d4506c8c576f3ad"
+    },
+    {
+      "path": "shaders/iris-focus.program.json",
+      "role": "shaderProgram",
+      "sha256": "efc9fe8d6125584aef96da42b7f4d2839103ce1d37dcb0cb4fd50f20e6a76fed"
+    },
+    {
+      "path": "shaders/iris-focus.sksl",
+      "role": "shader",
+      "sha256": "2a9832a2711455b7904cf1320158bbb7d03408a0417427366f55cbe6b30b81c7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3dad416a8f1a380bcddecf17dc206dea811c793de56952412ec264c10c077d89"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用光圈聚焦入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 720000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 920000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "blurStrengthPx",
+      "type": "number",
+      "label": "径向变焦模糊",
+      "default": 30.0,
+      "min": 4.0,
+      "max": 56.0,
+      "unit": "px"
+    },
+    {
+      "id": "bladeCount",
+      "type": "number",
+      "label": "光圈叶片数量",
+      "default": 7.0,
+      "min": 5.0,
+      "max": 12.0
+    },
+    {
+      "id": "ringGlow",
+      "type": "number",
+      "label": "散景光环强度",
+      "default": 1.05,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "bokehColor",
+      "type": "color",
+      "label": "焦外光环色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.89,
+        "b": 0.72,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "iris-focus-transition",
+      "kind": "controller",
+      "name": "光圈聚焦出入场",
+      "entryType": "IrisFocusTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "blurStrengthPx",
+        "bladeCount",
+        "ringGlow",
+        "bokehColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "iris",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "iris-focus",
+      "kind": "graph",
+      "name": "光圈聚焦散景图",
+      "graph": "graphs/iris-focus.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

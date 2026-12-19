@@ -1,0 +1,20 @@
+{
+  "programVersion": 1,
+  "source": "shaders/caustic-tide.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "lineRect", "type": "float4" },
+    { "name": "waveAngleRad", "type": "float" },
+    { "name": "crestWidthPx", "type": "float" },
+    { "name": "refractPx", "type": "float" },
+    { "name": "prismPx", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "causticColor", "type": "color" },
+    { "name": "foamColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

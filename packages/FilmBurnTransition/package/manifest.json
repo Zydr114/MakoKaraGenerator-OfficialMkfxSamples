@@ -1,0 +1,193 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.film-burn-transition",
+  "name": "胶片漏光",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FilmBurnTransition.cs",
+      "role": "csharp",
+      "sha256": "7cb50ef3cb44b681348a818eb966af52602849e5c01f7a7a3a6070ecf5619f7b"
+    },
+    {
+      "path": "graphs/film-burn.graph.json",
+      "role": "graph",
+      "sha256": "ffe03f1a56abb173f64b01ee92c8392b29dd2daa4aacb452f38574e473cb17ed"
+    },
+    {
+      "path": "shaders/film-burn.program.json",
+      "role": "shaderProgram",
+      "sha256": "1a608074d60cbbbf86bfa23dd78a5de3f24a78672ac88cd08402c609087f9c39"
+    },
+    {
+      "path": "shaders/film-burn.sksl",
+      "role": "shader",
+      "sha256": "28f58bd79092a8a371a359532809addb95f59662b789ac9df24311c69b7729ea"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9eb092177a761481cd36d1c4d831824e03d7b67e845b94c10fab0eee1308d8d6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用胶片漏光入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 720000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 920000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "burnIntensity",
+      "type": "number",
+      "label": "漏光过曝强度",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 1.6
+    },
+    {
+      "id": "grainStrength",
+      "type": "number",
+      "label": "胶片颗粒强度",
+      "default": 0.16,
+      "min": 0.0,
+      "max": 0.45
+    },
+    {
+      "id": "jitterPx",
+      "type": "number",
+      "label": "胶片门抖幅度",
+      "default": 5.0,
+      "min": 0.0,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "amberColor",
+      "type": "color",
+      "label": "琥珀漏光色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.56,
+        "b": 0.16,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "crimsonColor",
+      "type": "color",
+      "label": "绯红光渗余烬色",
+      "default": {
+        "r": 0.92,
+        "g": 0.2,
+        "b": 0.14,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "film-burn-transition",
+      "kind": "controller",
+      "name": "胶片漏光出入场",
+      "entryType": "FilmBurnTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "burnIntensity",
+        "grainStrength",
+        "jitterPx",
+        "amberColor",
+        "crimsonColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "burn",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "film-burn",
+      "kind": "graph",
+      "name": "胶片漏光光学图",
+      "graph": "graphs/film-burn.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

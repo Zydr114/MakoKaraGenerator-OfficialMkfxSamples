@@ -1,0 +1,203 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.outline-trace-fade",
+  "name": "轮廓循迹",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/OutlineTraceFade.cs",
+      "role": "csharp",
+      "sha256": "a5731ce3ada25ab5b2831b2b5af70d5eae592d035a4f9880aa31f7deb5787c3f"
+    },
+    {
+      "path": "graphs/outline-trace.graph.json",
+      "role": "graph",
+      "sha256": "d5c1ad42a0a89fe577f49f7173f1b389feb7bed3b134bc2985fd4c6fafa9605c"
+    },
+    {
+      "path": "shaders/outline-trace.program.json",
+      "role": "shaderProgram",
+      "sha256": "cc31eadde27b83754e0bc5c2cc3db686da178e8f138002f3a57c5aaf4fa2edab"
+    },
+    {
+      "path": "shaders/outline-trace.sksl",
+      "role": "shader",
+      "sha256": "1267ab0c4691fd089a12fce9f6dd4ac146b681e67bea61d89926fbafc9f88554"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f16786ff91543150ba4d0541d36fd102b3209756cef32fd67699c29f12095cbd"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用轮廓循迹入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "单字入场时长",
+      "default": 680000,
+      "min": 200000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "单字退场时长",
+      "default": 960000,
+      "min": 300000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错峰间隔",
+      "default": 95.0,
+      "min": 0.0,
+      "max": 220.0,
+      "unit": "ms"
+    },
+    {
+      "id": "outlineWidthPx",
+      "type": "number",
+      "label": "线框轮廓宽度",
+      "default": 2.4,
+      "min": 1.0,
+      "max": 5.5,
+      "unit": "px"
+    },
+    {
+      "id": "dashSegments",
+      "type": "number",
+      "label": "虚线分段数",
+      "default": 6.0,
+      "min": 2.0,
+      "max": 16.0
+    },
+    {
+      "id": "glowIntensity",
+      "type": "number",
+      "label": "辉光与端点亮度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "轮廓主色（冰蓝）",
+      "default": {
+        "r": 0.51,
+        "g": 0.89,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "轮廓副色（紫罗兰）",
+      "default": {
+        "r": 0.761,
+        "g": 0.608,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "outline-trace-fade",
+      "kind": "controller",
+      "name": "轮廓循迹出入场",
+      "entryType": "OutlineTraceFade",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "staggerMs",
+        "outlineWidthPx",
+        "dashSegments",
+        "glowIntensity",
+        "primaryColor",
+        "secondaryColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "trace",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "outline-trace-graph",
+      "kind": "graph",
+      "name": "双色虚线极角轮廓图",
+      "graph": "graphs/outline-trace.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1800000
+  },
+  "emitters": []
+}

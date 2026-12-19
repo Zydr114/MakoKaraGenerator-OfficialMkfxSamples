@@ -1,0 +1,150 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.magnetic-snap-transition",
+  "name": "磁吸归位",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MagneticSnapTransition.cs",
+      "role": "csharp",
+      "sha256": "bcd71417d1647967403275bfc335833cfdead0337c8c31c1a17ddda952f3bdde"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c26543d0cdb11f7b2f9a8dcd3de35676c5c8cb33ca27d797a53bb71a519c0cd0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用磁吸归位入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "单字簇吸附时长",
+      "default": 540000,
+      "min": 180000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "enterStagger",
+      "type": "duration",
+      "label": "入场错峰间隔",
+      "default": 48000,
+      "min": 0,
+      "max": 180000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "单字簇散逸时长",
+      "default": 480000,
+      "min": 150000,
+      "max": 1200000,
+      "unit": "us"
+    },
+    {
+      "id": "exitStagger",
+      "type": "duration",
+      "label": "退场错峰间隔",
+      "default": 36000,
+      "min": 0,
+      "max": 160000,
+      "unit": "us"
+    },
+    {
+      "id": "scatterRadiusPx",
+      "type": "number",
+      "label": "离散漂浮半径",
+      "default": 125.0,
+      "min": 30.0,
+      "max": 260.0,
+      "unit": "px"
+    },
+    {
+      "id": "maxTiltDeg",
+      "type": "number",
+      "label": "最大倾斜角",
+      "default": 28.0,
+      "min": 0.0,
+      "max": 75.0,
+      "unit": "deg"
+    },
+    {
+      "id": "rubyLagRatio",
+      "type": "number",
+      "label": "注音吸附滞后",
+      "default": 0.16,
+      "min": 0.0,
+      "max": 0.35
+    },
+    {
+      "id": "snapOvershoot",
+      "type": "number",
+      "label": "磁吸回弹过冲",
+      "default": 1.35,
+      "min": 0.0,
+      "max": 2.4
+    }
+  ],
+  "exports": [
+    {
+      "id": "magnetic-snap-transition",
+      "kind": "controller",
+      "name": "磁吸归位出入场",
+      "entryType": "MagneticSnapTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "enterStagger",
+        "exitDuration",
+        "exitStagger",
+        "scatterRadiusPx",
+        "maxTiltDeg",
+        "rubyLagRatio",
+        "snapOvershoot"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cluster-snap",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

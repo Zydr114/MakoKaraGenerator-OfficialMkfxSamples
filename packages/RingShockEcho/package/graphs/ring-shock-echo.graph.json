@@ -1,0 +1,58 @@
+{
+  "graphVersion": 1,
+  "id": "ring-shock-echo",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "echo",
+      "op": "RuntimeShader",
+      "program": "shaders/ring-shock-echo.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "center": [640.0, 360.0],
+        "progress": 0.0,
+        "echoScale": 1.48,
+        "echoOpacity": 0.68,
+        "primaryColor": { "r": 0.36, "g": 0.91, "b": 1.0, "a": 1.0 },
+        "secondaryColor": { "r": 1.0, "g": 0.72, "b": 0.32, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 120, "maxExpandPx": 120, "maxSampleOffsetPx": 120 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:echo",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 120 },
+  "composite": { "mode": "sourceOver" }
+}

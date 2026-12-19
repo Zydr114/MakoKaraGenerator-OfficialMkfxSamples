@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "研ぎ澄まされた輪郭",
+        "startMs": 1500,
+        "endMs": 4800
+      },
+      {
+        "text": "冷たい光が肌を走る",
+        "startMs": 5000,
+        "endMs": 8600
+      },
+      {
+        "text": "静寂のチタンに刻む",
+        "startMs": 8800,
+        "endMs": 12400
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "sandblasted-titanium-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3400,
+        4400,
+        6800,
+        10400
+      ],
+      "background": "dark-stage",
+      "seed": 17,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/water-caustic-dark.png"
+      }
+    },
+    {
+      "name": "desert-titanium",
+      "exportId": "sandblasted-titanium-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "titaniumColor": { "r": 0.68, "g": 0.59, "b": 0.50, "a": 1.0 },
+        "champagneColor": { "r": 0.94, "g": 0.84, "b": 0.71, "a": 1.0 },
+        "edgeDarkColor": { "r": 0.23, "g": 0.17, "b": 0.13, "a": 1.0 },
+        "brushSheen": 0.66,
+        "chamferSharpness": 0.82
+      },
+      "timesMs": [
+        2400,
+        3600,
+        6800,
+        10400
+      ],
+      "background": "sunset-stage",
+      "seed": 17
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "sandblasted-titanium-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "chamferSharpness": 0.86
+      },
+      "timesMs": [
+        2600,
+        3800,
+        6800
+      ],
+      "background": "daylight-paper",
+      "seed": 17
+    }
+  ]
+}

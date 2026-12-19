@@ -1,0 +1,145 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.iridescent-organza-material",
+  "name": "虹彩欧根纱",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:c6b7823591455884502b95ed74e38d89bb1651d872376e8f6411edaf06d6b742",
+  "archiveSizeBytes": 6368,
+  "archiveSha256": "bdf40aa61e6472c2481c11295cb87bb1d16afa740707667774030b223d1a69ed",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "iridescent-organza-material",
+      "kind": "material",
+      "name": "虹彩欧根纱材质",
+      "graph": "graphs/iridescent-organza-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "pearlColor",
+        "iridescence",
+        "hueShift",
+        "foldIntensity",
+        "gauzeDetail",
+        "flowSpeed",
+        "opacity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.99,
+        "g": 0.95,
+        "r": 0.96
+      },
+      "id": "pearlColor",
+      "label": "珠光底色",
+      "type": "color"
+    },
+    {
+      "default": 0.8,
+      "id": "iridescence",
+      "label": "薄膜虹彩浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0,
+      "id": "hueShift",
+      "label": "虹彩相位偏移",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.68,
+      "id": "foldIntensity",
+      "label": "纱褶起伏强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.62,
+      "id": "gauzeDetail",
+      "label": "欧根纱网纹质感",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "flowSpeed",
+      "label": "流彩速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.92,
+      "id": "opacity",
+      "label": "轻纱不透明度",
+      "max": 1,
+      "min": 0.35,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 685,
+      "sha256": "25bf155a7edcbd758000ae316281b7e900c41e8ac2ae1dd06f01d4905e6b3f09"
+    },
+    {
+      "path": "graphs/iridescent-organza-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2243,
+      "sha256": "d4dad91f4ab87c7f44e1e204fc193a7c313afcbb9a4b9cb2d562672ba1110253"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/iridescent-organza-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 675,
+      "sha256": "c0dc04b643e82bb1c7d80c2abde277b9b494dbc0ea44a4bb693096659ce4f977"
+    },
+    {
+      "path": "shaders/iridescent-organza-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6300,
+      "sha256": "852d116c81f0aee2fe56cb7f70904f9ee8b5d4d1eb1f710b9020974f03fd1772"
+    }
+  ],
+  "readme": "# 虹彩欧根纱材质（IridescentOrganzaMaterial）\n\n超轻透珠光欧根纱材质，融合挺括双色经纬纱网、柔和交叠流动纱褶与粉青薰衣草薄膜干涉虹彩。\n\n## 特点\n- **薄膜干涉虹彩**：随褶皱与 `TargetRegionCoverage` 边缘法线动态过渡冰青、柔粉与薰衣草珠光色谱，梦幻通透且不刺眼。\n- **双色欧根纱网纹**：细密挺括的斜交纱网肌理，经纬呈现冷暖双色微闪质感与丝珠星点。\n- **交叠轻透纱褶**：双层柔和折痕打造莫尔珠光层次与轻微透明度呼吸。\n- **透明导出安全**：纯自包含 SkSL 材质，内置粉青薰衣草珠光线性 RGB 渐变 `fallback`。\n"
+}

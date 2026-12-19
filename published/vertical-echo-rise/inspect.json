@@ -1,0 +1,181 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.vertical-echo-rise",
+  "name": "升腾叠影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:6b5845f1936a16a553fdfc1a6156c084549d3d9edf5fb1bf457acba6a905b9b6",
+  "archiveSizeBytes": 6540,
+  "archiveSha256": "28d5bcd18bf66abc555af6f4c6de22eefd2297e41975de9e966e62f59699f80d",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "vertical-echo-rise",
+      "kind": "controller",
+      "name": "升腾叠影",
+      "entryType": "VerticalEchoRise",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "echoCount",
+        "riseHeightPx",
+        "swayPx",
+        "widenPx",
+        "echoOpacity",
+        "echoTintColor",
+        "tailDuration",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "rise",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "vertical-echo-graph",
+      "kind": "graph",
+      "name": "升腾叠影图",
+      "graph": "graphs/vertical-echo-rise.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 4,
+      "id": "echoCount",
+      "label": "升腾叠影层数",
+      "max": 5,
+      "min": 2,
+      "type": "integer"
+    },
+    {
+      "default": 74,
+      "id": "riseHeightPx",
+      "label": "最大上升高度",
+      "max": 86,
+      "min": 20,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14,
+      "id": "swayPx",
+      "label": "水平摇曳幅度",
+      "max": 22,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 3.2,
+      "id": "widenPx",
+      "label": "柔和拓宽幅度",
+      "max": 10,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.74,
+      "id": "echoOpacity",
+      "label": "叠影峰值不透明度",
+      "max": 0.9,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.55,
+        "b": 1,
+        "g": 0.9,
+        "r": 0.78
+      },
+      "id": "echoTintColor",
+      "label": "叠影薄雾色调",
+      "type": "color"
+    },
+    {
+      "default": 280000,
+      "id": "tailDuration",
+      "label": "升腾余韵时长",
+      "max": 600000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "升腾缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1125,
+      "sha256": "6209685941fdbb522a1b510d682006a83f61d3982b1e8d59819dd18a0edc113a"
+    },
+    {
+      "path": "graphs/vertical-echo-rise.graph.json",
+      "role": "graph",
+      "sizeBytes": 1607,
+      "sha256": "b91a40ac1e052903b75d2709e1b5b5f720e1742a5d7fb607800e08d6d64bcffc"
+    },
+    {
+      "path": "shaders/vertical-echo-rise.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 567,
+      "sha256": "da6509fb0b85fe69c7d17abb385096f09fa2c3d7bbf8193143bf3b215cb36d55"
+    },
+    {
+      "path": "shaders/vertical-echo-rise.sksl",
+      "role": "shader",
+      "sizeBytes": 3100,
+      "sha256": "4b00f72021f61200682bb62b9df8a4b88449c02a9550ecf5231916ac188c8077"
+    },
+    {
+      "path": "src/VerticalEchoRise.cs",
+      "role": "csharp",
+      "sizeBytes": 6136,
+      "sha256": "aa94a86a9a88fb8947b8a3909a03c7841b9f947da0739799bf92d0dd6f4c7b55"
+    }
+  ],
+  "readme": "# 升腾叠影（Vertical Echo Rise）\n\n在每个歌词字符演唱期间，从原字背后陆续剥离 2 至 5 层真实字形（含注音）的半透明残影，轻盈向上飘升并叠加正弦左右摇曳与双采样柔和拓宽，如同薄雾与呼吸般渐隐消散。原字始终置于顶层保持锐利清晰。\n\n## 参数说明\n\n- **升腾叠影层数（`echoCount`）**：同时上浮飘散的残影层数（2–5，默认 4）。\n- **最大上升高度（`riseHeightPx`）**：最上层叠影相对原字向上漂移的距离。\n- **水平摇曳幅度（`swayPx`）**：叠影上升过程中的轻柔正弦左右摆幅。\n- **柔和拓宽幅度（`widenPx`）**：叠影随高度渐增的水平双采样微扩散宽度。\n- **叠影峰值不透明度（`echoOpacity`）**：叠影在剥离初段的峰值透明度。\n- **叠影薄雾色调（`echoTintColor`）**：叠影向薄雾颜色融合的色调与混合权重。\n- **升腾余韵时长（`tailDuration`）**：单字唱毕后叠影继续上升消散的余韵时间。\n- **升腾缓动曲线（`motionCurve`）**：控制升腾进度映射的时间曲线。\n"
+}

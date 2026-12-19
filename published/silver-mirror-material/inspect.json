@@ -1,0 +1,146 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.silver-mirror-material",
+  "name": "水银镜面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:5e6463b74ba617062467e3da24390150416f589f1e8ba2188f745c4f30971f35",
+  "archiveSizeBytes": 6677,
+  "archiveSha256": "b8799ac983c6b769ca8f04fd66418ce3767245ef17704182d764a0a778080657",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "silver-mirror-material",
+      "kind": "material",
+      "name": "水银镜面材质",
+      "graph": "graphs/silver-mirror-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "silverTint",
+        "reflectStrength",
+        "reflectWarpPx",
+        "chromeContrast",
+        "bevelHighlight",
+        "glintSpeed",
+        "opacity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.98,
+        "g": 0.94,
+        "r": 0.9
+      },
+      "id": "silverTint",
+      "label": "镜面银色调",
+      "type": "color"
+    },
+    {
+      "default": 0.62,
+      "id": "reflectStrength",
+      "label": "背景倒影强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 12,
+      "id": "reflectWarpPx",
+      "label": "倒影曲面偏移",
+      "max": 28,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.78,
+      "id": "chromeContrast",
+      "label": "铬镜明暗反差",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.05,
+      "id": "bevelHighlight",
+      "label": "锐利斜角高光",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.48,
+      "id": "glintSpeed",
+      "label": "扫光速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "opacity",
+      "label": "材质不透明度",
+      "max": 1,
+      "min": 0.3,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 838,
+      "sha256": "912d1a05c7a2b78986c81066fd58724749801672c0ca1e6a3ff8a2e5a91d5a85"
+    },
+    {
+      "path": "graphs/silver-mirror-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2510,
+      "sha256": "8a2ba2d641185d110de634a2671e269f9afd9d9a88aea5757a239efa600ea7f6"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/silver-mirror-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 729,
+      "sha256": "bbe352363d4424c5271b89ff525c61c891db49b47b49d62a86f7b491decf831f"
+    },
+    {
+      "path": "shaders/silver-mirror-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6944,
+      "sha256": "4855ad4df46f1c46852ca9ba370f2afebc178f38dff9dbb8337929a12ec81433"
+    }
+  ],
+  "readme": "# 水银镜面材质（SilverMirrorMaterial）\n\n液态水银镀铬镜面材质，实时沿字形斜角法线扭曲反射下层画面，叠加摄影棚高反差铬银环境带与锐利刀锋斜角扫光。\n\n## 特点\n- **曲面镜面反射**：基于可选 `BackdropBelow` 输入（`opaqueCanvas`）与平滑 `TargetRegionCoverage` 斜角法线，呈现紧致锐利的曲面环境倒影。\n- **液态铬银层次**：内置摄影棚铬银地平线反射曲线，即使在简洁背景上也能呈现出极具辨识度的冷冽镜面金属质感。\n- **刀锋高光与斜角**：双锋线斜向高光掠过字面，配合左上刺白斜角高光与右下深钢反差槽。\n- **透明导出安全**：声明 `bypass: materialFallback` 并内置高反差水银铬银线性 RGB 渐变 `fallback`，透明导出零错误且依然凌厉高级。\n"
+}

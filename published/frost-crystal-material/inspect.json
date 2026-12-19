@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.frost-crystal-material",
+  "name": "霜晶磨砂",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:25e612a2452bb7031e21608ff72ffac4bbe8af7dd2a3bca8320c575221fe1706",
+  "archiveSizeBytes": 6164,
+  "archiveSha256": "7275f9866deb44442dd10f666c78b058af6b85008214d6b4fb772c0a1d45f567",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "frost-crystal-material",
+      "kind": "material",
+      "name": "霜晶磨砂材质",
+      "graph": "graphs/frost-crystal-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "iceCoreColor",
+        "deepGlacierColor",
+        "frostRimColor",
+        "crystalScale",
+        "frostDensity",
+        "sparkleAmount"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.97,
+        "g": 0.89,
+        "r": 0.72
+      },
+      "id": "iceCoreColor",
+      "label": "冰晶底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.66,
+        "g": 0.44,
+        "r": 0.2
+      },
+      "id": "deepGlacierColor",
+      "label": "深冰隙色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.99,
+        "r": 0.95
+      },
+      "id": "frostRimColor",
+      "label": "白霜棱光色",
+      "type": "color"
+    },
+    {
+      "default": 0.76,
+      "id": "crystalScale",
+      "label": "冰晶切面强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.66,
+      "id": "frostDensity",
+      "label": "结霜绒雾浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "sparkleAmount",
+      "label": "冰屑星芒强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 674,
+      "sha256": "902b55d93870e8c38788d948fc6a42358f791663a5c86644832554c7264c214c"
+    },
+    {
+      "path": "graphs/frost-crystal-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2329,
+      "sha256": "0065a2388fad1458bddf6b860bd22946d772577cdb85f15f1a26f499bd608faf"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/frost-crystal-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 642,
+      "sha256": "6549b1829ab0d1669f177a3409e310b2929262d5027450aa007c314da2d93b4f"
+    },
+    {
+      "path": "shaders/frost-crystal-material.sksl",
+      "role": "shader",
+      "sizeBytes": 7145,
+      "sha256": "aeb23c170dcb89d5b210aa7a5fcb39279a99c7ba02bb33eb6d2a66e12ef458bb"
+    }
+  ],
+  "readme": "# 霜晶磨砂材质（FrostCrystalMaterial）\n\n寒冬窗花蚀刻冰晶质感：以双层 Voronoi 冰晶切面与向内蔓延的羽状霜蕨暗纹叠合冷冽冰蓝磨砂透光感，点缀微闪烁的星芒冰屑与凛冽白青倒角。\n\n## 特点\n- **Voronoi 冰晶多切面折射**：相邻晶胞具备独立受光角度，晶界 `F2 - F1` 呈现纤细清亮的冰裂棱光。\n- **边缘结霜窗花**：沿字形轮廓向内生长出细腻霜蕨绒雾，模拟真实寒窗结冰的边缘聚集规律。\n- **纯 SkSL 零 C# 原子材质**：无需依赖背景画面，普通背景与透明通道导出效果 100% 一致，内置深冰隙轮廓确保亮底同样清晰。\n"
+}

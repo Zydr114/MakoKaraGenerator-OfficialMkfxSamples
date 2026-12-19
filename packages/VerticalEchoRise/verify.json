@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "vertical-echo-rise",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2350,
+        3150,
+        3300,
+        3450,
+        4650
+      ],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 3400,
+        "coverMs": 3300,
+        "background": "sakura-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "vertical-echo-rise",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "aurora-stage",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2350,
+        3150,
+        3320,
+        3650
+      ]
+    },
+    {
+      "name": "mist-high",
+      "exportId": "vertical-echo-rise",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": false,
+      "background": "dark-stage",
+      "overrides": {
+        "riseHeightPx": 80.0,
+        "widenPx": 6.5,
+        "echoOpacity": 0.68
+      },
+      "timesMs": [
+        2200,
+        3250,
+        3450,
+        4700
+      ]
+    }
+  ]
+}

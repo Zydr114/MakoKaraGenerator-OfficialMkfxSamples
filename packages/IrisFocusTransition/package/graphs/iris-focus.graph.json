@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "iris-focus",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "iris",
+      "op": "RuntimeShader",
+      "program": "shaders/iris-focus.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "lineRect": [200.0, 280.0, 1080.0, 440.0],
+        "blurStrengthPx": 30.0,
+        "bladeCount": 7.0,
+        "ringGlow": 0.78,
+        "bokehColor": { "r": 1.0, "g": 0.89, "b": 0.72, "a": 0.88 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 68, "maxExpandPx": 68, "maxSampleOffsetPx": 68 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:iris",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 68 },
+  "composite": { "mode": "sourceOver" }
+}

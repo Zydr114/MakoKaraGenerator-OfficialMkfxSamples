@@ -1,0 +1,176 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.chroma-ghost-burst",
+  "name": "色散重影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ChromaGhostBurst.cs",
+      "role": "csharp",
+      "sha256": "0a31cb51f8fa58aeb0b9fbf04c5b6d6e82307d1fb6eaeb1b873a89c3356f9537"
+    },
+    {
+      "path": "graphs/chroma-ghost-burst.graph.json",
+      "role": "graph",
+      "sha256": "ca718bdffe519d46aa876f35f2db5d5eebe02516961a8a6d616693fa5ecbfcec"
+    },
+    {
+      "path": "shaders/chroma-ghost-burst.program.json",
+      "role": "shaderProgram",
+      "sha256": "eaa0514efebe31db2ca15054a5105d460c033054354822a5e232c22bdf316be4"
+    },
+    {
+      "path": "shaders/chroma-ghost-burst.sksl",
+      "role": "shader",
+      "sha256": "77eee9e272e4e51e8cbeb28e2530428fb3611a48b39f153ce0e3fc43710ed5f7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7110cbc5b33c6cf442516861bef49d8bf0fb9ee33a6c977939775c0bc76352c8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "burstDistancePx",
+      "type": "number",
+      "label": "重影爆散位移",
+      "default": 36.0,
+      "min": 8.0,
+      "max": 68.0,
+      "unit": "px"
+    },
+    {
+      "id": "ghostOpacity",
+      "type": "number",
+      "label": "色散重影不透明度",
+      "default": 0.82,
+      "min": 0.2,
+      "max": 1.0
+    },
+    {
+      "id": "snapBackPower",
+      "type": "number",
+      "label": "回弹收束锐度",
+      "default": 1.65,
+      "min": 0.8,
+      "max": 3.2
+    },
+    {
+      "id": "microShake",
+      "type": "boolean",
+      "label": "起唱瞬时微颤",
+      "default": true
+    },
+    {
+      "id": "cyanColor",
+      "type": "color",
+      "label": "青色重影色",
+      "default": {
+        "r": 0.08,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "magentaColor",
+      "type": "color",
+      "label": "品红重影色",
+      "default": {
+        "r": 1.0,
+        "g": 0.2,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldColor",
+      "type": "color",
+      "label": "琥珀金重影色",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.2,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "爆散时间曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "chroma-ghost-burst",
+      "kind": "controller",
+      "name": "色散重影",
+      "entryType": "ChromaGhostBurst",
+      "parameters": [
+        "burstDistancePx",
+        "ghostOpacity",
+        "snapBackPower",
+        "microShake",
+        "cyanColor",
+        "magentaColor",
+        "goldColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "burst",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "chroma-ghost-graph",
+      "kind": "graph",
+      "name": "色散重影图",
+      "graph": "graphs/chroma-ghost-burst.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

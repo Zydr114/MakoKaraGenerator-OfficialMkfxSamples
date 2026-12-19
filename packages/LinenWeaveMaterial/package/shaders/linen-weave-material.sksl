@@ -1,0 +1,152 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 weftColor;
+layout(color) uniform float4 shadowColor;
+uniform float weaveScale;
+uniform float slubStrength;
+uniform float sheenStrength;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.72 - p.y * 0.91, p.x * 0.91 + p.y * 1.72) + float2(8.3, 4.1);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float scale = clamp(weaveScale, 0.4, 2.4);
+    float slub = clamp(slubStrength, 0.0, 1.0);
+    float sheen = clamp(sheenStrength, 0.0, 1.0);
+
+    // Subtle organic hand-loom bow so threads feel woven, not digitally gridded
+    float2 bow = float2(
+        sin(p.y * 0.022 + fbm(p * 0.014) * 1.8) * 1.1,
+        cos(p.x * 0.018 + fbm(p * 0.016 + 7.2) * 1.6) * 0.9
+    );
+    float2 q = (p + bow) / (4.8 * scale);
+
+    float2 cell = floor(q);
+    float2 f = fract(q);
+    float checker = mod(cell.x + cell.y, 2.0); // 0 = warp over weft, 1 = weft over warp
+
+    // Slub thickness variation: natural linen threads swell unevenly along their length
+    float warpId = cell.x;
+    float weftId = cell.y;
+    float warpSlubNoise = valueNoise(float2(warpId * 1.73, q.y * 0.36 + hash21(float2(warpId, 3.1)) * 10.0));
+    float weftSlubNoise = valueNoise(float2(q.x * 0.36 + hash21(float2(5.7, weftId)) * 10.0, weftId * 1.91));
+    float warpWidth = mix(0.32, 0.46, mix(0.5, smoothstep(0.22, 0.84, warpSlubNoise), slub));
+    float weftWidth = mix(0.32, 0.46, mix(0.5, smoothstep(0.20, 0.82, weftSlubNoise), slub));
+
+    // Rounded cylindrical yarn cross-sections
+    float dx = abs(f.x - 0.5) / max(warpWidth, 0.12);
+    float dy = abs(f.y - 0.5) / max(weftWidth, 0.12);
+    float warpProfile = sqrt(max(0.0, 1.0 - min(dx * dx, 1.0)));
+    float weftProfile = sqrt(max(0.0, 1.0 - min(dy * dy, 1.0)));
+
+    // Fine spun flax twist striations along each thread
+    float warpTwist = 0.5 + 0.5 * sin((q.y * 9.0 + f.x * 11.0 + hash21(float2(warpId, 1.9)) * 6.283) );
+    float weftTwist = 0.5 + 0.5 * sin((q.x * 9.0 + f.y * 11.0 + hash21(float2(2.3, weftId)) * 6.283) );
+
+    // Over-under arch profile (threads dive into the gaps where they pass underneath)
+    float warpArch = 0.5 + 0.5 * cos((q.y - 0.5) * 3.14159265 + checker * 3.14159265);
+    float weftArch = 1.0 - warpArch;
+
+    float warpH = warpProfile * (0.42 + 0.58 * warpArch) + (warpTwist - 0.5) * 0.08 * warpProfile;
+    float weftH = weftProfile * (0.42 + 0.58 * weftArch) + (weftTwist - 0.5) * 0.08 * weftProfile;
+
+    float warpVisible = step(weftH, warpH);
+    float threadH = max(warpH, weftH);
+    float gapMask = smoothstep(0.04, 0.34, threadH);
+
+    // Individual yarn dye/bleach variation (warm oat vs pale ivory)
+    float warpTone = hash21(float2(warpId * 1.17, 11.3));
+    float weftTone = hash21(float2(17.9, weftId * 1.29));
+    float3 warpCol = mix(baseColor.rgb, weftColor.rgb, warpTone * 0.34) * mix(0.86, 1.08, warpSlubNoise * slub + (1.0 - slub) * 0.5);
+    float3 weftCol = mix(weftColor.rgb, baseColor.rgb, weftTone * 0.38) * mix(0.88, 1.07, weftSlubNoise * slub + (1.0 - slub) * 0.5);
+
+    float3 yarnRgb = mix(weftCol, warpCol, warpVisible);
+
+    // Crevice occlusion inside weave intersections & natural flax shive flecks
+    float3 creviceCol = shadowColor.rgb * 0.78;
+    yarnRgb = mix(creviceCol, yarnRgb, 0.56 + 0.44 * gapMask);
+
+    float broadMottle = fbm(p * 0.015);
+    yarnRgb *= mix(0.92, 1.08, broadMottle);
+
+    float shive = smoothstep(0.93, 0.99, valueNoise(p * 0.42 + float2(3.7, 9.1))) * slub;
+    float3 shiveCol = shadowColor.rgb * 0.58;
+    yarnRgb = mix(yarnRgb, shiveCol, shive * 0.46);
+
+    // Soft bevel contour normal from blurred coverage
+    float bC = float(bevel.eval(p).a);
+    float bL = float(bevel.eval(p - float2(1.8, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(1.8, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 1.8)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 1.8)).a);
+    float2 bevelGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bevelGrad);
+    float slope = clamp(bLen * 2.2, 0.0, 1.0);
+
+    // Analytic yarn micro-normal combined with stroke bevel normal
+    float dWx = -(f.x - 0.5) / max(warpWidth * warpWidth, 0.05) * (0.42 + 0.58 * warpArch);
+    float dWy = -(f.y - 0.5) / max(weftWidth * weftWidth, 0.05) * (0.42 + 0.58 * weftArch);
+    float2 yarnN = mix(float2(0.0, dWy * 0.32), float2(dWx * 0.32, 0.0), warpVisible);
+    float2 nXY = (bLen > 0.0008 ? (bevelGrad / bLen) * slope * 0.55 : float2(0.0)) + yarnN;
+    float nZ = sqrt(max(0.10, 1.0 - min(dot(nXY, nXY), 0.90)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    // Warm gallery daylight drifting subtly
+    float3 L = normalize(float3(-0.44 + sin(timeSeconds * 0.28) * 0.14, -0.68, 0.58));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 H = normalize(L + V);
+
+    float diff = clamp((dot(N, L) + 0.46) / 1.46, 0.0, 1.0);
+    float3 litRgb = mix(shadowColor.rgb * 0.85, yarnRgb, 0.52 + 0.48 * diff);
+
+    // Gentle matte linen fiber sheen (broad, warm, never plastic)
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
+    float spec = pow(max(dot(N, H), 0.0), 10.0) * (0.35 + 0.65 * threadH);
+    float3 sheenCol = mix(weftColor.rgb, float3(1.0, 0.98, 0.93), 0.65);
+    litRgb = mix(litRgb, sheenCol, clamp((spec * 0.32 + fresnel * slope * 0.42) * sheen, 0.0, 0.52));
+
+    // Subtle raw-edge contour warming (keep warm oat linen bright on dark stages)
+    float edgeHem = 1.0 - smoothstep(0.10, 0.32, bC);
+    litRgb = mix(litRgb, weftColor.rgb * 0.92, edgeHem * 0.24);
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float topLight = 1.0 - clamp(p.y / safeCanvas.y, 0.0, 1.0);
+    litRgb *= (0.94 + 0.08 * topLight);
+
+    litRgb = clamp(litRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * baseColor.a, 0.0, 1.0);
+    return half4(litRgb * outAlpha, outAlpha);
+}

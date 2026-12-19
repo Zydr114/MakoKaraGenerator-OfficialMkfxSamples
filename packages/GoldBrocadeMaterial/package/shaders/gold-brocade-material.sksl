@@ -1,0 +1,137 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 groundColor;
+layout(color) uniform float4 goldColor;
+layout(color) uniform float4 glintColor;
+uniform float patternScale;
+uniform float goldStrength;
+uniform float glintSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float sdSegment(float2 p, float2 a, float2 b) {
+    float2 pa = p - a;
+    float2 ba = b - a;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
+    return length(pa - ba * h);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float scale = clamp(patternScale, 0.4, 2.4);
+    float gStr = clamp(goldStrength, 0.0, 1.0);
+    float t = timeSeconds * clamp(glintSpeed, 0.0, 2.0);
+
+    // Repeating brocade diamond / key-fret embroidery tile (~18px pitch so crisp motifs fit in 104px kanji)
+    float tilePx = 18.0 * scale;
+    float2 q = p / tilePx;
+    float2 cell = fract(q) - 0.5;
+    float2 ac = abs(cell);
+
+    // 1. Primary outer diamond lattice (manhattan distance = 0.5 sits on diamond edges)
+    float dDiamondOuter = abs((ac.x + ac.y) - 0.48);
+    // 2. Inner nested diamond frame
+    float dDiamondInner = abs((ac.x + ac.y) - 0.25);
+    // 3. Center four-petal star / brocade rosette
+    float dCross = min(
+        sdSegment(ac, float2(0.0, 0.0), float2(0.14, 0.0)),
+        sdSegment(ac, float2(0.0, 0.0), float2(0.0, 0.14))
+    );
+    float dCenterDot = length(ac);
+    // 4. Corner key-fret step accents
+    float dCornerOuter = abs(max(ac.x, ac.y) - 0.44) + step(0.18, min(ac.x, ac.y)) * 0.25;
+    float dCornerNode = length(ac - float2(0.46, 0.46));
+
+    // Crisp raised embroidery thread masks (smooth antialiased edges)
+    float outerBand = 1.0 - smoothstep(0.042, 0.088, dDiamondOuter);
+    float innerBand = 1.0 - smoothstep(0.030, 0.068, dDiamondInner);
+    float starMask = (1.0 - smoothstep(0.028, 0.062, dCross)) * (1.0 - smoothstep(0.13, 0.19, dCenterDot));
+    float centerGem = 1.0 - smoothstep(0.046, 0.082, dCenterDot);
+    float cornerBand = (1.0 - smoothstep(0.026, 0.058, dCornerOuter));
+    float cornerNode = 1.0 - smoothstep(0.048, 0.082, dCornerNode);
+
+    float goldMask = clamp(max(max(outerBand, innerBand * 0.92), max(starMask * 0.9, max(centerGem, max(cornerBand * 0.85, cornerNode * 0.95)))), 0.0, 1.0);
+    // Slightly modulate overall visibility by goldStrength
+    float embMask = goldMask * gStr;
+
+    // Fine braided metallic gold thread micro-ridges running diagonally
+    float goldTwist = 0.5 + 0.5 * sin((p.x + p.y) * 1.45 + sin((p.x - p.y) * 0.72) * 1.2);
+    float goldMicro = 0.5 + 0.5 * cos((p.x - p.y) * 1.9);
+
+    // Subtle deep royal-navy silk twill ground weave underneath embroidery
+    float silkWarp = 0.5 + 0.5 * sin(p.x * 0.95 + sin(p.y * 0.28) * 0.7);
+    float silkWeft = 0.5 + 0.5 * sin(p.y * 0.95);
+    float silkMottle = valueNoise(p * 0.025);
+    float silkSheenWave = 0.5 + 0.5 * sin(p.x * 0.018 + p.y * 0.011 - t * 0.45);
+    float3 navyRgb = groundColor.rgb * (0.82 + 0.18 * (silkWarp * 0.6 + silkWeft * 0.4) + 0.16 * silkMottle);
+    navyRgb += mix(groundColor.rgb, float3(0.28, 0.44, 0.72), 0.55) * pow(silkSheenWave, 3.0) * 0.24;
+
+    // Bevel field for raised stroke edge & luminous gold-piping border readability
+    float bC = float(bevel.eval(p).a);
+    float bL = float(bevel.eval(p - float2(1.8, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(1.8, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 1.8)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 1.8)).a);
+    float2 bGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bGrad);
+    float slope = clamp(bLen * 2.4, 0.0, 1.0);
+
+    // Fine gold brocade outline piping along outer edge of every glyph (keeps navy readable on dark stage!)
+    float edgePiping = (1.0 - smoothstep(0.14, 0.40, bC)) * (0.55 + 0.45 * gStr);
+    float totalGold = clamp(max(embMask, edgePiping * 0.88), 0.0, 1.0);
+
+    // Raised gold thread metallic color with braided bevel shadows
+    float threadRelief = 0.66 + 0.34 * (goldTwist * 0.65 + goldMicro * 0.35);
+    float3 baseGold = goldColor.rgb * threadRelief;
+
+    // Traveling diagonal metallic specular glints sweeping across the gold threads
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float sweepPhase = fract(uv.x * 0.85 - uv.y * 0.42 - t * 0.32);
+    float glintBand1 = exp(-pow((sweepPhase - 0.32) * 8.5, 2.0));
+    float glintBand2 = exp(-pow((fract(uv.x * 0.6 + uv.y * 0.3 + t * 0.22) - 0.68) * 11.0, 2.0)) * 0.55;
+
+    // Individual sparkle flecks exclusively on metallic gold threads
+    float sparkHash = hash21(floor(p * 0.38));
+    float twinkle = smoothstep(0.84, 0.99, sparkHash) * (0.5 + 0.5 * sin(timeSeconds * 4.5 + sparkHash * 31.4));
+
+    float3 nXY = float3((bLen > 0.0008 ? (bGrad / bLen) * slope * 0.72 : float2(0.0)), 1.0);
+    float3 N = normalize(nXY);
+    float3 L = normalize(float3(-0.45 + sin(t * 0.55) * 0.32, -0.66, 0.60));
+    float3 H = normalize(L + float3(0.0, 0.0, 1.0));
+    float bevelSpec = pow(max(dot(N, H), 0.0), 16.0);
+
+    float goldHighlight = clamp(glintBand1 * 0.85 + glintBand2 * 0.55 + bevelSpec * 0.65 + twinkle * 0.75, 0.0, 1.0);
+    float3 shadedGold = mix(baseGold, glintColor.rgb, goldHighlight * 0.86);
+
+    // Subtle dark recessed shadow right around embroidery thread edges for crisp stitched relief
+    float stitchHalo = (1.0 - smoothstep(0.05, 0.11, dDiamondOuter)) * (1.0 - outerBand);
+    navyRgb *= (1.0 - stitchHalo * 0.35 * gStr);
+
+    float3 finalRgb = mix(navyRgb, shadedGold, totalGold);
+    finalRgb = clamp(finalRgb, float3(0.0), float3(1.0));
+
+    float outAlpha = clamp(cov * groundColor.a, 0.0, 1.0);
+    return half4(finalRgb * outAlpha, outAlpha);
+}

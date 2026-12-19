@@ -1,0 +1,77 @@
+{
+  "graphVersion": 1,
+  "id": "indigo-sumi-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "indigoColor",
+    "washColor",
+    "iceEdgeColor",
+    "fiberBleed",
+    "waterBloom",
+    "flowSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": { "coverage": "input:coverage" },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.5,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "indigoSumi",
+      "op": "RuntimeShader",
+      "program": "shaders/indigo-sumi-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "indigoColor": "parameter:indigoColor",
+        "washColor": "parameter:washColor",
+        "iceEdgeColor": "parameter:iceEdgeColor",
+        "fiberBleed": "parameter:fiberBleed",
+        "waterBloom": "parameter:waterBloom",
+        "flowSpeed": "parameter:flowSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 3 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:indigoSumi",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 10 },
+  "composite": { "mode": "sourceOver" }
+}

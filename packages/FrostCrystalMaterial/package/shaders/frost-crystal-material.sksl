@@ -1,0 +1,170 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 iceCoreColor;
+layout(color) uniform float4 deepGlacierColor;
+layout(color) uniform float4 frostRimColor;
+uniform float crystalScale;
+uniform float frostDensity;
+uniform float sparkleAmount;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 37.91);
+    return fract(p.x * p.y);
+}
+
+float2 hash22(float2 p) {
+    return float2(
+        hash21(p + float2(11.3, 47.1)),
+        hash21(p + float2(63.7, 19.5))
+    );
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float frostFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 4; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.78 - p.y * 0.96, p.x * 0.96 + p.y * 1.78) + float2(6.1, 14.3);
+        amp *= 0.50;
+    }
+    return v;
+}
+
+// Returns float4(f1, edgeDist = f2 - f1, cellIdHash, facetTilt)
+float4 voronoiFacet(float2 x) {
+    float2 g = floor(x);
+    float2 f = fract(x);
+    float md1 = 8.0;
+    float md2 = 8.0;
+    float2 bestId = float2(0.0);
+    float2 bestDiff = float2(0.0);
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+            float2 o = float2(float(dx), float(dy));
+            float2 id = g + o;
+            float2 r = o + mix(float2(0.14), float2(0.86), hash22(id)) - f;
+            float d = dot(r, r);
+            if (d < md1) {
+                md2 = md1;
+                md1 = d;
+                bestId = id;
+                bestDiff = r;
+            } else if (d < md2) {
+                md2 = d;
+            }
+        }
+    }
+    float f1 = sqrt(md1);
+    float f2 = sqrt(md2);
+    float cellHash = hash21(bestId * 1.73 + float2(5.2, 9.7));
+    float facetTilt = clamp(0.5 + bestDiff.x * 0.52 - bestDiff.y * 0.48, 0.0, 1.0);
+    return float4(f1, f2 - f1, cellHash, facetTilt);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float cStr = clamp(crystalScale, 0.0, 1.0);
+    float fStr = clamp(frostDensity, 0.0, 1.0);
+    float sStr = clamp(sparkleAmount, 0.0, 1.0);
+
+    // Smooth icy bevel normal field (tight blur keeps thin strokes luminous)
+    float bC = float(bevel.eval(p).a);
+    float bL1 = float(bevel.eval(p - float2(1.1, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.1, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.1)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.1)).a);
+
+    float bL2 = float(bevel.eval(p - float2(2.4, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(2.4, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 2.4)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 2.4)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.58 + float2(bL2 - bR2, bU2 - bD2) * 0.42;
+    float gLen = length(grad);
+    float slope = clamp(gLen * 2.5, 0.0, 1.0);
+    float2 nXY = gLen > 0.0008 ? (grad / gLen) * slope * 0.90 : float2(0.0);
+    float nZ = sqrt(max(0.05, 1.0 - dot(nXY, nXY)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    // Subtle organic warp so ice fractures feel etched by winter wind
+    float2 warp = float2(
+        frostFbm(p * 0.045) - 0.5,
+        frostFbm(p * 0.045 + float2(17.1, 29.4)) - 0.5
+    ) * 0.42;
+
+    // Two-layer Voronoi ice facets (macro panes + micro shards sized so thin strokes sparkle)
+    float4 vMacro = voronoiFacet(p / 16.0 + warp);
+    float4 vMicro = voronoiFacet(p / 7.2 - warp * 0.6 + float2(4.3, 8.7));
+
+    float ridgeMacro = 1.0 - smoothstep(0.015, 0.11, vMacro.y);
+    float ridgeMicro = 1.0 - smoothstep(0.02, 0.13, vMicro.y);
+    float facetLight = mix(vMacro.z * 0.55 + vMacro.w * 0.45, vMicro.z * 0.5 + vMicro.w * 0.5, 0.36);
+
+    // Subtle translucent thickness illusion (deep glacial center -> luminous icy edge)
+    float thickness = smoothstep(0.30, 0.92, bC);
+    float3 iceRgb = mix(iceCoreColor.rgb, deepGlacierColor.rgb, thickness * 0.46 + (1.0 - facetLight) * 0.40 * cStr);
+
+    // Bright icy facet bounce shifting slowly as winter light glides
+    float lightSweep = 0.5 + 0.5 * cos((uv.x * 1.65 - uv.y * 0.75 - timeSeconds * 0.24) * 6.2831853);
+    float shardFlash = smoothstep(0.42, 0.95, facetLight + lightSweep * 0.28) * cStr;
+    iceRgb = mix(iceRgb, frostRimColor.rgb, shardFlash * 0.34);
+
+    // Crisp etched Voronoi crystal fracture ridges
+    float ridges = clamp(ridgeMacro * 0.85 + ridgeMicro * 0.48, 0.0, 1.0) * cStr;
+    // Tiny dark glacier refraction lip right alongside major fractures for crisp readability
+    float ridgeShadow = (1.0 - smoothstep(0.08, 0.24, vMacro.y)) * (1.0 - ridgeMacro) * cStr;
+    iceRgb = mix(iceRgb, deepGlacierColor.rgb, ridgeShadow * 0.34);
+    iceRgb = mix(iceRgb, frostRimColor.rgb, ridges * 0.78);
+
+    // Window-frost feathery fern tendrils creeping inward from the letterform perimeter
+    float fernBase = frostFbm(p * 0.075 + warp * 3.8);
+    float fernFine = frostFbm(p * 0.22 - warp * 2.2);
+    float frostVeil = smoothstep(0.34, 0.76, fernBase * 0.62 + fernFine * 0.38);
+    float edgeEncrust = (1.0 - smoothstep(0.28, 0.86, bC)) * 0.78 + 0.22;
+    float frostMask = clamp(frostVeil * edgeEncrust * fStr * 1.25, 0.0, 1.0);
+    // Frosted micro-sand texture
+    float microFrost = (hash21(floor(p * 0.9)) - 0.5) * 0.08 * fStr;
+    iceRgb = mix(iceRgb, frostRimColor.rgb, frostMask * 0.56) + float3(microFrost);
+
+    // Crisp icy white-cyan bevel catchlight + subtle deep glacial outer edge contour (for light paper!)
+    float3 keyDir = normalize(float3(-0.48, -0.74, 0.47));
+    float spec = pow(max(dot(N, normalize(keyDir + float3(0.0, 0.0, 1.0))), 0.0), 14.0);
+    float rimGlow = smoothstep(0.24, 0.50, bC) * (1.0 - smoothstep(0.64, 0.88, bC)) * slope;
+    float outerLip = 1.0 - smoothstep(0.10, 0.34, bC);
+
+    // Outer glacial contour gives crisp frosted edge definition on daylight-paper without darkening cores
+    iceRgb = mix(iceRgb, deepGlacierColor.rgb * 0.78, outerLip * 0.42);
+    iceRgb = mix(iceRgb, frostRimColor.rgb, clamp(spec * 0.65 + rimGlow * 0.56, 0.0, 0.86));
+
+    // Twinkling crystalline micro ice flecks
+    float2 sparkCell = floor(p * 0.28);
+    float sparkRnd = hash21(sparkCell + float2(9.1, 21.7));
+    float sparkPhase = hash21(sparkCell + float2(43.3, 5.9)) * 6.2831853;
+    float twinkle = pow(0.5 + 0.5 * sin(timeSeconds * 3.1 + sparkPhase), 4.0);
+    float sparkMask = smoothstep(0.92, 0.992, sparkRnd) * (0.35 + 0.65 * twinkle) * (0.55 + 0.45 * frostMask + 0.45 * ridges);
+    iceRgb += frostRimColor.rgb * (sparkMask * 0.85 * sStr);
+
+    iceRgb = clamp(iceRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * iceCoreColor.a, 0.0, 1.0);
+    return half4(iceRgb * outAlpha, outAlpha);
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "flag-wave-transition",
+  "packageId": "makokara.official.flag-wave-transition",
+  "title": "风旗波展",
+  "subtitle": "Flag Wave",
+  "summary": "丝绸旗面迎风舒展的连续双频波浪扭曲、波峰高光着色与逐字随风退场过渡效果。",
+  "description": "SkSL 在画布空间生成连续斜向双频行波并叠加波峰丝绸高光与波谷柔影，配合 C# 逐字错峰风向漂移与轻倾角舒展，入场由涌动归于平整锐利，退场再次起浪随风飘散，透明安全且零分配。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "丝绸波浪",
+    "SkSL混合",
+    "波峰高光",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "wave",
+    "wind",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "疾走感与开阔系流行曲",
+    "苍穹海风主题 OP/ED",
+    "空灵抒情过渡段落"
+  ],
+  "previewNotes": "预览于极光云境背景展示整行丝绸旗面迎风舒展、波峰泛起流光以及退场随风起伏淡出的过程。"
+}

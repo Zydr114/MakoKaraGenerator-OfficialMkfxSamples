@@ -1,0 +1,38 @@
+{
+  "slug": "liquid-flow-transition",
+  "packageId": "makokara.official.liquid-flow-transition",
+  "title": "液流涌现",
+  "subtitle": "Liquid Flow",
+  "summary": "两阶段 FBM 域扭曲流体速度场驱动字形随水流涌现定格，退场时顺流剪切并伴随青白液缘高光消散。",
+  "description": "基于双层 FBM Domain Warping 流体速度场的混合出入场过渡效果：入场时文字从上游涌动的水波与青白液膜边缘中凝聚定格，退场时随液体水流横向剪切拉展并溶散消失。支持逐字流动错峰、长句比例压缩与透明通道安全导出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "域扭曲",
+    "流体涌现",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "water",
+    "wave",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "清透电子与 Future Bass",
+    "海洋与水下主题 OP/ED",
+    "空灵治愈抒情曲"
+  ],
+  "previewNotes": "预览于深海焦散光幕背景展示字形随两阶段域扭曲流体涌现与顺流消散过程，并附青白液缘高光。"
+}

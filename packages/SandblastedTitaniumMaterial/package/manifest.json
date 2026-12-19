@@ -1,0 +1,170 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.sandblasted-titanium-material",
+  "name": "喷砂钛金",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/sandblasted-titanium-material.graph.json",
+      "role": "graph",
+      "sha256": "ebfde3756def4e4ba3ae4d004ed78386e2ae0078b06640d87c45a9d8a6deb8b9"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/sandblasted-titanium-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "25750220c3faff75f17a03f5bd9a75509aac5937be2fdd2a5784383e778b4dbe"
+    },
+    {
+      "path": "shaders/sandblasted-titanium-material.sksl",
+      "role": "shader",
+      "sha256": "6cc08641ae8927c482a7a9d0ddff2f78b91db8a59a9364a829f33d46568d24a7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ea8b0feaf0ff88c0c797c9339bc8214bd84aeb37189e7d5df71676514f683984"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "titaniumColor",
+      "type": "color",
+      "label": "冷灰钛金基色",
+      "default": {
+        "r": 0.58,
+        "g": 0.62,
+        "b": 0.68,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "champagneColor",
+      "type": "color",
+      "label": "暖香槟反光色",
+      "default": {
+        "r": 0.9,
+        "g": 0.83,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "edgeDarkColor",
+      "type": "color",
+      "label": "CNC 暗槽基色",
+      "default": {
+        "r": 0.16,
+        "g": 0.18,
+        "b": 0.22,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "blastGrain",
+      "type": "number",
+      "label": "喷砂微粒感",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "brushSheen",
+      "type": "number",
+      "label": "拉丝各向异性",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "chamferSharpness",
+      "type": "number",
+      "label": "倒角锐利度",
+      "default": 0.8,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "sandblasted-titanium-material",
+      "kind": "material",
+      "name": "喷砂钛金材质",
+      "graph": "graphs/sandblasted-titanium-material.graph.json",
+      "parameters": [
+        "titaniumColor",
+        "champagneColor",
+        "edgeDarkColor",
+        "blastGrain",
+        "brushSheen",
+        "chamferSharpness"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 110,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#8E96A3FF"
+            },
+            {
+              "offset": 0.45,
+              "color": "#E6D4B8FF"
+            },
+            {
+              "offset": 0.78,
+              "color": "#7D8591FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#454B57FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

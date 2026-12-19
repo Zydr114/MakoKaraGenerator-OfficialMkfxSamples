@@ -1,0 +1,179 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.champagne-satin-material",
+  "name": "香槟缎面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/champagne-satin-material.graph.json",
+      "role": "graph",
+      "sha256": "a7f47018bd88817a2fa0d6dbfd943d070cd8723bd86d4121d2d88cbcbceb8a03"
+    },
+    {
+      "path": "shaders/champagne-satin-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "cb8d6b0816b9ed98ee22427905ad3e6ee4f19ba0c2ef6900ba45c0194f0c8be5"
+    },
+    {
+      "path": "shaders/champagne-satin-material.sksl",
+      "role": "shader",
+      "sha256": "c2cdd63db0f82da3067938b472fae170e45160f9b910822015839a49cf850c34"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "61aa66d75a661da24992b7a0daf8a3094b66d71a6a46f24a452231cbf19e356d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "香槟主色",
+      "default": {
+        "r": 0.89,
+        "g": 0.76,
+        "b": 0.56,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "shadowColor",
+      "type": "color",
+      "label": "琥珀折影色",
+      "default": {
+        "r": 0.56,
+        "g": 0.41,
+        "b": 0.25,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "象牙缎光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.96,
+        "b": 0.86,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "drapeContrast",
+      "type": "number",
+      "label": "缎面褶皱对比",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sheenIntensity",
+      "type": "number",
+      "label": "各向异性丝光",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.2
+    },
+    {
+      "id": "twillStrength",
+      "type": "number",
+      "label": "斜纹织线密度感",
+      "default": 0.54,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流光速度",
+      "default": 0.38,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "champagne-satin-material",
+      "kind": "material",
+      "name": "香槟缎面材质",
+      "graph": "graphs/champagne-satin-material.graph.json",
+      "parameters": [
+        "baseColor",
+        "shadowColor",
+        "sheenColor",
+        "drapeContrast",
+        "sheenIntensity",
+        "twillStrength",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 128,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#FAF0DCFF"
+            },
+            {
+              "offset": 0.38,
+              "color": "#E3C28FFF"
+            },
+            {
+              "offset": 0.74,
+              "color": "#B08655FF"
+            },
+            {
+              "offset": 1,
+              "color": "#F3DFBAFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

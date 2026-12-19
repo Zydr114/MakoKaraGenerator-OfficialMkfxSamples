@@ -1,0 +1,108 @@
+uniform float mode;
+uniform float progress;
+uniform float dripPx;
+uniform float viscosity;
+uniform float chromeStrength;
+uniform float seedOffset;
+layout(color) uniform float4 metalTint;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float sampleMeta(float2 pos, float spread, float stretchY) {
+    float a0 = float(original.eval(pos).a);
+    float ax1 = float(original.eval(pos + float2(spread, 0.0)).a);
+    float ax2 = float(original.eval(pos - float2(spread, 0.0)).a);
+    float ay1 = float(original.eval(pos + float2(0.0, stretchY)).a);
+    float ay2 = float(original.eval(pos - float2(0.0, stretchY)).a);
+    return a0 * 0.36 + (ax1 + ax2) * 0.16 + (ay1 + ay2) * 0.16;
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+    float dissolve = (isExit > 0.5) ? u : (1.0 - u);
+
+    float env = smoothstep(0.0, 0.06, dissolve) * (1.0 - smoothstep(0.92, 1.0, dissolve));
+    float visc = clamp(viscosity, 0.2, 1.0);
+    float maxDrip = clamp(dripPx, 0.0, 38.0);
+    float seed = seedOffset * 11.7;
+
+    // 纵向滴落柱体波纹：形成粗细不一的水银垂丝列
+    float colA = vnoise(float2(p.x * 0.065 + seed, seed * 0.5));
+    float colB = 0.5 + 0.5 * sin(p.x * 0.14 + seed * 1.9);
+    float columnWeight = clamp(0.28 + 0.72 * (colA * 0.62 + colB * 0.38), 0.0, 1.0);
+
+    // 退出向下拉丝滴落（采样点向上移），入场向上汇聚（采样点向下移）
+    float grav = pow(dissolve, 1.25) * maxDrip * columnWeight;
+    float offsetY = (isExit > 0.5) ? -grav : grav;
+    float neckX = sin(p.y * 0.09 + seed + dissolve * 3.0) * (1.8 * visc * env);
+    float2 q = float2(p.x + neckX, p.y + offsetY);
+
+    // 邻域平滑融球场（metaball-like）：先做粘稠膨胀再做高对比阈值收缩
+    float spread = 1.4 + 2.8 * visc * env;
+    float stretchY = 1.4 + 3.6 * visc * env;
+    float metaC = sampleMeta(q, spread, stretchY);
+    if (metaC <= 0.008) {
+        return half4(0.0);
+    }
+
+    // 细微表面张力液珠噪声：阈值严格限制在 > 0，避免透明背景被误激活成灰雾块
+    float beadNoise = vnoise(float2(q.x * 0.07 + seed, q.y * 0.045 - (isExit > 0.5 ? dissolve : -dissolve) * 2.2));
+    float thresh = clamp(mix(0.05, 0.90, pow(dissolve, 1.08)) + (beadNoise - 0.5) * 0.22 * env, 0.04, 0.96);
+
+    float metaKeep = smoothstep(thresh - 0.09, thresh + 0.08, metaC);
+    metaKeep *= smoothstep(0.02, 0.14, metaC);
+    metaKeep *= (1.0 - smoothstep(0.92, 1.0, dissolve));
+
+    // 原图精确采样用于静止期和颜色参考
+    half4 orig = original.eval(q);
+    float finalAlpha = mix(float(orig.a), metaKeep, clamp(env * 1.35, 0.0, 1.0));
+    if (finalAlpha <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 通过有限差分估算水银表面法线，打造标志性液态铬银反射带
+    float gradEps = 2.0;
+    float mx = sampleMeta(q + float2(gradEps, 0.0), spread * 0.8, stretchY * 0.8)
+             - sampleMeta(q - float2(gradEps, 0.0), spread * 0.8, stretchY * 0.8);
+    float my = sampleMeta(q + float2(0.0, gradEps), spread * 0.8, stretchY * 0.8)
+             - sampleMeta(q - float2(0.0, gradEps), spread * 0.8, stretchY * 0.8);
+
+    float3 n = normalize(float3(-mx * 3.8, -my * 3.8, 0.48));
+    // 液态镀铬地平线双段反射（亮银天际 + 深灰暗带 + 锐利顶高光）
+    float skyBand = smoothstep(-0.18, 0.65, n.y * 0.82 + n.x * 0.28);
+    float darkHorizon = exp(-pow((n.y + 0.08) * 5.2, 2.0));
+    float specTop = pow(clamp(dot(n, normalize(float3(-0.32, -0.78, 0.54))), 0.0, 1.0), 10.0);
+    float rimBounce = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.4);
+
+    float3 chromeDark = metalTint.rgb * 0.20;
+    float3 chromeMid = metalTint.rgb * 0.72;
+    float3 chromeBright = mix(metalTint.rgb, float3(1.0, 1.0, 1.0), 0.78);
+    float3 chromeRgb = mix(chromeDark, chromeMid, skyBand);
+    chromeRgb = mix(chromeRgb, chromeDark * 0.65, darkHorizon * 0.65);
+    chromeRgb += chromeBright * (specTop * 0.85 + rimBounce * 0.52);
+    chromeRgb = clamp(chromeRgb, 0.0, 1.0);
+
+    float3 origRgb = orig.a > 0.002 ? (float3(orig.rgb) / float(orig.a)) : metalTint.rgb;
+    float metalMix = clamp(env * 1.15 * clamp(chromeStrength, 0.0, 1.0) * metalTint.a, 0.0, 0.96);
+    float3 finalRgb = mix(origRgb, chromeRgb, metalMix);
+
+    return half4(half3(finalRgb * finalAlpha), half(finalAlpha));
+}

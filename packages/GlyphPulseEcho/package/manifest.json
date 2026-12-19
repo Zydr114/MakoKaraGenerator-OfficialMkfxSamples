@@ -1,0 +1,163 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.glyph-pulse-echo",
+  "name": "脉冲虚影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GlyphPulseEcho.cs",
+      "role": "csharp",
+      "sha256": "c1e02ad0ea00cd99096f3b793bc0722467c186f3b096d6bac87168c789e1e68b"
+    },
+    {
+      "path": "graphs/glyph-pulse-echo.graph.json",
+      "role": "graph",
+      "sha256": "579e8eb0189e4890ccf051e893352f33606fdb6c89e7d9c65712cf4567c63599"
+    },
+    {
+      "path": "shaders/glyph-pulse-echo.program.json",
+      "role": "shaderProgram",
+      "sha256": "5a99a7ddb4b9a930b598b4d3a2916b1d91c21208eda38645983293b10957679d"
+    },
+    {
+      "path": "shaders/glyph-pulse-echo.sksl",
+      "role": "shader",
+      "sha256": "85dbcde838307428070405dfaee466880c493e4640f0bb7c053db42b4f33eb5b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "aa670be8a1741e21e5416d4a9d667d68ea160f9d1cdb842a5befccedae948914"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "echoCount",
+      "type": "integer",
+      "label": "脉冲虚影层数",
+      "default": 3,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "id": "maxScale",
+      "type": "number",
+      "label": "最大扩散倍率",
+      "default": 1.85,
+      "min": 1.2,
+      "max": 2.2
+    },
+    {
+      "id": "echoOpacity",
+      "type": "number",
+      "label": "虚影峰值不透明度",
+      "default": 0.78,
+      "min": 0.15,
+      "max": 0.95
+    },
+    {
+      "id": "dispersion",
+      "type": "number",
+      "label": "外层色散强度",
+      "default": 0.58,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "tintColor",
+      "type": "color",
+      "label": "虚影着色",
+      "default": {
+        "r": 0.36,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 0.68
+      }
+    },
+    {
+      "id": "tailDuration",
+      "type": "duration",
+      "label": "唱毕余韵时长",
+      "default": 220000,
+      "min": 0,
+      "max": 600000,
+      "unit": "us"
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "扩散缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "glyph-pulse-echo",
+      "kind": "controller",
+      "name": "脉冲虚影",
+      "entryType": "GlyphPulseEcho",
+      "parameters": [
+        "echoCount",
+        "maxScale",
+        "echoOpacity",
+        "dispersion",
+        "tintColor",
+        "tailDuration",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "pulse",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "glyph-pulse-graph",
+      "kind": "graph",
+      "name": "脉冲虚影图",
+      "graph": "graphs/glyph-pulse-echo.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

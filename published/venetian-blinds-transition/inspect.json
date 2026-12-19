@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.venetian-blinds-transition",
+  "name": "百叶翻折",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e233415063026cfb396d7eecadff4235e1799b191fcdce56e2b71451016b1fc1",
+  "archiveSizeBytes": 6244,
+  "archiveSha256": "a66f623f665374ca40ecd1f211f5ca135bf3b3e5d6257320f0b83e8115fcce5e",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "venetian-blinds-transition",
+      "kind": "controller",
+      "name": "百叶翻折出入场",
+      "entryType": "VenetianBlindsTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "slatHeightPx",
+        "tiltDeg",
+        "staggerRatio",
+        "sheenStrength",
+        "highlightColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "blinds",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "venetian-blinds",
+      "kind": "graph",
+      "name": "百叶翻折着色图",
+      "graph": "graphs/venetian-blinds.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用百叶翻折入场",
+      "type": "boolean"
+    },
+    {
+      "default": 580000,
+      "id": "enterDuration",
+      "label": "翻开时长",
+      "max": 1600000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 580000,
+      "id": "exitDuration",
+      "label": "闭合时长",
+      "max": 1400000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 20,
+      "id": "slatHeightPx",
+      "label": "叶片宽度",
+      "max": 48,
+      "min": 10,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 12,
+      "id": "tiltDeg",
+      "label": "叶片倾角",
+      "max": 35,
+      "min": -35,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0.42,
+      "id": "staggerRatio",
+      "label": "逐叶错峰比例",
+      "max": 0.72,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.68,
+      "id": "sheenStrength",
+      "label": "翻面光泽对比",
+      "max": 1.2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 0.86,
+        "g": 0.96,
+        "r": 1
+      },
+      "id": "highlightColor",
+      "label": "叶面反光色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "翻折缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 608,
+      "sha256": "babdfc529c8e8befa9dfe3e5e7425e7ef5f903ad87f98d419347b3dd9f9e7406"
+    },
+    {
+      "path": "graphs/venetian-blinds.graph.json",
+      "role": "graph",
+      "sizeBytes": 1583,
+      "sha256": "6550aecd90ab51c1715699f80e9da4794a0bef53d983981b6dc15dada8ddc92a"
+    },
+    {
+      "path": "shaders/venetian-blinds.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 523,
+      "sha256": "acbb216e2f1af59e51e0e27dedba2b55a5d2a1e16fde7555ae667ec6e0b4b573"
+    },
+    {
+      "path": "shaders/venetian-blinds.sksl",
+      "role": "shader",
+      "sizeBytes": 2932,
+      "sha256": "cb4641ce6b321071a580be0c0d99e19e2fb2cacb84acb65bb650145d1eb31f3d"
+    },
+    {
+      "path": "src/VenetianBlindsTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 6358,
+      "sha256": "84d6346ed9df1a623c1819efded95618ddaabef92ad4cfe169ba416b60eca033"
+    }
+  ],
+  "readme": "# 百叶翻折（Venetian Blinds）\n\n等距斜向百叶窗叶片错峰翻折开启与闭合的几何透视过渡效果，叶片翻转瞬间自带受光高光面与暗面折角立体阴影。\n\n- **透视压缩翻板**：SkSL 沿可调倾角将整行切分为等宽百叶带，通过 `cos(angle)` 纵压与水平微倾模拟真 3D 翻板转动。\n- **错峰立体光泽**：叶片随位置与序号顺序翻开，上半叶泛暖白反光、下半叶略暗，接近侧立瞬间闪现锐利切线高光。\n- **静止零开销**：展开完成后自动跳过图绑定，维持原生字体锐度与透明安全。\n"
+}

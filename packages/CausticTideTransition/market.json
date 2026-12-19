@@ -1,0 +1,39 @@
+{
+  "slug": "caustic-tide-transition",
+  "packageId": "makokara.official.caustic-tide-transition",
+  "title": "潮汐波涌",
+  "subtitle": "Caustic Tide",
+  "summary": "斜向潮汐波峰横扫整行、伴随水下焦散折射光网与棱镜色散浪沫将歌词浸润浮现或卷涌退散的过渡效果。",
+  "description": "在准备阶段预计算每行真实包围盒以精准贴合波峰扫掠轨迹：入场时清透水下波峰自左向右掠过，焦散光斑与细微虹彩色散随浪退去并定格成锐利字形；退场时回涌的潮汐伴随泡沫高光与水波折射将整行卷散入水。全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "潮汐波峰",
+    "水下焦散",
+    "棱镜色散",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "water",
+    "prism",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 93,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "海风夏日与清新抒情曲",
+    "水下梦境与清透电子 OP/ED",
+    "疗愈系与空灵人声作品"
+  ],
+  "previewNotes": "预览于水下焦散暗底展示斜向浪峰伴随光网折射与棱镜色散扫过歌词并完成出入场的全过程。"
+}

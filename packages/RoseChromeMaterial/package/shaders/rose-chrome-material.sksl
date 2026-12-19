@@ -1,0 +1,169 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 skyColor;
+layout(color) uniform float4 horizonColor;
+layout(color) uniform float4 lowerColor;
+uniform float chromeContrast;
+uniform float bevelStrength;
+uniform float glintSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 34.19);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float liquidFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.55;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.62 - p.y * 0.94, p.x * 0.94 + p.y * 1.62) + float2(5.7, 11.3);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+float3 sampleSkyline(float y, float contrast, float3 skyCol, float3 horCol, float3 lowCol) {
+    // y in [-1, 1]: -1 = bright peach-gold sky zenith, 0 = dark burgundy-plum horizon, +1 = cool lilac reflection
+    float sharp = mix(0.24, 0.065, contrast);
+    float softHorizon = mix(0.38, 0.14, contrast);
+
+    // Upper sky: warm peach-gold zenith brightening toward a luminous white-gold horizon lip
+    float skyGrad = clamp(-y, 0.0, 1.0);
+    float3 upperBright = mix(skyCol, float3(1.0, 0.96, 0.90), 0.72);
+    float3 skyBand = mix(upperBright, skyCol, smoothstep(0.05, 0.65, skyGrad));
+    float upperWarmDip = exp(-pow((y + 0.56) / 0.24, 2.0));
+    skyBand = mix(skyBand, mix(skyCol, horCol, 0.35), upperWarmDip * (0.28 + 0.24 * contrast));
+
+    // Luminous white-gold razor lip just above the dark horizon line
+    float upperLip = exp(-pow((y + 0.085) / (sharp * 0.95), 2.0));
+    skyBand = mix(skyBand, float3(1.0, 0.97, 0.92), upperLip * (0.65 + 0.30 * contrast));
+
+    // Lower reflection: cool lilac -> rose-lavender bounce -> deep plum lower rim
+    float lowGrad = clamp(y, 0.0, 1.0);
+    float3 lowerLipCol = mix(lowCol, float3(0.95, 0.88, 1.0), 0.52);
+    float3 lowerDeep = mix(lowCol, horCol, 0.46);
+    float3 lowerBand = mix(lowerLipCol, lowCol, smoothstep(0.04, 0.34, lowGrad));
+    lowerBand = mix(lowerBand, lowerDeep, smoothstep(0.36, 0.92, lowGrad));
+
+    // Crisp dark burgundy-plum horizon stripe separating sky & lower reflection
+    float horizonBlend = smoothstep(-softHorizon * 0.32, softHorizon * 0.32, y);
+    float3 baseEnv = mix(skyBand, lowerBand, horizonBlend);
+
+    float coreWidth = mix(0.18, 0.055, contrast);
+    float horizonMask = exp(-pow((y - 0.015) / coreWidth, 2.0));
+    baseEnv = mix(baseEnv, horCol, clamp(horizonMask * (0.78 + 0.22 * contrast), 0.0, 0.98));
+
+    // Secondary crisp magenta-rose internal reflection band in lower half
+    float echoBand = exp(-pow((y - 0.44) / 0.11, 2.0));
+    baseEnv = mix(baseEnv, mix(skyCol, horCol, 0.52), echoBand * 0.42 * contrast);
+
+    // Subtle cool lower bounce lip at the very bottom
+    float bottomRim = exp(-pow((y - 0.78) / 0.14, 2.0));
+    baseEnv = mix(baseEnv, mix(lowCol, float3(0.92, 0.95, 1.0), 0.48), bottomRim * 0.46 * contrast);
+
+    return baseEnv;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(glintSpeed, 0.0, 2.0);
+    float contrast = clamp(chromeContrast, 0.0, 1.0);
+    float bStr = clamp(bevelStrength, 0.0, 1.0);
+
+    // Multi-scale smooth 3D bevel normal from blurred coverage field
+    float bC = float(bevel.eval(p).a);
+    float bL1 = float(bevel.eval(p - float2(1.2, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.2, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.2)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.2)).a);
+
+    float bL2 = float(bevel.eval(p - float2(2.6, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(2.6, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 2.6)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 2.6)).a);
+
+    float2 gSharp = float2(bL1 - bR1, bU1 - bD1);
+    float2 gBroad = float2(bL2 - bR2, bU2 - bD2);
+    float2 gMix = gSharp * 0.58 + gBroad * 0.42;
+    float gLen = length(gMix);
+    float slope = clamp(gLen * 2.6, 0.0, 1.0);
+    float2 nXY = gLen > 0.0008 ? (gMix / gLen) * slope * bStr : float2(0.0);
+    float nZ = sqrt(max(0.04, 1.0 - dot(nXY, nXY)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    // Gentle liquid mercury-chrome wave ripple along the glyph surface
+    float ripple = liquidFbm(float2(p.x * 0.011 + t * 0.22, p.y * 0.013 - t * 0.14)) - 0.5;
+    float waveBend = sin(p.x * 0.022 + ripple * 3.6 + t * 0.55) * 0.11;
+
+    // Combine 3D bevel normal tilt with subtle glyph-scale horizon modulation
+    // so every stroke shows the dramatic dark burgundy-plum horizon regardless of screen Y
+    float localH = sin(p.y * 0.044 + p.x * 0.005 + ripple * 1.35) * 0.28;
+    float envY = clamp(N.y * 0.88 + localH + waveBend, -1.0, 1.0);
+
+    // Subtle prismatic dispersion across steep bevels & horizon transition
+    float prismAmt = (0.028 + 0.042 * slope) * contrast;
+    float rCh = sampleSkyline(envY - prismAmt, contrast, skyColor.rgb, horizonColor.rgb, lowerColor.rgb).r;
+    float gCh = sampleSkyline(envY, contrast, skyColor.rgb, horizonColor.rgb, lowerColor.rgb).g;
+    float bCh = sampleSkyline(envY + prismAmt, contrast, skyColor.rgb, horizonColor.rgb, lowerColor.rgb).b;
+    float3 chromeRgb = float3(rCh, gCh, bCh);
+
+    // Sculpted 3D bevel catchlights (upper-left warm sky key, lower-right cool lilac rim)
+    float3 keyDir = normalize(float3(-0.42, -0.78, 0.46));
+    float3 rimDir = normalize(float3(0.45, 0.72, 0.52));
+    float3 viewDir = float3(0.0, 0.0, 1.0);
+    float3 halfKey = normalize(keyDir + viewDir);
+    float3 halfRim = normalize(rimDir + viewDir);
+
+    float specKey = pow(max(dot(N, halfKey), 0.0), 18.0) * (0.35 + 0.65 * slope);
+    float specRim = pow(max(dot(N, halfRim), 0.0), 12.0) * slope;
+
+    // Razor bevel ridge highlight slightly inset from edge, plus dark edge contour for light backgrounds
+    float ridgeMask = smoothstep(0.28, 0.56, bC) * (1.0 - smoothstep(0.68, 0.92, bC));
+    float outerRim = 1.0 - smoothstep(0.14, 0.38, bC);
+
+    // Subtle dark outer metallic rim ensures crisp legibility on daylight-paper without darkening thin serifs
+    float3 darkOutlineCol = mix(horizonColor.rgb, float3(0.08, 0.02, 0.06), 0.38);
+    chromeRgb = mix(chromeRgb, darkOutlineCol, outerRim * (0.30 + 0.18 * contrast));
+
+    // Apply sculpted bevel speculars
+    chromeRgb += mix(skyColor.rgb, float3(1.0, 0.98, 0.95), 0.65) * specKey * (0.62 * bStr);
+    chromeRgb += mix(lowerColor.rgb, float3(0.95, 0.94, 1.0), 0.45) * specRim * (0.42 * bStr);
+    chromeRgb = mix(chromeRgb, mix(skyColor.rgb, float3(1.0), 0.55), ridgeMask * 0.26 * bStr);
+
+    // Sweeping crisp diagonal chrome glints with tiny prismatic flash
+    float sweepPos = uv.x * 1.9 - uv.y * 0.68 - t * 0.46 + ripple * 0.14;
+    float glintBand1 = pow(0.5 + 0.5 * cos(sweepPos * 6.2831853), 18.0);
+    float glintBand2 = pow(0.5 + 0.5 * cos((sweepPos + 0.11) * 6.2831853), 42.0);
+    float glintMask = (glintBand1 * 0.55 + glintBand2 * 0.72) * (0.45 + 0.55 * abs(N.y) + 0.35 * slope);
+
+    // Tiny star-like micro-glints riding the bevel ridge when the sweep crosses
+    float sparkCell = hash21(floor(p * 0.22));
+    float sparkPulse = smoothstep(0.955, 0.996, sparkCell) * (0.25 + 0.75 * glintBand1) * (0.4 + 0.6 * ridgeMask);
+    float3 glintColor = mix(float3(1.0, 0.95, 0.92), skyColor.rgb, 0.22);
+    chromeRgb += glintColor * (glintMask * 0.42 + sparkPulse * 0.55);
+
+    chromeRgb = clamp(chromeRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * skyColor.a, 0.0, 1.0);
+    return half4(chromeRgb * outAlpha, outAlpha);
+}

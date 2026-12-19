@@ -23,19 +23,19 @@
 		{
 			"id": "material-facet-all",
 			"filters": { "uses": ["material"] },
-			"expectedCount": 11,
+			"expectedCount": 29,
 			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "crimson-stained-glass-material", "ink-wash-patina-material"]
 		},
 		{
 			"id": "material-and-glass",
 			"filters": { "uses": ["material"], "looks": ["glass"] },
-			"expectedCount": 4,
-			"expectedSlugsUnordered": ["liquid-glass-material", "frosted-glass-material", "prism-crystal-material", "crimson-stained-glass-material"]
+			"expectedCount": 6,
+			"expectedSlugsUnordered": ["liquid-glass-material", "frosted-glass-material", "prism-crystal-material", "crimson-stained-glass-material", "frost-crystal-material", "obsidian-mirror-material"]
 		},
 		{
 			"id": "transition-facet-all",
 			"filters": { "uses": ["transition"] },
-			"expectedCount": 16,
+			"expectedCount": 37,
 			"mustIncludeSlugs": ["directional-fade-transition", "petal-drift-exit", "crimson-cage-transition", "wind-particle-transition"]
 		},
 		{
@@ -47,8 +47,8 @@
 		{
 			"id": "transform-facet-all",
 			"filters": { "uses": ["transform"] },
-			"expectedCount": 6,
-			"expectedSlugsUnordered": ["pop-scale-emphasis", "wave-scale-emphasis", "karaoke-tilt-pulse", "cross-sparkle-accent", "chromatic-slice-glitch", "retro-ribbon-sweep"]
+			"expectedCount": 12,
+			"expectedSlugsUnordered": ["pop-scale-emphasis", "wave-scale-emphasis", "karaoke-tilt-pulse", "cross-sparkle-accent", "chromatic-slice-glitch", "retro-ribbon-sweep", "chroma-ghost-burst", "glyph-pulse-echo", "kinetic-trail-echo", "ring-shock-echo", "split-wing-echo", "vertical-echo-rise"]
 		},
 		{
 			"id": "composite-facet-all",

@@ -1,0 +1,38 @@
+{
+  "slug": "ink-current-transition",
+  "packageId": "makokara.official.ink-current-transition",
+  "title": "墨流卷散",
+  "subtitle": "Ink Current",
+  "summary": "定向水流卷曲平流场卷起浓淡墨缕斜向漂散入水，入场时由游丝墨烟凝聚收笔定格。",
+  "description": "区别于原地毛细渗化的水墨过渡：以斜向水流速度场与卷曲涡流（Curl）驱动五点拉格朗日拖尾采样，退场时将墨迹拉成飘逸墨缕横斜卷散并羽化入清水，入场时墨丝回流凝聚成清晰字形；同时兼顾浅色宣纸与深色/透明舞台导出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "墨流卷散",
+    "流体平流",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "ink",
+    "water",
+    "cloud"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "国风古韵与水墨意境曲目",
+    "和风摇滚与空灵合唱 OP/ED",
+    "宣纸淡墨与暗夜云烟 MV"
+  ],
+  "previewNotes": "预览于水墨宣纸背景展现墨迹沿斜向水流拉出游丝墨缕卷散、以及凝聚收笔的完整动态。"
+}

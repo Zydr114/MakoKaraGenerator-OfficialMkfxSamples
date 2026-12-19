@@ -1,0 +1,82 @@
+uniform float mode;
+uniform float progress;
+uniform float2 centerPx;
+uniform float swirlTurns;
+uniform float vortexRadiusPx;
+uniform float seedOffset;
+layout(color) uniform float4 foamColor;
+layout(color) uniform float4 deepColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+    float s = (isExit > 0.5) ? u : (1.0 - u);
+
+    float radius = max(36.0, vortexRadiusPx);
+    float2 delta = p - centerPx;
+    float r = length(delta);
+    float normR = r / radius;
+    float theta = atan(delta.y, delta.x);
+
+    // 高斯涡流衰减：涡眼处旋转强烈，外缘平滑归零
+    float falloff = exp(-normR * normR * 1.15);
+    float spiralWave = sin(theta * 3.0 - normR * 6.2 + seedOffset * 4.1 + (isExit > 0.5 ? -s : s) * 8.0);
+    float twistDir = (isExit > 0.5) ? 1.0 : -1.0;
+
+    float swirlPower = pow(s, 1.15);
+    float angle = twistDir * swirlPower * swirlTurns * 6.2831853 * (0.35 + 0.85 * falloff)
+                + spiralWave * 0.22 * s * falloff;
+
+    // 退场向涡眼收缩（反向采样放大），入场从涡眼向外舒展
+    float radialScale = 1.0 + swirlPower * 1.55 * falloff;
+    float ca = cos(angle);
+    float sa = sin(angle);
+    float2 rotDelta = float2(delta.x * ca - delta.y * sa, delta.x * sa + delta.y * ca) * radialScale;
+    float2 disp = rotDelta - delta;
+
+    // 限制最大采样偏移不超过节点预算 (<= 58px < 64px)
+    float dispLen = length(disp);
+    if (dispLen > 58.0) {
+        disp *= (58.0 / dispLen);
+    }
+
+    half4 sampled = original.eval(p + disp);
+
+    // 字形按涡流旋臂由外向内收束消散 / 由内向外展开显现
+    float ringTarget = mix(1.05, 0.08, pow(s, 0.92));
+    float armMod = 0.08 * spiralWave * smoothstep(0.0, 0.25, s) * (1.0 - smoothstep(0.85, 1.0, s));
+    float glyphKeep = 1.0 - smoothstep(ringTarget - 0.26 + armMod, ringTarget + 0.16 + armMod, normR);
+    // 确保 s=0 完全清晰、s=1 完全消隐
+    glyphKeep = mix(1.0, glyphKeep, smoothstep(0.0, 0.14, s));
+    glyphKeep *= (1.0 - smoothstep(0.76, 1.0, s));
+
+    float gA = float(sampled.a) * glyphKeep;
+    float3 gRgb = (sampled.a > 0.001) ? (float3(sampled.rgb) / float(sampled.a)) : deepColor.rgb;
+
+    // 涡流深水色与内缘亮度晕染
+    float waterEnv = smoothstep(0.0, 0.12, s) * (1.0 - smoothstep(0.84, 1.0, s));
+    float deepTintMix = clamp((0.35 + 0.45 * spiralWave * 0.5) * waterEnv * deepColor.a, 0.0, 0.72);
+    gRgb = mix(gRgb, deepColor.rgb, deepTintMix * falloff);
+    float3 glyphPremul = gRgb * gA;
+
+    // 叠加半透明螺旋涡环与泡沫水花（严格在 radius*0.92 内衰减至 0，避免边界方框）
+    float ringR = mix(0.72, 0.30, pow(s, 0.85));
+    float ringDist = (normR - ringR);
+    float ringBand = exp(-ringDist * ringDist * 32.0);
+    float armStreak = smoothstep(-0.15, 0.88, sin(theta * 3.0 - normR * 7.5 + seedOffset * 4.1 + (isExit > 0.5 ? -s : s) * 11.0));
+    float outerClip = 1.0 - smoothstep(0.62, 0.92, normR);
+    float innerHole = smoothstep(0.04, 0.16, normR);
+
+    float foamIntensity = (ringBand * (0.55 + 0.45 * armStreak) + exp(-ringDist * ringDist * 10.0) * armStreak * 0.32)
+                        * waterEnv * outerClip * innerHole;
+    float fA = clamp(foamIntensity * foamColor.a * 0.78, 0.0, 0.82);
+    float3 fRgb = mix(deepColor.rgb, foamColor.rgb, clamp(ringBand + 0.25, 0.0, 1.0));
+    float3 foamPremul = fRgb * fA;
+
+    // 预乘 Alpha sourceOver 合成：涡环泡沫柔和浮于旋动字形之上
+    float3 outPremul = foamPremul + glyphPremul * (1.0 - fA);
+    float outA = clamp(fA + gA * (1.0 - fA), 0.0, 1.0);
+    return half4(half3(outPremul), half(outA));
+}

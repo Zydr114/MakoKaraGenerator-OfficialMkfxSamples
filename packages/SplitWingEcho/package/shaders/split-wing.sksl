@@ -1,0 +1,76 @@
+uniform float progress;
+uniform float splitXPx;
+uniform float splitYPx;
+uniform float echoOpacity;
+uniform float featherStrength;
+layout(color) uniform float4 leftColor;
+layout(color) uniform float4 rightColor;
+
+uniform shader original;
+
+float2 clampOffset(float2 off) {
+    float len = length(off);
+    float maxOff = 116.0;
+    if (len > maxOff) {
+        return off * (maxOff / len);
+    }
+    return off;
+}
+
+half4 tintWing(half4 s, float3 tintRgb, float alphaMul) {
+    if (s.a <= 0.001 || alphaMul <= 0.001) {
+        return half4(0.0);
+    }
+    float a = float(s.a);
+    float3 straight = float3(s.rgb) / a;
+    float lum = dot(straight, float3(0.299, 0.587, 0.114));
+    // 通透琉璃翼影染色，消除原字黑描边发灰
+    float3 rgb = clamp(tintRgb * (0.82 + 0.30 * lum) + straight * 0.08, 0.0, 1.0);
+    float outA = clamp(a * alphaMul, 0.0, 1.0);
+    return half4(half3(rgb * outA), half(outA));
+}
+
+half4 blendWings(half4 leftW, half4 rightW) {
+    // 柔美棱镜交融：避免双翼叠压处发灰发暗
+    float aL = float(leftW.a);
+    float aR = float(rightW.a);
+    float outA = clamp(aL + aR - aL * aR, 0.0, 1.0);
+    if (outA <= 0.001) {
+        return half4(0.0);
+    }
+    float3 sumRgb = clamp(float3(leftW.rgb) + float3(rightW.rgb), 0.0, outA);
+    return half4(half3(sumRgb), half(outA));
+}
+
+half4 main(float2 p) {
+    float t = clamp(progress, 0.0, 1.0);
+    if (t <= 0.001) {
+        return original.eval(p);
+    }
+
+    // 展翼缓动与淡入淡出包络（进度 0 -> 1 表示展开到淡出完成）
+    float spread = 1.0 - pow(1.0 - t, 2.6);
+    float fade = smoothstep(0.0, 0.14, t) * (1.0 - smoothstep(0.36, 1.0, t));
+    float op = clamp(echoOpacity, 0.0, 1.0) * fade;
+    float fOp = op * clamp(featherStrength, 0.0, 0.75);
+
+    float2 baseOff = float2(max(0.0, splitXPx) * spread, max(0.0, splitYPx) * spread);
+    float2 mainOff = clampOffset(baseOff);
+    float2 outerOff = clampOffset(baseOff * 1.24);
+
+    // 左上翼：目标显示于 (-dx, -dy)，采样 p + (+dx, +dy)
+    half4 leftFeather = tintWing(original.eval(p + float2(outerOff.x, outerOff.y)), leftColor.rgb, fOp);
+    half4 leftMain = tintWing(original.eval(p + float2(mainOff.x, mainOff.y)), leftColor.rgb, op);
+    half4 leftWing = leftMain + leftFeather * half(1.0 - float(leftMain.a));
+
+    // 右上翼：目标显示于 (+dx, -dy)，采样 p + (-dx, +dy)
+    half4 rightFeather = tintWing(original.eval(p + float2(-outerOff.x, outerOff.y)), rightColor.rgb, fOp);
+    half4 rightMain = tintWing(original.eval(p + float2(-mainOff.x, mainOff.y)), rightColor.rgb, op);
+    half4 rightWing = rightMain + rightFeather * half(1.0 - float(rightMain.a));
+
+    half4 wings = blendWings(leftWing, rightWing);
+
+    // 主字形锐利置顶
+    half4 orig = original.eval(p);
+    return orig + wings * half(1.0 - float(orig.a));
+}

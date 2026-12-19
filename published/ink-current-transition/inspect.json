@@ -1,0 +1,196 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ink-current-transition",
+  "name": "墨流卷散",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:557ea4e93f39c6418b7c779cdbb61615e1beb70f0bd523b571dd71cb2db2b274",
+  "archiveSizeBytes": 7924,
+  "archiveSha256": "69717ff39e4c837c899ff078c56997f029bac9a4bc03d95224b93c3f4724cd06",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ink-current-transition",
+      "kind": "controller",
+      "name": "墨流卷散出入场",
+      "entryType": "InkCurrentTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "currentPx",
+        "angleDeg",
+        "curlStrength",
+        "staggerRatio",
+        "inkColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "inkCurrent",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "ink-current",
+      "kind": "graph",
+      "name": "定向水流墨缕图",
+      "graph": "graphs/ink-current.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用墨缕凝聚入场",
+      "type": "boolean"
+    },
+    {
+      "default": 720000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1800000,
+      "min": 120000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 900000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 120000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 28,
+      "id": "currentPx",
+      "label": "水流卷散距离",
+      "max": 36,
+      "min": 6,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": -16,
+      "id": "angleDeg",
+      "label": "墨流漂散方向角",
+      "max": 60,
+      "min": -60,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0.72,
+      "id": "curlStrength",
+      "label": "涡流卷曲度",
+      "max": 1.2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.34,
+      "id": "staggerRatio",
+      "label": "逐字卷散错峰比例",
+      "max": 0.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.42,
+        "b": 0.2,
+        "g": 0.14,
+        "r": 0.1
+      },
+      "id": "inkColor",
+      "label": "余墨洇染色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 629,
+      "sha256": "7d80e5a28e2238378f405e246ed3c3432678f0a18e0778adc5e61e46643a1763"
+    },
+    {
+      "path": "graphs/ink-current.graph.json",
+      "role": "graph",
+      "sizeBytes": 1572,
+      "sha256": "e76ec561a6cf4ce78f553741ac8591eaacec730b49e390f6afe4b87f61dec602"
+    },
+    {
+      "path": "shaders/ink-current.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 508,
+      "sha256": "ce2e024e42ecf6cf99e11155b2478179b5f02b89819a7e1bea8dd1bb3a74743f"
+    },
+    {
+      "path": "shaders/ink-current.sksl",
+      "role": "shader",
+      "sizeBytes": 5755,
+      "sha256": "887899e7e6c710902ebd9208b4c086521379e61e7d26484518477986db949db2"
+    },
+    {
+      "path": "src/InkCurrentTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10206,
+      "sha256": "3aa38971af600025377a5747d8678880a0e7b94e9a91490d0cbf8d502a313dcf"
+    }
+  ],
+  "readme": "# 墨流卷散 (`InkCurrentTransition`)\n\n以**定向水流卷曲平流（Curl Advection）**将字形化作漂散墨缕的动态水墨出入场过渡效果。\n\n## 效果特点\n- **区别于原地渗化**：不再停留原地晕染，而是沿可调方向角将墨迹拉出五点拉格朗日卷曲拖尾，如同滴入流动清溪的浓墨缓缓舒展羽化。\n- **墨缕游丝分层**：结合横向拉伸流场噪声与法向涡流偏移，边缘呈现浓淡相间的水墨烟缕层次。\n- **宣纸与暗夜双兼容**：轻量余墨洇染仅作用于扩散前缘，浅色宣纸、深色舞台及透明导出均清晰自然。\n"
+}

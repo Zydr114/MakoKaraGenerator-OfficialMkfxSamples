@@ -1,0 +1,214 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.mint-stroke-recall",
+  "name": "薄荷回笔",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ecda13b3c698a652a3e8c1d5ec6538af6360a0cd91ab46ee313bf074bf4b0f51",
+  "archiveSizeBytes": 10040,
+  "archiveSha256": "34f087f3c9704a297b01c4117c17923c8306fa0107a750590b87e3ddc0e03a79",
+  "lineExitDurationUs": 1800000,
+  "requires": [
+    "token.opacity",
+    "style.fill",
+    "style.glow",
+    "style.wipe",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "mint-stroke-recall",
+      "kind": "controller",
+      "name": "薄荷回笔出入场",
+      "entryType": "MintStrokeRecall",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "staggerMs",
+        "outlineWidthPx",
+        "glowIntensity",
+        "mintColor",
+        "deepMintColor",
+        "unsungColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "recall",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "mint-stroke-graph",
+      "kind": "graph",
+      "name": "薄荷空心轮廓回笔图",
+      "graph": "graphs/mint-stroke.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用空心轮廓描入场",
+      "type": "boolean"
+    },
+    {
+      "default": 720000,
+      "id": "enterDuration",
+      "label": "单字入场时长",
+      "max": 1800000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 1050000,
+      "id": "exitDuration",
+      "label": "单字退场时长",
+      "max": 1600000,
+      "min": 300000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 110,
+      "id": "staggerMs",
+      "label": "逐字错峰间隔",
+      "max": 240,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 2.6,
+      "id": "outlineWidthPx",
+      "label": "空心轮廓线宽",
+      "max": 6,
+      "min": 1,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.9,
+      "id": "glowIntensity",
+      "label": "辉光与笔尖亮度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.871,
+        "g": 0.961,
+        "r": 0.431
+      },
+      "id": "mintColor",
+      "label": "薄荷主色（已唱/轮廓）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.784,
+        "g": 0.847,
+        "r": 0.243
+      },
+      "id": "deepMintColor",
+      "label": "青薄荷渐变尾色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.961,
+        "r": 0.933
+      },
+      "id": "unsungColor",
+      "label": "未唱清白色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1127,
+      "sha256": "57ef009ea9a69f2df9912c21aa4c663603beff07ac90aa545d233391784c2de9"
+    },
+    {
+      "path": "graphs/mint-stroke.graph.json",
+      "role": "graph",
+      "sizeBytes": 2174,
+      "sha256": "d73db52fc10bbd45cd14099432c1c52a0025d5d64ca78603be33598098503339"
+    },
+    {
+      "path": "shaders/mint-stroke.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 659,
+      "sha256": "75a9f202518a1d912ac8b004173dca67f917ef338621380e325c47979fd0b5a5"
+    },
+    {
+      "path": "shaders/mint-stroke.sksl",
+      "role": "shader",
+      "sizeBytes": 7493,
+      "sha256": "1cee3e80f9203ae00ca6c536efee9577e483a896aacd71bb241119f3d52b2cff"
+    },
+    {
+      "path": "src/MintStrokeRecall.cs",
+      "role": "csharp",
+      "sizeBytes": 14948,
+      "sha256": "542e83af29b613fbd0e8910eecb2c677bf98bfa6c1097bf11081d9ea8b434b2c"
+    }
+  ],
+  "readme": "# 薄荷回笔（Mint Stroke Recall）\n\n灵感源自清透薄荷色空心描边回笔歌词动效的 **光栅轮廓遮罩近似版** 过渡效果（由于 SDK v2 暂不直接暴露字体原始贝塞尔笔画路径，本包在 SkSL 中基于 `GlyphCoverage` 形态学双半径环形差值实时提取均匀锐利的空心轮廓，主字与注音假名均无需宿主描边宽度即可呈现细腻发光线框）。\n\n## 阶段演绎\n\n1. **入场（空心描入 → 白字填充）**：逐字从左至右错峰，先沿弧度笔势路径勾勒发光薄荷白空心轮廓并附带高亮笔尖星点，随后清透白字柔和填满并收敛融入静置字形。\n2. **演唱（清白 → 薄荷青渐变扫字）**：静置演唱阶段卸载 ImageGraph 保持原生锐利渲染，搭配未唱清白（`#EEF5FF`）与已唱薄荷青渐变（`#6EF5DE` → `#3ED8C8`）柔边扫字及微弱余晖。\n3. **退场（填充先褪 → 轮廓回笔擦除）**：行退场后逐字从左至右错峰，内部实体率先淡出留下璀璨的薄荷空心轮廓，再沿轨迹方向逐步回笔擦除并闪现高亮笔尖直至彻底消隐。\n"
+}

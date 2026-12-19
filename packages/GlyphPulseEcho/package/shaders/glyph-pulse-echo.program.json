@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/glyph-pulse-echo.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "progress", "type": "float" },
+    { "name": "center", "type": "float2" },
+    { "name": "echoCount", "type": "float" },
+    { "name": "maxScale", "type": "float" },
+    { "name": "echoOpacity", "type": "float" },
+    { "name": "dispersion", "type": "float" },
+    { "name": "tintColor", "type": "color" },
+    { "name": "maxOffsetPx", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

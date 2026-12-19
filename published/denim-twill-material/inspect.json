@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.denim-twill-material",
+  "name": "斜纹丹宁",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e61e7d3fc54bd1214c0abf5a4611fa0090b77846afb5b4fb223cfbf6b78d8b28",
+  "archiveSizeBytes": 5555,
+  "archiveSha256": "adaf06209a7cc5670d5357498046c6def995faa81587b1b0a8612ae203195c78",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "denim-twill-material",
+      "kind": "material",
+      "name": "斜纹丹宁材质",
+      "graph": "graphs/denim-twill-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "indigoColor",
+        "weftColor",
+        "washColor",
+        "twillScale",
+        "stoneWash",
+        "edgeFade"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.68,
+        "g": 0.42,
+        "r": 0.25
+      },
+      "id": "indigoColor",
+      "label": "靛蓝经线色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.95,
+        "g": 0.91,
+        "r": 0.88
+      },
+      "id": "weftColor",
+      "label": "本白纬纱色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.88,
+        "g": 0.72,
+        "r": 0.56
+      },
+      "id": "washColor",
+      "label": "石洗浅蓝",
+      "type": "color"
+    },
+    {
+      "default": 1,
+      "id": "twillScale",
+      "label": "斜纹疏密",
+      "max": 2.4,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.66,
+      "id": "stoneWash",
+      "label": "石洗磨白程度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.8,
+      "id": "edgeFade",
+      "label": "边缘落色强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 513,
+      "sha256": "7ac5f2bdf6225bd0db25a8bf0cf89f9d077a390f5dff13be0258480c13dcd7c8"
+    },
+    {
+      "path": "graphs/denim-twill-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2135,
+      "sha256": "f3ddeea834f9370a6d286a968f851b44024eed31d637a892534c9d14d38c8411"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/denim-twill-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 618,
+      "sha256": "cb7ca3fa9d608366ce8aa8607dcdceddc5a5b9ec3ceff6fc42ff7beda4e54d49"
+    },
+    {
+      "path": "shaders/denim-twill-material.sksl",
+      "role": "shader",
+      "sizeBytes": 5164,
+      "sha256": "600a16fc56cd179e4e89e5f1a4f4038e019e2acfe2389a71025e8210005b53ae"
+    }
+  ],
+  "readme": "# 斜纹丹宁 (Denim Twill)\n\n零 C# 纯 SkSL 文字材质包：经典的 3x1 右斜纹靛蓝丹宁牛仔布质感，兼具清晰斜纹肋骨与石洗落色边缘。\n\n- **45° 经典斜纹**：深邃靛蓝经纱与本白棉质纬纱按 3x1 规律错位交织，形成极具辨识度的斜纹牛仔肌理。\n- **石洗落色倒角**：依托柔化覆盖场在笔画边缘自然磨白，模拟水洗牛仔缝线处的复古落色。\n- **透明安全**：不读取背景，普通与透明通道导出表现一致。\n"
+}

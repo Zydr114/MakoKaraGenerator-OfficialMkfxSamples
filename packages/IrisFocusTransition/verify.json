@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sakura-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "iris-focus-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2080,
+        2240,
+        2420,
+        3250,
+        5140,
+        5320,
+        5540,
+        5820
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "iris-focus-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2120,
+        2300,
+        3250,
+        5240,
+        5520
+      ]
+    },
+    {
+      "name": "wide-bokeh",
+      "exportId": "iris-focus-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "sunset-stage",
+      "overrides": {
+        "blurStrengthPx": 42.0,
+        "bladeCount": 8.0,
+        "ringGlow": 1.0
+      },
+      "timesMs": [
+        2140,
+        2340,
+        5280,
+        5600
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+uniform float mode;
+uniform float progress;
+uniform float4 lineRect;
+uniform float waveAmpPx;
+uniform float risePx;
+uniform float blurPx;
+uniform float dispersionPx;
+uniform float seedOffset;
+layout(color) uniform float4 mirageColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.52;
+    for (int i = 0; i < 3; i++) {
+        v += amp * vnoise(p);
+        p = p * 2.07 + float2(17.1, 31.4);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float heat = (mode >= 0.0) ? u : (1.0 - u);
+
+    if (heat <= 0.001) {
+        return original.eval(p);
+    }
+    if (heat >= 0.999) {
+        return half4(0.0);
+    }
+
+    // 垂直对流温度梯度：上部受热先蒸腾摇曳
+    float lineH = max(36.0, lineRect.w - lineRect.y);
+    float normY = clamp((lineRect.w - p.y) / lineH, 0.0, 1.0);
+    float flowTime = heat * 3.8 + seedOffset * 1.9;
+
+    float2 nCoord1 = p * 0.022 + float2(seedOffset * 3.1, flowTime * 1.65);
+    float2 nCoord2 = p * 0.036 + float2(4.7 - seedOffset * 2.3, flowTime * 2.15);
+    float n1 = fbm(nCoord1);
+    float n2 = fbm(nCoord2);
+
+    float env = pow(heat, 1.05);
+    float thermalWeight = 0.48 + 0.52 * normY;
+
+    // 水平热浪摆动 + 上升对流漂移（sampleCoord 向下偏移即视觉文字向上浮升）
+    float shimmerWave = sin(p.y * 0.075 + flowTime * 5.2 + n1 * 3.2);
+    float dispX = ((n1 - 0.5) * 1.85 + shimmerWave * 0.42) * waveAmpPx * env * thermalWeight;
+    float riseShift = risePx * pow(heat, 1.2) * (0.35 + 0.65 * normY);
+    float dispY = ((n2 - 0.5) * 0.55 * waveAmpPx * env) + riseShift;
+
+    float2 disp = float2(dispX, dispY);
+    float dispLen = length(disp);
+    if (dispLen > 54.0) {
+        disp *= 54.0 / dispLen;
+    }
+    float2 srcP = p + disp;
+
+    // 7 采样垂直热雾柔和模糊（模拟高温空气折射叠影）
+    float blurAmt = min(20.0, blurPx * pow(heat, 1.0) * (0.55 + 0.45 * normY));
+    float3 accRgb = float3(0.0);
+    float accA = 0.0;
+    float accW = 0.0;
+
+    for (int i = -3; i <= 3; i++) {
+        float fi = float(i);
+        float w = exp(-fi * fi * 0.24);
+        float2 off = float2(sin(fi * 1.1 + flowTime) * blurAmt * 0.35, fi * blurAmt * 0.42);
+        half4 s = original.eval(srcP + off);
+        accRgb += float3(s.rgb) * w;
+        accA += float(s.a) * w;
+        accW += w;
+    }
+
+    float baseA = accA / max(0.001, accW);
+    if (baseA <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 暖金海市蜃楼微色散
+    float caOff = min(8.0, dispersionPx * env * (0.65 + 0.55 * n1));
+    half4 sR = original.eval(srcP + float2(caOff * 0.7, -caOff * 0.8));
+    half4 sB = original.eval(srcP - float2(caOff * 0.7, -caOff * 0.8));
+
+    float3 straight = accRgb / max(0.001, accA);
+    float caMix = smoothstep(0.05, 0.45, heat) * 0.48;
+    float3 rgb = float3(
+        mix(straight.r, sR.a > 0.002 ? float(sR.r) / float(sR.a) : straight.r, caMix),
+        straight.g,
+        mix(straight.b, sB.a > 0.002 ? float(sB.b) / float(sB.a) : straight.b, caMix)
+    );
+
+    // 蒸发消融遮罩（噪声驱动上部丝缕先蒸发，中后段仍保持清晰摇曳蜃楼轮廓）
+    float evapField = normY * 0.32 + n1 * 0.30 + n2 * 0.14;
+    float dissolveEdge = 1.24 - heat * 1.18;
+    float dissolveMask = 1.0 - smoothstep(dissolveEdge - 0.18, dissolveEdge + 0.28, evapField);
+    float tailFade = 1.0 - smoothstep(0.84, 1.0, heat);
+    float keepA = clamp(mix(1.0, dissolveMask, smoothstep(0.18, 0.72, heat)) * tailFade, 0.0, 1.0);
+
+    // 暖琥珀海市蜃楼边缘染色（严格限制在文字像素上，透明安全）
+    float mirageEdge = smoothstep(0.0, 0.30, heat) * clamp((1.0 - dissolveMask * 0.55) * 0.85 + heat * 0.65, 0.0, 1.0);
+    float tintAmt = clamp(mirageEdge * mirageColor.a * 0.88, 0.0, 0.90);
+    float3 hotTint = mix(mirageColor.rgb, float3(1.0, 0.92, 0.68), clamp(normY * 0.50 + n2 * 0.35, 0.0, 1.0));
+    rgb = clamp(mix(rgb, hotTint, tintAmt) * (1.0 + 0.22 * mirageEdge), 0.0, 1.0);
+
+    float outA = clamp(baseA * keepA, 0.0, 1.0);
+    return half4(half3(rgb * outA), half(outA));
+}

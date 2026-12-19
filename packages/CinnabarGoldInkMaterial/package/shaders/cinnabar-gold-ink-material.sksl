@@ -1,0 +1,162 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 cinnabarColor;
+layout(color) uniform float4 deepInkColor;
+layout(color) uniform float4 goldLeafColor;
+uniform float goldDensity;
+uniform float mineralGrain;
+uniform float lacquerGloss;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float2 hash22(float2 p) {
+    return float2(
+        hash21(p + float2(17.3, 41.9)),
+        hash21(p + float2(63.1, 13.7))
+    );
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.70 - p.y * 0.92, p.x * 0.92 + p.y * 1.70) + float2(9.1, 4.3);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+// Irregular angular gold-leaf / mud-gold (泥金) flakes suspended in lacquer ink
+float2 goldFlakeLayer(float2 p, float cellPx, float threshold, float t) {
+    // Gentle slow suspension drift
+    float2 drift = float2(sin(t * 0.25) * 3.0, cos(t * 0.20) * 2.0);
+    float2 uv = (p + drift) / cellPx;
+    float2 g = floor(uv);
+    float2 f = fract(uv);
+    float bestMask = 0.0;
+    float bestSpark = 0.0;
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+            float2 o = float2(float(dx), float(dy));
+            float2 id = g + o;
+            float rnd = hash21(id * 1.37 + float2(5.1, 11.7));
+            if (rnd > threshold) {
+                float2 center = o + mix(float2(0.18), float2(0.82), hash22(id));
+                float2 rel = f - center;
+                // Rotate each flake randomly
+                float ang = hash21(id + float2(3.3, 19.7)) * 6.2831853 + sin(t * 0.8 + rnd * 12.0) * 0.12;
+                float ca = cos(ang);
+                float sa = sin(ang);
+                float2 rRel = float2(rel.x * ca - rel.y * sa, rel.x * sa + rel.y * ca);
+                // Irregular elongated torn-leaf diamond/polygon shape
+                float aspect = mix(0.48, 1.35, hash21(id + float2(29.1, 7.3)));
+                float polyDist = abs(rRel.x) * aspect + abs(rRel.y) + max(abs(rRel.x), abs(rRel.y)) * 0.32;
+                float size = mix(0.14, 0.35, hash21(id + float2(14.7, 23.1)));
+                float mask = 1.0 - smoothstep(size * 0.65, size, polyDist);
+                // Individual metallic glint twinkle
+                float phase = hash21(id + float2(8.9, 31.3)) * 6.2831853;
+                float spark = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(t * 2.8 + phase), 3.0);
+                if (mask > bestMask) {
+                    bestMask = mask;
+                    bestSpark = spark;
+                }
+            }
+        }
+    }
+    return float2(bestMask, bestSpark);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float gDens = clamp(goldDensity, 0.0, 1.0);
+    float mGrain = clamp(mineralGrain, 0.0, 1.0);
+    float gloss = clamp(lacquerGloss, 0.0, 1.0);
+    float t = timeSeconds;
+
+    float bC = float(bevel.eval(p).a);
+    float bL = float(bevel.eval(p - float2(1.6, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(1.6, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 1.6)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 1.6)).a);
+    float2 bGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bGrad);
+    float slope = clamp(bLen * 2.4, 0.0, 1.0);
+
+    // 1. Mineral vermilion-cinnabar pigment clouds & settling variation
+    float cloud = fbm(p * 0.017 + float2(3.1, 7.4));
+    float fineCloud = fbm(p * 0.044 + float2(cloud * 1.4, -cloud * 1.1));
+    // Rich oxblood pooling near outer edges & thicker pools
+    float edgePool = 1.0 - smoothstep(0.18, 0.68, bC);
+    float poolMix = clamp(cloud * 0.56 + fineCloud * 0.24 + edgePool * 0.42, 0.0, 1.0);
+    float3 inkRgb = mix(cinnabarColor.rgb, deepInkColor.rgb, smoothstep(0.32, 0.90, poolMix));
+
+    // 2. Ground mineral cinnabar granularity (authentic chalky stone-pigment suspension)
+    float gritCoarse = valueNoise(p * 0.36);
+    float gritFine = hash21(floor(p * 0.95));
+    float brightMineral = smoothstep(0.76, 0.96, gritCoarse) * mGrain;
+    float darkMineral = smoothstep(0.84, 0.99, gritFine) * mGrain;
+    inkRgb = mix(inkRgb, mix(cinnabarColor.rgb, float3(1.0, 0.56, 0.36), 0.48), brightMineral * 0.36);
+    inkRgb *= (1.0 - darkMineral * 0.28);
+
+    // 3. Suspended mud-gold / torn gold-leaf (泥金) flakes inside wet lacquer stroke
+    float tLarge = mix(0.985, 0.64, gDens);
+    float tMed = mix(0.99, 0.56, gDens);
+    float tFine = mix(0.99, 0.48, gDens);
+
+    float2 flakeBig = goldFlakeLayer(p, 19.0, tLarge, t);
+    float2 flakeMed = goldFlakeLayer(p + float2(7.3, 11.9), 11.0, tMed, t * 1.15);
+    float2 flakeDust = goldFlakeLayer(p + float2(13.1, 4.7), 6.2, tFine, t * 1.4);
+
+    float goldMask = clamp(max(flakeBig.x, max(flakeMed.x * 0.92, flakeDust.x * 0.78)), 0.0, 1.0);
+    float goldSpark = max(flakeBig.x * flakeBig.y, max(flakeMed.x * flakeMed.y, flakeDust.x * flakeDust.y));
+
+    // Subtle ultra-fine suspended gold-mica shimmer
+    float micaHash = hash21(floor(p * 0.52));
+    float micaMask = smoothstep(0.965, 0.996, micaHash) * gDens * (0.4 + 0.6 * sin(t * 3.8 + micaHash * 42.0));
+    float3 brightLeaf = mix(goldLeafColor.rgb, float3(1.0, 0.97, 0.78), clamp(goldSpark * 0.78, 0.0, 0.92));
+
+    // Blend slightly recessed mud-gold flakes into wet cinnabar lacquer
+    inkRgb = mix(inkRgb, brightLeaf, clamp(goldMask * 0.92 + micaMask * 0.65, 0.0, 0.96));
+
+    // 4. Glossy wet vermilion lacquer bevel highlight (distinctive lacquered sheen!)
+    float2 nXY = (bLen > 0.0008 ? (bGrad / bLen) * slope * 0.85 : float2(0.0));
+    float nZ = sqrt(max(0.08, 1.0 - min(dot(nXY, nXY), 0.92)));
+    float3 N = normalize(float3(nXY, nZ));
+    float3 L = normalize(float3(-0.42 + sin(t * 0.42) * 0.22, -0.66, 0.62));
+    float3 H = normalize(L + float3(0.0, 0.0, 1.0));
+    float lacquerSpec = pow(max(dot(N, H), 0.0), 22.0);
+    float fresnelRim = pow(1.0 - max(N.z, 0.0), 2.0) * slope;
+
+    float3 warmSpec = mix(float3(1.0, 0.90, 0.78), goldLeafColor.rgb, 0.45);
+    inkRgb = mix(inkRgb, warmSpec, clamp((lacquerSpec * 0.72 + fresnelRim * 0.36) * gloss, 0.0, 0.76));
+
+    // Delicate gold-dusted rim glint keeps vermilion lacquer super luminous on dark stages
+    float outerRim = (1.0 - smoothstep(0.06, 0.30, bC)) * (0.35 + 0.65 * gDens);
+    inkRgb = mix(inkRgb, goldLeafColor.rgb, outerRim * 0.44);
+
+    inkRgb = clamp(inkRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * cinnabarColor.a, 0.0, 1.0);
+    return half4(inkRgb * outAlpha, outAlpha);
+}

@@ -1,0 +1,80 @@
+uniform float openAmount;
+uniform float4 lineRect;
+uniform float scanlineStrength;
+uniform float rgbSplitPx;
+uniform float beamGlow;
+layout(color) uniform float4 phosphorColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float pOpen = clamp(openAmount, 0.0, 1.0);
+    if (pOpen >= 0.999) {
+        return original.eval(p);
+    }
+    if (pOpen <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 center = 0.5 * (lineRect.xy + lineRect.zw);
+    float activeEnv = 1.0 - smoothstep(0.76, 1.0, pOpen);
+    float beamPhase = smoothstep(0.66, 0.14, pOpen);
+    float dotPhase = smoothstep(0.36, 0.02, pOpen);
+
+    // 轻微 RGB 水平汇聚色差（开机与关机瞬时分离）
+    float split = rgbSplitPx * pow(activeEnv, 1.1) * (1.0 + 0.55 * beamPhase);
+    half4 sR = original.eval(float2(p.x + split, p.y));
+    half4 sG = original.eval(p);
+    half4 sB = original.eval(float2(p.x - split, p.y));
+
+    // 光束阶段柔和垂直发光取样（严格以文字像素为源，透明安全）
+    half4 gUp = original.eval(float2(p.x, p.y - 4.0 * beamPhase));
+    half4 gDn = original.eval(float2(p.x, p.y + 4.0 * beamPhase));
+    half4 gUp2 = original.eval(float2(p.x, p.y - 11.0 * beamPhase));
+    half4 gDn2 = original.eval(float2(p.x, p.y + 11.0 * beamPhase));
+    half4 gLt = original.eval(float2(p.x - 10.0 * beamPhase, p.y));
+    half4 gRt = original.eval(float2(p.x + 10.0 * beamPhase, p.y));
+
+    float haloA = clamp((float(gUp.a + gDn.a) * 0.34 + float(gUp2.a + gDn2.a) * 0.18 + float(gLt.a + gRt.a) * 0.20) * beamPhase * beamGlow, 0.0, 1.0);
+    float maxA = max(float(sR.a), max(float(sG.a), float(sB.a)));
+
+    float outA = max(maxA, haloA * phosphorColor.a * 0.85);
+    if (outA <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 cR = sR.a > 0.002 ? float3(sR.rgb) / float(sR.a) : float3(0.0);
+    float3 cG = sG.a > 0.002 ? float3(sG.rgb) / float(sG.a) : float3(0.0);
+    float3 cB = sB.a > 0.002 ? float3(sB.rgb) / float(sB.a) : float3(0.0);
+
+    float3 rgb = float3(
+        sR.a > 0.002 ? cR.r : cG.r,
+        sG.a > 0.002 ? cG.g : max(cR.g, cB.g),
+        sB.a > 0.002 ? cB.b : cG.b
+    );
+
+    // 扫描线暗纹与开机闪烁
+    float scanWave = 0.5 + 0.5 * sin(p.y * 1.48);
+    float scanDim = 1.0 - scanlineStrength * activeEnv * scanWave;
+    float flicker = 1.0 + 0.14 * sin(pOpen * 48.0) * activeEnv * (1.0 - beamPhase);
+    rgb = rgb * scanDim * flicker;
+
+    // 荧光横线与中心爆闪过曝白青光
+    float hotCore = clamp((beamPhase * 0.85 + dotPhase * 0.95) * beamGlow, 0.0, 1.0);
+    float3 beamRgb = mix(phosphorColor.rgb, float3(1.0, 0.99, 1.0), clamp(0.50 + dotPhase * 0.50, 0.0, 1.0));
+    rgb = mix(rgb, beamRgb, clamp(hotCore * 0.90, 0.0, 1.0));
+
+    // 光晕外缘染上荧光青色
+    float bodyWeight = clamp(maxA / max(0.001, outA), 0.0, 1.0);
+    float3 haloCol = mix(phosphorColor.rgb, float3(1.0, 1.0, 1.0), 0.42 + 0.48 * dotPhase);
+    float3 finalRgb = clamp(mix(haloCol, rgb, bodyWeight), 0.0, 1.0);
+
+    // 接近完全关闭时柔和收尾到 0，叠加中心极短余辉
+    float distCenter = length(p - center);
+    float centerBoost = exp(-distCenter * distCenter / 560.0) * dotPhase * 0.65 * beamGlow;
+    finalRgb = clamp(finalRgb + float3(0.95, 1.0, 1.0) * centerBoost * max(maxA, haloA), 0.0, 1.0);
+
+    float fadeTail = smoothstep(0.0, 0.06, pOpen);
+    float finalA = clamp(outA * fadeTail, 0.0, 1.0);
+    return half4(half3(finalRgb * finalA), half(finalA));
+}

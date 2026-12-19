@@ -1,0 +1,129 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 titaniumColor;
+layout(color) uniform float4 champagneColor;
+layout(color) uniform float4 edgeDarkColor;
+uniform float blastGrain;
+uniform float brushSheen;
+uniform float chamferSharpness;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 39.47);
+    return fract(p.x * p.y);
+}
+
+float ignNoise(float2 p) {
+    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float grainAmt = clamp(blastGrain, 0.0, 1.0);
+    float brushAmt = clamp(brushSheen, 0.0, 1.0);
+    float chamferAmt = clamp(chamferSharpness, 0.0, 1.0);
+
+    // Crisp CNC machined chamfer normal (tight blur preserves bright stroke interiors)
+    float bC = float(bevel.eval(p).a);
+    float bL1 = float(bevel.eval(p - float2(1.0, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.0, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.0)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.0)).a);
+
+    float bL2 = float(bevel.eval(p - float2(2.2, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(2.2, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 2.2)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 2.2)).a);
+
+    float2 gSharp = float2(bL1 - bR1, bU1 - bD1);
+    float2 gBroad = float2(bL2 - bR2, bU2 - bD2);
+    float2 grad = gSharp * 0.65 + gBroad * 0.35;
+    float gLen = length(grad);
+    float slope = clamp(gLen * 2.8, 0.0, 1.0);
+    float2 nXY = gLen > 0.0008 ? (grad / gLen) * slope * 0.92 : float2(0.0);
+    float nZ = sqrt(max(0.05, 1.0 - dot(nXY, nXY)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    // Ultra-fine bead-blasted titanium isotropic micro-grain
+    float2 cell1 = floor(p);
+    float2 cell2 = floor(p * 0.55);
+    float bead1 = ignNoise(cell1) - 0.5;
+    float bead2 = hash21(cell2 + float2(17.3, 9.1)) - 0.5;
+    float microPit = valueNoise(p * 0.85) - 0.5;
+    float blastTex = (bead1 * 0.58 + bead2 * 0.28 + microPit * 0.14) * grainAmt;
+
+    // Subtle anisotropic horizontal brushed titanium micro-streaks
+    float brushFine = valueNoise(float2(p.x * 0.045, p.y * 1.15)) - 0.5;
+    float brushMid = valueNoise(float2(p.x * 0.018 + 7.2, p.y * 0.42)) - 0.5;
+    float brushed = (brushFine * 0.65 + brushMid * 0.35) * brushAmt;
+
+    // Anisotropic grazing sheen sweeping gently across the machined face
+    float sweepPhase = uv.x * 1.45 - uv.y * 0.35 - timeSeconds * 0.28;
+    float primaryLobe = pow(0.5 + 0.5 * cos(sweepPhase * 6.2831853), 2.4);
+    float crispBand = pow(0.5 + 0.5 * cos((sweepPhase + 0.06) * 6.2831853), 7.5);
+    float anisoStreak = 0.5 + 0.5 * sin(p.y * 0.08 + brushed * 6.0 + primaryLobe * 1.4);
+
+    // Blend cool slate-silver titanium with warm champagne anodized reflection
+    float warmMix = clamp(primaryLobe * 0.68 + anisoStreak * 0.20 * brushAmt, 0.0, 1.0);
+    float3 metalRgb = mix(titaniumColor.rgb, champagneColor.rgb, warmMix * (0.35 + 0.48 * brushAmt));
+
+    // Apply subtle darker band contrast so metallic sheen reads immediately without darkening too much
+    float steelDip = pow(0.5 + 0.5 * cos((sweepPhase + 0.46) * 6.2831853), 2.8);
+    metalRgb = mix(metalRgb, edgeDarkColor.rgb, steelDip * 0.22);
+
+    // Add bead-blasted and brushed surface variation
+    metalRgb += float3(blastTex * 0.20 + brushed * 0.14);
+
+    // Tiny micro-facet metallic sparkle reacting to the sweeping light lobe
+    float microAngle = hash21(cell1 + float2(31.7, 4.9));
+    float microGlint = smoothstep(0.89, 0.992, microAngle) * (0.32 + 0.68 * primaryLobe) * grainAmt;
+    metalRgb += mix(champagneColor.rgb, float3(1.0), 0.5) * (microGlint * 0.28 + crispBand * 0.18);
+
+    // Precision CNC chamfered bevel catchlight (sharp upper-left highlight + dark lower-right undercut)
+    float3 keyDir = normalize(float3(-0.55, -0.70, 0.46));
+    float3 rimDir = normalize(float3(0.58, 0.68, 0.44));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float keySpec = pow(max(dot(N, normalize(keyDir + V)), 0.0), 16.0);
+    float rimCatch = smoothstep(0.20, 0.92, dot(N, rimDir));
+
+    // Distinct chamfer lip just inside the glyph contour
+    float chamferBand = smoothstep(0.24, 0.48, bC) * (1.0 - smoothstep(0.62, 0.86, bC));
+    float outerCut = 1.0 - smoothstep(0.10, 0.30, bC);
+
+    // Dark CNC machined bevel recess (also ensures sharp contrast on daylight-paper!)
+    float bottomEdgeWeight = smoothstep(-0.15, 0.75, N.y * 0.7 + N.x * 0.45);
+    metalRgb = mix(metalRgb, edgeDarkColor.rgb, outerCut * (0.42 + 0.16 * chamferAmt));
+    metalRgb = mix(metalRgb, edgeDarkColor.rgb * 0.88, rimCatch * slope * 0.30 * chamferAmt * bottomEdgeWeight);
+
+    // Bright crisp machined bevel catchlight
+    float topLeftMask = smoothstep(-0.1, 0.85, -N.y * 0.68 - N.x * 0.58);
+    float3 chamferHighlightCol = mix(champagneColor.rgb, float3(0.96, 0.98, 1.0), 0.58);
+    metalRgb = mix(metalRgb, chamferHighlightCol, clamp((keySpec * 0.72 + chamferBand * topLeftMask * 0.52) * chamferAmt, 0.0, 0.85));
+
+    // Secondary crisp bottom-right counter-glint typical of diamond-cut titanium edges
+    float counterGlint = chamferBand * smoothstep(0.35, 0.92, N.y * 0.72 + N.x * 0.55) * chamferAmt;
+    metalRgb += mix(titaniumColor.rgb, float3(0.90, 0.95, 1.0), 0.62) * counterGlint * 0.26;
+
+    metalRgb = clamp(metalRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * titaniumColor.a, 0.0, 1.0);
+    return half4(metalRgb * outAlpha, outAlpha);
+}

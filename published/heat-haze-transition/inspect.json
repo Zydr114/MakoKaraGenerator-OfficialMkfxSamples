@@ -1,0 +1,198 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.heat-haze-transition",
+  "name": "热浪浮现",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:0b9bc3b386b6b7dc9e9e23e435ad097753828c3004f20807aaf23738892c989c",
+  "archiveSizeBytes": 7796,
+  "archiveSha256": "e5841befad65bd61faf1e2d70988bfa216f6e754cbff72d1271ecffa378bbf62",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "heat-haze-transition",
+      "kind": "controller",
+      "name": "热浪浮现出入场",
+      "entryType": "HeatHazeTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "waveAmpPx",
+        "risePx",
+        "blurPx",
+        "dispersionPx",
+        "mirageColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "haze",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "heat-haze",
+      "kind": "graph",
+      "name": "热浪对流光学图",
+      "graph": "graphs/heat-haze.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用热浪浮现入场",
+      "type": "boolean"
+    },
+    {
+      "default": 740000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 920000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 24,
+      "id": "waveAmpPx",
+      "label": "热浪摇曳振幅",
+      "max": 34,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 26,
+      "id": "risePx",
+      "label": "对流上升位移",
+      "max": 38,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 10,
+      "id": "blurPx",
+      "label": "热雾柔化半径",
+      "max": 20,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 4,
+      "id": "dispersionPx",
+      "label": "蜃楼色散偏移",
+      "max": 8,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.42,
+        "g": 0.78,
+        "r": 1
+      },
+      "id": "mirageColor",
+      "label": "热浪蜃楼色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 919,
+      "sha256": "6bc50cafa24627248cf24606e73722e7d65831a2add72c3bc2fcb53896a420b9"
+    },
+    {
+      "path": "graphs/heat-haze.graph.json",
+      "role": "graph",
+      "sizeBytes": 1628,
+      "sha256": "a0ea1391fbc1184e35e0e0aef6f4589dd961f314831e407edd3ead686b944490"
+    },
+    {
+      "path": "shaders/heat-haze.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 596,
+      "sha256": "847369b266b0c9b7bee640938117fa9b50ce5fc425f988e7513d61b979e9a146"
+    },
+    {
+      "path": "shaders/heat-haze.sksl",
+      "role": "shader",
+      "sizeBytes": 4597,
+      "sha256": "e732c2227582f5785eeebec9d2b928ff4f5767e4b9a0565d8df837d6aeb49b53"
+    },
+    {
+      "path": "src/HeatHazeTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10287,
+      "sha256": "d3ce7ac13f494180ad1e1a1ccdeba03a09dd9a00f00b5e1e3d8c48bb9aa5d798"
+    }
+  ],
+  "readme": "# 热浪浮现（Heat Haze）\n\n上升对流 FBM 热浪扭曲与暖金海市蜃楼出入场效果包：\n\n- **入场**：自向上摇曳的暖色热浪柔影中向下冷却收束，迅速归于清透锐利的原字。\n- **演唱中**：静止帧完全跳过着色器绑定（Δ0px 零损耗）。\n- **退场**：空气受热自上而下剧烈扭曲晃动，配合垂直热雾模糊与暖金蜃楼色散向上蒸发消散。\n- **透明安全**：所有蜃楼着色均严格乘以采样 Alpha，透明通道干净无底雾残留。\n\n## 核心参数\n\n- `enterEnabled`：是否启用热浪冷却入场\n- `enterDuration` / `exitDuration`：入场与退场时长\n- `waveAmpPx`：热浪抖动振幅（px）\n- `risePx`：上升对流飘移距离（px）\n- `blurPx`：热雾柔化模糊半径（px）\n- `dispersionPx`：暖金蜃楼色散偏移（px）\n- `mirageColor`：海市蜃楼暖色调\n- `motionCurve`：过渡缓动曲线\n"
+}

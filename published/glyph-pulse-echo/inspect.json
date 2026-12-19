@@ -1,0 +1,169 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.glyph-pulse-echo",
+  "name": "脉冲虚影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:df9408fdc5a505219c2e1bf7a23b4275ff9646e700e19f3dae5d513bb51a049c",
+  "archiveSizeBytes": 6778,
+  "archiveSha256": "9ff57684fcf82ee427875a040f669789b4209021b5119becf7ff22454ff4ba77",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "glyph-pulse-echo",
+      "kind": "controller",
+      "name": "脉冲虚影",
+      "entryType": "GlyphPulseEcho",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "echoCount",
+        "maxScale",
+        "echoOpacity",
+        "dispersion",
+        "tintColor",
+        "tailDuration",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "pulse",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "glyph-pulse-graph",
+      "kind": "graph",
+      "name": "脉冲虚影图",
+      "graph": "graphs/glyph-pulse-echo.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 3,
+      "id": "echoCount",
+      "label": "脉冲虚影层数",
+      "max": 4,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 1.85,
+      "id": "maxScale",
+      "label": "最大扩散倍率",
+      "max": 2.2,
+      "min": 1.2,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "echoOpacity",
+      "label": "虚影峰值不透明度",
+      "max": 0.95,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 0.58,
+      "id": "dispersion",
+      "label": "外层色散强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.68,
+        "b": 1,
+        "g": 0.88,
+        "r": 0.36
+      },
+      "id": "tintColor",
+      "label": "虚影着色",
+      "type": "color"
+    },
+    {
+      "default": 220000,
+      "id": "tailDuration",
+      "label": "唱毕余韵时长",
+      "max": 600000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "扩散缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1060,
+      "sha256": "aa670be8a1741e21e5416d4a9d667d68ea160f9d1cdb842a5befccedae948914"
+    },
+    {
+      "path": "graphs/glyph-pulse-echo.graph.json",
+      "role": "graph",
+      "sizeBytes": 1617,
+      "sha256": "579e8eb0189e4890ccf051e893352f33606fdb6c89e7d9c65712cf4567c63599"
+    },
+    {
+      "path": "shaders/glyph-pulse-echo.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 564,
+      "sha256": "5a99a7ddb4b9a930b598b4d3a2916b1d91c21208eda38645983293b10957679d"
+    },
+    {
+      "path": "shaders/glyph-pulse-echo.sksl",
+      "role": "shader",
+      "sizeBytes": 4220,
+      "sha256": "85dbcde838307428070405dfaee466880c493e4640f0bb7c053db42b4f33eb5b"
+    },
+    {
+      "path": "src/GlyphPulseEcho.cs",
+      "role": "csharp",
+      "sizeBytes": 6609,
+      "sha256": "c1e02ad0ea00cd99096f3b793bc0722467c186f3b096d6bac87168c789e1e68b"
+    }
+  ],
+  "readme": "# 脉冲虚影（Glyph Pulse Echo）\n\n在每个歌词字符起唱时，从字符真实中心向外迸发最多 4 层同心放大的真实字形虚影（支持中日韩文字与假名/拼音注音）。外层虚影可叠加柔和的 RGB 棱镜色散与自定义着色，并在原字背后自然渐隐；原字始终保持完整锐利。\n\n## 参数说明\n\n- **脉冲虚影层数（`echoCount`）**：同时激荡出的同心虚影数量（1–4，默认 3）。\n- **最大扩散倍率（`maxScale`）**：最外层虚影相对原字的缩放上限（1.2–2.2，默认 1.85）。\n- **虚影峰值不透明度（`echoOpacity`）**：虚影出现时的峰值透明度。\n- **外层色散强度（`dispersion`）**：在最外层虚影边缘引入微妙的红蓝通道分离。\n- **虚影着色（`tintColor`）**：虚影向该颜色融合的色调与混合强度。\n- **唱毕余韵时长（`tailDuration`）**：单字演唱结束后脉冲波继续向外消散的余韵时间。\n- **扩散缓动曲线（`motionCurve`）**：控制脉冲进度的时间曲线。\n"
+}

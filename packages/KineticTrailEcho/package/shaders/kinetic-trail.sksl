@@ -1,0 +1,80 @@
+uniform float progress;
+uniform float spreadPx;
+uniform float echoOpacity;
+uniform float blurPx;
+uniform float direction;
+layout(color) uniform float4 warmColor;
+layout(color) uniform float4 coolColor;
+
+uniform shader original;
+
+half4 sampleBlurred(float2 pos, float b) {
+    if (b <= 0.2) {
+        return original.eval(pos);
+    }
+    half4 c0 = original.eval(pos);
+    half4 cL = original.eval(float2(pos.x - b, pos.y));
+    half4 cR = original.eval(float2(pos.x + b, pos.y));
+    return cL * half(0.26) + c0 * half(0.48) + cR * half(0.26);
+}
+
+half4 tintGhost(half4 s, float3 tintRgb, float alphaMul) {
+    if (s.a <= 0.001 || alphaMul <= 0.001) {
+        return half4(0.0);
+    }
+    float a = float(s.a);
+    float3 straight = float3(s.rgb) / a;
+    float lum = dot(straight, float3(0.299, 0.587, 0.114));
+    // 提亮描边阴影避免暗灰发浑，同时保留字形明暗层次
+    float3 mixed = clamp(tintRgb * (0.78 + 0.34 * lum) + straight * 0.10, 0.0, 1.0);
+    float outA = clamp(a * alphaMul, 0.0, 1.0);
+    return half4(half3(mixed * outA), half(outA));
+}
+
+half4 main(float2 p) {
+    float env = clamp(progress, 0.0, 1.0);
+    if (env <= 0.001) {
+        return original.eval(p);
+    }
+
+    float dir = (direction >= 0.0) ? 1.0 : -1.0;
+    float b = clamp(blurPx * (0.45 + 0.55 * env), 0.0, 8.0);
+    float maxOffset = max(0.0, 118.0 - b);
+    float step = max(0.0, spreadPx);
+    float baseAlpha = clamp(echoOpacity, 0.0, 1.0) * env;
+
+    // 4 个由远及近的残影层（远 -> 近 依次预乘 Alpha 叠加）
+    half4 acc = half4(0.0);
+
+    // Ghost 4 (最远，冷色)
+    float d4 = min(maxOffset, step * 3.90 * env);
+    float a4 = baseAlpha * 0.24;
+    float3 col4 = coolColor.rgb;
+    half4 g4 = tintGhost(sampleBlurred(float2(p.x - dir * d4, p.y), b * 1.00), col4, a4);
+    acc = g4 + acc * half(1.0 - float(g4.a));
+
+    // Ghost 3
+    float d3 = min(maxOffset, step * 2.75 * env);
+    float a3 = baseAlpha * 0.36;
+    float3 col3 = mix(warmColor.rgb, coolColor.rgb, 0.68);
+    half4 g3 = tintGhost(sampleBlurred(float2(p.x - dir * d3, p.y), b * 0.78), col3, a3);
+    acc = g3 + acc * half(1.0 - float(g3.a));
+
+    // Ghost 2
+    float d2 = min(maxOffset, step * 1.72 * env);
+    float a2 = baseAlpha * 0.52;
+    float3 col2 = mix(warmColor.rgb, coolColor.rgb, 0.34);
+    half4 g2 = tintGhost(sampleBlurred(float2(p.x - dir * d2, p.y), b * 0.55), col2, a2);
+    acc = g2 + acc * half(1.0 - float(g2.a));
+
+    // Ghost 1 (最近，暖色)
+    float d1 = min(maxOffset, step * 0.84 * env);
+    float a1 = baseAlpha * 0.72;
+    float3 col1 = warmColor.rgb;
+    half4 g1 = tintGhost(sampleBlurred(float2(p.x - dir * d1, p.y), b * 0.32), col1, a1);
+    acc = g1 + acc * half(1.0 - float(g1.a));
+
+    // 原字形锐利叠在最上层
+    half4 orig = original.eval(p);
+    return orig + acc * half(1.0 - float(orig.a));
+}

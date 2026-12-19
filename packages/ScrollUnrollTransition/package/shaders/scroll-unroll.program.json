@@ -1,0 +1,16 @@
+{
+  "programVersion": 1,
+  "source": "shaders/scroll-unroll.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "frontX", "type": "float" },
+    { "name": "rollRadiusPx", "type": "float" },
+    { "name": "curlBrightness", "type": "float" },
+    { "name": "creaseShadow", "type": "float" },
+    { "name": "paperColor", "type": "color" },
+    { "name": "rimColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

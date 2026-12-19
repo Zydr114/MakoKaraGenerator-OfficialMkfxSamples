@@ -1,0 +1,39 @@
+{
+  "slug": "kinetic-trail-echo",
+  "packageId": "makokara.official.kinetic-trail-echo",
+  "title": "动感拖影",
+  "subtitle": "Kinetic Trail Echo",
+  "summary": "演唱瞬间伴随前冲回弹，在字形后方拖曳出 4 层冷暖渐变且带横向动态模糊的真实字形残影。",
+  "description": "面向快节奏流行、电音与摇滚高潮的混合特效：当前演唱字起势时产生轻微前冲与放大回落，同时通过 ImageGraph 与 SkSL 在字后实时拖出 4 重渐隐残影，近端呈暖橙、远端渐转为冷青并带横向动态模糊感，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "动感拖影",
+    "字形残影",
+    "冷暖渐变",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "stretch",
+    "rhythm",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 40,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "快节奏流行与电音副歌",
+    "燃系动漫 OP/ED",
+    "摇滚与节拍律动歌词"
+  ],
+  "previewNotes": "展示逐字演唱时 4 重冷暖动感残影与前冲回弹效果，余影在唱完后平滑收拢。"
+}

@@ -1,0 +1,189 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.crt-power-transition",
+  "name": "显像启闭",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CrtPowerTransition.cs",
+      "role": "csharp",
+      "sha256": "d61ba4ba3b49bb4870e2c88dc83723fe1860d247b94f71f27dc327fd77d43d8b"
+    },
+    {
+      "path": "graphs/crt-power.graph.json",
+      "role": "graph",
+      "sha256": "1a226fa5a7b98fa1ae67f569821abb81154f2fcce5f362989d510130a2d68efb"
+    },
+    {
+      "path": "shaders/crt-power.program.json",
+      "role": "shaderProgram",
+      "sha256": "4d8448575183222ca67cbfedf52f8cb4e7e4f1c1e367074d14fe4c2033058f9b"
+    },
+    {
+      "path": "shaders/crt-power.sksl",
+      "role": "shader",
+      "sha256": "1e88b6f137eb7b203d456b826e0fbe2475c8855f3b38f1406f4c163f84a83005"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1a40a05364ce37503fc8efa438d5ce6fc6cd8b86ae3014c22c9b1b50c639487f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用开机展开入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 720000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 900000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "phosphorColor",
+      "type": "color",
+      "label": "荧光辉光色调",
+      "default": {
+        "r": 0.42,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "scanlineStrength",
+      "type": "number",
+      "label": "扫描线强度",
+      "default": 0.36,
+      "min": 0.0,
+      "max": 0.85
+    },
+    {
+      "id": "rgbSplitPx",
+      "type": "number",
+      "label": "RGB 汇聚色差",
+      "default": 4.5,
+      "min": 0.0,
+      "max": 12.0,
+      "unit": "px"
+    },
+    {
+      "id": "beamGlow",
+      "type": "number",
+      "label": "光束辉光强度",
+      "default": 1.32,
+      "min": 0.0,
+      "max": 1.8
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "crt-power-transition",
+      "kind": "controller",
+      "name": "显像启闭出入场",
+      "entryType": "CrtPowerTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "phosphorColor",
+        "scanlineStrength",
+        "rgbSplitPx",
+        "beamGlow",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "crt",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "crt-power",
+      "kind": "graph",
+      "name": "显像启闭着色图",
+      "graph": "graphs/crt-power.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

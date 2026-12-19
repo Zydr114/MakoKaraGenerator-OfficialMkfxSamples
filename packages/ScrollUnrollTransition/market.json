@@ -1,0 +1,39 @@
+{
+  "slug": "scroll-unroll-transition",
+  "packageId": "makokara.official.scroll-unroll-transition",
+  "title": "卷轴展开",
+  "subtitle": "Scroll Unroll",
+  "summary": "模拟宣纸卷轴自左向右平稳展开、退场时反向卷收的整行圆柱投影与暖光折痕过渡效果。",
+  "description": "按行精确对齐字形与注音包围盒，通过 SkSL 圆柱弧面映射与 160 档零分配查找表绘制暖色宣纸卷面高光、折痕暗影与纸背透墨细节，入场平稳铺展、退场收卷利落且透明通道干净无残影。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "卷轴展开",
+    "圆柱投影",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "fade",
+    "ink"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风与古风抒情曲",
+    "叙事感动画 ED",
+    "水墨宣纸主题歌词"
+  ],
+  "previewNotes": "预览于水墨宣纸背景展示整行卷轴左向右展开、演唱静止以及退场时自右向左重新收卷的全过程。"
+}

@@ -1,0 +1,21 @@
+{
+  "programVersion": 1,
+  "source": "shaders/silver-mirror-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "silverTint", "type": "color" },
+    { "name": "reflectStrength", "type": "float" },
+    { "name": "reflectWarpPx", "type": "float" },
+    { "name": "chromeContrast", "type": "float" },
+    { "name": "bevelHighlight", "type": "float" },
+    { "name": "glintSpeed", "type": "float" },
+    { "name": "opacity", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" },
+    { "name": "backdrop", "type": "color" }
+  ]
+}

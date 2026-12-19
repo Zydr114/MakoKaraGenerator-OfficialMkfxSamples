@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/cinnabar-gold-ink-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "cinnabarColor", "type": "color" },
+    { "name": "deepInkColor", "type": "color" },
+    { "name": "goldLeafColor", "type": "color" },
+    { "name": "goldDensity", "type": "float" },
+    { "name": "mineralGrain", "type": "float" },
+    { "name": "lacquerGloss", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

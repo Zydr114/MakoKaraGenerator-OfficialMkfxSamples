@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "kinetic-trail-echo",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2320,
+        3150,
+        3300,
+        3450,
+        4650
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 3300,
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "kinetic-trail-echo",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2320,
+        3150,
+        3300,
+        3450
+      ]
+    }
+  ]
+}

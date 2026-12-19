@@ -1,0 +1,111 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 indigoColor;
+layout(color) uniform float4 washColor;
+layout(color) uniform float4 iceEdgeColor;
+uniform float fiberBleed;
+uniform float waterBloom;
+uniform float flowSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 4; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.62 - p.y * 0.98, p.x * 0.98 + p.y * 1.62) + float2(11.3, 6.7);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+// Fine directional kozo/washi mulberry fiber wisps embedded in wet paper
+float washiFiber(float2 p, float angle, float freqX, float freqY, float seed) {
+    float c = cos(angle);
+    float s = sin(angle);
+    float2 r = float2(p.x * c - p.y * s, p.x * s + p.y * c);
+    float wave = sin(r.x * 0.032 + seed * 6.283) * 4.5 + valueNoise(r * 0.04 + seed * 9.0) * 6.0;
+    float n = valueNoise(float2(r.x * freqX + seed * 17.3, (r.y + wave) * freqY));
+    return smoothstep(0.76, 0.94, n);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float fBleed = clamp(fiberBleed, 0.0, 1.0);
+    float bloom = clamp(waterBloom, 0.0, 1.0);
+    float t = timeSeconds * clamp(flowSpeed, 0.0, 2.0);
+    float bC = float(bevel.eval(p).a);
+
+    // 1. Tranquil wet-on-wet Japanese aizome indigo bloom gradients
+    float2 drift = float2(t * 0.04, -t * 0.025);
+    float2 warp = float2(
+        fbm(p * 0.011 + drift),
+        fbm(p * 0.011 + float2(6.4, 2.7) - drift * 0.8)
+    );
+    float wetField = fbm(p * 0.015 + warp * 1.45);
+    // Soft wet watercolor concentric diffusion wave (gentler & cooler than AlcoholInk, NO gold!)
+    float bloomRing = 0.5 + 0.5 * sin(wetField * 10.5 - t * 0.45);
+    float washMix = clamp(wetField * 0.70 + bloomRing * 0.30 * bloom, 0.0, 1.0);
+
+    float3 indigoRgb = mix(indigoColor.rgb, washColor.rgb, smoothstep(0.18, 0.86, washMix));
+
+    // Soft pale-blue watery dilution pockets inside the center of wet blooms
+    float diluteMask = smoothstep(0.58, 0.92, wetField) * bloom;
+    indigoRgb = mix(indigoRgb, mix(washColor.rgb, iceEdgeColor.rgb, 0.58), diluteMask * 0.56);
+
+    // Delicate wet-edge waterring darkening right inside the pale feathered border
+    float wetEdgeBand = exp(-pow((bC - 0.56) / 0.22, 2.0));
+    float edgeWobble = 0.6 + 0.4 * valueNoise(p * 0.045 + warp * 1.5);
+    indigoRgb = mix(indigoRgb, indigoColor.rgb * 0.64, wetEdgeBand * edgeWobble * 0.44 * bloom);
+
+    // 2. Fine crisscrossing washi / kozo mulberry paper fibers absorbing indigo unevenly
+    float fib1 = washiFiber(p, 0.42, 0.026, 0.34, 1.1);
+    float fib2 = washiFiber(p, -0.78, 0.022, 0.38, 2.7);
+    float fib3 = washiFiber(p, 1.24, 0.030, 0.42, 4.3);
+    float fiberNet = clamp(fib1 * 0.85 + fib2 * 0.75 + fib3 * 0.60, 0.0, 1.0);
+
+    // Fiber bleed is visible throughout the stroke and glows delicately near translucent edges
+    float edgeBleedZone = 1.0 - smoothstep(0.14, 0.80, bC);
+    float fiberAlpha = fiberNet * (0.46 + 0.54 * edgeBleedZone) * fBleed;
+    indigoRgb = mix(indigoRgb, iceEdgeColor.rgb, fiberAlpha * 0.76);
+
+    // Subtle soft washi paper cloud tooth
+    float paperTooth = valueNoise(p * 0.28 + warp * 0.6);
+    indigoRgb *= (0.94 + 0.10 * paperTooth);
+
+    // 3. Tranquil pale-ice translucent feathered edges (guarantees crisp legibility on dark stages!)
+    float iceRim = 1.0 - smoothstep(0.10, 0.46, bC);
+    float outerCrackle = (1.0 - smoothstep(0.06, 0.26, bC));
+    indigoRgb = mix(indigoRgb, iceEdgeColor.rgb, iceRim * 0.56 + outerCrackle * 0.36);
+
+    // Gentle vertical aizome dye gradient (lighter tranquil sky top -> deeper indigo bottom)
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float yLight = 1.0 - clamp(p.y / safeCanvas.y, 0.0, 1.0);
+    indigoRgb = mix(indigoRgb, mix(indigoRgb, iceEdgeColor.rgb, 0.22), yLight * 0.28);
+
+    indigoRgb = clamp(indigoRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * indigoColor.a, 0.0, 1.0);
+    return half4(indigoRgb * outAlpha, outAlpha);
+}

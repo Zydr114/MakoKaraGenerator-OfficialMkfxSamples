@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "kinetic-trail",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "trail",
+      "op": "RuntimeShader",
+      "program": "shaders/kinetic-trail.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "progress": 0.0,
+        "spreadPx": 19.0,
+        "echoOpacity": 0.72,
+        "blurPx": 3.5,
+        "direction": -1.0,
+        "warmColor": { "r": 1.0, "g": 0.56, "b": 0.28, "a": 1.0 },
+        "coolColor": { "r": 0.22, "g": 0.85, "b": 1.0, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 120, "maxExpandPx": 120, "maxSampleOffsetPx": 120 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:trail",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 120 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "venetian-blinds-transition",
+  "packageId": "makokara.official.venetian-blinds-transition",
+  "title": "百叶翻折",
+  "subtitle": "Venetian Blinds",
+  "summary": "等距斜向百叶窗叶片错峰透视翻折开启与闭合，伴随翻面高光与暗面折角阴影的几何过渡。",
+  "description": "使用 SkSL 将整行平滑切分为可调宽度与倾角的百叶窗叶片，以透视纵向压缩模拟叶片翻折开合，并在侧立与倾斜阶段叠加立体高光切线与暗面对比，入退场节奏利落且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "百叶窗",
+    "几何翻折",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "geometry",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "都会流行与 City Pop",
+    "节奏鲜明的现代剧 OP",
+    "建筑光影与几何风格 MV"
+  ],
+  "previewNotes": "预览于晨光斜照薄雾背景展示斜向百叶叶片错峰透视翻开、演唱静止以及退场逐叶闭合的效果。"
+}

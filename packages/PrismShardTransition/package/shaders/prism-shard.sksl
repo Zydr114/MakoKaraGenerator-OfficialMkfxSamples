@@ -1,0 +1,197 @@
+uniform float mode;
+uniform float progress;
+uniform float4 lineRect;
+uniform float shardSizePx;
+uniform float scatterPx;
+uniform float dispersionPx;
+uniform float edgeGlint;
+uniform float seedOffset;
+layout(color) uniform float4 prismColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+float2 rot2(float2 v, float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return float2(v.x * c - v.y * s, v.x * s + v.y * c);
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float shatter = (mode >= 0.0) ? u : (1.0 - u);
+
+    if (shatter <= 0.001) {
+        return original.eval(p);
+    }
+    if (shatter >= 0.999) {
+        return half4(0.0);
+    }
+
+    float cellSize = max(18.0, shardSizePx);
+    float2 lineCenter = 0.5 * (lineRect.xy + lineRect.zw);
+    float2 seedShift = float2(seedOffset * 7.31, seedOffset * 4.17);
+    float2 q = p / cellSize + seedShift;
+    float2 baseCell = floor(q);
+
+    // 1. 位移 Voronoi：让碎片真实分离、错位、旋转并产生玻璃裂缝
+    float minD2 = 1e9;
+    float2 bestG = baseCell;
+    float2 bestCenter0 = p;
+    float2 bestCenterNow = p;
+    float2 bestMr = float2(0.0);
+    float bestShardT = 0.0;
+    float bestRot = 0.0;
+    float bestRnd = 0.5;
+
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = baseCell + float2(float(i), float(j));
+            float2 rnd2 = hash22(g);
+            float rnd1 = hash21(g + float2(11.3, 4.7));
+            float2 c0 = (g - seedShift + 0.16 + 0.68 * rnd2) * cellSize;
+
+            float2 radial = c0 - lineCenter;
+            float rLen = max(1.0, length(radial));
+            float2 radialDir = radial / rLen;
+            float2 jitterDir = normalize(rnd2 - 0.5 + float2(0.001, -0.001));
+            float2 moveDir = (mode >= 0.0)
+                ? normalize(mix(radialDir, jitterDir, 0.58))
+                : normalize(mix(radialDir, jitterDir, 0.72));
+
+            // 入场：外缘先锁向内；退场：由中心向外错峰爆裂
+            float centerNorm = clamp(rLen / max(120.0, 0.55 * (lineRect.z - lineRect.x)), 0.0, 1.0);
+            float prio = (mode >= 0.0)
+                ? (centerNorm * 0.28 + rnd1 * 0.24)
+                : ((1.0 - centerNorm) * 0.18 + rnd1 * 0.30);
+            float st = clamp((shatter - prio) / max(0.18, 1.0 - prio), 0.0, 1.0);
+            float flight = (mode >= 0.0) ? pow(st, 1.25) : pow(st, 1.35);
+
+            float distMag = scatterPx * (0.45 + 0.65 * rnd1) * flight;
+            float2 cNow = c0 + moveDir * distMag;
+
+            float2 rVec = cNow - p;
+            float d2 = dot(rVec, rVec);
+            if (d2 < minD2) {
+                minD2 = d2;
+                bestG = g;
+                bestCenter0 = c0;
+                bestCenterNow = cNow;
+                bestMr = rVec;
+                bestShardT = st;
+                bestRot = (rnd1 - 0.5) * 1.15 * flight;
+                bestRnd = rnd1;
+            }
+        }
+    }
+
+    // 2. 第二遍计算精确多边形边距离（用于锐利玻璃切面高光与裂纹间隙）
+    float edgeDist = 1e9;
+    float2 edgeNormal = float2(1.0, 0.0);
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = baseCell + float2(float(i), float(j));
+            if (abs(g.x - bestG.x) < 0.1 && abs(g.y - bestG.y) < 0.1) {
+                continue;
+            }
+            float2 rnd2 = hash22(g);
+            float rnd1 = hash21(g + float2(11.3, 4.7));
+            float2 c0 = (g - seedShift + 0.16 + 0.68 * rnd2) * cellSize;
+            float2 radial = c0 - lineCenter;
+            float rLen = max(1.0, length(radial));
+            float2 radialDir = radial / rLen;
+            float2 jitterDir = normalize(rnd2 - 0.5 + float2(0.001, -0.001));
+            float2 moveDir = (mode >= 0.0)
+                ? normalize(mix(radialDir, jitterDir, 0.58))
+                : normalize(mix(radialDir, jitterDir, 0.72));
+            float centerNorm = clamp(rLen / max(120.0, 0.55 * (lineRect.z - lineRect.x)), 0.0, 1.0);
+            float prio = (mode >= 0.0)
+                ? (centerNorm * 0.28 + rnd1 * 0.24)
+                : ((1.0 - centerNorm) * 0.18 + rnd1 * 0.30);
+            float st = clamp((shatter - prio) / max(0.18, 1.0 - prio), 0.0, 1.0);
+            float flight = (mode >= 0.0) ? pow(st, 1.25) : pow(st, 1.35);
+            float2 cNow = c0 + moveDir * (scatterPx * (0.45 + 0.65 * rnd1) * flight);
+
+            float2 rVec = cNow - p;
+            float2 diff = rVec - bestMr;
+            float diffLen = length(diff);
+            if (diffLen > 0.001) {
+                float2 nrm = diff / diffLen;
+                float ed = dot(0.5 * (bestMr + rVec), nrm);
+                if (ed < edgeDist) {
+                    edgeDist = ed;
+                    edgeNormal = nrm;
+                }
+            }
+        }
+    }
+
+    float activeEnv = smoothstep(0.0, 0.06, bestShardT);
+    // 裂隙随碎片分离张开，收缩碎片边缘呈现锐利多边形轮廓
+    float gapW = cellSize * (0.015 + 0.16 * bestShardT);
+    float shardMask = smoothstep(gapW * 0.35, gapW + 1.8, edgeDist);
+    float shardAlpha = shardMask * (1.0 - smoothstep(0.58, 1.0, bestShardT));
+    if (shardAlpha <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 3. 逆向旋转平移回到该碎片的原始文字坐标
+    float2 localP = rot2(p - bestCenterNow, -bestRot);
+    float2 origP = bestCenter0 + localP;
+
+    // 限制单次采样偏移，确保落在边界扩展范围内
+    float2 totalOffset = origP - p;
+    float offLen = length(totalOffset);
+    float maxOff = max(4.0, scatterPx + cellSize * 0.35);
+    if (offLen > maxOff) {
+        origP = p + totalOffset * (maxOff / offLen);
+    }
+
+    // 4. 沿玻璃切面法线做 RGB 棱镜色散采样
+    float dispAmt = dispersionPx * (0.3 + 0.9 * sin(bestShardT * 3.14159)) * activeEnv;
+    float2 dispVec = edgeNormal * dispAmt;
+
+    half4 sR = original.eval(origP + dispVec);
+    half4 sG = original.eval(origP);
+    half4 sB = original.eval(origP - dispVec);
+
+    float maxA = max(float(sR.a), max(float(sG.a), float(sB.a)));
+    if (maxA <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 colR = (sR.a > 0.002) ? (float3(sR.rgb) / float(sR.a)) : float3(0.0);
+    float3 colG = (sG.a > 0.002) ? (float3(sG.rgb) / float(sG.a)) : float3(0.0);
+    float3 colB = (sB.a > 0.002) ? (float3(sB.rgb) / float(sB.a)) : float3(0.0);
+
+    float3 baseCol = float3(
+        sR.a > 0.002 ? colR.r : colG.r,
+        sG.a > 0.002 ? colG.g : max(colR.g, colB.g),
+        sB.a > 0.002 ? colB.b : colG.b
+    );
+
+    // 5. 玻璃切面彩虹色散与冷白斜向反光（严格乘以文字 Alpha，透明安全）
+    float bevelBand = exp(-pow(max(0.0, edgeDist - gapW * 0.7) / max(2.2, cellSize * 0.09), 2.0));
+    float specAng = 0.5 + 0.5 * dot(edgeNormal, normalize(float2(0.75, -0.66)));
+    float3 rainbow = 0.5 + 0.5 * cos(6.28318 * (bestRnd * 0.8 + specAng * 0.65 + float3(0.0, 0.33, 0.67)));
+    float3 facetTint = mix(prismColor.rgb, rainbow, 0.42);
+    float glintAmt = clamp(bevelBand * (0.45 + 0.9 * specAng) * edgeGlint * activeEnv * prismColor.a, 0.0, 1.0);
+
+    // 轻微内部切面明暗差异，突出立体玻璃感
+    float facetShade = 0.88 + 0.24 * specAng * activeEnv;
+    float3 finalRgb = clamp(baseCol * facetShade + facetTint * glintAmt * 0.92 + float3(1.0) * pow(glintAmt, 3.0) * 0.45, 0.0, 1.0);
+
+    float outA = clamp(maxA * shardAlpha, 0.0, 1.0);
+    return half4(half3(finalRgb * outA), half(outA));
+}

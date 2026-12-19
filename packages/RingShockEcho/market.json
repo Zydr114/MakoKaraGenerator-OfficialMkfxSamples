@@ -1,0 +1,39 @@
+{
+  "slug": "ring-shock-echo",
+  "packageId": "makokara.official.ring-shock-echo",
+  "title": "震波重影",
+  "subtitle": "Ring Shock Echo",
+  "summary": "起唱瞬间在字后迸发双层同心震波环与飞散微星火花，同步绽放以字心为锚点的双重放大字形重影。",
+  "description": "融合 IPureVisualEffect 晚期矢量层与 ImageGraph + SkSL 径向放大重影的复合爆发效果：每个演唱字起唱时，底层以零分配 Segment/Dot 绘制扩散震波环、放射短射线与星点火花，同时以字形真实中心向外绽放冷青与暖金双重放大重影。",
+  "category": "hybrid",
+  "tags": [
+    "震波圆环",
+    "放大重影",
+    "微星火花",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "burst",
+    "scale",
+    "spark"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 41,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "副歌爆发与高能鼓点",
+    "电子流行与节奏音游曲",
+    "舞台感动漫 OP"
+  ],
+  "previewNotes": "展示起唱瞬间双层震波环、微星火花与双重放大字形重影的同步爆发效果。"
+}

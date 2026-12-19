@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "prism-studio",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "paint-drip-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        2260,
+        2440,
+        3250,
+        5140,
+        5320,
+        5520,
+        5800
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5320,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "paint-drip-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "overrides": {},
+      "timesMs": [
+        2120,
+        2320,
+        3250,
+        5240,
+        5520
+      ]
+    },
+    {
+      "name": "zh-daylight",
+      "exportId": "paint-drip-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "daylight-paper",
+      "overrides": {
+        "dripLengthPx": 48.0,
+        "paintColor": {
+          "r": 0.96,
+          "g": 0.28,
+          "b": 0.48,
+          "a": 0.68
+        }
+      },
+      "timesMs": [
+        2150,
+        2350,
+        5280,
+        5560
+      ]
+    }
+  ]
+}

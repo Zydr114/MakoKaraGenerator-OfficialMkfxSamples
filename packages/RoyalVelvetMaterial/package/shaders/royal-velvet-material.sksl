@@ -1,0 +1,126 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 coreColor;
+layout(color) uniform float4 crushColor;
+layout(color) uniform float4 pileSheenColor;
+uniform float rimSheen;
+uniform float crushContrast;
+uniform float driftSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 4; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.68 - p.y * 0.94, p.x * 0.94 + p.y * 1.68) + float2(11.4, 5.9);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float rSheen = clamp(rimSheen, 0.0, 1.0);
+    float crush = clamp(crushContrast, 0.0, 1.0);
+    float t = timeSeconds * clamp(driftSpeed, 0.0, 2.0);
+
+    // Bevel normal field from blurred coverage (tight plush pillowed edge)
+    float bC = float(bevel.eval(p).a);
+    float bL1 = float(bevel.eval(p - float2(1.2, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.2, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.2)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.2)).a);
+    float bL2 = float(bevel.eval(p - float2(2.6, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(2.6, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 2.6)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 2.6)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.45 + float2(bL2 - bR2, bU2 - bD2) * 0.55;
+    float gLen = length(grad);
+    float slope = clamp(gLen * 2.5, 0.0, 1.0);
+
+    // Brushed crushed-velvet pile direction map (domain-warped anisotropic nap)
+    float2 q = p * 0.014;
+    float2 warp = float2(
+        fbm(q + float2(t * 0.06, -t * 0.04)),
+        fbm(q + float2(4.7, 9.3) + float2(-t * 0.05, t * 0.03))
+    );
+    float napField = fbm(q * 1.45 + warp * 1.65);
+    float foldRidge = sin((q.x * 3.1 - q.y * 2.2) + napField * 5.2 - t * 0.25) * 0.5 + 0.5;
+    float velvetFold = clamp(pow(foldRidge, 1.35) * 0.62 + napField * 0.38, 0.0, 1.0);
+
+    // Fine directional micro-pile nap grain (soft flocked fibers, NOT weave grid)
+    float napStreak = valueNoise(float2(p.x * 0.42 + p.y * 0.14 + warp.x * 4.0, p.y * 0.72 - p.x * 0.18));
+    float flockDust = valueNoise(p * 1.15);
+    float napMicro = (napStreak * 0.65 + flockDust * 0.35) - 0.5;
+
+    // Perturb normal slightly with crushed pile tilt so grazing velvet light shimmers organically
+    float2 pileTilt = (float2(warp.x - 0.5, warp.y - 0.5) * 0.85 + float2(napMicro, -napMicro) * 0.28) * (0.45 + 0.55 * crush);
+    float2 nXY = (gLen > 0.0008 ? (grad / gLen) * slope * 0.90 : float2(0.0)) + pileTilt * 0.36;
+    float nZ = sqrt(max(0.06, 1.0 - min(dot(nXY, nXY), 0.94)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 L = normalize(float3(-0.42 + sin(t * 0.45) * 0.24, -0.62 + cos(t * 0.35) * 0.14, 0.66));
+    float NdotV = max(dot(N, V), 0.001);
+    float NdotL = max(dot(N, L), 0.0);
+
+    // Deep plush shadowed core vs crushed velvet bright patches
+    float foldLight = smoothstep(0.18, 0.86, velvetFold);
+    float3 velvetRgb = mix(crushColor.rgb, coreColor.rgb, mix(0.68, foldLight, crush));
+    velvetRgb *= (0.90 + 0.20 * (napStreak * 0.6 + flockDust * 0.4));
+
+    // Classic velvet Retro-reflection / Charlie-inspired grazing pile sheen:
+    // dark core facing camera, luminous rose-burgundy halo at grazing bevel rims!
+    float grazing = 1.0 - NdotV;
+    float fresnelRim = pow(grazing, 1.65);
+    float edgeBand = (1.0 - smoothstep(0.24, 0.78, bC));
+    float edgeHighlight = max(fresnelRim * slope, edgeBand * 0.68);
+
+    // Sweeping plush velvet sheen inside brushed fold crests
+    float brushSheen = pow(smoothstep(0.32, 0.96, foldRidge * 0.72 + NdotL * 0.38), 2.2) * (0.38 + 0.62 * crush);
+
+    // Slight upper-left directional velvet catchlight + subtle full-perimeter plush glow
+    float dirRim = 0.52 + 0.48 * smoothstep(-0.35, 0.90, -N.y * 0.68 - N.x * 0.45 + 0.20);
+    float totalPile = clamp((edgeHighlight * dirRim * 0.92 + brushSheen * 0.46) * rSheen, 0.0, 0.96);
+
+    float3 midVelvetGlow = mix(coreColor.rgb, pileSheenColor.rgb, 0.62);
+    velvetRgb = mix(velvetRgb, midVelvetGlow, clamp(brushSheen * 0.62 * rSheen, 0.0, 0.65));
+    velvetRgb = mix(velvetRgb, pileSheenColor.rgb, clamp(edgeHighlight * dirRim * rSheen * 0.92, 0.0, 0.88));
+
+    // Crisp outer luminous rim thread to guarantee readability against dark stages
+    float outerRim = (1.0 - smoothstep(0.08, 0.36, bC)) * rSheen;
+    velvetRgb = mix(velvetRgb, pileSheenColor.rgb, outerRim * 0.52);
+
+    // Soft velvety top-to-bottom stage falloff
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float topBoost = 1.0 - clamp(p.y / safeCanvas.y, 0.0, 1.0);
+    velvetRgb *= (0.94 + 0.09 * topBoost);
+
+    velvetRgb = clamp(velvetRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * coreColor.a, 0.0, 1.0);
+    return half4(velvetRgb * outAlpha, outAlpha);
+}

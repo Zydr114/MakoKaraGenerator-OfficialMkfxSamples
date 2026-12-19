@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/vertical-echo-rise.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "progress", "type": "float" },
+    { "name": "echoCount", "type": "float" },
+    { "name": "riseHeightPx", "type": "float" },
+    { "name": "swayPx", "type": "float" },
+    { "name": "widenPx", "type": "float" },
+    { "name": "echoOpacity", "type": "float" },
+    { "name": "swaySign", "type": "float" },
+    { "name": "echoTintColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

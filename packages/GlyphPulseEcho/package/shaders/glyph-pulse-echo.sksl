@@ -1,0 +1,110 @@
+uniform float progress;
+uniform float2 center;
+uniform float echoCount;
+uniform float maxScale;
+uniform float echoOpacity;
+uniform float dispersion;
+layout(color) uniform float4 tintColor;
+uniform float maxOffsetPx;
+
+uniform shader original;
+
+half4 sampleZoom(float2 p, float2 c, float s, float maxOff) {
+    float2 delta = p - c;
+    float2 src = c + delta / max(1.0, s);
+    float2 shift = src - p;
+    if (dot(shift, shift) > maxOff * maxOff) {
+        return half4(0.0);
+    }
+    return original.eval(src);
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    half4 orig = original.eval(p);
+
+    if (u <= 0.002 || u >= 0.998 || echoOpacity <= 0.001) {
+        return orig;
+    }
+
+    float count = clamp(echoCount, 1.0, 4.0);
+    float maxOff = clamp(maxOffsetPx, 16.0, 116.0);
+    float2 delta = p - center;
+
+    // 仅在字符包围距离内执行脉冲采样
+    float3 accRgb = float3(0.0);
+    float accA = 0.0;
+
+    // 从最外层（k 较大）向最内层（k 较小）合成，使近层位于外层之上
+    float span = 0.66;
+    float stepDelay = count > 1.0 ? (0.34 / (count - 1.0)) : 0.0;
+
+    for (int idx = 3; idx >= 0; idx--) {
+        float k = float(idx);
+        if (k >= count - 0.01) {
+            continue;
+        }
+
+        float delay = k * stepDelay;
+        float lt = clamp((u - delay) / span, 0.0, 1.0);
+        if (lt <= 0.002 || lt >= 0.998) {
+            continue;
+        }
+
+        float eased = 1.0 - pow(1.0 - lt, 1.85);
+        float s = 1.0 + (max(1.05, maxScale) - 1.0) * eased;
+
+        float fadeIn = smoothstep(0.0, 0.12, lt);
+        float fadeOut = pow(max(0.0, 1.0 - smoothstep(0.28, 1.0, lt)), 1.05);
+        float layerWeight = 1.0 - 0.10 * k;
+        float alphaMul = clamp(echoOpacity * fadeIn * fadeOut * layerWeight, 0.0, 1.0);
+        if (alphaMul <= 0.002) {
+            continue;
+        }
+
+        float normLayer = count > 1.0 ? (k / (count - 1.0)) : 1.0;
+        float dispFrac = clamp(dispersion, 0.0, 1.0) * 0.048 * eased * (0.45 + 0.55 * normLayer);
+
+        float3 echoRgb;
+        float echoA;
+        if (dispFrac > 0.002) {
+            half4 sr = sampleZoom(p, center, s * (1.0 + dispFrac), maxOff);
+            half4 sg = sampleZoom(p, center, s, maxOff);
+            half4 sb = sampleZoom(p, center, max(1.0, s * (1.0 - dispFrac)), maxOff);
+
+            float aAvg = (float(sr.a) + float(sg.a) + float(sb.a)) / 3.0;
+            float aMax = max(float(sr.a), max(float(sg.a), float(sb.a)));
+            echoA = clamp(mix(aAvg, aMax, 0.62) * alphaMul, 0.0, 1.0);
+
+            float rawMax = max(max(float(sr.a), float(sg.a)), max(float(sb.a), 0.001));
+            float3 splitCol = clamp(float3(
+                float(sr.a) * 1.00,
+                float(sg.a) * 0.92,
+                float(sb.a) * 1.00
+            ) / rawMax, 0.0, 1.0);
+            float3 baseStraight = clamp(float3(sg.rgb) / max(0.001, float(sg.a)), 0.0, 1.0);
+            float3 tinted = mix(baseStraight, tintColor.rgb, clamp(tintColor.a * (0.45 + 0.45 * eased), 0.0, 0.92));
+            float3 prismMix = clamp(mix(tinted, splitCol * mix(float3(1.0), tintColor.rgb, 0.45), clamp(dispersion * 0.65, 0.0, 0.75)), 0.0, 1.0);
+            echoRgb = clamp(prismMix * echoA, 0.0, echoA);
+        } else {
+            half4 sm = sampleZoom(p, center, s, maxOff);
+            if (sm.a <= 0.002) {
+                continue;
+            }
+            float3 straight = clamp(float3(sm.rgb) / max(0.001, float(sm.a)), 0.0, 1.0);
+            float tintMix = clamp(tintColor.a * (0.32 + 0.5 * eased), 0.0, 0.92);
+            float3 mixed = mix(straight, tintColor.rgb, tintMix);
+            echoA = clamp(float(sm.a) * alphaMul, 0.0, 1.0);
+            echoRgb = clamp(mixed * echoA, 0.0, echoA);
+        }
+
+        // Source-over 叠在已累加外层虚影之上
+        accRgb = echoRgb + accRgb * (1.0 - echoA);
+        accA = echoA + accA * (1.0 - echoA);
+    }
+
+    // 原始字形永远完整叠放在脉冲虚影顶层，保证歌词极高可读性
+    float outA = clamp(float(orig.a) + accA * (1.0 - float(orig.a)), 0.0, 1.0);
+    float3 outRgb = clamp(float3(orig.rgb) + accRgb * (1.0 - float(orig.a)), 0.0, outA);
+    return half4(half3(outRgb), half(outA));
+}

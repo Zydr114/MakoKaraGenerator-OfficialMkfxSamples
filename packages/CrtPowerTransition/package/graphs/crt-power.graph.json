@@ -1,0 +1,58 @@
+{
+  "graphVersion": 1,
+  "id": "crt-power",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "crt",
+      "op": "RuntimeShader",
+      "program": "shaders/crt-power.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "openAmount": 1.0,
+        "lineRect": [200.0, 280.0, 1080.0, 440.0],
+        "scanlineStrength": 0.36,
+        "rgbSplitPx": 4.5,
+        "beamGlow": 1.05,
+        "phosphorColor": { "r": 0.42, "g": 0.94, "b": 1.0, "a": 0.95 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 48, "maxExpandPx": 48, "maxSampleOffsetPx": 48 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:crt",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 48 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "daylight-paper",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "墨の香りが静かに満ちる", "startMs": 1500, "endMs": 4800 },
+      { "text": "筆の跡に宿る風と雲", "startMs": 5000, "endMs": 8600 },
+      { "text": "余白が語る遠い記憶", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pine-soot-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "daylight-paper",
+      "seed": 31,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
+      }
+    },
+    {
+      "name": "dark-stage-check",
+      "exportId": "pine-soot-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "edgeContrast": 0.90,
+        "flyingWhite": 0.85
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 31
+    },
+    {
+      "name": "heavy-jimo",
+      "exportId": "pine-soot-ink-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "poolRing": 0.95,
+        "flyingWhite": 0.65,
+        "edgeContrast": 0.25
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 31
+    }
+  ]
+}

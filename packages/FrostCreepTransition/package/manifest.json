@@ -1,0 +1,203 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.frost-creep-transition",
+  "name": "霜冻凝结",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FrostCreepTransition.cs",
+      "role": "csharp",
+      "sha256": "47d0d57bab84c6aad5f9ae00d5ce7a074bc2105552cb1d8fb64eec2de96d318c"
+    },
+    {
+      "path": "graphs/frost-creep.graph.json",
+      "role": "graph",
+      "sha256": "5a63cb2d0f5ea24a4cf7c78963ef0be2d9853a60b86cbe93a2587186b41e2311"
+    },
+    {
+      "path": "shaders/frost-creep.program.json",
+      "role": "shaderProgram",
+      "sha256": "289991df7ee3bb96d77c2e004707c1a8a467bec5cb3c2f109dbef2c1a977489a"
+    },
+    {
+      "path": "shaders/frost-creep.sksl",
+      "role": "shader",
+      "sha256": "2afdde3a15854bee4cbab1f1e250b6fdd5a2f5f564155cd172e54868afc878d7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8f31833c206560d92db36fe070b58102c5e14f61f9769dbf2fb3c5085baa8fe6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用霜冻凝结入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 740000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 940000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "crystalScalePx",
+      "type": "number",
+      "label": "冰晶尺度",
+      "default": 20.0,
+      "min": 10.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "frontierWidth",
+      "type": "number",
+      "label": "冻结锋面宽度",
+      "default": 0.16,
+      "min": 0.05,
+      "max": 0.38
+    },
+    {
+      "id": "shatterPx",
+      "type": "number",
+      "label": "冰屑飘落位移",
+      "default": 24.0,
+      "min": 0.0,
+      "max": 44.0,
+      "unit": "px"
+    },
+    {
+      "id": "glintStrength",
+      "type": "number",
+      "label": "晶芒闪烁强度",
+      "default": 0.95,
+      "min": 0.0,
+      "max": 1.6
+    },
+    {
+      "id": "frostColor",
+      "type": "color",
+      "label": "冰霜青蓝色调",
+      "default": {
+        "r": 0.68,
+        "g": 0.92,
+        "b": 1.0,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "iceCoreColor",
+      "type": "color",
+      "label": "锋面冰白高光",
+      "default": {
+        "r": 0.94,
+        "g": 0.99,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "frost-creep-transition",
+      "kind": "controller",
+      "name": "霜冻凝结出入场",
+      "entryType": "FrostCreepTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "crystalScalePx",
+        "frontierWidth",
+        "shatterPx",
+        "glintStrength",
+        "frostColor",
+        "iceCoreColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "frost",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "frost-creep",
+      "kind": "graph",
+      "name": "霜冻结晶光学图",
+      "graph": "graphs/frost-creep.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

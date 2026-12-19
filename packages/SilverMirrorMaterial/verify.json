@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "neon-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "銀の鏡に映る声", "startMs": 1500, "endMs": 4800 },
+      { "text": "冷たく澄んだ光線", "startMs": 5000, "endMs": 8600 },
+      { "text": "夜空を切り裂いて", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "silver-mirror-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6600, 10200],
+      "background": "neon-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/water-caustic-dark.png"
+      }
+    },
+    {
+      "name": "full-line",
+      "exportId": "silver-mirror-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {},
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "prism-studio",
+      "seed": 7
+    },
+    {
+      "name": "daylight-readability",
+      "exportId": "silver-mirror-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "chromeContrast": 0.90,
+        "reflectStrength": 0.45
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 7
+    }
+  ]
+}

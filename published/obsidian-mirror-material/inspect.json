@@ -1,0 +1,151 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.obsidian-mirror-material",
+  "name": "黑曜镜面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:597cb7743015e3b20d23c16af4e723551f387bf631247981beaf11b38a43d15a",
+  "archiveSizeBytes": 6277,
+  "archiveSha256": "b1b4498dc87fafc9f4a5f47178caeac820641245212112e58a486260cb30cb02",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "obsidian-mirror-material",
+      "kind": "material",
+      "name": "黑曜镜面材质",
+      "graph": "graphs/obsidian-mirror-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "coreColor",
+        "coolRimColor",
+        "warmRimColor",
+        "glossStrength",
+        "bevelDepth",
+        "internalFlow",
+        "sheenSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.16,
+        "g": 0.11,
+        "r": 0.08
+      },
+      "id": "coreColor",
+      "label": "黑曜主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.78,
+        "r": 0.5
+      },
+      "id": "coolRimColor",
+      "label": "冷蓝刃光色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.36,
+        "g": 0.68,
+        "r": 1
+      },
+      "id": "warmRimColor",
+      "label": "暖琥珀反光色",
+      "type": "color"
+    },
+    {
+      "default": 1.05,
+      "id": "glossStrength",
+      "label": "镜面光泽强度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.8,
+      "id": "bevelDepth",
+      "label": "琉璃斜角立体感",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.58,
+      "id": "internalFlow",
+      "label": "曜石烟纹层次",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.38,
+      "id": "sheenSpeed",
+      "label": "流光速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 735,
+      "sha256": "40f0a131596c70f98fea441846d6c1d13557a82b8f427ced5dc2326793e64e6e"
+    },
+    {
+      "path": "graphs/obsidian-mirror-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2266,
+      "sha256": "4da1faedb3a60125e360c36cf1f5be23eee3277e6e1c5f31e6e8b38d0b34ccc4"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/obsidian-mirror-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 681,
+      "sha256": "a8abceb5b4ca9538e9fbc4a43eb8be52136595911bdd8ee4fa171e979d7585e8"
+    },
+    {
+      "path": "shaders/obsidian-mirror-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6583,
+      "sha256": "9c3174c5f7060e449b937ced3edf265660484ab4f2263eb7b451900abb918ad3"
+    }
+  ],
+  "readme": "# 黑曜镜面材质（ObsidianMirrorMaterial）\n\n深邃火山黑曜石琉璃镜面材质，墨蓝光面内芯伴随冷蓝与暖琥珀对向刃光、贝壳状微弧反射与锐利斜角菲涅尔高光。\n\n## 特点\n- **深邃琉璃质感**：深墨蓝黑曜内芯融合克制的火山烟纹与贝壳状微弧法线，深沉通透而绝不死黑。\n- **冷暖双色刃光**：基于 `TargetRegionCoverage` 多尺度斜角法线构建左上冷冰蓝与右下暖琥珀对向棚光反光带。\n- **全场景高清晰**：菲涅尔微亮轮廓与针锋斜向扫光让字形在暗夜与浅色纸面背景下皆凌厉清晰。\n- **透明导出安全**：纯自包含 SkSL 材质，零背景依赖，普通渲染与透明导出完全一致。\n"
+}

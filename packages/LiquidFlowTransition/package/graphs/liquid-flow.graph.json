@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "liquid-flow",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "flow",
+      "op": "RuntimeShader",
+      "program": "shaders/liquid-flow.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "flowPx": 26.0,
+        "warpScalePx": 78.0,
+        "edgeSoftness": 0.22,
+        "seedOffset": 0.0,
+        "tintColor": { "r": 0.45, "g": 0.94, "b": 1.0, "a": 0.88 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 42, "maxExpandPx": 42, "maxSampleOffsetPx": 42 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:flow",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 42 },
+  "composite": { "mode": "sourceOver" }
+}

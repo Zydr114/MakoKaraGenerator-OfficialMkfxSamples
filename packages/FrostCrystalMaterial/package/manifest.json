@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.frost-crystal-material",
+  "name": "霜晶磨砂",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/frost-crystal-material.graph.json",
+      "role": "graph",
+      "sha256": "0065a2388fad1458bddf6b860bd22946d772577cdb85f15f1a26f499bd608faf"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/frost-crystal-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "6549b1829ab0d1669f177a3409e310b2929262d5027450aa007c314da2d93b4f"
+    },
+    {
+      "path": "shaders/frost-crystal-material.sksl",
+      "role": "shader",
+      "sha256": "aeb23c170dcb89d5b210aa7a5fcb39279a99c7ba02bb33eb6d2a66e12ef458bb"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "902b55d93870e8c38788d948fc6a42358f791663a5c86644832554c7264c214c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "iceCoreColor",
+      "type": "color",
+      "label": "冰晶底色",
+      "default": {
+        "r": 0.72,
+        "g": 0.89,
+        "b": 0.97,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "deepGlacierColor",
+      "type": "color",
+      "label": "深冰隙色",
+      "default": {
+        "r": 0.2,
+        "g": 0.44,
+        "b": 0.66,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "frostRimColor",
+      "type": "color",
+      "label": "白霜棱光色",
+      "default": {
+        "r": 0.95,
+        "g": 0.99,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "crystalScale",
+      "type": "number",
+      "label": "冰晶切面强度",
+      "default": 0.76,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "frostDensity",
+      "type": "number",
+      "label": "结霜绒雾浓度",
+      "default": 0.66,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sparkleAmount",
+      "type": "number",
+      "label": "冰屑星芒强度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "frost-crystal-material",
+      "kind": "material",
+      "name": "霜晶磨砂材质",
+      "graph": "graphs/frost-crystal-material.graph.json",
+      "parameters": [
+        "iceCoreColor",
+        "deepGlacierColor",
+        "frostRimColor",
+        "crystalScale",
+        "frostDensity",
+        "sparkleAmount"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 120,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#F2FCFFFF"
+            },
+            {
+              "offset": 0.45,
+              "color": "#B8E3F7FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#3370A8FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

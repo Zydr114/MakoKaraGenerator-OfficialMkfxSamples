@@ -1,0 +1,151 @@
+uniform float mode;
+uniform float progress;
+uniform float dripLengthPx;
+uniform float columnWidthPx;
+uniform float viscosity;
+uniform float seedOffset;
+layout(color) uniform float4 paintColor;
+layout(color) uniform float4 sheenColor;
+
+uniform shader original;
+
+float hash11(float p) {
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    float isExit = (mode >= 0.0) ? 1.0 : 0.0;
+    float colW = max(10.0, columnWidthPx);
+    float dripLen = clamp(dripLengthPx, 0.0, 52.0);
+    float visc = clamp(viscosity, 0.1, 1.0);
+
+    float xScaled = p.x / colW + seedOffset * 4.37;
+    float baseCell = floor(xScaled);
+
+    float sumW = 0.0;
+    float weightedShiftY = 0.0;
+    float weightedPinch = 0.0;
+    float weightedKeep = 0.0;
+    float weightedBead = 0.0;
+    float weightedHue = 0.0;
+    float maxLobe = 0.0;
+
+    // 邻域 3 列平滑融合，形成厚实连续的彩漆流束与圆润滴珠
+    for (int i = -1; i <= 1; i++) {
+        float c = baseCell + float(i);
+        float h1 = hash11(c * 1.13 + seedOffset * 7.9);
+        float h2 = hash11(c * 2.31 + 4.7 + seedOffset * 3.1);
+        float h3 = hash11(c * 3.77 + 9.2 + seedOffset * 5.3);
+        float h4 = hash11(c * 5.19 + 1.6);
+
+        float center = c + 0.24 + 0.52 * h1;
+        float dx = xScaled - center;
+        float lobeR = 0.38 + 0.22 * h4;
+        float w = exp(-(dx * dx) / max(0.06, lobeR * lobeR * 0.92)) + 0.0005;
+
+        float delay = h3 * (0.28 + 0.16 * visc);
+        float localT = clamp((u - delay) / max(0.18, 1.0 - delay), 0.0, 1.0);
+        float lenFactor = 0.44 + 0.72 * h2;
+        float roundedCap = exp(-dx * dx * 5.2);
+
+        float colShiftY = 0.0;
+        float colPinch = 0.0;
+        float colKeep = 1.0;
+        float colBead = 0.0;
+
+        if (isExit > 0.5) {
+            // 退场：垂直流垂拉伸并聚成圆润下坠水珠
+            float drop = pow(localT, 1.38);
+            float colArc = 0.62 + 0.38 * roundedCap;
+            colShiftY = -drop * dripLen * lenFactor * colArc;
+            float activeEnv = smoothstep(0.0, 0.22, localT) * (1.0 - smoothstep(0.80, 1.0, localT));
+            colPinch = dx * 0.20 * activeEnv * colW * (0.35 + 0.65 * visc);
+            colKeep = 1.0 - smoothstep(0.46, 0.99, localT * (0.92 + 0.18 * (1.0 - roundedCap)));
+            colBead = roundedCap * activeEnv * smoothstep(0.08, 0.50, localT);
+        } else {
+            // 入场：厚重彩漆液滴自上而下滴落并收敛融合成清晰字形
+            float remain = pow(1.0 - localT, 1.65);
+            float colArc = 0.68 + 0.32 * roundedCap;
+            colShiftY = remain * dripLen * lenFactor * colArc;
+            float activeEnv = smoothstep(0.0, 0.16, localT) * (1.0 - smoothstep(0.75, 1.0, localT));
+            colPinch = dx * 0.16 * remain * colW * (0.35 + 0.65 * visc);
+            colKeep = smoothstep(0.0, 0.26, localT * (0.92 + 0.22 * roundedCap));
+            colBead = roundedCap * activeEnv;
+        }
+
+        sumW += w;
+        weightedShiftY += w * colShiftY;
+        weightedPinch += w * colPinch;
+        weightedKeep += w * colKeep;
+        weightedBead += w * colBead;
+        weightedHue += w * h2;
+        maxLobe = max(maxLobe, w * colBead);
+    }
+
+    float invW = 1.0 / max(0.001, sumW);
+    float shiftY = clamp(weightedShiftY * invW, -54.0, 54.0);
+    float pinchX = clamp(weightedPinch * invW, -5.0, 5.0);
+    float keep = clamp(weightedKeep * invW, 0.0, 1.0);
+    float bead = clamp(weightedBead * invW * 0.7 + maxLobe * 0.5, 0.0, 1.0);
+    float hueT = weightedHue * invW;
+
+    float env = (isExit > 0.5)
+        ? smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.88, 1.0, u))
+        : smoothstep(0.0, 0.06, u) * (1.0 - smoothstep(0.86, 1.0, u));
+
+    float2 sampleP = float2(p.x + pinchX * env, p.y + shiftY);
+    half4 mainTap = original.eval(sampleP);
+
+    // 多采样纵向黏稠拉丝连桥：退场时向上拉伸，入场时向下聚拢
+    float trailDir = (isExit > 0.5) ? -1.0 : 1.0;
+    float maxTrail = min(14.0, abs(shiftY) * 0.52) * env * (0.35 + 0.65 * bead);
+    half4 trail1 = original.eval(float2(sampleP.x, clamp(sampleP.y + trailDir * maxTrail * 0.45, p.y - 58.0, p.y + 58.0)));
+    half4 trail2 = original.eval(float2(sampleP.x, clamp(sampleP.y + trailDir * maxTrail * 0.90, p.y - 58.0, p.y + 58.0)));
+
+    float mainA = float(mainTap.a);
+    float t1A = float(trail1.a) * (0.62 * bead * env);
+    float t2A = float(trail2.a) * (0.38 * bead * env);
+    float trailA = max(t1A, t2A);
+    half4 bestTrail = (t1A >= t2A) ? trail1 : trail2;
+    float rawA = max(mainA, trailA);
+    if (rawA <= 0.002 || keep <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 mainRgb = mainA > 0.001 ? (float3(mainTap.rgb) / mainA) : paintColor.rgb;
+    float3 trailRgb = bestTrail.a > 0.001 ? (float3(bestTrail.rgb) / float(bestTrail.a)) : paintColor.rgb;
+    float3 straight = mix(trailRgb, mainRgb, clamp(mainA / max(0.001, rawA), 0.0, 1.0));
+
+    // 基于 4 邻域 Alpha 梯度估算湿漆表面法线，叠加圆润高光反射
+    float aL = float(original.eval(sampleP + float2(-2.5, 0.0)).a);
+    float aR = float(original.eval(sampleP + float2(2.5, 0.0)).a);
+    float aU = float(original.eval(sampleP + float2(0.0, -2.5)).a);
+    float aD = float(original.eval(sampleP + float2(0.0, 2.5)).a);
+
+    float3 n = normalize(float3((aL - aR) * 1.9, (aU - aD) * 1.9, 0.68));
+    float3 lightDir = normalize(float3(-0.42, -0.68, 0.60));
+    float spec = pow(clamp(dot(n, lightDir), 0.0, 1.0), 12.0);
+    float bottomRim = clamp((aU - aD) * 1.4, 0.0, 1.0) * smoothstep(0.05, 0.65, rawA);
+
+    // 彩漆釉色轻微随列变化，营造丰富的漆面色泽过渡
+    float3 warmShift = float3(
+        clamp(paintColor.r * 1.05 + 0.16, 0.0, 1.0),
+        clamp(paintColor.g * 0.82 + 0.04, 0.0, 1.0),
+        clamp(paintColor.b * 0.94 + 0.10, 0.0, 1.0)
+    );
+    float3 glaze = mix(paintColor.rgb, warmShift, hueT * 0.55);
+
+    float glazeMix = clamp((0.28 + 0.45 * bead + 0.25 * bottomRim) * env * paintColor.a, 0.0, 0.72);
+    float3 tinted = mix(straight, glaze, glazeMix);
+
+    // 湿润珠光高光
+    float sheenAmt = clamp((spec * 0.78 + bottomRim * 0.34 * bead) * env * sheenColor.a, 0.0, 0.92);
+    float3 finalRgb = mix(tinted, sheenColor.rgb, sheenAmt);
+
+    float outA = clamp(rawA * keep, 0.0, 1.0);
+    return half4(half3(finalRgb * outA), half(outA));
+}

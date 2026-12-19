@@ -1,0 +1,39 @@
+{
+  "slug": "laser-slice-reveal",
+  "packageId": "makokara.official.laser-slice-reveal",
+  "title": "光刃斜切",
+  "subtitle": "Laser Slice Reveal",
+  "summary": "高速青白光刃斜切揭示歌词并带短促错位色散，退场将整行斜劈为两半滑离消散。",
+  "description": "入场以斜向炽白青光刃扫过整行字形，切口处触发微幅错位与青品红棱镜分离；退场沿浅斜切线将整行劈为上下两半反向滑动分离并绽放余芒，静止期零开销且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "光刃斜切",
+    "棱镜色散",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "prism",
+    "spark",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子摇滚与燃系副歌",
+    "赛博科幻主题 OP",
+    "高能节奏切镜段落"
+  ],
+  "previewNotes": "预览于深空星云背景展示斜向炽白光刃高速扫切揭示文字，以及退场时刀锋将整行劈开滑离的效果。"
+}

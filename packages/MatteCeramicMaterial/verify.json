@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      {
+        "text": "湯気立つ朝の白い器",
+        "startMs": 1500,
+        "endMs": 4800
+      },
+      {
+        "text": "静かな陽だまりに溶けて",
+        "startMs": 5000,
+        "endMs": 8600
+      },
+      {
+        "text": "素肌の温度が残る",
+        "startMs": 8800,
+        "endMs": 12400
+      }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "matte-ceramic-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "sungFill"
+      ],
+      "overrides": {},
+      "timesMs": [
+        2200,
+        3400,
+        4400,
+        6800,
+        10400
+      ],
+      "background": "dark-stage",
+      "seed": 13,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
+      }
+    },
+    {
+      "name": "celadon-stoneware",
+      "exportId": "matte-ceramic-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "baseColor": { "r": 0.74, "g": 0.81, "b": 0.75, "a": 1.0 },
+        "shadowColor": { "r": 0.34, "g": 0.42, "b": 0.38, "a": 1.0 },
+        "rimColor": { "r": 0.92, "g": 0.96, "b": 0.91, "a": 1.0 },
+        "speckleDensity": 0.72,
+        "matteRoughness": 0.68
+      },
+      "timesMs": [
+        2400,
+        3600,
+        6800,
+        10400
+      ],
+      "background": "sunset-stage",
+      "seed": 13
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "matte-ceramic-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": [
+        "unsungFill",
+        "sungFill"
+      ],
+      "overrides": {
+        "matteRoughness": 0.70,
+        "speckleDensity": 0.68
+      },
+      "timesMs": [
+        2600,
+        3800,
+        6800
+      ],
+      "background": "daylight-paper",
+      "seed": 13
+    }
+  ]
+}

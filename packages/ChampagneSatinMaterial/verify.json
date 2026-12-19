@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "sunset-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "金色の絹が揺れて", "startMs": 1500, "endMs": 4800 },
+      { "text": "灯りに映る横顔", "startMs": 5000, "endMs": 8600 },
+      { "text": "静かに溶ける夜へ", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "champagne-satin-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6600, 10200],
+      "background": "sunset-stage",
+      "seed": 7,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/ember-haze.png"
+      }
+    },
+    {
+      "name": "full-line",
+      "exportId": "champagne-satin-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {},
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "../../assets/preview-backgrounds/cloud-twilight.png",
+      "seed": 7
+    },
+    {
+      "name": "daylight-readability",
+      "exportId": "champagne-satin-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "drapeContrast": 0.85,
+        "shadowColor": { "r": 0.40, "g": 0.27, "b": 0.16, "a": 1.0 }
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 7
+    }
+  ]
+}

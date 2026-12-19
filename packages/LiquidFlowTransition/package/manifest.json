@@ -1,0 +1,191 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.liquid-flow-transition",
+  "name": "液流涌现",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/LiquidFlowTransition.cs",
+      "role": "csharp",
+      "sha256": "c7830d7322ad360dae27a1c59f4cae16a2d2d5f3a5b58ac11ac01579194b0254"
+    },
+    {
+      "path": "graphs/liquid-flow.graph.json",
+      "role": "graph",
+      "sha256": "6a89803dd11c953f39bf9a938d8e9a5c6284e60ea25911f512255f141b57ea0e"
+    },
+    {
+      "path": "shaders/liquid-flow.program.json",
+      "role": "shaderProgram",
+      "sha256": "58e839ca6da39745ec111089b4c012280e91d9f81671aab4efc0f6ce372febc1"
+    },
+    {
+      "path": "shaders/liquid-flow.sksl",
+      "role": "shader",
+      "sha256": "bb9cf6d51bf75a6e4dd28b900c37a1512fb81f6f620f3302b4973bf58b834457"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4d788f3ef65c914904afa8e47826590691bef48a3f7ce995e3ea158b3b0c9f2c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用液流涌现入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 680000,
+      "min": 120000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 860000,
+      "min": 120000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "flowPx",
+      "type": "number",
+      "label": "流体位移振幅",
+      "default": 26.0,
+      "min": 4.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "warpScalePx",
+      "type": "number",
+      "label": "湍流涡旋尺度",
+      "default": 78.0,
+      "min": 36.0,
+      "max": 180.0,
+      "unit": "px"
+    },
+    {
+      "id": "edgeSoftness",
+      "type": "number",
+      "label": "液缘柔化宽度",
+      "default": 0.22,
+      "min": 0.08,
+      "max": 0.45
+    },
+    {
+      "id": "staggerRatio",
+      "type": "number",
+      "label": "逐字流动错峰比例",
+      "default": 0.34,
+      "min": 0.0,
+      "max": 0.6
+    },
+    {
+      "id": "tintColor",
+      "type": "color",
+      "label": "液缘高光色调",
+      "default": {
+        "r": 0.45,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "liquid-flow-transition",
+      "kind": "controller",
+      "name": "液流涌现出入场",
+      "entryType": "LiquidFlowTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "flowPx",
+        "warpScalePx",
+        "edgeSoftness",
+        "staggerRatio",
+        "tintColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "flow",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "liquid-flow",
+      "kind": "graph",
+      "name": "双层域扭曲液流图",
+      "graph": "graphs/liquid-flow.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

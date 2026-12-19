@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "陽だまりの生成り布", "startMs": 1500, "endMs": 4800 },
+      { "text": "風が通り抜ける午後", "startMs": 5000, "endMs": 8600 },
+      { "text": "素朴な温もりを紡ぐ", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "linen-weave-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "dark-stage",
+      "seed": 17,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/cloud-twilight.png"
+      }
+    },
+    {
+      "name": "sage-linen",
+      "exportId": "linen-weave-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "baseColor": { "r": 0.68, "g": 0.74, "b": 0.64, "a": 1.0 },
+        "weftColor": { "r": 0.90, "g": 0.91, "b": 0.84, "a": 1.0 },
+        "shadowColor": { "r": 0.36, "g": 0.42, "b": 0.34, "a": 1.0 },
+        "weaveScale": 1.15
+      },
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "sunset-stage",
+      "seed": 17
+    },
+    {
+      "name": "daylight-paper",
+      "exportId": "linen-weave-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "slubStrength": 0.85,
+        "sheenStrength": 0.25
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 17
+    }
+  ]
+}

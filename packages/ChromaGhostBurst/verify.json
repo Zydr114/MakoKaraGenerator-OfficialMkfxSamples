@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "neon-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "chroma-ghost-burst",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2080,
+        2150,
+        2350,
+        3120,
+        3300,
+        4620
+      ],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 3250,
+        "coverMs": 3120,
+        "background": "neon-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "chroma-ghost-burst",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2100,
+        2280,
+        3120,
+        3320,
+        3620
+      ]
+    },
+    {
+      "name": "wide-burst",
+      "exportId": "chroma-ghost-burst",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": false,
+      "background": "dark-stage",
+      "overrides": {
+        "burstDistancePx": 52.0,
+        "ghostOpacity": 0.9
+      },
+      "timesMs": [
+        2120,
+        3120,
+        3280,
+        4640
+      ]
+    }
+  ]
+}

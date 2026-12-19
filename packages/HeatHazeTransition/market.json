@@ -1,0 +1,39 @@
+{
+  "slug": "heat-haze-transition",
+  "packageId": "makokara.official.heat-haze-transition",
+  "title": "热浪浮现",
+  "subtitle": "Heat Haze",
+  "summary": "上升对流 FBM 热浪扭曲与暖金海市蜃楼色散过渡：入场降温清晰落定，退场受热剧烈摇曳向上蒸发消散。",
+  "description": "基于 3 层上升对流分形噪声（FBM）与逐行垂直温度梯度，构建夏日炙烤般的空气热浪折射与柔化：入场时文字从暖金蜃楼虚影中向下冷却凝实，退场时剧烈晃动、垂直柔化并化作暖色热雾向上升腾蒸发。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "热浪扭曲",
+    "FBM对流",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "wave",
+    "blur",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "夏日热血摇滚与公路电影感曲目",
+    "炽热抒情副歌与暮色氛围",
+    "沙漠、火焰与晚霞主题 MV"
+  ],
+  "previewNotes": "预览于余烬暖雾底色展示上升对流热浪摇曳、金色海市蜃楼色散与热雾蒸发消散过程。"
+}

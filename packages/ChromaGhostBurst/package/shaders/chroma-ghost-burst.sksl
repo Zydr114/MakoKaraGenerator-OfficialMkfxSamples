@@ -1,0 +1,88 @@
+uniform float progress;
+uniform float burstDistPx;
+uniform float ghostOpacity;
+uniform float baseAngle;
+uniform float snapPower;
+uniform float shakeAmt;
+layout(color) uniform float4 cyanColor;
+layout(color) uniform float4 magentaColor;
+layout(color) uniform float4 goldColor;
+
+uniform shader original;
+
+half4 sampleGhost(float2 p, float2 offset, float4 tint, float opacity) {
+    half4 s = original.eval(p - offset);
+    if (s.a <= 0.002 || opacity <= 0.002) {
+        return half4(0.0);
+    }
+    float3 straight = clamp(float3(s.rgb) / max(0.001, float(s.a)), 0.0, 1.0);
+    float3 mixed = mix(straight, tint.rgb, clamp(tint.a * 0.88, 0.0, 1.0));
+    float a = clamp(float(s.a) * opacity, 0.0, 1.0);
+    return half4(half3(clamp(mixed * a, 0.0, a)), half(a));
+}
+
+half4 blendPrism(half4 dst, half4 src) {
+    float sa = float(src.a);
+    float da = float(dst.a);
+    float outA = clamp(sa + da * (1.0 - sa), 0.0, 1.0);
+    float3 outRgb = clamp(float3(src.rgb) + float3(dst.rgb) * (1.0 - sa * 0.32), 0.0, outA);
+    return half4(half3(outRgb), half(outA));
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    half4 orig = original.eval(p);
+
+    if (u <= 0.002 || u >= 0.998 || burstDistPx <= 0.1 || ghostOpacity <= 0.002) {
+        return orig;
+    }
+
+    // 快速爆出后利落回弹收束
+    float outPhase = smoothstep(0.0, 0.18, u);
+    float backNorm = clamp((u - 0.14) / 0.86, 0.0, 1.0);
+    float backPhase = pow(max(0.0, 1.0 - backNorm), max(0.6, snapPower));
+    float env = outPhase * backPhase;
+
+    if (env <= 0.003) {
+        return orig;
+    }
+
+    // 起唱瞬时水平微颤
+    float shakeEnv = shakeAmt * (1.0 - smoothstep(0.0, 0.42, u));
+    float shakeX = sin(u * 50.0) * shakeEnv * burstDistPx * 0.14;
+    float shakeY = cos(u * 38.0) * shakeEnv * burstDistPx * 0.05;
+    float2 jitter = float2(shakeX, shakeY);
+
+    float d = burstDistPx * env;
+    float a0 = baseAngle;
+    float a1 = baseAngle + 2.0943951; // +120 deg
+    float a2 = baseAngle + 4.1887902; // +240 deg
+
+    float2 dirCyan = float2(cos(a0), sin(a0));
+    float2 dirMagenta = float2(cos(a1), sin(a1));
+    float2 dirGold = float2(cos(a2), sin(a2));
+
+    float mainAlpha = clamp(ghostOpacity * (0.28 + 0.72 * env), 0.0, 1.0);
+    float outerAlpha = clamp(ghostOpacity * 0.34 * env * env, 0.0, 1.0);
+
+    half4 acc = half4(0.0);
+
+    // 外层瞬时远距残影（仅在爆散峰值前后可见）
+    if (outerAlpha > 0.015) {
+        float dOuter = min(110.0, d * 1.48);
+        acc = blendPrism(acc, sampleGhost(p, dirGold * dOuter + jitter, goldColor, outerAlpha));
+        acc = blendPrism(acc, sampleGhost(p, dirMagenta * dOuter - jitter, magentaColor, outerAlpha));
+        acc = blendPrism(acc, sampleGhost(p, dirCyan * dOuter + jitter, cyanColor, outerAlpha));
+    }
+
+    // 主体三路色散重影
+    acc = blendPrism(acc, sampleGhost(p, dirGold * d * 0.92 - jitter * 0.5, goldColor, mainAlpha * 0.88));
+    acc = blendPrism(acc, sampleGhost(p, dirMagenta * d + jitter, magentaColor, mainAlpha * 0.96));
+    acc = blendPrism(acc, sampleGhost(p, dirCyan * d + jitter, cyanColor, mainAlpha));
+
+    // 原始字形锐利置于顶层
+    float oa = float(orig.a);
+    float outA = clamp(oa + float(acc.a) * (1.0 - oa), 0.0, 1.0);
+    float3 outRgb = clamp(float3(orig.rgb) + float3(acc.rgb) * (1.0 - oa), 0.0, outA);
+    return half4(half3(outRgb), half(outA));
+}

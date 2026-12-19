@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.indigo-sumi-material",
+  "name": "靛蓝水墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/indigo-sumi-material.graph.json",
+      "role": "graph",
+      "sha256": "d5c84ca1b3f4a253bab401bd7c698687b934505b7784de22767fa0ccf55abb1e"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/indigo-sumi-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "0b11e03aa83df0225d9c44bf0c59e2024a0ab5754c72f0bd6df9c2145f894ceb"
+    },
+    {
+      "path": "shaders/indigo-sumi-material.sksl",
+      "role": "shader",
+      "sha256": "30bea0aa402ae09e6bd840c86930656c4984a52f98f8fcc159691a8d6c615204"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d69bb872bc4ad2f50bb34917fdef8e13c35770c52f83bf8bdb41ad0b33de4b72"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "indigoColor",
+      "type": "color",
+      "label": "蓝染靛青色",
+      "default": {
+        "r": 0.16,
+        "g": 0.31,
+        "b": 0.56,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "washColor",
+      "type": "color",
+      "label": "清润天蓝水晕",
+      "default": {
+        "r": 0.38,
+        "g": 0.6,
+        "b": 0.84,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "iceEdgeColor",
+      "type": "color",
+      "label": "冰白和纸边缘",
+      "default": {
+        "r": 0.88,
+        "g": 0.94,
+        "b": 0.99,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "fiberBleed",
+      "type": "number",
+      "label": "和纸纤维渗纹",
+      "default": 0.76,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "waterBloom",
+      "type": "number",
+      "label": "湿润水晕强度",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "水韵流动速度",
+      "default": 0.28,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "indigo-sumi-material",
+      "kind": "material",
+      "name": "靛蓝水墨材质",
+      "graph": "graphs/indigo-sumi-material.graph.json",
+      "parameters": [
+        "indigoColor",
+        "washColor",
+        "iceEdgeColor",
+        "fiberBleed",
+        "waterBloom",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#D9EBF9FF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#4F80B8FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#21407AFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

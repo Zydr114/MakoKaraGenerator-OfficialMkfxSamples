@@ -1,0 +1,79 @@
+{
+  "graphVersion": 1,
+  "id": "mint-stroke-graph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "recall",
+      "op": "RuntimeShader",
+      "program": "shaders/mint-stroke.program.json",
+      "children": {
+        "original": "input:original",
+        "glyph": "input:glyph"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "centerPx": [640.0, 360.0],
+        "halfSizePx": [52.0, 52.0],
+        "outlineWidthPx": 2.6,
+        "glowIntensity": 0.9,
+        "seedOffset": 0.0,
+        "mintColor": { "r": 0.431, "g": 0.961, "b": 0.871, "a": 1.0 },
+        "deepMintColor": { "r": 0.243, "g": 0.847, "b": 0.784, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 18, "maxExpandPx": 24, "maxSampleOffsetPx": 16 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:recall",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 24 },
+  "composite": { "mode": "sourceOver" }
+}

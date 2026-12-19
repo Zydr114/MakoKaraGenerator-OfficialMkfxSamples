@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.cinnabar-gold-ink-material",
+  "name": "朱砂泥金",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4abdbfd1de003d55cf8df5b23f370d17f548a073f856b6dc2a36891637a4c9e4",
+  "archiveSizeBytes": 6094,
+  "archiveSha256": "4f7691535b849eaabdf251ce95b30a6bc092a0e0ab20f7ea3d66102b01f8bc62",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cinnabar-gold-ink-material",
+      "kind": "material",
+      "name": "朱砂泥金材质",
+      "graph": "graphs/cinnabar-gold-ink-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "cinnabarColor",
+        "deepInkColor",
+        "goldLeafColor",
+        "goldDensity",
+        "mineralGrain",
+        "lacquerGloss"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.19,
+        "g": 0.24,
+        "r": 0.85
+      },
+      "id": "cinnabarColor",
+      "label": "朱砂主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.08,
+        "g": 0.09,
+        "r": 0.48
+      },
+      "id": "deepInkColor",
+      "label": "绛漆沉淀色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.38,
+        "g": 0.8,
+        "r": 0.96
+      },
+      "id": "goldLeafColor",
+      "label": "泥金碎箔色",
+      "type": "color"
+    },
+    {
+      "default": 0.8,
+      "id": "goldDensity",
+      "label": "金箔悬浮密度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.68,
+      "id": "mineralGrain",
+      "label": "矿物朱砂颗粒",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "lacquerGloss",
+      "label": "漆面湿润光泽",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 498,
+      "sha256": "197ebf7ae38fd7f0034e8deb3cf99972958b17ebba7a020088775d3bf5112777"
+    },
+    {
+      "path": "graphs/cinnabar-gold-ink-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2204,
+      "sha256": "e94365b4722ff41cc9487f5bba82118f273e73de239aa05698b087d0c98245fa"
+    },
+    {
+      "path": "shaders/cinnabar-gold-ink-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 641,
+      "sha256": "bffad8e0a1577117ae2d173972cf2111e0e8015c26b371d25a2b2469f6119498"
+    },
+    {
+      "path": "shaders/cinnabar-gold-ink-material.sksl",
+      "role": "shader",
+      "sizeBytes": 7030,
+      "sha256": "67be0935eb841e0c30021bad0351d54dc7fed75c7fa0f0ea290537562b0684db"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    }
+  ],
+  "readme": "# 朱砂泥金 (Cinnabar Gold Ink)\n\n零 C# 纯 SkSL 文字材质包：模拟传统朱砂矿物颜料与大漆湿润质感，内嵌缓缓浮动的泥金碎箔与闪烁金粉。\n\n- **朱砂矿物颗粒**：云雾状朱砂—绛漆色阶沉淀，叠加细腻矿石砂粒肌理与漆面倒角湿光。\n- **泥金碎箔悬浮**：多尺度不规则碎金箔片随时间轻盈漂移并错落闪烁，层次绚丽庄重。\n- **透明安全**：不读取背景，普通与透明通道导出完全一致。\n"
+}

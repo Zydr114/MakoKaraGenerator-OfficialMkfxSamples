@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "prism-studio",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "虹の紗がきらめいて", "startMs": 1500, "endMs": 4800 },
+      { "text": "夢色の風をまとう", "startMs": 5000, "endMs": 8600 },
+      { "text": "真珠の光にほどけて", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "iridescent-organza-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["sungFill"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6600, 10200],
+      "background": "prism-studio",
+      "seed": 7,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3400,
+        "background": "../../assets/preview-backgrounds/sakura-dusk-mist.png"
+      }
+    },
+    {
+      "name": "full-line",
+      "exportId": "iridescent-organza-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {},
+      "timesMs": [2400, 3600, 6800, 10400],
+      "background": "aurora-stage",
+      "seed": 7
+    },
+    {
+      "name": "daylight-readability",
+      "exportId": "iridescent-organza-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill"],
+      "overrides": {
+        "iridescence": 0.92,
+        "foldIntensity": 0.85
+      },
+      "timesMs": [2600, 3800, 6800],
+      "background": "daylight-paper",
+      "seed": 7
+    }
+  ]
+}

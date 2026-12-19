@@ -1,0 +1,19 @@
+{
+  "slug": "moon-silk-material",
+  "packageId": "makokara.official.moon-silk-material",
+  "title": "月白素绢",
+  "subtitle": "Moon Silk",
+  "summary": "清冷月白与淡天青轻透素绢材质，融合风波褶皱、生绢经纬与柔和月华逆光晕。",
+  "category": "material",
+  "tags": ["文字材质", "素绢", "月白", "透明安全"],
+  "uses": ["material"],
+  "looks": ["silk", "cloud", "fade"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 42,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["国风古韵", "空灵抒情", "夜色ED"]
+}

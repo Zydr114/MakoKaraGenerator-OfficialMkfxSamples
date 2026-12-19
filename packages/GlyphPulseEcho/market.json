@@ -1,0 +1,39 @@
+{
+  "slug": "glyph-pulse-echo",
+  "packageId": "makokara.official.glyph-pulse-echo",
+  "title": "脉冲虚影",
+  "subtitle": "Glyph Pulse Echo",
+  "summary": "随逐字起唱从字心向外迸发三层放大渐隐的真实字形同心虚影，外层可叠加柔和色散与冷光着色。",
+  "description": "使用 ImageGraph 与 SkSL 对单个字符（含注音）的真实渲染结果执行多采样径向缩放，在原字背后依次激荡出同心扩散并柔和消散的脉冲虚影。原字始终保持锐利可读，全程零每帧分配且兼容透明通道导出。",
+  "category": "hybrid",
+  "tags": [
+    "逐字强调",
+    "脉冲虚影",
+    "同心扩散",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale",
+    "fade",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 40,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子流行与 Future Bass",
+    "节奏鲜明的副歌高潮",
+    "舞台感动漫 OP/ED"
+  ],
+  "previewNotes": "预览在深空极光舞台背景上呈现逐字演唱时真实字形向外扩散的三层脉冲虚影。"
+}

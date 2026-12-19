@@ -1,0 +1,77 @@
+{
+  "graphVersion": 1,
+  "id": "pine-soot-ink-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "sootColor",
+    "ashColor",
+    "paperEdgeColor",
+    "flyingWhite",
+    "poolRing",
+    "edgeContrast"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": { "coverage": "input:coverage" },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.4,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "pineSoot",
+      "op": "RuntimeShader",
+      "program": "shaders/pine-soot-ink-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "sootColor": "parameter:sootColor",
+        "ashColor": "parameter:ashColor",
+        "paperEdgeColor": "parameter:paperEdgeColor",
+        "flyingWhite": "parameter:flyingWhite",
+        "poolRing": "parameter:poolRing",
+        "edgeContrast": "parameter:edgeContrast",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 3 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:pineSoot",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 10 },
+  "composite": { "mode": "sourceOver" }
+}

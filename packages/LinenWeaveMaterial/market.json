@@ -1,0 +1,19 @@
+{
+  "slug": "linen-weave-material",
+  "packageId": "makokara.official.linen-weave-material",
+  "title": "粗织亚麻",
+  "subtitle": "Linen Weave",
+  "summary": "暖麦与象牙白平纹粗织亚麻材质，兼具经纬粗节起伏、柔润织物光泽与天然麻屑肌理。",
+  "category": "material",
+  "tags": ["文字材质", "亚麻", "织物", "透明安全"],
+  "uses": ["material"],
+  "looks": ["geometry", "fade"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 94,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["原声民谣", "日系治愈", "乡村抒情", "手工质感MV"]
+}

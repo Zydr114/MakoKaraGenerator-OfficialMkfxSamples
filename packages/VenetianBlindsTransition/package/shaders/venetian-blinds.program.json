@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/venetian-blinds.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "slatHeightPx", "type": "float" },
+    { "name": "tiltRad", "type": "float" },
+    { "name": "staggerRatio", "type": "float" },
+    { "name": "sheenStrength", "type": "float" },
+    { "name": "highlightColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

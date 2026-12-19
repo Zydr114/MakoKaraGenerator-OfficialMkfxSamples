@@ -1,0 +1,199 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.paint-drip-transition",
+  "name": "彩漆流垂",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f3963182d9fcededde7d1d50a99e364d3f2cb1c31450d9b902b0dce4668f894c",
+  "archiveSizeBytes": 7396,
+  "archiveSha256": "46f0f0eadcc226139ab7e96470a8912723375d363add9883b6d0d0adbfa633b9",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "paint-drip-transition",
+      "kind": "controller",
+      "name": "彩漆流垂出入场",
+      "entryType": "PaintDripTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "dripLengthPx",
+        "columnWidthPx",
+        "viscosity",
+        "paintColor",
+        "sheenColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "drip",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "paint-drip",
+      "kind": "graph",
+      "name": "彩漆流垂图像图",
+      "graph": "graphs/paint-drip.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用彩漆滴落入场",
+      "type": "boolean"
+    },
+    {
+      "default": 620000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 150000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 880000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 44,
+      "id": "dripLengthPx",
+      "label": "流垂拉丝长度",
+      "max": 52,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 24,
+      "id": "columnWidthPx",
+      "label": "液柱宽度",
+      "max": 48,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.72,
+      "id": "viscosity",
+      "label": "黏滞错落度",
+      "max": 1,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.62,
+        "b": 1,
+        "g": 0.8,
+        "r": 0.28
+      },
+      "id": "paintColor",
+      "label": "彩漆釉色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.96,
+        "g": 0.99,
+        "r": 1
+      },
+      "id": "sheenColor",
+      "label": "湿润高光色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 663,
+      "sha256": "7bbf9bab8599fba428639b282c8620beb810408595bef21daadc7474d27b3370"
+    },
+    {
+      "path": "graphs/paint-drip.graph.json",
+      "role": "graph",
+      "sizeBytes": 1631,
+      "sha256": "a59f50ceffc5c684ef622ef2277dd9cf1565e232cd657419cd68903fd2dc6867"
+    },
+    {
+      "path": "shaders/paint-drip.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 561,
+      "sha256": "151694827a5e4e1651387d603c1423de51700897b91e847f5d30fe98ea93cb0d"
+    },
+    {
+      "path": "shaders/paint-drip.sksl",
+      "role": "shader",
+      "sizeBytes": 6427,
+      "sha256": "12df474665baa74c3239a01933594c536ba079884b96a084b7214768b92b3357"
+    },
+    {
+      "path": "src/PaintDripTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 7731,
+      "sha256": "555032d489b4d5c4b0f7f057cdd47954049eda36e5b06c944a6daffb1974ab8f"
+    }
+  ],
+  "readme": "# 彩漆流垂 (`PaintDripTransition`)\n\n以黏稠光泽彩漆的垂直流垂与圆润液滴凝聚为灵感的出入场流体过渡效果。\n\n## 效果特点\n- **多列有机流束**：基于平滑邻域混合的纵向液柱模型，每列拥有独立的流垂速率、长度与错落延迟，无硬切缝隙。\n- **湿润高光与釉色渐变**：通过字形 Alpha 梯度实时计算液面法线并叠加左上向高光反射，让拉丝边缘和底端圆珠呈现饱满厚重的湿漆质感。\n- **静置锐利 & 透明安全**：定格演唱阶段完全卸载着色器图以保持字形边缘锐利，全流程预乘 Alpha 输出并兼容透明通道导出。\n"
+}

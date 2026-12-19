@@ -1,0 +1,185 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.split-wing-echo",
+  "name": "双翼裂影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SplitWingEcho.cs",
+      "role": "csharp",
+      "sha256": "54a91bb861bc36675e2576477fdd62d21536f62c54a39447bf63fc2551a0a101"
+    },
+    {
+      "path": "graphs/split-wing.graph.json",
+      "role": "graph",
+      "sha256": "ca33815771600da9da0b28f54fb44582735afbfbedb54062cb6ceff79020d7c9"
+    },
+    {
+      "path": "shaders/split-wing.program.json",
+      "role": "shaderProgram",
+      "sha256": "2140de76122955958caad3f7e8cde307e5fe2e16363b9d7b6784f62e5e894957"
+    },
+    {
+      "path": "shaders/split-wing.sksl",
+      "role": "shader",
+      "sha256": "8523b555d770192e90a00c0793a3ac589678d57639f8b7e90bb745295f95288a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "730692ac13eefdff33bba41661af9058a5920e82d65a905121d51e5fbf48444b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "splitXPx",
+      "type": "number",
+      "label": "水平翼展偏移",
+      "default": 54.0,
+      "min": 18.0,
+      "max": 86.0,
+      "unit": "px"
+    },
+    {
+      "id": "splitYPx",
+      "type": "number",
+      "label": "垂直扬翼高度",
+      "default": 36.0,
+      "min": 8.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "echoOpacity",
+      "type": "number",
+      "label": "双翼重影强度",
+      "default": 0.78,
+      "min": 0.15,
+      "max": 1.0
+    },
+    {
+      "id": "featherStrength",
+      "type": "number",
+      "label": "羽化副影强度",
+      "default": 0.34,
+      "min": 0.0,
+      "max": 0.75
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "主字上浮高度",
+      "default": 6.0,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "wingTailDuration",
+      "type": "duration",
+      "label": "余翼消散时长",
+      "default": 280000,
+      "min": 80000,
+      "max": 700000,
+      "unit": "us"
+    },
+    {
+      "id": "leftColor",
+      "type": "color",
+      "label": "左翼冰蓝色调",
+      "default": {
+        "r": 0.36,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "rightColor",
+      "type": "color",
+      "label": "右翼绯粉色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.44,
+        "b": 0.68,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "split-wing-echo",
+      "kind": "controller",
+      "name": "双翼裂影",
+      "entryType": "SplitWingEcho",
+      "parameters": [
+        "splitXPx",
+        "splitYPx",
+        "echoOpacity",
+        "featherStrength",
+        "liftPx",
+        "wingTailDuration",
+        "leftColor",
+        "rightColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "echo",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "split-wing",
+      "kind": "graph",
+      "name": "双翼对称裂影图",
+      "graph": "graphs/split-wing.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

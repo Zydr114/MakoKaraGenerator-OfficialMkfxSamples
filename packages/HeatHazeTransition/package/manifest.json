@@ -1,0 +1,193 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.heat-haze-transition",
+  "name": "热浪浮现",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/HeatHazeTransition.cs",
+      "role": "csharp",
+      "sha256": "d3ce7ac13f494180ad1e1a1ccdeba03a09dd9a00f00b5e1e3d8c48bb9aa5d798"
+    },
+    {
+      "path": "graphs/heat-haze.graph.json",
+      "role": "graph",
+      "sha256": "a0ea1391fbc1184e35e0e0aef6f4589dd961f314831e407edd3ead686b944490"
+    },
+    {
+      "path": "shaders/heat-haze.program.json",
+      "role": "shaderProgram",
+      "sha256": "847369b266b0c9b7bee640938117fa9b50ce5fc425f988e7513d61b979e9a146"
+    },
+    {
+      "path": "shaders/heat-haze.sksl",
+      "role": "shader",
+      "sha256": "e732c2227582f5785eeebec9d2b928ff4f5767e4b9a0565d8df837d6aeb49b53"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6bc50cafa24627248cf24606e73722e7d65831a2add72c3bc2fcb53896a420b9"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用热浪浮现入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 740000,
+      "min": 180000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 920000,
+      "min": 200000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "waveAmpPx",
+      "type": "number",
+      "label": "热浪摇曳振幅",
+      "default": 24.0,
+      "min": 4.0,
+      "max": 34.0,
+      "unit": "px"
+    },
+    {
+      "id": "risePx",
+      "type": "number",
+      "label": "对流上升位移",
+      "default": 26.0,
+      "min": 0.0,
+      "max": 38.0,
+      "unit": "px"
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "热雾柔化半径",
+      "default": 10.0,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "dispersionPx",
+      "type": "number",
+      "label": "蜃楼色散偏移",
+      "default": 4.0,
+      "min": 0.0,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "mirageColor",
+      "type": "color",
+      "label": "热浪蜃楼色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.42,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "linear"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "heat-haze-transition",
+      "kind": "controller",
+      "name": "热浪浮现出入场",
+      "entryType": "HeatHazeTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "waveAmpPx",
+        "risePx",
+        "blurPx",
+        "dispersionPx",
+        "mirageColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "haze",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "heat-haze",
+      "kind": "graph",
+      "name": "热浪对流光学图",
+      "graph": "graphs/heat-haze.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

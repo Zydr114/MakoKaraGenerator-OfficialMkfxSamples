@@ -1,0 +1,189 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.venetian-blinds-transition",
+  "name": "百叶翻折",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VenetianBlindsTransition.cs",
+      "role": "csharp",
+      "sha256": "84d6346ed9df1a623c1819efded95618ddaabef92ad4cfe169ba416b60eca033"
+    },
+    {
+      "path": "graphs/venetian-blinds.graph.json",
+      "role": "graph",
+      "sha256": "6550aecd90ab51c1715699f80e9da4794a0bef53d983981b6dc15dada8ddc92a"
+    },
+    {
+      "path": "shaders/venetian-blinds.program.json",
+      "role": "shaderProgram",
+      "sha256": "acbb216e2f1af59e51e0e27dedba2b55a5d2a1e16fde7555ae667ec6e0b4b573"
+    },
+    {
+      "path": "shaders/venetian-blinds.sksl",
+      "role": "shader",
+      "sha256": "cb4641ce6b321071a580be0c0d99e19e2fb2cacb84acb65bb650145d1eb31f3d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "babdfc529c8e8befa9dfe3e5e7425e7ef5f903ad87f98d419347b3dd9f9e7406"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用百叶翻折入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "翻开时长",
+      "default": 580000,
+      "min": 150000,
+      "max": 1600000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "闭合时长",
+      "default": 580000,
+      "min": 150000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "slatHeightPx",
+      "type": "number",
+      "label": "叶片宽度",
+      "default": 20.0,
+      "min": 10.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "tiltDeg",
+      "type": "number",
+      "label": "叶片倾角",
+      "default": 12.0,
+      "min": -35.0,
+      "max": 35.0,
+      "unit": "deg"
+    },
+    {
+      "id": "staggerRatio",
+      "type": "number",
+      "label": "逐叶错峰比例",
+      "default": 0.42,
+      "min": 0.0,
+      "max": 0.72
+    },
+    {
+      "id": "sheenStrength",
+      "type": "number",
+      "label": "翻面光泽对比",
+      "default": 0.68,
+      "min": 0.0,
+      "max": 1.2
+    },
+    {
+      "id": "highlightColor",
+      "type": "color",
+      "label": "叶面反光色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.96,
+        "b": 0.86,
+        "a": 0.9
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "翻折缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "venetian-blinds-transition",
+      "kind": "controller",
+      "name": "百叶翻折出入场",
+      "entryType": "VenetianBlindsTransition",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "slatHeightPx",
+        "tiltDeg",
+        "staggerRatio",
+        "sheenStrength",
+        "highlightColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "blinds",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "venetian-blinds",
+      "kind": "graph",
+      "name": "百叶翻折着色图",
+      "graph": "graphs/venetian-blinds.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

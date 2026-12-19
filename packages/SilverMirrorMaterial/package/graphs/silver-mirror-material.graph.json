@@ -1,0 +1,90 @@
+{
+  "graphVersion": 1,
+  "id": "silver-mirror-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "backdrop",
+      "source": "BackdropBelow",
+      "type": "color",
+      "availability": "optional",
+      "backgroundRequirement": "opaqueCanvas",
+      "space": "canvas"
+    }
+  ],
+  "parameters": [
+    "silverTint",
+    "reflectStrength",
+    "reflectWarpPx",
+    "chromeContrast",
+    "bevelHighlight",
+    "glintSpeed",
+    "opacity"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 3.4,
+      "bounds": { "expandPx": 12, "maxExpandPx": 12, "maxSampleOffsetPx": 12 },
+      "edge": "transparent"
+    },
+    {
+      "id": "mirror",
+      "op": "RuntimeShader",
+      "program": "shaders/silver-mirror-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel",
+        "backdrop": "input:backdrop"
+      },
+      "uniforms": {
+        "silverTint": "parameter:silverTint",
+        "reflectStrength": "parameter:reflectStrength",
+        "reflectWarpPx": "parameter:reflectWarpPx",
+        "chromeContrast": "parameter:chromeContrast",
+        "bevelHighlight": "parameter:bevelHighlight",
+        "glintSpeed": "parameter:glintSpeed",
+        "opacity": "parameter:opacity",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 32 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:mirror",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 16 },
+  "composite": { "mode": "sourceOver" }
+}

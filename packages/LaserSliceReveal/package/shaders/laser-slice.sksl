@@ -1,0 +1,98 @@
+uniform float mode;
+uniform float cutX;
+uniform float splitAmount;
+uniform float bladeSlope;
+uniform float shearPx;
+uniform float glowWidthPx;
+layout(color) uniform float4 laserColor;
+layout(color) uniform float4 prismColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float gw = max(8.0, glowWidthPx);
+
+    if (mode < 0.0) {
+        // 入场：高速斜向光刃扫过整行，切开揭示带青白灼光与短暂色散错位的文字
+        float bladePos = cutX + (p.y - 360.0) * bladeSlope;
+        float dist = p.x - bladePos; // < 0 已切出揭示, > 0 尚未切到
+
+        // 近刃处短暂微小错位
+        float edgeProx = exp(-(dist * dist) / (2.0 * (gw * 0.9) * (gw * 0.9)));
+        float2 shear = float2(bladeSlope, -0.35) * (shearPx * 0.48 * edgeProx);
+        float rgbSep = 4.5 * edgeProx;
+
+        half4 cC = original.eval(p - shear);
+        half4 cR = original.eval(p - shear + float2(rgbSep, 0.0));
+        half4 cB = original.eval(p - shear - float2(rgbSep, 0.0));
+
+        float mask = 1.0 - smoothstep(-6.0, 4.0, dist);
+        float baseA = float(cC.a) * mask;
+        float edgeA = max(float(cR.a), float(cB.a)) * edgeProx * mask;
+        float outA = max(baseA, edgeA);
+
+        float3 rgb = float3(0.0);
+        if (outA > 0.001) {
+            float3 core = float3(cR.r, cC.g, cB.b) / max(0.001, max(float(cC.a), edgeA));
+            float hot = exp(-(dist * dist) / (2.0 * (gw * 0.34) * (gw * 0.34)));
+            float prismHalo = exp(-pow((dist + gw * 0.35) / (gw * 0.52), 2.0));
+            rgb = mix(core, laserColor.rgb * 1.25, clamp(hot * 0.78, 0.0, 0.9));
+            rgb = mix(rgb, prismColor.rgb * 1.1, clamp(prismHalo * 0.38 * prismColor.a, 0.0, 0.5));
+        }
+
+        // 在文字附近叠加一条炽白青光刃线，不污染远离文字的空画布
+        float nearText = max(float(original.eval(p - float2(14.0, 0.0)).a),
+                             max(float(original.eval(p + float2(14.0, 0.0)).a),
+                                 max(float(original.eval(p + float2(0.0, 22.0)).a),
+                                     float(original.eval(p - float2(0.0, 22.0)).a))));
+        float bladeLine = exp(-pow(dist / 3.8, 2.0)) * smoothstep(0.02, 0.25, nearText);
+        float bladeGlow = exp(-pow(dist / (gw * 0.48), 2.0)) * 0.65 * smoothstep(0.02, 0.35, nearText);
+        float fxA = clamp(bladeLine + bladeGlow * 0.75, 0.0, 1.0);
+        float3 fxRgb = mix(laserColor.rgb, float3(1.0, 1.0, 1.0), clamp(bladeLine * 0.92, 0.0, 1.0));
+
+        float finalA = clamp(max(outA, fxA), 0.0, 1.0);
+        float3 finalRgb = clamp(rgb * outA + fxRgb * fxA * 0.95, float3(0.0), float3(finalA));
+        return half4(half3(finalRgb), half(finalA));
+    }
+
+    // 退场：斜线将整行一刀劈为上下两半，反向滑动分离并伴随棱镜光刃余芒消散
+    float u = clamp(splitAmount, 0.0, 1.0);
+    float cutLine = 360.0 + (p.x - 640.0) * (bladeSlope * 0.14);
+    float side = p.y - cutLine;
+    float sgn = side >= 0.0 ? 1.0 : -1.0;
+
+    float slide = pow(u, 1.25) * shearPx * 1.45;
+    float2 sepDir = normalize(float2(1.0, bladeSlope * 0.38));
+    float2 shift = sepDir * (sgn * slide) + float2(0.0, sgn * slide * 0.32);
+
+    float sep = u * 9.0;
+    half4 sC = original.eval(p - shift);
+    half4 sR = original.eval(p - shift + float2(sep, -sep * 0.22));
+    half4 sB = original.eval(p - shift - float2(sep, -sep * 0.22));
+
+    // 只保留属于各自半区的像素，形成利落刀口
+    float origSide = (p.y - shift.y) - (360.0 + (p.x - shift.x - 640.0) * (bladeSlope * 0.14));
+    float halfMask = origSide * sgn >= -1.5 ? 1.0 : 0.0;
+
+    float fade = 1.0 - smoothstep(0.45, 1.0, u);
+    float a = max(float(sC.a), max(float(sR.a), float(sB.a)) * 0.65) * halfMask * fade;
+
+    float edgeDist = abs(origSide);
+    float cutFlash = exp(-pow(edgeDist / (gw * 0.42), 2.0)) * smoothstep(0.02, 0.25, u) * (1.0 - smoothstep(0.65, 1.0, u));
+
+    float3 rgb = float3(0.0);
+    if (a > 0.001) {
+        rgb = float3(sR.r, sC.g, sB.b) / max(0.001, max(float(sC.a), a));
+        float3 edgeTint = sgn < 0.0 ? laserColor.rgb : prismColor.rgb;
+        rgb = mix(rgb, mix(edgeTint, float3(1.0), 0.5), clamp(cutFlash * 0.85, 0.0, 0.92));
+    }
+
+    // 刀锋闪线仅在文字附近亮起
+    float nearCut = float(original.eval(p - float2(0.0, sgn * 8.0)).a);
+    float slashCore = exp(-pow(abs(side) / 3.2, 2.0)) * sin(clamp(u * 1.4, 0.0, 1.0) * 3.14159) * smoothstep(0.05, 0.35, nearCut + a);
+    float3 slashRgb = mix(laserColor.rgb, float3(1.0), 0.72);
+
+    float finalA = clamp(max(a, slashCore * fade), 0.0, 1.0);
+    float3 finalRgb = clamp(rgb * a + slashRgb * slashCore * fade, float3(0.0), float3(finalA));
+    return half4(half3(finalRgb), half(finalA));
+}

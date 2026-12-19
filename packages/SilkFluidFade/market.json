@@ -1,0 +1,38 @@
+{
+  "slug": "silk-fluid-fade",
+  "packageId": "makokara.official.silk-fluid-fade",
+  "title": "流体丝绸",
+  "subtitle": "Silk Fluid Fade",
+  "summary": "低频层流丝绸波纹与斜向柔和透明度纱幕交织，让歌词如流动缎带般轻盈舒展入场、温柔聚拢退场。",
+  "description": "区别于湍流溶散的低频层流过渡效果：采用平滑谐波流线扭曲与斜向丝绸透明纱幕，配合珠光缎面折痕高光与轻微切向晕柔，赋予整句歌词柔滑飘逸的液态丝缎质感。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "流体丝绸",
+    "层流波纹",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "silk",
+    "wave",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "唯美抒情与钢琴弦乐曲",
+    "古风与梦幻系 OP/ED",
+    "晚霞与云海氛围 MV"
+  ],
+  "previewNotes": "预览于暮色云海背景展示歌词如流动丝缎般舒展浮现、随层流纱幕轻盈敛去的过渡效果。"
+}

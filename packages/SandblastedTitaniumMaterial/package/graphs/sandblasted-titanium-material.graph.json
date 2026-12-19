@@ -1,0 +1,97 @@
+{
+  "graphVersion": 1,
+  "id": "sandblasted-titanium-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "titaniumColor",
+    "champagneColor",
+    "edgeDarkColor",
+    "blastGrain",
+    "brushSheen",
+    "chamferSharpness"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.0,
+      "bounds": {
+        "expandPx": 7,
+        "maxExpandPx": 7,
+        "maxSampleOffsetPx": 7
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "titanium",
+      "op": "RuntimeShader",
+      "program": "shaders/sandblasted-titanium-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "titaniumColor": "parameter:titaniumColor",
+        "champagneColor": "parameter:champagneColor",
+        "edgeDarkColor": "parameter:edgeDarkColor",
+        "blastGrain": "parameter:blastGrain",
+        "brushSheen": "parameter:brushSheen",
+        "chamferSharpness": "parameter:chamferSharpness",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 4
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:titanium",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 9
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

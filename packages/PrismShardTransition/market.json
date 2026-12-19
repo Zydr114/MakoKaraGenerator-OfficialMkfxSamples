@@ -1,0 +1,39 @@
+{
+  "slug": "prism-shard-transition",
+  "packageId": "makokara.official.prism-shard-transition",
+  "title": "棱晶碎合",
+  "subtitle": "Prism Shard",
+  "summary": "Voronoi 多边形棱镜玻璃碎片伴随旋转位移、锐利切面高光与 RGB 色散飞入合拢或爆裂四散的光学过渡效果。",
+  "description": "使用双通道 Voronoi 多边形切面着色器将歌词切分为真实旋转分离的透明玻璃棱晶碎片：入场时碎片携棱镜色散与冷冽边锋高光由四方旋飞锁定为锐利文字，退场时沿行中心径向爆裂飞散并逐渐淡出；全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "棱镜碎片",
+    "色散玻璃",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "prism",
+    "dissolve",
+    "glass"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子流行与 Future Bass",
+    "幻想系 / 异世界 OP/ED",
+    "玻璃棱镜与晶体主题曲"
+  ],
+  "previewNotes": "预览于深空星云底色展示多边形棱镜碎片旋入拼合与行退场时径向爆裂飞散的光学质感。"
+}

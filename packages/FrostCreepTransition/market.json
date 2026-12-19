@@ -1,0 +1,39 @@
+{
+  "slug": "frost-creep-transition",
+  "packageId": "makokara.official.frost-creep-transition",
+  "title": "霜冻凝结",
+  "subtitle": "Frost Creep",
+  "summary": "树枝状 Voronoi 冰霜结晶沿文字表面蔓延凝结与闪耀冰屑崩散过渡，配冰青色冻结锋面与细碎反光。",
+  "description": "融合双尺度 Voronoi 晶界与分形噪声模拟冰霜枝晶生长：入场时冰青色冻结锋面横扫整行将晶化笔画凝结为锐利文字，退场时冰纹先漫延结霜，随即碎裂成微光冰晶薄片飘落消融；全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "冰霜结晶",
+    "Voronoi晶界",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "snow",
+    "dissolve",
+    "glass"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬日空灵抒情曲与雪景 MV",
+    "冷冽幻想系动漫 OP/ED",
+    "冰雪与水晶氛围电音"
+  ],
+  "previewNotes": "预览于极光夜幕底色展现树枝状冰霜凝结锋面推进与冰晶碎屑闪烁崩散过程。"
+}

@@ -1,0 +1,193 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.crt-power-transition",
+  "name": "显像启闭",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7ced13f47e53fe25af4eb1995336d49375a3e1aa4b4e5a43aed1bc1c7de67610",
+  "archiveSizeBytes": 7668,
+  "archiveSha256": "9928de3027b31c4ddb09a03ab06ad2cc69c414c6a21ca9cc334ed8a65e0f55cb",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "crt-power-transition",
+      "kind": "controller",
+      "name": "显像启闭出入场",
+      "entryType": "CrtPowerTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "phosphorColor",
+        "scanlineStrength",
+        "rgbSplitPx",
+        "beamGlow",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "crt",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "crt-power",
+      "kind": "graph",
+      "name": "显像启闭着色图",
+      "graph": "graphs/crt-power.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用开机展开入场",
+      "type": "boolean"
+    },
+    {
+      "default": 720000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 900000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 1,
+        "g": 0.94,
+        "r": 0.42
+      },
+      "id": "phosphorColor",
+      "label": "荧光辉光色调",
+      "type": "color"
+    },
+    {
+      "default": 0.36,
+      "id": "scanlineStrength",
+      "label": "扫描线强度",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 4.5,
+      "id": "rgbSplitPx",
+      "label": "RGB 汇聚色差",
+      "max": 12,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.32,
+      "id": "beamGlow",
+      "label": "光束辉光强度",
+      "max": 1.8,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1167,
+      "sha256": "1a40a05364ce37503fc8efa438d5ce6fc6cd8b86ae3014c22c9b1b50c639487f"
+    },
+    {
+      "path": "graphs/crt-power.graph.json",
+      "role": "graph",
+      "sizeBytes": 1565,
+      "sha256": "1a226fa5a7b98fa1ae67f569821abb81154f2fcce5f362989d510130a2d68efb"
+    },
+    {
+      "path": "shaders/crt-power.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 476,
+      "sha256": "4d8448575183222ca67cbfedf52f8cb4e7e4f1c1e367074d14fe4c2033058f9b"
+    },
+    {
+      "path": "shaders/crt-power.sksl",
+      "role": "shader",
+      "sizeBytes": 3451,
+      "sha256": "1e88b6f137eb7b203d456b826e0fbe2475c8855f3b38f1406f4c163f84a83005"
+    },
+    {
+      "path": "src/CrtPowerTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10385,
+      "sha256": "d61ba4ba3b49bb4870e2c88dc83723fe1860d247b94f71f27dc327fd77d43d8b"
+    }
+  ],
+  "readme": "# 显像启闭（CRT Power）\n\n经典复古 CRT 显像管电视开关机出入场效果包：\n\n- **精准逐行中心**：在 `Declare` 阶段通过 `source.Indexes.Layout.GetBaseAt` 读取每行真实包围盒中心，确保每行始终精确向**自身中心**启闭。\n- **两段式启闭**：\n  - 入场：荧光核心点迅速拉展为炽热水平光束，随后纵向弹开并伴随扫描线闪烁与 RGB 收敛还原为清晰文字。\n  - 退场：先纵向压扁为高亮荧光横线，再横向收束成即将熄灭的中心亮点并归零隐藏。\n- **防裁切架构**：几何水平/纵向收束由 `Affine2` 执行（零裁切、零越界），扫描线、RGB 色差汇聚与荧光爆闪由 SkSL 着色器叠加（透明安全）。\n- **演唱中**：静止帧完全跳过着色器与变换（Δ0px 零损耗）。\n\n## 核心参数\n\n- `enterEnabled`：是否启用开机展开入场\n- `enterDuration` / `exitDuration`：入场与退场时长\n- `phosphorColor`：荧光束辉光色调\n- `scanlineStrength`：扫描线暗纹强度\n- `rgbSplitPx`：RGB 水平汇聚色差（px）\n- `beamGlow`：压缩光束辉光增益\n- `motionCurve`：过渡缓动曲线\n"
+}

@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/sheen-fountain-ink-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "inkBaseColor", "type": "color" },
+    { "name": "poolColor", "type": "color" },
+    { "name": "sheenColor", "type": "color" },
+    { "name": "sheenIntensity", "type": "float" },
+    { "name": "wetGloss", "type": "float" },
+    { "name": "shimmerSpeed", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

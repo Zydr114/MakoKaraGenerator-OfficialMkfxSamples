@@ -1,0 +1,190 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.silk-fluid-fade",
+  "name": "流体丝绸",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SilkFluidFade.cs",
+      "role": "csharp",
+      "sha256": "e4564653ddd2d01b01efc8bc92c2c44c7a3b11f50ed9171cbf64a4256f260f7e"
+    },
+    {
+      "path": "graphs/silk-fluid.graph.json",
+      "role": "graph",
+      "sha256": "d081c8cdf423923785428cf00101291f80fdbc925de0deeaef6a68169c84bb4d"
+    },
+    {
+      "path": "shaders/silk-fluid.program.json",
+      "role": "shaderProgram",
+      "sha256": "03246c2c0dcee6fadd8b8d2fa0c32dae3e289dbb9089e44904483eca879cadea"
+    },
+    {
+      "path": "shaders/silk-fluid.sksl",
+      "role": "shader",
+      "sha256": "374bb2fdcd9befeb1c4be733ca1fec448f07d2d094276e8cd58e8305f6549504"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "aa9536b9182b205d7bec824495d227eb596917c4b6f102c366c628c7161b954a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterEnabled",
+      "type": "boolean",
+      "label": "启用丝绸舒展入场",
+      "default": true
+    },
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场时长",
+      "default": 740000,
+      "min": 120000,
+      "max": 1800000,
+      "unit": "us"
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场时长",
+      "default": 880000,
+      "min": 120000,
+      "max": 1400000,
+      "unit": "us"
+    },
+    {
+      "id": "waveAmpPx",
+      "type": "number",
+      "label": "层流波幅",
+      "default": 18.0,
+      "min": 0.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "silkFreq",
+      "type": "number",
+      "label": "丝缎褶皱频率",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.4
+    },
+    {
+      "id": "sheenStrength",
+      "type": "number",
+      "label": "珠光缎面光泽",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "staggerRatio",
+      "type": "number",
+      "label": "逐字舒展错峰比例",
+      "default": 0.38,
+      "min": 0.0,
+      "max": 0.65
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "丝绸珠光色调",
+      "default": {
+        "r": 0.96,
+        "g": 0.9,
+        "b": 1.0,
+        "a": 0.72
+      }
+    },
+    {
+      "id": "motionCurve",
+      "type": "curve",
+      "label": "过渡缓动曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "silk-fluid-fade",
+      "kind": "controller",
+      "name": "流体丝绸出入场",
+      "entryType": "SilkFluidFade",
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "waveAmpPx",
+        "silkFreq",
+        "sheenStrength",
+        "staggerRatio",
+        "sheenColor",
+        "motionCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "silk",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "silk-fluid",
+      "kind": "graph",
+      "name": "层流丝绸纱幕图",
+      "graph": "graphs/silk-fluid.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

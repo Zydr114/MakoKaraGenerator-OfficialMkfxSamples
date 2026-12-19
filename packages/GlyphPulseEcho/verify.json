@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "aurora-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "glyph-pulse-echo",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2350,
+        3150,
+        3300,
+        3450,
+        4650
+      ],
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 3300,
+        "coverMs": 3300,
+        "background": "aurora-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "glyph-pulse-echo",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "dark-stage",
+      "overrides": {},
+      "timesMs": [
+        2150,
+        2350,
+        3150,
+        3300,
+        3650
+      ]
+    },
+    {
+      "name": "prism-boost",
+      "exportId": "glyph-pulse-echo",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": false,
+      "background": "neon-stage",
+      "overrides": {
+        "maxScale": 2.05,
+        "dispersion": 0.75,
+        "echoOpacity": 0.72
+      },
+      "timesMs": [
+        2200,
+        3250,
+        3400,
+        4700
+      ]
+    }
+  ]
+}

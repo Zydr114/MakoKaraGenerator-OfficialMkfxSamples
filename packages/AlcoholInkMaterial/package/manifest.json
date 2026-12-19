@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.alcohol-ink-material",
+  "name": "酒精流墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/alcohol-ink-material.graph.json",
+      "role": "graph",
+      "sha256": "d390e23387d9ab532ce1718de03c3277222e072d0a0b100fafa16857cf0f7d86"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/alcohol-ink-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "8784464d125056975142dc828ee89c64ec0c8d87767fce36aefa5d66dd8a5c8a"
+    },
+    {
+      "path": "shaders/alcohol-ink-material.sksl",
+      "role": "shader",
+      "sha256": "d46856e61eefa8fb48cddd931a657b89b8f6b1627b0c7b03fd61e5a021f0cc45"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "923aa3f92cdd142f9cc15eda9665db8032cb9ca90442455b074e8d9c6f2ab942"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "tealColor",
+      "type": "color",
+      "label": "孔雀青墨滴",
+      "default": {
+        "r": 0.11,
+        "g": 0.62,
+        "b": 0.68,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "coralColor",
+      "type": "color",
+      "label": "珊瑚玫墨滴",
+      "default": {
+        "r": 0.93,
+        "g": 0.42,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldRimColor",
+      "type": "color",
+      "label": "金线水痕色",
+      "default": {
+        "r": 0.97,
+        "g": 0.82,
+        "b": 0.45,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bloomScale",
+      "type": "number",
+      "label": "晕染细胞尺度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.4
+    },
+    {
+      "id": "goldLineWidth",
+      "type": "number",
+      "label": "金线水痕粗细",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流墨扩散速度",
+      "default": 0.34,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "alcohol-ink-material",
+      "kind": "material",
+      "name": "酒精流墨材质",
+      "graph": "graphs/alcohol-ink-material.graph.json",
+      "parameters": [
+        "tealColor",
+        "coralColor",
+        "goldRimColor",
+        "bloomScale",
+        "goldLineWidth",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 120,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#1C9EADFF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F7D173FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#ED6B7AFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

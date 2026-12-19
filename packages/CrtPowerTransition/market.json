@@ -1,0 +1,39 @@
+{
+  "slug": "crt-power-transition",
+  "packageId": "makokara.official.crt-power-transition",
+  "title": "显像启闭",
+  "subtitle": "CRT Power",
+  "summary": "复古显像管电视启闭特效：白青荧光点骤然拉成耀眼横线并伴随扫描线与 RGB 收敛展开，退场反向坍缩为熄灭光点。",
+  "description": "精准读取每行自身包围盒中心，实现经典 CRT 显像管两段式启闭：入场由中心荧光点拉成细亮水平光束，再纵向展开并经扫描线闪烁与 RGB 汇聚锁定为锐利文字；退场先纵向压扁为炽热横线，再横向收束成熄灭残影光点。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "CRT显像管",
+    "扫描线色差",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "glitch",
+    "stretch",
+    "neon"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "Synthwave / 蒸汽波与复古电子",
+    "赛博朋克与怀旧街机 MV",
+    "摇滚现场片头转场"
+  ],
+  "previewNotes": "预览于暗色舞台展示每行精确向自身中心拉展展开与纵向压扁成白青荧光横线再熄灭的全过程。"
+}

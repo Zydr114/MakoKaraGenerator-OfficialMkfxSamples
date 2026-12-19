@@ -1,0 +1,61 @@
+{
+  "graphVersion": 1,
+  "id": "chroma-ghost-graph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "burst",
+      "op": "RuntimeShader",
+      "program": "shaders/chroma-ghost-burst.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "progress": 0.0,
+        "burstDistPx": 36.0,
+        "ghostOpacity": 0.82,
+        "baseAngle": 0.0,
+        "snapPower": 1.65,
+        "shakeAmt": 1.0,
+        "cyanColor": { "r": 0.08, "g": 0.94, "b": 1.0, "a": 1.0 },
+        "magentaColor": { "r": 1.0, "g": 0.2, "b": 0.72, "a": 1.0 },
+        "goldColor": { "r": 1.0, "g": 0.84, "b": 0.2, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 116, "maxExpandPx": 116, "maxSampleOffsetPx": 116 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:burst",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 116 },
+  "composite": { "mode": "sourceOver" }
+}

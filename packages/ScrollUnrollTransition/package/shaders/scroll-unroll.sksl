@@ -1,0 +1,82 @@
+uniform float frontX;
+uniform float rollRadiusPx;
+uniform float curlBrightness;
+uniform float creaseShadow;
+layout(color) uniform float4 paperColor;
+layout(color) uniform float4 rimColor;
+
+uniform shader original;
+
+half4 main(float2 p) {
+    float r = max(12.0, rollRadiusPx);
+    float dx = p.x - frontX;
+
+    // 已经完全卷过并隐藏的右侧区域
+    if (dx > r) {
+        return half4(0.0);
+    }
+
+    // 已展开平铺的左侧区域：叠加纸卷投射的柔和折痕暗影与暖边微晕
+    if (dx <= 0.0) {
+        half4 flatSample = original.eval(p);
+        if (flatSample.a <= 0.001) {
+            return half4(0.0);
+        }
+        float d = -dx;
+        float shadow = exp(-(d * d) / (2.0 * (r * 0.58) * (r * 0.58))) * clamp(creaseShadow, 0.0, 1.0);
+        float a = float(flatSample.a);
+        float3 rgb = float3(flatSample.rgb) / a;
+        float3 shaded = clamp(mix(rgb, rimColor.rgb * 0.16, shadow * 0.85), 0.0, 1.0);
+        return half4(half3(shaded * a), half(a));
+    }
+
+    // 处于卷轴圆柱体投影区 [0, r]：圆柱弧面映射 + 暖色卷纸受光面 + 背面柔影
+    float nx = clamp(dx / r, 0.0, 1.0);
+    float theta = asin(nx);
+    float cosT = cos(theta);
+    float arcOffset = r * (theta * 0.72 + (1.0 - cosT) * 0.35);
+
+    // 模拟纸卷边缘轻微内收
+    float localYOffset = (sin(theta) * 0.04) * (sin(p.y * 0.015) * r * 0.35);
+
+    half4 glyphFront = original.eval(float2(frontX + arcOffset * 0.85, p.y + localYOffset));
+    half4 glyphUnder = original.eval(float2(frontX + r * (1.0 - cosT * 0.65) + dx * 0.25, p.y));
+
+    // 连续垂直字形包围探测：消除卷筒内部横向断缝，同时保持透明导出下紧贴文字与注音高度
+    float presence = max(float(glyphFront.a), float(glyphUnder.a));
+    float bandPresence = presence;
+    for (int k = -4; k <= 4; k++) {
+        float yo = float(k) * (r * 0.44);
+        float a1 = float(original.eval(float2(frontX + r * 0.28, p.y + yo)).a);
+        float a2 = float(original.eval(float2(frontX - r * 0.22, p.y + yo)).a);
+        float a3 = float(original.eval(float2(frontX + r * 0.56, p.y + yo)).a);
+        bandPresence = max(bandPresence, max(a1, max(a2, a3)));
+    }
+
+    // 圆柱体漫反射与受光高光
+    float rimFade = 1.0 - smoothstep(0.84, 1.0, nx);
+    float cylinderLight = pow(max(0.0, cosT * 0.72 + sin(theta * 1.45) * 0.42), 1.35);
+    float specular = exp(-pow((nx - 0.36) / 0.20, 2.0)) * clamp(curlBrightness, 0.0, 1.5);
+    float edgeDark = smoothstep(0.62, 1.0, nx) * 0.55;
+    float innerCrease = exp(-pow(nx / 0.16, 2.0)) * clamp(creaseShadow, 0.0, 1.0) * 0.55;
+
+    float3 paperBase = mix(rimColor.rgb * 0.48, paperColor.rgb, 0.32 + 0.68 * cylinderLight);
+    paperBase += float3(1.0, 0.96, 0.88) * (specular * 0.52);
+    paperBase = mix(paperBase, rimColor.rgb * 0.24, edgeDark + innerCrease);
+
+    // 卷面上透出的墨迹（柔化压暗模拟纸背透墨）
+    float3 curlInk = paperBase;
+    float glyphA = max(float(glyphFront.a) * 0.78, float(glyphUnder.a) * 0.38);
+    if (glyphA > 0.001) {
+        float3 gRgb = glyphFront.a >= glyphUnder.a * 0.5
+            ? float3(glyphFront.rgb) / max(0.001, float(glyphFront.a))
+            : float3(glyphUnder.rgb) / max(0.001, float(glyphUnder.a));
+        curlInk = mix(paperBase, mix(gRgb, paperBase, 0.42) * (0.55 + 0.45 * cylinderLight), 0.75 * clamp(glyphA, 0.0, 1.0));
+    }
+
+    // 纸卷本身透明度紧贴文字墨迹与少量上下余量
+    float paperMask = smoothstep(0.01, 0.14, bandPresence) * rimFade;
+    float outAlpha = clamp(max(glyphA * rimFade, paperMask * paperColor.a * 0.90), 0.0, 1.0);
+    float3 clampedCurl = clamp(curlInk, 0.0, 1.0);
+    return half4(half3(clampedCurl * outAlpha), half(outAlpha));
+}

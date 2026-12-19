@@ -1,0 +1,145 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 pearlColor;
+uniform float iridescence;
+uniform float hueShift;
+uniform float foldIntensity;
+uniform float gauzeDetail;
+uniform float flowSpeed;
+uniform float opacity;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(173.3, 389.7));
+    p += dot(p, p + 41.19);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash21(i), hash21(i + float2(1.0, 0.0)), u.x),
+        mix(hash21(i + float2(0.0, 1.0)), hash21(i + float2(1.0, 1.0)), u.x),
+        u.y
+    );
+}
+
+float organzaFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.56;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.62 - p.y * 0.90, p.x * 0.90 + p.y * 1.62) + float2(9.1, 4.3);
+        amp *= 0.45;
+    }
+    return v;
+}
+
+float organzaHeight(float2 p, float t) {
+    float n = organzaFbm(float2(p.x * 0.0082 + t * 0.16, p.y * 0.0105 - t * 0.11));
+    // 双层轻盈交叠纱褶（营造欧根纱特有的莫尔珠光层次）
+    float foldA = sin(p.x * 0.028 + p.y * 0.022 + n * 2.8 - t * 0.52);
+    float foldB = cos(p.x * 0.019 - p.y * 0.036 + n * 2.3 + t * 0.36);
+    float crease = sin(p.x * 0.052 - p.y * 0.018 + n * 3.4 - t * 0.25);
+    return foldA * 0.46 + foldB * 0.34 + crease * 0.20;
+}
+
+float3 pastelThinFilm(float phase) {
+    // 柔粉紫-冰青-珍珠薰衣草薄膜干涉色谱（通透珠光、鲜明而不刺眼）
+    float3 cyan = float3(0.42, 0.88, 0.99);
+    float3 pink = float3(0.99, 0.56, 0.82);
+    float3 lavender = float3(0.68, 0.55, 0.99);
+    float u = fract(phase);
+    if (u < 0.3333) {
+        return mix(cyan, lavender, smoothstep(0.0, 1.0, u * 3.0));
+    } else if (u < 0.6667) {
+        return mix(lavender, pink, smoothstep(0.0, 1.0, (u - 0.3333) * 3.0));
+    }
+    return mix(pink, cyan, smoothstep(0.0, 1.0, (u - 0.6667) * 3.0));
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(flowSpeed, 0.0, 2.0);
+    float iridAmt = clamp(iridescence, 0.0, 1.0);
+    float fInt = clamp(foldIntensity, 0.0, 1.0);
+    float gDet = clamp(gauzeDetail, 0.0, 1.0);
+
+    // 1. 平滑覆盖场构建珠光纱边法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL = float(bevel.eval(p - float2(2.6, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(2.6, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 2.6)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 2.6)).a);
+    float2 bGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bGrad);
+    float2 bNormal = bLen > 0.001 ? bGrad / bLen : float2(0.0, 0.0);
+    float rimCurve = pow(clamp(bLen * 2.5, 0.0, 1.0), 0.82);
+
+    // 2. 双层纱褶法线
+    float hC = organzaHeight(p, t);
+    float hX = organzaHeight(p + float2(3.5, 0.0), t);
+    float hY = organzaHeight(p + float2(0.0, 3.5), t);
+    float2 foldSlope = float2(hC - hX, hC - hY) * (1.55 + 2.1 * fInt);
+    float2 nXY = foldSlope + bNormal * (0.62 * rimCurve);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    // 3. 真实薄膜干涉相位：随视角法线 (1 - N.z)、褶皱高度与位置流畅变换
+    float fresnel = pow(max(clamp(1.0 - N.z, 0.0, 1.0), 0.0001), 1.45);
+    float filmPhase = hueShift + uv.x * 1.15 - uv.y * 0.68 + hC * 0.42 + fresnel * 0.90 - t * 0.24;
+    float3 filmRgb = pastelThinFilm(filmPhase);
+
+    // 4. 双色闪光欧根纱经纬（Warp 偏冰青，Weft 偏樱粉薰衣草）
+    float2 gRot = float2(p.x * 0.94 + p.y * 0.34, -p.x * 0.34 + p.y * 0.94);
+    float warp = 0.5 + 0.5 * sin(gRot.x * 1.45 + hC * 1.8);
+    float weft = 0.5 + 0.5 * sin(gRot.y * 1.45 - hC * 1.6);
+    float openCell = pow(max(warp * weft, 0.0001), 0.65);
+    float3 shotColor = mix(float3(0.46, 0.88, 0.99), float3(0.99, 0.60, 0.85), smoothstep(0.2, 0.8, warp - weft + 0.5));
+
+    // 合成柔美珠光纱基底（褶谷略偏深薰衣草，确保亮底清晰可读）
+    float foldCrest = clamp(0.5 + 0.5 * hC, 0.0, 1.0);
+    float3 deepLavender = float3(0.46, 0.40, 0.68);
+    float3 baseFilm = mix(pearlColor.rgb, filmRgb, iridAmt * (0.72 + 0.28 * fresnel));
+    float3 foldBase = mix(mix(deepLavender, filmRgb, 0.55), baseFilm, mix(0.58, smoothstep(0.08, 0.92, foldCrest), fInt));
+
+    // 叠加细密挺括的欧根纱织网微光
+    float3 organzaRgb = mix(foldBase, mix(foldBase, shotColor, 0.72), (openCell - 0.32) * 0.42 * gDet);
+    float crispCross = pow(max(max(warp, weft), 0.0001), 4.0);
+    organzaRgb += float3(0.96, 0.95, 1.0) * (crispCross * 0.09 * gDet);
+
+    // 5. 柔滑斜向珠光高光与虹彩边缘扫辉
+    float3 keyDir = normalize(float3(-0.52, -0.74, 0.42));
+    float3 halfVec = normalize(keyDir + float3(0.0, 0.0, 1.0));
+    float spec = pow(max(clamp(dot(N, halfVec), 0.0, 1.0), 0.0001), 11.0);
+
+    float sweep = uv.x * 2.1 - uv.y * 0.8 - t * 0.40 + hC * 0.16;
+    float sheenBand = pow(max(0.5 + 0.5 * cos(sweep * 6.2831853), 0.0001), 3.4);
+    float3 rimIrid = pastelThinFilm(filmPhase + 0.24);
+
+    // 细微珍珠星点散射（像欧根纱丝丝闪粉）
+    float speck = hash21(floor(p * 0.55));
+    float microShimmer = smoothstep(0.945, 0.995, speck) * (0.28 + 0.72 * sheenBand) * (0.4 + 0.6 * gDet);
+
+    float3 finalRgb = organzaRgb + rimIrid * (fresnel * 0.34 * iridAmt + rimCurve * 0.22);
+    finalRgb = mix(finalRgb, float3(1.0, 0.98, 1.0), clamp(spec * 0.32 + sheenBand * 0.18 + microShimmer * 0.36, 0.0, 0.62));
+    finalRgb = clamp(finalRgb, float3(0.0), float3(0.99));
+
+    // 双层折痕处略凝实、轻平纱面略通透（仍保持高可读性）
+    float sheenOpacity = mix(0.84, 1.0, clamp(foldCrest * 0.5 + rimCurve * 0.5, 0.0, 1.0));
+    float outAlpha = clamp(cov * pearlColor.a * clamp(opacity, 0.35, 1.0) * mix(1.0, sheenOpacity, 0.42), 0.0, 1.0);
+    return half4(half3(finalRgb) * outAlpha, outAlpha);
+}

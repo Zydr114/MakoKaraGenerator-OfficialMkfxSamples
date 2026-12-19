@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/chroma-ghost-burst.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "progress", "type": "float" },
+    { "name": "burstDistPx", "type": "float" },
+    { "name": "ghostOpacity", "type": "float" },
+    { "name": "baseAngle", "type": "float" },
+    { "name": "snapPower", "type": "float" },
+    { "name": "shakeAmt", "type": "float" },
+    { "name": "cyanColor", "type": "color" },
+    { "name": "magentaColor", "type": "color" },
+    { "name": "goldColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

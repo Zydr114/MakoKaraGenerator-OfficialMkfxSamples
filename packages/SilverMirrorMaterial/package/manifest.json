@@ -1,0 +1,182 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.silver-mirror-material",
+  "name": "水银镜面",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/silver-mirror-material.graph.json",
+      "role": "graph",
+      "sha256": "8a2ba2d641185d110de634a2671e269f9afd9d9a88aea5757a239efa600ea7f6"
+    },
+    {
+      "path": "shaders/silver-mirror-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "bbe352363d4424c5271b89ff525c61c891db49b47b49d62a86f7b491decf831f"
+    },
+    {
+      "path": "shaders/silver-mirror-material.sksl",
+      "role": "shader",
+      "sha256": "4855ad4df46f1c46852ca9ba370f2afebc178f38dff9dbb8337929a12ec81433"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "912d1a05c7a2b78986c81066fd58724749801672c0ca1e6a3ff8a2e5a91d5a85"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "silverTint",
+      "type": "color",
+      "label": "镜面银色调",
+      "default": {
+        "r": 0.90,
+        "g": 0.94,
+        "b": 0.98,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "reflectStrength",
+      "type": "number",
+      "label": "背景倒影强度",
+      "default": 0.62,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "reflectWarpPx",
+      "type": "number",
+      "label": "倒影曲面偏移",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "chromeContrast",
+      "type": "number",
+      "label": "铬镜明暗反差",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "bevelHighlight",
+      "type": "number",
+      "label": "锐利斜角高光",
+      "default": 1.05,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "glintSpeed",
+      "type": "number",
+      "label": "扫光速度",
+      "default": 0.48,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "材质不透明度",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "silver-mirror-material",
+      "kind": "material",
+      "name": "水银镜面材质",
+      "graph": "graphs/silver-mirror-material.graph.json",
+      "parameters": [
+        "silverTint",
+        "reflectStrength",
+        "reflectWarpPx",
+        "chromeContrast",
+        "bevelHighlight",
+        "glintSpeed",
+        "opacity"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 102,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F8FBFFFF"
+            },
+            {
+              "offset": 0.36,
+              "color": "#D6E0ECFF"
+            },
+            {
+              "offset": 0.49,
+              "color": "#606E82FF"
+            },
+            {
+              "offset": 0.54,
+              "color": "#F2F6FCFF"
+            },
+            {
+              "offset": 0.78,
+              "color": "#AAB8CAFF"
+            },
+            {
+              "offset": 1,
+              "color": "#EBF2FAFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

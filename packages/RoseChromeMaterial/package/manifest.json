@@ -1,0 +1,174 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.rose-chrome-material",
+  "name": "玫瑰镀铬",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/rose-chrome-material.graph.json",
+      "role": "graph",
+      "sha256": "b08196d7dfe2eddb842b104eca5f9ef43219c526faa77826e0035f320408f757"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/rose-chrome-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "1aa9983612d81cd3cfc2dd790edddbe0acb76598b5442fd81178cf4c9a5aed27"
+    },
+    {
+      "path": "shaders/rose-chrome-material.sksl",
+      "role": "shader",
+      "sha256": "c0cd8ba1e3d76068f9217f3613f18ca8bb3aeadec84f811f002c05881dbdf54c"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "15374c26fadc46739b7fc814b471eb75291d360e11c17c41b18bf7f15b03b567"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "skyColor",
+      "type": "color",
+      "label": "天光暖金",
+      "default": {
+        "r": 1.0,
+        "g": 0.79,
+        "b": 0.64,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "horizonColor",
+      "type": "color",
+      "label": "地平线暗酒红",
+      "default": {
+        "r": 0.22,
+        "g": 0.04,
+        "b": 0.13,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "lowerColor",
+      "type": "color",
+      "label": "下反射丁香紫",
+      "default": {
+        "r": 0.66,
+        "g": 0.56,
+        "b": 0.85,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "chromeContrast",
+      "type": "number",
+      "label": "镀铬对比度",
+      "default": 0.8,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "bevelStrength",
+      "type": "number",
+      "label": "3D 倒角强度",
+      "default": 0.82,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glintSpeed",
+      "type": "number",
+      "label": "流光扫掠速度",
+      "default": 0.48,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "rose-chrome-material",
+      "kind": "material",
+      "name": "玫瑰镀铬材质",
+      "graph": "graphs/rose-chrome-material.graph.json",
+      "parameters": [
+        "skyColor",
+        "horizonColor",
+        "lowerColor",
+        "chromeContrast",
+        "bevelStrength",
+        "glintSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 90,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFC9A3FF"
+            },
+            {
+              "offset": 0.46,
+              "color": "#FFF0DDFF"
+            },
+            {
+              "offset": 0.52,
+              "color": "#380A21FF"
+            },
+            {
+              "offset": 0.72,
+              "color": "#A88FD9FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E8C7D6FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

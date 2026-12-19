@@ -1,0 +1,40 @@
+{
+  "slug": "mint-stroke-recall",
+  "packageId": "makokara.official.mint-stroke-recall",
+  "title": "薄荷回笔",
+  "subtitle": "Mint Stroke Recall",
+  "summary": "薄荷青空心轮廓循迹描入填白、演唱清白扫薄荷渐变、退场先褪填充留空心轮廓并回笔擦除的过渡效果。",
+  "description": "光栅轮廓遮罩近似版（SDK v2 暂不直接暴露字体原始贝塞尔笔画路径）：基于 GlyphCoverage 形态学双环差值在 SkSL 中实时生成锋利发光的空心轮廓，主字与注音假名在任意字体及零描边基线下均清晰锐利。退场逐字错峰先褪内部填充留下薄荷空心轮廓，再沿带弧度的笔势遮罩与高亮笔尖星点回笔擦除直至消隐；静置演唱阶段自动卸载图绑定保持零开销锐利渲染。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "空心轮廓",
+    "回笔擦除",
+    "薄荷霓虹",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "neon",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 31,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "清透日系流行与抒情 OP/ED",
+    "Vocaloid / 薄荷青主题 MV",
+    "带注音假名的星空治愈系歌词"
+  ],
+  "previewNotes": "使用「星の声が響く」演示空心描入、清白转薄荷青渐变扫字、退场逐字褪填显露空心轮廓及回笔擦除全过程。"
+}

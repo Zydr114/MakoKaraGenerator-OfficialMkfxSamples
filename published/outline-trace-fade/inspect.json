@@ -1,0 +1,208 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.outline-trace-fade",
+  "name": "轮廓循迹",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:13bbdff9e29b3245c90792a587f7e76b4a5a39c416aba1b609902f8d960a4c8a",
+  "archiveSizeBytes": 9530,
+  "archiveSha256": "57d5bbd169a81360c86ad1bc877bbc8c382dbc07883b45f56acf69a6ccecf7b1",
+  "lineExitDurationUs": 1800000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "outline-trace-fade",
+      "kind": "controller",
+      "name": "轮廓循迹出入场",
+      "entryType": "OutlineTraceFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "staggerMs",
+        "outlineWidthPx",
+        "dashSegments",
+        "glowIntensity",
+        "primaryColor",
+        "secondaryColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "trace",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "outline-trace-graph",
+      "kind": "graph",
+      "name": "双色虚线极角轮廓图",
+      "graph": "graphs/outline-trace.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用轮廓循迹入场",
+      "type": "boolean"
+    },
+    {
+      "default": 680000,
+      "id": "enterDuration",
+      "label": "单字入场时长",
+      "max": 1800000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 960000,
+      "id": "exitDuration",
+      "label": "单字退场时长",
+      "max": 1600000,
+      "min": 300000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 95,
+      "id": "staggerMs",
+      "label": "逐字错峰间隔",
+      "max": 220,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 2.4,
+      "id": "outlineWidthPx",
+      "label": "线框轮廓宽度",
+      "max": 5.5,
+      "min": 1,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 6,
+      "id": "dashSegments",
+      "label": "虚线分段数",
+      "max": 16,
+      "min": 2,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "glowIntensity",
+      "label": "辉光与端点亮度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.89,
+        "r": 0.51
+      },
+      "id": "primaryColor",
+      "label": "轮廓主色（冰蓝）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.608,
+        "r": 0.761
+      },
+      "id": "secondaryColor",
+      "label": "轮廓副色（紫罗兰）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1164,
+      "sha256": "f16786ff91543150ba4d0541d36fd102b3209756cef32fd67699c29f12095cbd"
+    },
+    {
+      "path": "graphs/outline-trace.graph.json",
+      "role": "graph",
+      "sizeBytes": 2204,
+      "sha256": "d5c1ad42a0a89fe577f49f7173f1b389feb7bed3b134bc2985fd4c6fafa9605c"
+    },
+    {
+      "path": "shaders/outline-trace.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 714,
+      "sha256": "cc31eadde27b83754e0bc5c2cc3db686da178e8f138002f3a57c5aaf4fa2edab"
+    },
+    {
+      "path": "shaders/outline-trace.sksl",
+      "role": "shader",
+      "sizeBytes": 7304,
+      "sha256": "1267ab0c4691fd089a12fce9f6dd4ac146b681e67bea61d89926fbafc9f88554"
+    },
+    {
+      "path": "src/OutlineTraceFade.cs",
+      "role": "csharp",
+      "sizeBytes": 13580,
+      "sha256": "a5731ce3ada25ab5b2831b2b5af70d5eae592d035a4f9880aa31f7deb5787c3f"
+    }
+  ],
+  "readme": "# 轮廓循迹（Outline Trace Fade）\n\n通用型双色极角虚线空心轮廓出入场过渡效果。与《薄荷回笔》不同，本包在静置演唱阶段**完全保留宿主原有的填充、描边、扫字与阴影样式**，仅在入场与退场瞬间施展精致的极角蓝图线框演绎。\n\n## 阶段演绎\n\n1. **入场（分段极角绘入 → 原色填充浮现）**：在 `Declare` 预计算每个字族的画布中心，入场时围绕单字自身中心以分段虚线极角弧（默认冰蓝 `#82E3FF` → 紫罗兰 `#C29BFF`）同步描绘空心线框并附带发光段首尖点，随后无缝融合宿主原始字色并卸载图绑定。\n2. **退场（填充褪去 → 双向极角弧收束）**：行退场后逐字错峰，先褪去实体填充显露双色发光线框，再沿对称极角弧线配合虚线切口与高亮尾点从两侧收束消失。\n\n## 可调参数\n\n- **轮廓主色 / 轮廓副色**：自由定制双色极角渐变线框色调。\n- **虚线分段数**：调节入场描边与退场收束时的制图虚线节奏（`2`–`16`）。\n- **线框轮廓宽度 / 辉光与端点亮度**：适配不同字号与舞台亮度。\n"
+}

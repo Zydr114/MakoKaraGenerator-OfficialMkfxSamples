@@ -1,0 +1,83 @@
+{
+  "graphVersion": 1,
+  "id": "moon-silk-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "baseColor",
+    "celadonColor",
+    "mistColor",
+    "rippleDepth",
+    "gauzeWeave",
+    "luminousGlow",
+    "windSpeed",
+    "opacity"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 3.8,
+      "bounds": { "expandPx": 14, "maxExpandPx": 14, "maxSampleOffsetPx": 14 },
+      "edge": "transparent"
+    },
+    {
+      "id": "moonSilk",
+      "op": "RuntimeShader",
+      "program": "shaders/moon-silk-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "baseColor": "parameter:baseColor",
+        "celadonColor": "parameter:celadonColor",
+        "mistColor": "parameter:mistColor",
+        "rippleDepth": "parameter:rippleDepth",
+        "gauzeWeave": "parameter:gauzeWeave",
+        "luminousGlow": "parameter:luminousGlow",
+        "windSpeed": "parameter:windSpeed",
+        "opacity": "parameter:opacity",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:moonSilk",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 16 },
+  "composite": { "mode": "sourceOver" }
+}

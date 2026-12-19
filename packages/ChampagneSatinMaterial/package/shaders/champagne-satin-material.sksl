@@ -1,0 +1,149 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 shadowColor;
+layout(color) uniform float4 sheenColor;
+uniform float drapeContrast;
+uniform float sheenIntensity;
+uniform float twillStrength;
+uniform float flowSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 34.53);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float satinFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.56;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.58 - p.y * 0.92, p.x * 0.92 + p.y * 1.58) + float2(11.3, 6.7);
+        amp *= 0.46;
+    }
+    return v;
+}
+
+float drapeHeight(float2 p, float t) {
+    // 斜向香槟礼服缎面褶皱（主斜褶 + 次级回柔垂褶）
+    float2 d = float2(p.x * 0.78 + p.y * 0.62, -p.x * 0.62 + p.y * 0.78);
+    float warp = satinFbm(float2(d.x * 0.0085 + t * 0.14, d.y * 0.0065 - t * 0.09));
+    float mainFold = sin(d.x * 0.044 + warp * 2.5 - t * 0.45);
+    float subFold = sin(d.x * 0.095 - d.y * 0.024 + warp * 1.9 + t * 0.30);
+    float softRoll = cos(d.y * 0.026 + d.x * 0.014 - t * 0.22);
+    return mainFold * 0.54 + subFold * 0.26 + softRoll * 0.20;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(flowSpeed, 0.0, 2.0);
+    float dCon = clamp(drapeContrast, 0.0, 1.0);
+    float sheenAmt = clamp(sheenIntensity, 0.0, 1.2);
+    float twillAmt = clamp(twillStrength, 0.0, 1.0);
+
+    // 1. 平滑覆盖场构建滚边织物倒角法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL = float(bevel.eval(p - float2(2.6, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(2.6, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 2.6)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 2.6)).a);
+    float2 bGrad = float2(bL - bR, bU - bD);
+    float bLen = length(bGrad);
+    float2 bNormal = bLen > 0.001 ? bGrad / bLen : float2(0.0, 0.0);
+    float rimCurve = pow(clamp(bLen * 2.5, 0.0, 1.0), 0.85);
+    float innerPillow = smoothstep(0.32, 0.92, bC);
+
+    // 2. 有限差分计算斜向缎面垂褶法线（让光线沿着真实曲面弯折）
+    float hC = drapeHeight(p, t);
+    float hX = drapeHeight(p + float2(3.5, 0.0), t);
+    float hY = drapeHeight(p + float2(0.0, 3.5), t);
+    float2 foldSlope = float2(hC - hX, hC - hY) * (1.75 + 2.4 * dCon);
+
+    float2 nXY = foldSlope + bNormal * (0.68 * rimCurve);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    // 3. 温暖香槟金到古铜琥珀的立体垂褶明暗过渡（暗部不死黑、亮部不惨白）
+    float foldShade = clamp(0.5 + 0.5 * hC, 0.0, 1.0);
+    float ao = mix(1.0, 0.74 + 0.26 * foldShade, dCon);
+    float3 satinRgb = mix(shadowColor.rgb, baseColor.rgb, smoothstep(0.05, 0.92, foldShade) * dCon + (1.0 - dCon) * 0.72);
+
+    // 柔和漫反射受光，提升立体感
+    float3 keyDir = normalize(float3(-0.55, -0.68, 0.48));
+    float ndl = clamp(dot(N, keyDir), 0.0, 1.0);
+    satinRgb *= (0.76 + 0.42 * ndl) * ao;
+
+    // 4. 细腻斜纹（Twill）微丝纤维与经纱顺光丝缕
+    float2 rotT = float2(p.x * 0.84 + p.y * 0.54, -p.x * 0.54 + p.y * 0.84);
+    float twillDiag = 0.5 + 0.5 * sin(rotT.x * 1.45 + rotT.y * 0.62 + hC * 1.6);
+    float warpThread = pow(max(0.5 + 0.5 * sin(rotT.y * 0.92 + hC * 2.1), 0.0001), 3.0);
+    float microCross = 0.5 + 0.5 * sin(rotT.x * 2.65 - rotT.y * 0.45);
+    float twillTex = (twillDiag * 0.55 + microCross * 0.45) - 0.5;
+
+    // 各向异性切线：沿斜向丝线拉长的缎面丝光（Kajiya-Kay 风格）
+    float3 tangent = normalize(float3(0.76, -0.52, foldSlope.x * 0.65 - foldSlope.y * 0.45));
+    float3 viewDir = float3(0.0, 0.0, 1.0);
+    float3 halfVec = normalize(keyDir + viewDir);
+    float tDotH = dot(tangent, halfVec);
+    float anisoBase = sqrt(max(0.0001, 1.0 - tDotH * tDotH));
+    float anisoTight = pow(max(anisoBase, 0.0001), 10.0);
+    float anisoBroad = pow(max(anisoBase, 0.0001), 3.2);
+
+    // 宽幅缓慢掠过的香槟缎光带（叠加双波峰避免机械单条）
+    float sweep1 = uv.x * 2.1 + uv.y * 0.85 - t * 0.42 + hC * 0.14;
+    float sheenBand1 = pow(max(0.5 + 0.5 * cos(sweep1 * 6.2831853), 0.0001), 3.4);
+    float sweep2 = uv.x * 1.5 - uv.y * 1.15 + t * 0.24 - hC * 0.18;
+    float sheenBand2 = pow(max(0.5 + 0.5 * sin(sweep2 * 6.2831853), 0.0001), 4.6);
+
+    // 滚边暖金高光与内缘古铜压边（让笔画边缘挺括立体）
+    float bevelLit = pow(max(clamp(dot(bNormal, keyDir.xy), 0.0, 1.0), 0.0001), 1.6) * rimCurve;
+    float bevelShade = pow(max(clamp(dot(-bNormal, keyDir.xy), 0.0, 1.0), 0.0001), 1.4) * rimCurve;
+
+    // 施加斜纹微丝质感（亮部略增丝光，暗部略显织纹）
+    satinRgb *= (1.0 + twillTex * 0.16 * twillAmt);
+    satinRgb = mix(satinRgb, sheenColor.rgb, warpThread * (0.08 + 0.14 * sheenBand1) * twillAmt);
+
+    // 合成各向异性香槟缎光
+    float totalSheen = clamp(
+        (anisoTight * 0.56 + anisoBroad * 0.24) * (0.45 + 0.72 * sheenBand1)
+        + sheenBand2 * 0.26 * (0.4 + 0.6 * innerPillow)
+        + bevelLit * 0.44,
+        0.0, 1.15
+    ) * sheenAmt;
+
+    // 仅在缎光峰顶处点缀极细丝珠反光
+    float silkGrain = hash21(floor(p * 0.42));
+    float pearlDust = smoothstep(0.955, 0.996, silkGrain) * clamp(totalSheen, 0.0, 1.0) * 0.28;
+
+    float3 finalRgb = satinRgb * (1.0 - 0.14 * bevelShade);
+    finalRgb = mix(finalRgb, sheenColor.rgb, clamp(totalSheen * 0.68 + pearlDust, 0.0, 0.86));
+    finalRgb += sheenColor.rgb * clamp(anisoTight * sheenBand1 * 0.24 * sheenAmt + bevelLit * 0.16, 0.0, 0.35);
+
+    finalRgb = clamp(finalRgb, float3(0.0), float3(0.99));
+    float outAlpha = clamp(cov * baseColor.a, 0.0, 1.0);
+    return half4(half3(finalRgb) * outAlpha, outAlpha);
+}

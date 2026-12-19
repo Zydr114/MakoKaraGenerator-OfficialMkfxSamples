@@ -1,0 +1,19 @@
+{
+  "slug": "silver-mirror-material",
+  "packageId": "makokara.official.silver-mirror-material",
+  "title": "水银镜面",
+  "subtitle": "Silver Mirror",
+  "summary": "液态水银镀铬镜面材质，沿斜角法线扭曲反射下层画面，配锐利银白刀锋扫光与透明渐变兜底。",
+  "category": "material",
+  "tags": ["文字材质", "镜面", "水银", "金属", "透明安全"],
+  "uses": ["material"],
+  "looks": ["reflect", "metal"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 44,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["电子流行", "未来感OP", "冷冽摇滚"]
+}

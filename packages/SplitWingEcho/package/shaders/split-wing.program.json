@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/split-wing.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "progress", "type": "float" },
+    { "name": "splitXPx", "type": "float" },
+    { "name": "splitYPx", "type": "float" },
+    { "name": "echoOpacity", "type": "float" },
+    { "name": "featherStrength", "type": "float" },
+    { "name": "leftColor", "type": "color" },
+    { "name": "rightColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

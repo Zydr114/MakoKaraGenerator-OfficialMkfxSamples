@@ -1,0 +1,97 @@
+{
+  "graphVersion": 1,
+  "id": "matte-ceramic-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": [
+    "baseColor",
+    "shadowColor",
+    "rimColor",
+    "speckleDensity",
+    "matteRoughness",
+    "rimSheen"
+  ],
+  "nodes": [
+    {
+      "id": "covColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:coverage"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "bevel",
+      "op": "Blur",
+      "input": "node:covColor",
+      "sigmaPx": 2.4,
+      "bounds": {
+        "expandPx": 8,
+        "maxExpandPx": 8,
+        "maxSampleOffsetPx": 8
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "ceramic",
+      "op": "RuntimeShader",
+      "program": "shaders/matte-ceramic-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "bevel": "node:bevel"
+      },
+      "uniforms": {
+        "baseColor": "parameter:baseColor",
+        "shadowColor": "parameter:shadowColor",
+        "rimColor": "parameter:rimColor",
+        "speckleDensity": "parameter:speckleDensity",
+        "matteRoughness": "parameter:matteRoughness",
+        "rimSheen": "parameter:rimSheen",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 4
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:ceramic",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 10
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

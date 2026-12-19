@@ -1,0 +1,19 @@
+{
+  "slug": "gold-brocade-material",
+  "packageId": "makokara.official.gold-brocade-material",
+  "title": "金线刺绣",
+  "subtitle": "Gold Brocade",
+  "summary": "皇家绀青缎底与立体金属菱格回纹刺绣，流动高光掠过金线包边与捻金丝缕。",
+  "category": "material",
+  "tags": ["文字材质", "刺绣", "织金", "透明安全"],
+  "uses": ["material"],
+  "looks": ["silk", "metal", "geometry"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 97,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["国风史诗", "宫廷幻想", "OP字幕", "华丽和风"]
+}

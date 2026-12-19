@@ -1,0 +1,142 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 coreColor;
+layout(color) uniform float4 coolRimColor;
+layout(color) uniform float4 warmRimColor;
+uniform float glossStrength;
+uniform float bevelDepth;
+uniform float internalFlow;
+uniform float sheenSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(157.31, 313.79));
+    p += dot(p, p + 37.13);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash21(i), hash21(i + float2(1.0, 0.0)), u.x),
+        mix(hash21(i + float2(0.0, 1.0)), hash21(i + float2(1.0, 1.0)), u.x),
+        u.y
+    );
+}
+
+float obsidianFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.56;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.66 - p.y * 0.94, p.x * 0.94 + p.y * 1.66) + float2(8.3, 12.7);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+float conchoidalWave(float2 p, float t) {
+    float n = obsidianFbm(float2(p.x * 0.011 + t * 0.06, p.y * 0.013 - t * 0.04));
+    // 黑曜石特有的贝壳状玻璃微弧波纹
+    float arc1 = sin(p.x * 0.032 - p.y * 0.024 + n * 4.2);
+    float arc2 = cos(p.x * 0.018 + p.y * 0.038 + n * 3.1);
+    return arc1 * 0.58 + arc2 * 0.42;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(sheenSpeed, 0.0, 2.0);
+    float glossAmt = clamp(glossStrength, 0.0, 1.5);
+    float bevAmt = clamp(bevelDepth, 0.0, 1.0);
+    float flowAmt = clamp(internalFlow, 0.0, 1.0);
+
+    // 1. 多尺度平滑覆盖场构建锋利火山琉璃倒角法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL1 = float(bevel.eval(p - float2(1.9, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.9, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.9)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.9)).a);
+    float bL2 = float(bevel.eval(p - float2(4.4, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(4.4, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 4.4)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 4.4)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.60 + float2(bL2 - bR2, bU2 - bD2) * 0.40;
+    float gradLen = length(grad);
+    float2 bNormal = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+    float rimCurve = pow(max(clamp(gradLen * 2.55, 0.0, 1.0), 0.0001), 0.72);
+    float innerDome = smoothstep(0.30, 0.94, bC);
+
+    // 2. 贝壳状玻璃内微弧扰动（克制锐利，不破坏镜面纯净感）
+    float wC = conchoidalWave(p, t);
+    float wX = conchoidalWave(p + float2(3.5, 0.0), t);
+    float wY = conchoidalWave(p + float2(0.0, 3.5), t);
+    float2 glassRipple = float2(wC - wX, wC - wY) * (0.28 * flowAmt);
+
+    float2 nXY = bNormal * (0.94 * rimCurve * (0.45 + 0.55 * bevAmt)) + glassRipple;
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.92) {
+        nXY *= inversesqrt(nLenSq / 0.92);
+        nLenSq = 0.92;
+    }
+    float3 N = float3(nXY, sqrt(max(0.08, 1.0 - nLenSq)));
+
+    // 3. 深邃火山黑曜石内芯：冷玄墨蓝底 + 隐约烟雾流纹（深沉但不死黑一团）
+    float smoke = obsidianFbm(float2(p.x * 0.012 - t * 0.08, p.y * 0.015 + wC * 0.35));
+    float sheenVein = smoothstep(0.34, 0.86, smoke);
+    float3 darkBlueVeil = mix(coreColor.rgb * 1.25, coolRimColor.rgb * 0.32, 0.56);
+    float3 warmEmberVeil = mix(coreColor.rgb * 1.18, warmRimColor.rgb * 0.26, 0.48);
+    float3 interiorVeil = mix(darkBlueVeil, warmEmberVeil, smoothstep(0.25, 0.82, uv.x * 0.6 + uv.y * 0.5 + (wC * 0.18)));
+
+    float3 bodyRgb = mix(coreColor.rgb, interiorVeil, sheenVein * flowAmt * (0.72 + 0.28 * innerDome));
+    // 镜面玻璃极轻垂直天光过渡
+    float horizGrad = clamp(0.5 + 0.5 * (N.y * -0.75 + (uv.y - 0.48) * 1.2), 0.0, 1.0);
+    bodyRgb = mix(bodyRgb * 0.86, bodyRgb * 1.28 + coolRimColor.rgb * 0.07, horizGrad * 0.78);
+
+    // 4. 经典黑曜镜双色对向棚光（左上冷冰蓝刃光 + 右下暖琥珀反光）
+    float3 coolDir = normalize(float3(-0.68, -0.68, 0.28));
+    float3 warmDir = normalize(float3(0.66, 0.70, 0.28));
+    float3 viewDir = float3(0.0, 0.0, 1.0);
+    float3 halfCool = normalize(coolDir + viewDir);
+    float3 halfWarm = normalize(warmDir + viewDir);
+
+    float coolSpecSharp = pow(max(clamp(dot(N, halfCool), 0.0, 1.0), 0.0001), 32.0) * (0.35 + 1.05 * rimCurve);
+    float coolRimBand = pow(max(clamp(dot(bNormal, coolDir.xy), 0.0, 1.0), 0.0001), 2.2) * rimCurve * bevAmt;
+
+    float warmSpecSharp = pow(max(clamp(dot(N, halfWarm), 0.0, 1.0), 0.0001), 26.0) * (0.30 + 1.0 * rimCurve);
+    float warmRimBand = pow(max(clamp(dot(bNormal, warmDir.xy), 0.0, 1.0), 0.0001), 2.4) * rimCurve * bevAmt;
+
+    // 5. 玻璃菲涅尔微亮轮廓（确保暗背景上字形边界锐利挺括）
+    float fresnel = pow(max(clamp(1.0 - N.z, 0.0, 1.0), 0.0001), 2.1);
+    float rimOrient = clamp(dot(bNormal, coolDir.xy) * 0.5 + 0.5, 0.0, 1.0);
+    float3 fresnelTint = mix(warmRimColor.rgb, coolRimColor.rgb, rimOrient);
+
+    // 6. 极细腻平滑玻璃斜向反射带（缓慢掠过字面）
+    float glassBandCoord = uv.x * 1.45 - uv.y * 0.85 - t * 0.34 + N.x * 0.045;
+    float glassPhase = fract(glassBandCoord * 0.60);
+    float glassStreakCool = exp(-pow((glassPhase - 0.36) * 20.0, 2.0));
+    float glassStreakWhite = exp(-pow((glassPhase - 0.375) * 42.0, 2.0)) * 0.62;
+    float glassStreakWarm = exp(-pow((glassPhase - 0.72) * 18.0, 2.0)) * 0.55;
+    float broadGlass = exp(-pow((glassPhase - 0.37) * 5.2, 2.0)) * 0.16;
+
+    float3 finalRgb = bodyRgb;
+    // 叠加镜面掠光反射
+    finalRgb += coolRimColor.rgb * (coolRimBand * 0.78 + coolSpecSharp * 0.90 + glassStreakCool * 0.46 + broadGlass) * glossAmt;
+    finalRgb += warmRimColor.rgb * (warmRimBand * 0.72 + warmSpecSharp * 0.84 + glassStreakWarm * 0.52) * glossAmt;
+    finalRgb += fresnelTint * (fresnel * 0.48 * (0.45 + 0.55 * bevAmt)) * glossAmt;
+    // 极锐利的白金玻璃针锋高光
+    finalRgb += float3(0.95, 0.98, 1.0) * clamp((coolSpecSharp * 0.52 + warmSpecSharp * 0.28 + glassStreakWhite * 0.72) * glossAmt, 0.0, 0.95);
+
+    finalRgb = clamp(finalRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * coreColor.a, 0.0, 1.0);
+    return half4(half3(finalRgb) * outAlpha, outAlpha);
+}

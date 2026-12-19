@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "ruby": false
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "crt-power-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2080,
+        2240,
+        2420,
+        3250,
+        5140,
+        5320,
+        5540,
+        5820
+      ],
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4200,
+        "coverMs": 5540,
+        "background": "dark-stage"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "crt-power-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "prism-studio",
+      "overrides": {},
+      "timesMs": [
+        2120,
+        2300,
+        3250,
+        5240,
+        5560
+      ]
+    },
+    {
+      "name": "amber-retro",
+      "exportId": "crt-power-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "zh-workshop",
+      "ruby": true,
+      "background": "solid",
+      "overrides": {
+        "phosphorColor": { "r": 1.0, "g": 0.78, "b": 0.32, "a": 0.95 },
+        "scanlineStrength": 0.55,
+        "rgbSplitPx": 6.0
+      },
+      "timesMs": [
+        2140,
+        2340,
+        5280,
+        5600
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+uniform float mode;
+uniform float progress;
+uniform float4 lineRect;
+uniform float crystalScalePx;
+uniform float frontierWidth;
+uniform float shatterPx;
+uniform float glintStrength;
+uniform float seedOffset;
+layout(color) uniform float4 frostColor;
+layout(color) uniform float4 iceCoreColor;
+
+uniform shader original;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash21(i), hash21(i + float2(1.0, 0.0)), u.x),
+        mix(hash21(i + float2(0.0, 1.0)), hash21(i + float2(1.0, 1.0)), u.x),
+        u.y);
+}
+
+// 返回 (edgeDist F2-F1, cellHash)
+float2 voronoiCrystal(float2 x) {
+    float2 n = floor(x);
+    float2 f = fract(x);
+    float f1 = 8.0;
+    float f2 = 8.0;
+    float id = 0.0;
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = float2(float(i), float(j));
+            float2 o = 0.15 + 0.70 * hash22(n + g);
+            float2 r = g + o - f;
+            float d = dot(r, r);
+            if (d < f1) {
+                f2 = f1;
+                f1 = d;
+                id = hash21(n + g);
+            } else if (d < f2) {
+                f2 = d;
+            }
+        }
+    }
+    return float2(sqrt(f2) - sqrt(f1), id);
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    if (mode < 0.0 && u >= 0.999) {
+        return original.eval(p);
+    }
+    if (mode >= 0.0 && u <= 0.001) {
+        return original.eval(p);
+    }
+    if ((mode < 0.0 && u <= 0.001) || (mode >= 0.0 && u >= 0.999)) {
+        return half4(0.0);
+    }
+
+    float scale = max(8.0, crystalScalePx);
+    float2 shift = float2(seedOffset * 9.7, seedOffset * 5.3);
+    float2 vcCoarse = voronoiCrystal(p / scale + shift);
+    float2 vcFine = voronoiCrystal(p / (scale * 0.48) - shift * 0.7);
+    float nBranch = vnoise(p / (scale * 1.15) + float2(vcCoarse.y * 4.0, seedOffset));
+
+    // 树枝状冰纹（亮晶界 + 细针支脉）
+    float veinCoarse = 1.0 - smoothstep(0.02, 0.22, vcCoarse.x);
+    float veinFine = 1.0 - smoothstep(0.02, 0.26, vcFine.x);
+    float crystalVeins = clamp(veinCoarse * 0.75 + veinFine * 0.55, 0.0, 1.0);
+    float sparkle = pow(max(0.0, sin((vcFine.y * 19.3 + u * 11.5) * 6.28318) * 0.5 + 0.5), 6.0) * (0.45 + 0.55 * veinFine);
+
+    float lineW = max(60.0, lineRect.z - lineRect.x);
+    float xNorm = clamp((p.x - lineRect.x) / lineW, 0.0, 1.0);
+    float fw = clamp(frontierWidth, 0.05, 0.38);
+
+    if (mode < 0.0) {
+        // 入场：冰霜枝晶自左侧向右侧蔓延凝结成锐利文字
+        float creepField = xNorm * 0.54 + (1.0 - crystalVeins) * 0.22 + nBranch * 0.24;
+        float front = u * 1.32 - 0.14;
+        float solidMask = 1.0 - smoothstep(front - fw * 0.65, front + fw * 0.28, creepField);
+        if (solidMask <= 0.002) {
+            return half4(0.0);
+        }
+
+        // 锋面附近细微晶格折射偏移
+        float frontBand = exp(-pow((creepField - front) / max(0.04, fw * 0.62), 2.0));
+        float2 refractOff = float2((vcFine.y - 0.5) * 7.0, (vcCoarse.y - 0.5) * 7.0) * frontBand;
+        half4 sampled = original.eval(p + refractOff);
+        // 仅在锋面紧贴文字笔画边缘时做 3px 微弱霜晶外延（严格透明安全）
+        float dilA = float(sampled.a);
+        if (frontBand > 0.08 && dilA < 0.9) {
+            float e1 = float(original.eval(p + float2(3.0, 0.0)).a);
+            float e2 = float(original.eval(p + float2(-3.0, 0.0)).a);
+            float e3 = float(original.eval(p + float2(0.0, 3.0)).a);
+            float e4 = float(original.eval(p + float2(0.0, -3.0)).a);
+            float rimA = max(max(e1, e2), max(e3, e4)) * frontBand * 0.72;
+            dilA = max(dilA, rimA);
+        }
+        if (dilA <= 0.002) {
+            return half4(0.0);
+        }
+
+        float3 straight = sampled.a > 0.002 ? (float3(sampled.rgb) / float(sampled.a)) : iceCoreColor.rgb;
+        float glaze = clamp((frontBand * 0.85 + crystalVeins * frontBand * 0.65) * (1.0 - smoothstep(0.75, 1.0, u)), 0.0, 1.0);
+        float glint = clamp(sparkle * frontBand * glintStrength, 0.0, 1.0);
+
+        float3 frostTint = mix(frostColor.rgb, iceCoreColor.rgb, clamp(frontBand * 0.65 + crystalVeins * 0.35, 0.0, 1.0));
+        float3 finalRgb = clamp(mix(straight, frostTint, glaze * frostColor.a * 0.78) + iceCoreColor.rgb * glint * 0.85, 0.0, 1.0);
+        float outA = clamp(dilA * solidMask, 0.0, 1.0);
+        return half4(half3(finalRgb * outA), half(outA));
+    }
+
+    // 退场：先冰纹绽开覆霜，再碎裂成闪烁冰晶微片飘落消散
+    float freezePhase = smoothstep(0.0, 0.36, u);
+    float crumbleDelay = (1.0 - xNorm) * 0.14 + vcCoarse.y * 0.28 + nBranch * 0.12;
+    float shardT = clamp((u - 0.16 - crumbleDelay * 0.65) / max(0.28, 0.84 - crumbleDelay * 0.5), 0.0, 1.0);
+
+    float fallY = -shatterPx * pow(shardT, 1.35) * (0.45 + 0.85 * vcCoarse.y);
+    float driftX = (vcCoarse.y - 0.5) * shatterPx * 0.95 * pow(shardT, 1.15);
+    float2 srcOff = float2(driftX, fallY);
+    float offLen = length(srcOff);
+    if (offLen > 48.0) {
+        srcOff *= 48.0 / offLen;
+    }
+
+    half4 sampledOut = original.eval(p + srcOff);
+    if (sampledOut.a <= 0.002) {
+        return half4(0.0);
+    }
+
+    // 碎裂间隙：细小冰晶块各自收缩分离
+    float shardCut = smoothstep(0.02 + 0.28 * shardT, 0.12 + 0.42 * shardT, vcFine.x + 0.35 * (1.0 - shardT));
+    float keepMask = mix(1.0, shardCut, smoothstep(0.08, 0.45, shardT));
+    float lifeFade = 1.0 - smoothstep(0.42, 1.0, shardT);
+    float tailZero = 1.0 - smoothstep(0.88, 1.0, u);
+    float outAlpha = clamp(float(sampledOut.a) * keepMask * lifeFade * tailZero, 0.0, 1.0);
+    if (outAlpha <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 straightOut = float3(sampledOut.rgb) / float(sampledOut.a);
+    float frostCover = clamp(freezePhase * (0.42 + 0.58 * crystalVeins) + shardT * 0.45, 0.0, 1.0);
+    float exitGlint = clamp(sparkle * (0.45 + 0.85 * shardT) * glintStrength, 0.0, 1.0);
+    float3 icyCol = mix(frostColor.rgb, iceCoreColor.rgb, clamp(crystalVeins * 0.72 + shardT * 0.28, 0.0, 1.0));
+    float3 rgbOut = clamp(mix(straightOut, icyCol, frostCover * frostColor.a * 0.84) + iceCoreColor.rgb * exitGlint * 0.90, 0.0, 1.0);
+    return half4(half3(rgbOut * outAlpha), half(outAlpha));
+}

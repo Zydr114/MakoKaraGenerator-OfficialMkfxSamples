@@ -1,0 +1,39 @@
+{
+  "slug": "paint-drip-transition",
+  "packageId": "makokara.official.paint-drip-transition",
+  "title": "彩漆流垂",
+  "subtitle": "Paint Drip",
+  "summary": "黏稠光泽彩漆垂直流垂成圆润液滴、于入场时滴落凝聚成字并在退场时拉丝垂落的流体过渡效果。",
+  "description": "模拟厚重高光彩漆的垂直流垂质感：入场时多列圆润漆滴从上方错落垂落并融入清晰字形；退场时文字沿纵向拉伸成光滑细长流束，底端聚成饱满圆珠并泛起湿润高光光泽，最终悄然滑落消散。全程零分配、透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "出入场过渡",
+    "彩漆流垂",
+    "液滴质感",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "water",
+    "slide",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 91,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "波普与艺术流行曲风",
+    "潮酷电子与街舞 MV",
+    "高质感视觉系 OP/ED"
+  ],
+  "previewNotes": "预览于暮雾舞台展示彩漆液滴自上而下滴落凝聚成字，以及退场时纵向拉丝流垂并泛起湿润高光的过程。"
+}

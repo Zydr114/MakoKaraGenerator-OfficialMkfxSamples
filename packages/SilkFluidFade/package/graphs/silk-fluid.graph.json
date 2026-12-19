@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "silk-fluid",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "silk",
+      "op": "RuntimeShader",
+      "program": "shaders/silk-fluid.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "waveAmpPx": 18.0,
+        "silkFreq": 1.0,
+        "sheenStrength": 0.62,
+        "seedOffset": 0.0,
+        "sheenColor": { "r": 0.96, "g": 0.9, "b": 1.0, "a": 0.72 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 38, "maxExpandPx": 38, "maxSampleOffsetPx": 38 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:silk",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 38 },
+  "composite": { "mode": "sourceOver" }
+}

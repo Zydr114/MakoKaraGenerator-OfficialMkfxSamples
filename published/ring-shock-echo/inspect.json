@@ -1,0 +1,216 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.ring-shock-echo",
+  "name": "震波重影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:15b10c42ccf789d6998507a37209adc8353b02c08759356e5d321cfc173d7dc4",
+  "archiveSizeBytes": 8272,
+  "archiveSha256": "cf05cae3b7e20349f00c659b71879ada0b62cc7c86be094283982e3e9ba157f9",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "image.graph",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ring-shock-echo",
+      "kind": "controller",
+      "name": "震波重影",
+      "entryType": "RingShockEcho",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "echoScale",
+        "echoOpacity",
+        "ringRadiusPx",
+        "ringThicknessPx",
+        "sparkCount",
+        "punchScale",
+        "pulseDuration",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "echo",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "rings",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "sparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ring-shock-echo-graph",
+      "kind": "graph",
+      "name": "双重放大重影图",
+      "graph": "graphs/ring-shock-echo.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.48,
+      "id": "echoScale",
+      "label": "重影扩散倍率",
+      "max": 1.75,
+      "min": 1.15,
+      "type": "number"
+    },
+    {
+      "default": 0.68,
+      "id": "echoOpacity",
+      "label": "重影透明度",
+      "max": 1,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 98,
+      "id": "ringRadiusPx",
+      "label": "震波最大半径",
+      "max": 160,
+      "min": 48,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 3.6,
+      "id": "ringThicknessPx",
+      "label": "震波环线宽",
+      "max": 6,
+      "min": 1,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 12,
+      "id": "sparkCount",
+      "label": "微星火花数量",
+      "max": 24,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 1.09,
+      "id": "punchScale",
+      "label": "主字冲击缩放",
+      "max": 1.25,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": 540000,
+      "id": "pulseDuration",
+      "label": "震波持续时长",
+      "max": 1000000,
+      "min": 220000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.91,
+        "r": 0.36
+      },
+      "id": "primaryColor",
+      "label": "主震波色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.32,
+        "g": 0.72,
+        "r": 1
+      },
+      "id": "secondaryColor",
+      "label": "外环重影色调",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1428,
+      "sha256": "e043ccb34e3729921c99f41b4f7f0bb28a8f4bca3daf1b5c622f4f0ee39d161b"
+    },
+    {
+      "path": "graphs/ring-shock-echo.graph.json",
+      "role": "graph",
+      "sizeBytes": 1603,
+      "sha256": "e0f055a12e08fa51c6ef557a2bb7211a4c9b4fccc128fc802af71bc1466643ef"
+    },
+    {
+      "path": "shaders/ring-shock-echo.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 477,
+      "sha256": "bd0e4d57b57a3f84cce96f6c9acb13a829ebf4c290a842040571630c6121dcab"
+    },
+    {
+      "path": "shaders/ring-shock-echo.sksl",
+      "role": "shader",
+      "sizeBytes": 2353,
+      "sha256": "643dc2800c4575bde0188f02506e29e25e0b5e1ab981d41e5f42a9f0838c8d73"
+    },
+    {
+      "path": "src/RingShockEcho.cs",
+      "role": "csharp",
+      "sizeBytes": 13780,
+      "sha256": "f0d60c68cf80dc9f57465fcd45d43b7df5322c5daf0faf63789a3c87e33616ab"
+    }
+  ],
+  "readme": "# 震波重影（Ring Shock Echo）\n\n结合 `IPureVisualEffect` 晚期矢量绘制与 `ImageGraph` + `SkSL` 双重径向放大字影的复合爆发特效。每个字起唱瞬间，字后迸发双层同心震波圆环、放射短射线与飞散微星火花，同时以字形真实中心向外扩张出两道半透明放大重影。\n\n## 效果特点\n\n- **双层同心震波环 & 微星火花**：使用零分配 `Segment` 与 `Dot` 结构体绘制在文字后方，不遮挡歌词锐度。\n- **双重放大字形重影**：`Declare` 阶段通过 `SourceLayoutIndex.GetBaseAt` 预采样各字世界坐标中心，并预建量化 `GraphBindingValue` 查找表，实现以单字为中心的径向放大爆发。\n- **冲击弹性缩放**：主字起唱带轻微放大回弹，使震波扩散与文字节拍浑然一体。\n- **零分配 & 透明安全**：严格满足 `--strict` 零警告，SkSL 输出预乘 Alpha，全画布 `fit` 节点防止同行字符裁切。\n\n## 主要参数\n\n- `echoScale`：外层字形重影最大放大倍率\n- `echoOpacity`：字形重影不透明度\n- `ringRadiusPx`：震波环扩张最大半径（px）\n- `ringThicknessPx`：震波主环线宽（px）\n- `sparkCount`：每个起唱字迸发的微星火花数量\n- `punchScale`：主字起唱冲击缩放峰值\n- `pulseDuration`：震波与重影完整持续时长（μs）\n- `primaryColor` / `secondaryColor`：内环青色与外环暖金双色配合\n"
+}

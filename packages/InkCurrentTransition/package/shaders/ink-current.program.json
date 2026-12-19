@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/ink-current.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "currentPx", "type": "float" },
+    { "name": "angleRad", "type": "float" },
+    { "name": "curlStrength", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "inkColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.ring-shock-echo",
+  "name": "震波重影",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/RingShockEcho.cs",
+      "role": "csharp",
+      "sha256": "f0d60c68cf80dc9f57465fcd45d43b7df5322c5daf0faf63789a3c87e33616ab"
+    },
+    {
+      "path": "graphs/ring-shock-echo.graph.json",
+      "role": "graph",
+      "sha256": "e0f055a12e08fa51c6ef557a2bb7211a4c9b4fccc128fc802af71bc1466643ef"
+    },
+    {
+      "path": "shaders/ring-shock-echo.program.json",
+      "role": "shaderProgram",
+      "sha256": "bd0e4d57b57a3f84cce96f6c9acb13a829ebf4c290a842040571630c6121dcab"
+    },
+    {
+      "path": "shaders/ring-shock-echo.sksl",
+      "role": "shader",
+      "sha256": "643dc2800c4575bde0188f02506e29e25e0b5e1ab981d41e5f42a9f0838c8d73"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e043ccb34e3729921c99f41b4f7f0bb28a8f4bca3daf1b5c622f4f0ee39d161b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "echoScale",
+      "type": "number",
+      "label": "重影扩散倍率",
+      "default": 1.48,
+      "min": 1.15,
+      "max": 1.75
+    },
+    {
+      "id": "echoOpacity",
+      "type": "number",
+      "label": "重影透明度",
+      "default": 0.68,
+      "min": 0.15,
+      "max": 1.0
+    },
+    {
+      "id": "ringRadiusPx",
+      "type": "number",
+      "label": "震波最大半径",
+      "default": 98.0,
+      "min": 48.0,
+      "max": 160.0,
+      "unit": "px"
+    },
+    {
+      "id": "ringThicknessPx",
+      "type": "number",
+      "label": "震波环线宽",
+      "default": 3.6,
+      "min": 1.0,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "sparkCount",
+      "type": "integer",
+      "label": "微星火花数量",
+      "default": 12,
+      "min": 0,
+      "max": 24
+    },
+    {
+      "id": "punchScale",
+      "type": "number",
+      "label": "主字冲击缩放",
+      "default": 1.09,
+      "min": 1.0,
+      "max": 1.25
+    },
+    {
+      "id": "pulseDuration",
+      "type": "duration",
+      "label": "震波持续时长",
+      "default": 540000,
+      "min": 220000,
+      "max": 1000000,
+      "unit": "us"
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "主震波色调",
+      "default": {
+        "r": 0.36,
+        "g": 0.91,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "外环重影色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.72,
+        "b": 0.32,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "ring-shock-echo",
+      "kind": "controller",
+      "name": "震波重影",
+      "entryType": "RingShockEcho",
+      "parameters": [
+        "echoScale",
+        "echoOpacity",
+        "ringRadiusPx",
+        "ringThicknessPx",
+        "sparkCount",
+        "punchScale",
+        "pulseDuration",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "echo",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "rings",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "ring-shock-echo-graph",
+      "kind": "graph",
+      "name": "双重放大重影图",
+      "graph": "graphs/ring-shock-echo.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "image.graph",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

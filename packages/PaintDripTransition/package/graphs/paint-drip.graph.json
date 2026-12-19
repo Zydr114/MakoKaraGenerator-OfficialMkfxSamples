@@ -1,0 +1,60 @@
+{
+  "graphVersion": 1,
+  "id": "paint-drip",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "drip",
+      "op": "RuntimeShader",
+      "program": "shaders/paint-drip.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "dripLengthPx": 44.0,
+        "columnWidthPx": 24.0,
+        "viscosity": 0.72,
+        "seedOffset": 0.0,
+        "paintColor": { "r": 0.28, "g": 0.80, "b": 1.0, "a": 0.62 },
+        "sheenColor": { "r": 1.0, "g": 0.99, "b": 0.96, "a": 0.88 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 64, "maxExpandPx": 64, "maxSampleOffsetPx": 64 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:drip",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 64 },
+  "composite": { "mode": "sourceOver" }
+}

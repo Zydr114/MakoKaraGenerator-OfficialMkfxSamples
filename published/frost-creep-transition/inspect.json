@@ -1,0 +1,208 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.frost-creep-transition",
+  "name": "霜冻凝结",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:be6f8e5a718a6ccc41838c1ebb26b38a55f7f1d43cbd863982feb33cef224227",
+  "archiveSizeBytes": 8389,
+  "archiveSha256": "fbb585427eceacd4a474eb62fdad796f64a81c5fb84fd4629abfd1e8f5ee1280",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "frost-creep-transition",
+      "kind": "controller",
+      "name": "霜冻凝结出入场",
+      "entryType": "FrostCreepTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "crystalScalePx",
+        "frontierWidth",
+        "shatterPx",
+        "glintStrength",
+        "frostColor",
+        "iceCoreColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "frost",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "frost-creep",
+      "kind": "graph",
+      "name": "霜冻结晶光学图",
+      "graph": "graphs/frost-creep.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用霜冻凝结入场",
+      "type": "boolean"
+    },
+    {
+      "default": 740000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1600000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 940000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 20,
+      "id": "crystalScalePx",
+      "label": "冰晶尺度",
+      "max": 48,
+      "min": 10,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.16,
+      "id": "frontierWidth",
+      "label": "冻结锋面宽度",
+      "max": 0.38,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 24,
+      "id": "shatterPx",
+      "label": "冰屑飘落位移",
+      "max": 44,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.95,
+      "id": "glintStrength",
+      "label": "晶芒闪烁强度",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 1,
+        "g": 0.92,
+        "r": 0.68
+      },
+      "id": "frostColor",
+      "label": "冰霜青蓝色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.99,
+        "r": 0.94
+      },
+      "id": "iceCoreColor",
+      "label": "锋面冰白高光",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "linear",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 993,
+      "sha256": "8f31833c206560d92db36fe070b58102c5e14f61f9769dbf2fb3c5085baa8fe6"
+    },
+    {
+      "path": "graphs/frost-creep.graph.json",
+      "role": "graph",
+      "sizeBytes": 1720,
+      "sha256": "5a63cb2d0f5ea24a4cf7c78963ef0be2d9853a60b86cbe93a2587186b41e2311"
+    },
+    {
+      "path": "shaders/frost-creep.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 662,
+      "sha256": "289991df7ee3bb96d77c2e004707c1a8a467bec5cb3c2f109dbef2c1a977489a"
+    },
+    {
+      "path": "shaders/frost-creep.sksl",
+      "role": "shader",
+      "sizeBytes": 6643,
+      "sha256": "2afdde3a15854bee4cbab1f1e250b6fdd5a2f5f564155cd172e54868afc878d7"
+    },
+    {
+      "path": "src/FrostCreepTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10498,
+      "sha256": "47d0d57bab84c6aad5f9ae00d5ce7a074bc2105552cb1d8fb64eec2de96d318c"
+    }
+  ],
+  "readme": "# 霜冻凝结（Frost Creep）\n\n树枝状 Voronoi 冰霜结晶蔓延凝结与冰屑崩散出入场效果包：\n\n- **入场**：双尺度冰晶枝蔓自左侧与边缘推进蔓延，冰青色明亮冻结锋面过后迅速化作清透锐利文字。\n- **演唱中**：静止帧完全跳过着色器绑定（Δ0px 零损耗）。\n- **退场**：霜纹先在笔画上绽开覆冰，随即碎裂为闪烁的微小冰片飘落淡出。\n- **透明安全**：冰霜锋面与晶界反光严格受采样文字 Alpha 与紧凑描边掩码限制，不污染透明背景。\n\n## 核心参数\n\n- `enterEnabled`：是否启用霜冻凝结入场\n- `enterDuration` / `exitDuration`：入场与退场时长\n- `crystalScalePx`：冰晶细胞尺度（px）\n- `frontierWidth`：冻结锋面光带宽度\n- `shatterPx`：退场冰屑飘落位移（px）\n- `glintStrength`：冰晶闪烁高光强度\n- `frostColor`：冰霜青蓝色调\n- `iceCoreColor`：冻结锋面高亮冰白\n- `motionCurve`：过渡缓动曲线\n"
+}

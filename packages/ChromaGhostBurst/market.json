@@ -1,0 +1,39 @@
+{
+  "slug": "chroma-ghost-burst",
+  "packageId": "makokara.official.chroma-ghost-burst",
+  "title": "色散重影",
+  "subtitle": "Chroma Ghost Burst",
+  "summary": "随逐字起唱爆散出青、品红、琥珀金三路 RGB 分离的真实字形重影，并随演唱推进干净利落回弹收束。",
+  "description": "基于 ImageGraph 与 SkSL 多偏移色散采样，在原字背后沿三向辐射角迸发真实字形（含注音）的青/品红/金三色重影，伴随起唱瞬时微颤与二次远端残影，随后快速回弹贴合原字。全程共享查找表零每帧分配，兼容透明通道导出。",
+  "category": "hybrid",
+  "tags": [
+    "逐字强调",
+    "色散重影",
+    "RGB分离",
+    "SkSL混合",
+    "透明安全"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "prism",
+    "glitch",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 41,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "赛博电音与 DnB / Rock",
+    "高能副歌与鼓点爆发段",
+    "故障视觉风格 MV"
+  ],
+  "previewNotes": "预览在霓虹舞台背景上展示逐字起唱时的三色棱镜重影爆散与利落回弹。"
+}

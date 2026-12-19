@@ -1,0 +1,197 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.laser-slice-reveal",
+  "name": "光刃斜切",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2883515624b73d11ec2b33a61d250b433090122465fa1839e6be97f92f888992",
+  "archiveSizeBytes": 7247,
+  "archiveSha256": "1d7492e1ab508b890dcb6b1e1934aaa27b94ab5bb38ea99da950145c77ef1db0",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "laser-slice-reveal",
+      "kind": "controller",
+      "name": "光刃斜切出入场",
+      "entryType": "LaserSliceReveal",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "bladeSlope",
+        "shearPx",
+        "glowWidthPx",
+        "laserColor",
+        "prismColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "laser",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "laser-slice",
+      "kind": "graph",
+      "name": "光刃斜切着色图",
+      "graph": "graphs/laser-slice.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用光刃切入入场",
+      "type": "boolean"
+    },
+    {
+      "default": 540000,
+      "id": "enterDuration",
+      "label": "斜切展开时长",
+      "max": 1500000,
+      "min": 140000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 620000,
+      "id": "exitDuration",
+      "label": "斜切劈开退场时长",
+      "max": 1400000,
+      "min": 160000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 0.42,
+      "id": "bladeSlope",
+      "label": "刀锋倾斜系数",
+      "max": 1,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 26,
+      "id": "shearPx",
+      "label": "切口错位幅度",
+      "max": 52,
+      "min": 6,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 34,
+      "id": "glowWidthPx",
+      "label": "光刃辉光宽度",
+      "max": 72,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.94,
+        "r": 0.28
+      },
+      "id": "laserColor",
+      "label": "主光刃颜色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 0.86,
+        "g": 0.34,
+        "r": 1
+      },
+      "id": "prismColor",
+      "label": "棱镜余芒色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "切割缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 665,
+      "sha256": "d06785dd4a8575f9b0fdde34170e03b7aea48a3a92ba71fbf03be7dd08b95cef"
+    },
+    {
+      "path": "graphs/laser-slice.graph.json",
+      "role": "graph",
+      "sizeBytes": 1625,
+      "sha256": "43ecee7b3b18469b3eadd06eced55ac357d91a5ee03f4e3e985ff0ff7942bbe1"
+    },
+    {
+      "path": "shaders/laser-slice.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 553,
+      "sha256": "bcd73ef47443d5658039f025a41c77ea3ba1d8a655cd0c02b42bd4eb5abe7c2e"
+    },
+    {
+      "path": "shaders/laser-slice.sksl",
+      "role": "shader",
+      "sizeBytes": 4738,
+      "sha256": "578d4bdd1ccfcea4915191dab5a3ec19c713d7ec2ce9b8994d0a361ff06b65f7"
+    },
+    {
+      "path": "src/LaserSliceReveal.cs",
+      "role": "csharp",
+      "sizeBytes": 9013,
+      "sha256": "9bd7600c4f4340bed3183f723e7e3dfe00a1dba1867b6bffca268b509692cd21"
+    }
+  ],
+  "readme": "# 光刃斜切（Laser Slice Reveal）\n\n高速青白光刃斜向斩开整行揭示歌词，伴随炽白切口辉光、短促色散与微错位；退场时刀锋将整行斜劈为上下两半，反向滑离并拖出棱镜余芒消散。\n\n- **精准行宽追踪**：按行实时读取真实字形与注音包围盒，驱动 140 档光刃位置查找表，无论长短句都能利落一刀扫过。\n- **双色棱镜切口**：主光刃炽白青光与副色品红棱镜分离叠加，近刀处触发微错位，视觉张力强烈。\n- **透明通道安全**：光刃辉光贴合文字邻域绽放，不在空画布留下孤立色带；静止帧自动跳过图绑定。\n"
+}

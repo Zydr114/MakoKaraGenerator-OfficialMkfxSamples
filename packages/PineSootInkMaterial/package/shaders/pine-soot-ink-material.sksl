@@ -1,0 +1,110 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 sootColor;
+layout(color) uniform float4 ashColor;
+layout(color) uniform float4 paperEdgeColor;
+uniform float flyingWhite;
+uniform float poolRing;
+uniform float edgeContrast;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 4; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.66 - p.y * 0.96, p.x * 0.96 + p.y * 1.66) + float2(13.1, 7.7);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float fWhite = clamp(flyingWhite, 0.0, 1.0);
+    float pRing = clamp(poolRing, 0.0, 1.0);
+    float eCont = clamp(edgeContrast, 0.0, 1.0);
+    float bC = float(bevel.eval(p).a);
+
+    // Subtle slow breathing paper-ink absorption pulse
+    float slowDrift = sin(timeSeconds * 0.35) * 1.5;
+
+    // 1. Five-tone pine-soot ink value wash (焦 / 浓 / 重 / 淡 / 清)
+    float macroInk = fbm(p * 0.012 + float2(slowDrift * 0.02, 0.0));
+    float midWash = fbm(p * 0.028 + float2(4.2, 9.8));
+    // Quantize softly into painterly calligraphy ink tones (焦/浓/重/淡/清)
+    float rawTone = clamp(macroInk * 0.62 + midWash * 0.38, 0.0, 1.0);
+    float fiveTone = mix(rawTone, floor(rawTone * 5.0 + 0.5) / 5.0, 0.32);
+
+    // Matte warm charcoal pine-soot core -> misty ash-slate lighter washes
+    float3 inkRgb = mix(sootColor.rgb, ashColor.rgb, smoothstep(0.18, 0.88, fiveTone));
+
+    // Fine carbon soot powder granularity (matte Xuan ink tooth, NOT glossy)
+    float sootGrain = valueNoise(p * 0.62);
+    float xuanTooth = valueNoise(p * 0.24 + float2(8.1, 2.5));
+    inkRgb *= mix(0.88, 1.08, sootGrain * 0.55 + xuanTooth * 0.45);
+
+    // 2. Dry-brush Flying White (飞白) fiber streaks running slightly diagonally like wolf-hair bristles
+    float angle = -0.14;
+    float2 bp = float2(
+        p.x * cos(angle) - p.y * sin(angle),
+        p.x * sin(angle) + p.y * cos(angle)
+    );
+    // Elongated bristle tracks: high frequency perpendicular to brush stroke, stretched along it
+    float bristleFine = valueNoise(float2(bp.x * 0.018 + slowDrift * 0.008, bp.y * 0.52 + midWash * 2.2));
+    float bristleBold = valueNoise(float2(bp.x * 0.009, bp.y * 0.22 + macroInk * 1.9));
+    float dryMask = smoothstep(0.46, 0.78, bristleFine * 0.66 + bristleBold * 0.34);
+    // Concentrate flying-white subtly inside broader strokes and along trailing wash zones
+    float dryZone = smoothstep(0.22, 0.72, midWash) * smoothstep(0.10, 0.44, bC);
+    float flyingMask = clamp(dryMask * (0.55 + 0.45 * dryZone) * fWhite, 0.0, 0.94);
+    // Flying-white reveals warm Xuan rice-paper fiber inside the ink stroke!
+    float3 xuanFiber = mix(ashColor.rgb, paperEdgeColor.rgb, 0.80);
+    inkRgb = mix(inkRgb, xuanFiber, flyingMask * 0.88);
+
+    // 3. Dark pooled ink accumulation ring (积墨) just inside the outer bevel contour
+    float ringCenter = 0.56;
+    float ringWidth = 0.24;
+    float poolBand = exp(-pow((bC - ringCenter) / ringWidth, 2.0));
+    float poolIrreg = 0.55 + 0.45 * valueNoise(p * 0.045 + float2(3.7, 11.2));
+    float poolAmount = poolBand * poolIrreg * pRing;
+    float3 jimoCol = sootColor.rgb * 0.42;
+    inkRgb = mix(inkRgb, jimoCol, poolAmount * 0.80);
+
+    // 4. Delicate warm rice-paper / ash-silver outer contour halo so pine-soot ink reads crisply on dark stages
+    // Kept tight to the outermost antialiased silhouette edge (reads like wet ink feather edge on rice paper)
+    float outerEdge = 1.0 - smoothstep(0.12, 0.48, bC);
+    float innerFeather = smoothstep(0.10, 0.42, bC) * (1.0 - smoothstep(0.42, 0.66, bC));
+    inkRgb = mix(inkRgb, mix(ashColor.rgb, paperEdgeColor.rgb, 0.78), outerEdge * 0.86 * eCont);
+    inkRgb = mix(inkRgb, paperEdgeColor.rgb, innerFeather * 0.24 * eCont);
+
+    // Subtle soft diagonal calligraphy luminance sweep across line so dark matte tones never flatten
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float yGrad = 1.0 - clamp(p.y / safeCanvas.y, 0.0, 1.0);
+    inkRgb *= (0.93 + 0.10 * yGrad);
+
+    inkRgb = clamp(inkRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * sootColor.a, 0.0, 1.0);
+    return half4(inkRgb * outAlpha, outAlpha);
+}

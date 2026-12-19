@@ -1,0 +1,143 @@
+uniform shader coverage;
+uniform shader bevel;
+uniform shader backdrop;
+layout(color) uniform float4 silverTint;
+uniform float reflectStrength;
+uniform float reflectWarpPx;
+uniform float chromeContrast;
+uniform float bevelHighlight;
+uniform float glintSpeed;
+uniform float opacity;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float3 toStraightRgb(half4 c) {
+    return c.a > 0.001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.0);
+}
+
+float3 studioChromeEnv(float3 reflDir, float contrastAmt, float yLocal) {
+    // 经典摄影棚液态铬银环境映射：冷白顶灯 + 锐利水银地平线 + 深青钢暗带 + 亮银反光
+    float h = clamp(reflDir.y * 0.52 + yLocal * 0.36 + 0.5, 0.0, 1.0);
+    float bandX = 0.06 * sin(reflDir.x * 5.2 + yLocal * 2.4);
+    float e = clamp(h + bandX, 0.0, 1.0);
+
+    float3 skyHi = float3(0.95, 0.98, 1.00);
+    float3 midSteel = float3(0.62, 0.69, 0.78);
+    float3 darkHorizon = float3(0.18, 0.23, 0.31);
+    float3 lowerBounce = float3(0.84, 0.89, 0.95);
+    float3 floorSlate = float3(0.45, 0.51, 0.60);
+
+    float3 env;
+    if (e < 0.34) {
+        env = mix(skyHi, midSteel, smoothstep(0.02, 0.34, e));
+    } else if (e < 0.50) {
+        env = mix(midSteel, darkHorizon, smoothstep(0.34, 0.50, e));
+    } else if (e < 0.56) {
+        // 锐利液态铬银地平线跳变
+        env = mix(darkHorizon, lowerBounce, smoothstep(0.49, 0.56, e));
+    } else if (e < 0.80) {
+        env = mix(lowerBounce, floorSlate, smoothstep(0.56, 0.80, e));
+    } else {
+        env = mix(floorSlate, float3(0.76, 0.82, 0.90), smoothstep(0.80, 1.0, e));
+    }
+
+    // 反差控制（平滑向中性银灰收敛）
+    float luma = dot(env, float3(0.2126, 0.7152, 0.0722));
+    float3 flatSilver = float3(0.74, 0.78, 0.83);
+    return mix(flatSilver, mix(float3(luma), env, 1.0 + 0.22 * contrastAmt), mix(0.35, 1.0, contrastAmt));
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float t = timeSeconds * clamp(glintSpeed, 0.0, 2.0);
+    float reflAmt = clamp(reflectStrength, 0.0, 1.0);
+    float warpPx = clamp(reflectWarpPx, 0.0, 28.0);
+    float cCon = clamp(chromeContrast, 0.0, 1.0);
+    float bHl = clamp(bevelHighlight, 0.0, 1.5);
+
+    // 1. 多尺度平滑覆盖场构建锋利金属斜角倒角法线
+    float bC = clamp(float(bevel.eval(p).a), 0.0, 1.0);
+    float bL1 = float(bevel.eval(p - float2(1.8, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.8, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.8)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.8)).a);
+    float bL2 = float(bevel.eval(p - float2(4.2, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(4.2, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 4.2)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 4.2)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.62 + float2(bL2 - bR2, bU2 - bD2) * 0.38;
+    float gradLen = length(grad);
+    float2 bNormal = gradLen > 0.001 ? grad / gradLen : float2(0.0, 0.0);
+    float slope = clamp(gradLen * 2.65, 0.0, 1.0);
+    float rimCurve = pow(max(slope, 0.0001), 0.72);
+
+    // 极其细微的液态水银表面张力涟漪（镜面主区依然锐利如镜）
+    float rippleX = sin(p.x * 0.045 + p.y * 0.025 + t * 1.4) * 0.055;
+    float rippleY = cos(p.y * 0.052 - p.x * 0.018 - t * 1.1) * 0.055;
+    float2 nXY = bNormal * (0.92 * rimCurve) + float2(rippleX, rippleY) * (0.35 + 0.65 * clamp(bC, 0.0, 1.0));
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.92) {
+        nXY *= inversesqrt(nLenSq / 0.92);
+        nLenSq = 0.92;
+    }
+    float3 N = float3(nXY, sqrt(max(0.08, 1.0 - nLenSq)));
+
+    // 2. 真实下层画面曲面镜面反射（沿斜角法线与水银曲率扭曲采样）
+    float2 mirrorOffset = nXY * warpPx + float2(0.0, -warpPx * 0.32);
+    half4 bgSample = backdrop.eval(p + mirrorOffset);
+    float bgAlpha = clamp(float(bgSample.a), 0.0, 1.0);
+    float3 bgRgb = toStraightRgb(bgSample);
+
+    // 高反光铬镜环境映射（保证即便背景纯平或深暗也能一眼看出锐利水银镜面）
+    float yLocal = clamp((p.y - safeCanvas.y * 0.42) / max(safeCanvas.y * 0.22, 80.0), -0.8, 0.8);
+    float3 reflDir = reflect(float3(0.0, 0.0, -1.0), N);
+    float3 envChrome = studioChromeEnv(reflDir, cCon, yLocal);
+
+    // 将下层倒影微微提亮、略降饱和，并抬升暗部底限防止深底隐身
+    float bgLuma = dot(bgRgb, float3(0.2126, 0.7152, 0.0722));
+    float3 silveredBg = mix(float3(bgLuma), bgRgb, 0.52) * silverTint.rgb;
+    silveredBg = clamp(pow(max(silveredBg, float3(0.0001)), float3(0.84)) * 1.18, float3(0.0), float3(1.0));
+    silveredBg = mix(float3(0.46, 0.52, 0.60), silveredBg, 0.72);
+
+    float effRefl = reflAmt * bgAlpha * (0.55 + 0.45 * (1.0 - rimCurve * 0.3));
+    float3 mirrorRgb = mix(envChrome * silverTint.rgb, silveredBg, effRefl * 0.54);
+    // 强化锐利铬银反差曲线
+    mirrorRgb = mix(mirrorRgb, smoothstep(float3(0.04), float3(0.96), mirrorRgb), 0.28 * cCon);
+
+    // 3. 锋利斜向水银高光刀锋扫辉（双锋线主/副反光）
+    float diag = uv.x * 1.65 - uv.y * 0.92 - t * 0.46 + (N.x * 0.055 - N.y * 0.045);
+    float glintPhase = fract(diag * 0.65);
+    float razorGlint = exp(-pow((glintPhase - 0.50) * 28.0, 2.0));
+    float twinGlint = exp(-pow((glintPhase - 0.56) * 44.0, 2.0)) * 0.68;
+    float broadSheen = exp(-pow((glintPhase - 0.51) * 7.5, 2.0)) * 0.28;
+    float sweepTotal = clamp(razorGlint * 0.92 + twinGlint + broadSheen, 0.0, 1.0);
+
+    // 4. 锐利金属斜角边光：左上刺白刀锋高光 + 右下深钢反射暗槽 + 菲涅尔亮边
+    float3 keyDir = normalize(float3(-0.62, -0.74, 0.26));
+    float3 bounceDir = normalize(float3(0.58, 0.72, 0.38));
+    float3 halfKey = normalize(keyDir + float3(0.0, 0.0, 1.0));
+    float3 halfBounce = normalize(bounceDir + float3(0.0, 0.0, 1.0));
+
+    float bevelSpec = pow(max(clamp(dot(N, halfKey), 0.0, 1.0), 0.0001), 36.0) * (0.45 + 1.0 * rimCurve);
+    float bevelRim = pow(max(clamp(dot(N, halfBounce), 0.0, 1.0), 0.0001), 16.0) * 0.52 * rimCurve;
+    float fresnel = pow(max(clamp(1.0 - N.z, 0.0, 1.0), 0.0001), 2.4);
+
+    float crease = smoothstep(0.32, 0.96, rimCurve) * clamp(dot(-bNormal, keyDir.xy), 0.0, 1.0);
+    mirrorRgb *= (1.0 - 0.30 * crease);
+
+    float3 whiteSteel = float3(0.97, 0.99, 1.0);
+    float3 finalRgb = mirrorRgb;
+    finalRgb = mix(finalRgb, whiteSteel, clamp(sweepTotal * 0.78 * (0.55 + 0.45 * bHl), 0.0, 0.92));
+    finalRgb += whiteSteel * clamp((bevelSpec * 0.98 + bevelRim * 0.56 + fresnel * 0.40) * bHl, 0.0, 1.0);
+    finalRgb = clamp(finalRgb, float3(0.0), float3(1.0));
+
+    float outAlpha = clamp(cov * silverTint.a * clamp(opacity, 0.3, 1.0), 0.0, 1.0);
+    return half4(half3(finalRgb) * outAlpha, outAlpha);
+}

@@ -1,0 +1,59 @@
+{
+  "graphVersion": 1,
+  "id": "mercury-pour",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "mercury",
+      "op": "RuntimeShader",
+      "program": "shaders/mercury-pour.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "dripPx": 28.0,
+        "viscosity": 0.68,
+        "chromeStrength": 0.9,
+        "seedOffset": 0.0,
+        "metalTint": { "r": 0.86, "g": 0.91, "b": 0.98, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 46, "maxExpandPx": 46, "maxSampleOffsetPx": 46 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:mercury",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 46 },
+  "composite": { "mode": "sourceOver" }
+}

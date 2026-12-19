@@ -1,0 +1,148 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 tealColor;
+layout(color) uniform float4 coralColor;
+layout(color) uniform float4 goldRimColor;
+uniform float bloomScale;
+uniform float goldLineWidth;
+uniform float flowSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float2 hash22(float2 p) {
+    return float2(
+        hash21(p + float2(13.7, 29.1)),
+        hash21(p + float2(57.3, 11.9))
+    );
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.54;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.65 - p.y * 0.96, p.x * 0.96 + p.y * 1.65) + float2(5.1, 11.8);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+// Returns (edgeDist, cellIdHash, radialDist) for organic Voronoi alcohol-ink drop cells
+float3 voronoiBloom(float2 uv) {
+    float2 g = floor(uv);
+    float2 f = fract(uv);
+    float md1 = 8.0;
+    float md2 = 8.0;
+    float id1 = 0.0;
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+            float2 o = float2(float(dx), float(dy));
+            float2 rnd = hash22(g + o);
+            float2 pt = o + mix(float2(0.16), float2(0.84), rnd);
+            float d = length(f - pt);
+            if (d < md1) {
+                md2 = md1;
+                md1 = d;
+                id1 = hash21(g + o + float2(2.7, 9.3));
+            } else if (d < md2) {
+                md2 = d;
+            }
+        }
+    }
+    return float3(md2 - md1, id1, md1);
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float scale = clamp(bloomScale, 0.4, 2.4);
+    float gWidth = clamp(goldLineWidth, 0.0, 1.0);
+    float t = timeSeconds * clamp(flowSpeed, 0.0, 2.0);
+    float bC = float(bevel.eval(p).a);
+
+    // Organic swirling domain warp mimics alcohol pushing liquid pigment outward
+    float2 warp = float2(
+        fbm(p * 0.014 + float2(t * 0.10, 0.0)),
+        fbm(p * 0.014 + float2(7.3, 2.9 - t * 0.08))
+    ) - 0.5;
+    float2 q = (p + warp * 28.0) / (32.0 * scale);
+
+    // Two overlapping translucent ink bloom layers!
+    float3 layerA = voronoiBloom(q + float2(t * 0.04, -t * 0.02));
+    float3 layerB = voronoiBloom(q * 1.48 + float2(3.4 - t * 0.03, 5.1 + t * 0.02));
+
+    // Jewel-tone alcohol ink palette: peacock-teal, coral-rose, and warm amber-gold
+    float3 amberCol = mix(coralColor.rgb, goldRimColor.rgb, 0.62);
+    float3 baseTintA = mix(tealColor.rgb, coralColor.rgb, smoothstep(0.18, 0.82, layerA.y));
+    float3 baseTintB = mix(coralColor.rgb, amberCol, smoothstep(0.22, 0.86, layerB.y));
+
+    // Alcohol ink drops have translucent bright centers and concentrated jewel-tone rims!
+    float concA = smoothstep(0.05, 0.62, layerA.z);
+    float concB = smoothstep(0.08, 0.60, layerB.z);
+    float3 colA = mix(mix(baseTintA, float3(1.0, 0.96, 0.92), 0.34), baseTintA * 0.72, concA);
+    float3 colB = mix(mix(baseTintB, float3(1.0, 0.94, 0.88), 0.28), baseTintB * 0.78, concB);
+
+    // Blend overlapping translucent layers
+    float mixAB = smoothstep(0.24, 0.76, layerA.y * 0.55 + layerB.y * 0.45 + 0.18 * sin(layerA.z * 6.0));
+    float3 inkRgb = mix(colA, colB, mixAB * 0.72);
+
+    // Internal concentric evaporated tide-line rings inside blooms (signature alcohol ink look!)
+    float rippleA = abs(fract(layerA.z * 2.4 + warp.x * 0.8) - 0.5);
+    float innerTide = 1.0 - smoothstep(0.02, 0.09, rippleA);
+    inkRgb = mix(inkRgb, inkRgb * 0.70, innerTide * 0.32);
+
+    // Crisp shimmering METALLIC GOLD tide-line rims along boundaries between pooled layers!
+    float lineW = mix(0.020, 0.115, gWidth);
+    float rimA = 1.0 - smoothstep(lineW * 0.25, lineW, layerA.x);
+    float rimB = (1.0 - smoothstep(lineW * 0.25, lineW * 0.85, layerB.x)) * 0.78;
+    // Also draw a delicate gold meniscus right around the outer stroke silhouette
+    float outerGold = (1.0 - smoothstep(0.10, 0.34, bC)) * 0.72;
+    float goldMask = clamp(max(max(rimA, rimB), outerGold) * (0.25 + 0.75 * gWidth), 0.0, 1.0);
+
+    // Metallic gold shimmer sweeping across tide-lines
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float2 uv = p / safeCanvas;
+    float shimmer = 0.5 + 0.5 * sin(uv.x * 7.5 - uv.y * 3.8 - t * 2.2 + warp.x * 4.0);
+    float goldGrain = 0.82 + 0.18 * valueNoise(p * 0.65);
+    float3 metallicGold = mix(goldRimColor.rgb * 0.82, float3(1.0, 0.96, 0.76), shimmer * 0.68) * goldGrain;
+
+    // Subtle dark edge contrast just next to each gold line makes it gleam like liquid foil
+    float darkBorderA = (1.0 - smoothstep(lineW, lineW * 2.1, layerA.x)) * (1.0 - rimA);
+    inkRgb *= (1.0 - darkBorderA * 0.28);
+
+    inkRgb = mix(inkRgb, metallicGold, goldMask * 0.92);
+
+    // Glossy resin-like top glaze highlight on stroke bevel
+    float bL = float(bevel.eval(p - float2(1.5, 0.0)).a);
+    float bR = float(bevel.eval(p + float2(1.5, 0.0)).a);
+    float bU = float(bevel.eval(p - float2(0.0, 1.5)).a);
+    float bD = float(bevel.eval(p + float2(0.0, 1.5)).a);
+    float2 nXY = float2(bL - bR, bU - bD) * 1.8;
+    float3 N = normalize(float3(nXY, sqrt(max(0.12, 1.0 - min(dot(nXY, nXY), 0.88)))));
+    float spec = pow(max(dot(N, normalize(float3(-0.4, -0.65, 1.4))), 0.0), 20.0);
+    inkRgb += float3(1.0, 0.97, 0.90) * spec * 0.28;
+
+    inkRgb = clamp(inkRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * tealColor.a, 0.0, 1.0);
+    return half4(inkRgb * outAlpha, outAlpha);
+}

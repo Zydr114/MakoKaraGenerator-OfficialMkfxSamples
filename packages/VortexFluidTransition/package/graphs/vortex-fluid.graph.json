@@ -1,0 +1,60 @@
+{
+  "graphVersion": 1,
+  "id": "vortex-fluid",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "vortex",
+      "op": "RuntimeShader",
+      "program": "shaders/vortex-fluid.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "centerPx": [640.0, 360.0],
+        "swirlTurns": 1.15,
+        "vortexRadiusPx": 84.0,
+        "seedOffset": 0.0,
+        "foamColor": { "r": 0.50, "g": 0.93, "b": 1.0, "a": 0.86 },
+        "deepColor": { "r": 0.08, "g": 0.44, "b": 0.82, "a": 0.62 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 64, "maxExpandPx": 64, "maxSampleOffsetPx": 64 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:vortex",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 64 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,196 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.liquid-flow-transition",
+  "name": "液流涌现",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:85939a04e1769eb8506341114625cc7e594f22e7ac06e9f44b9b858cd1a4d150",
+  "archiveSizeBytes": 7342,
+  "archiveSha256": "e165322d8a5736a011347ab6a53211beee1a3b89aff5daa8729a8a7d117fe680",
+  "lineExitDurationUs": 1400000,
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "liquid-flow-transition",
+      "kind": "controller",
+      "name": "液流涌现出入场",
+      "entryType": "LiquidFlowTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterEnabled",
+        "enterDuration",
+        "exitDuration",
+        "flowPx",
+        "warpScalePx",
+        "edgeSoftness",
+        "staggerRatio",
+        "tintColor",
+        "motionCurve"
+      ],
+      "outputs": [
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "flow",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "liquid-flow",
+      "kind": "graph",
+      "name": "双层域扭曲液流图",
+      "graph": "graphs/liquid-flow.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "enterEnabled",
+      "label": "启用液流涌现入场",
+      "type": "boolean"
+    },
+    {
+      "default": 680000,
+      "id": "enterDuration",
+      "label": "入场时长",
+      "max": 1800000,
+      "min": 120000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 860000,
+      "id": "exitDuration",
+      "label": "退场时长",
+      "max": 1400000,
+      "min": 120000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 26,
+      "id": "flowPx",
+      "label": "流体位移振幅",
+      "max": 36,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 78,
+      "id": "warpScalePx",
+      "label": "湍流涡旋尺度",
+      "max": 180,
+      "min": 36,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.22,
+      "id": "edgeSoftness",
+      "label": "液缘柔化宽度",
+      "max": 0.45,
+      "min": 0.08,
+      "type": "number"
+    },
+    {
+      "default": 0.34,
+      "id": "staggerRatio",
+      "label": "逐字流动错峰比例",
+      "max": 0.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 1,
+        "g": 0.94,
+        "r": 0.45
+      },
+      "id": "tintColor",
+      "label": "液缘高光色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "motionCurve",
+      "label": "过渡缓动曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 653,
+      "sha256": "4d788f3ef65c914904afa8e47826590691bef48a3f7ce995e3ea158b3b0c9f2c"
+    },
+    {
+      "path": "graphs/liquid-flow.graph.json",
+      "role": "graph",
+      "sizeBytes": 1558,
+      "sha256": "6a89803dd11c953f39bf9a938d8e9a5c6284e60ea25911f512255f141b57ea0e"
+    },
+    {
+      "path": "shaders/liquid-flow.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 509,
+      "sha256": "58e839ca6da39745ec111089b4c012280e91d9f81671aab4efc0f6ce372febc1"
+    },
+    {
+      "path": "shaders/liquid-flow.sksl",
+      "role": "shader",
+      "sizeBytes": 3806,
+      "sha256": "bb9cf6d51bf75a6e4dd28b900c37a1512fb81f6f620f3302b4973bf58b834457"
+    },
+    {
+      "path": "src/LiquidFlowTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 10143,
+      "sha256": "c7830d7322ad360dae27a1c59f4cae16a2d2d5f3a5b58ac11ac01579194b0254"
+    }
+  ],
+  "readme": "# 液流涌现 (`LiquidFlowTransition`)\n\n采用**两阶段 FBM Domain Warping（域扭曲）**构建有机流体速度场的出入场过渡效果。\n\n## 效果特点\n- **双层域扭曲涡旋流**：`q -> r -> warpField` 的两级流体域扭曲推动字形像素在入场时从上游涌入凝聚、退场时顺流剪切拉展并溶散。\n- **青白液缘高光与肿胀折射**：溶散前缘伴随微幅双采样液膜厚度感与青白焦散边缘染色，深浅背景与透明通道下均清透自然。\n- **长句自适应错峰与零分配LUT**：支持按行比例压缩逐字流动错峰，静息期自动跳过绑定图以保持字形锐利。\n"
+}

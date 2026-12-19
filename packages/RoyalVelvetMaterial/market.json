@@ -1,0 +1,19 @@
+{
+  "slug": "royal-velvet-material",
+  "packageId": "makokara.official.royal-velvet-material",
+  "title": "丝绒绒面",
+  "subtitle": "Royal Velvet",
+  "summary": "深邃酒红压绒丝绒材质，以强烈掠角绒光亮边与柔软倒毛暗影勾勒出奢华绒面触感。",
+  "category": "material",
+  "tags": ["文字材质", "丝绒", "绯红", "透明安全"],
+  "uses": ["material"],
+  "looks": ["silk", "crimson", "blur"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 95,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["暗夜爵士", "歌剧抒情", "复古华丽", "剧场舞台MV"]
+}

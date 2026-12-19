@@ -1,0 +1,20 @@
+{
+  "programVersion": 1,
+  "source": "shaders/mint-stroke.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "mode", "type": "float" },
+    { "name": "progress", "type": "float" },
+    { "name": "centerPx", "type": "float2" },
+    { "name": "halfSizePx", "type": "float2" },
+    { "name": "outlineWidthPx", "type": "float" },
+    { "name": "glowIntensity", "type": "float" },
+    { "name": "seedOffset", "type": "float" },
+    { "name": "mintColor", "type": "color" },
+    { "name": "deepMintColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyph", "type": "coverage" }
+  ]
+}

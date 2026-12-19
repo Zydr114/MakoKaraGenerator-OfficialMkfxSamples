@@ -1,0 +1,142 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.sheen-fountain-ink-material",
+  "name": "钢笔彩墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:792f0567734c77a64a17537d457c104d69dd5a940266a93aa7b821c5f58a2526",
+  "archiveSizeBytes": 5626,
+  "archiveSha256": "d4a7fc42422e4a690545eefcc7a34fb832d80e83ecf9b109d7cb65f0fe07128c",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "sheen-fountain-ink-material",
+      "kind": "material",
+      "name": "钢笔彩墨材质",
+      "graph": "graphs/sheen-fountain-ink-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "inkBaseColor",
+        "poolColor",
+        "sheenColor",
+        "sheenIntensity",
+        "wetGloss",
+        "shimmerSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.64,
+        "g": 0.56,
+        "r": 0.09
+      },
+      "id": "inkBaseColor",
+      "label": "孔雀青主墨",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.34,
+        "g": 0.2,
+        "r": 0.05
+      },
+      "id": "poolColor",
+      "label": "普鲁士积墨色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.48,
+        "g": 0.3,
+        "r": 0.96
+      },
+      "id": "sheenColor",
+      "label": "金属紫红Sheen",
+      "type": "color"
+    },
+    {
+      "default": 0.92,
+      "id": "sheenIntensity",
+      "label": "Sheen偏光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.8,
+      "id": "wetGloss",
+      "label": "湿润液面反光",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "shimmerSpeed",
+      "label": "流光角度速度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 547,
+      "sha256": "bccf50ee2c55d9bbf565816ca363e5e1cc759383c730b31e96d208768050e0e1"
+    },
+    {
+      "path": "graphs/sheen-fountain-ink-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 2188,
+      "sha256": "446d89856e306433cc8b5e8ebb9bf15680f599103af143e4c811106c13b92b84"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 634,
+      "sha256": "a3f3585ccf8e79a92e159ed8536c189e256dee00dcfecb756470f5dccf9e8d8d"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink-material.sksl",
+      "role": "shader",
+      "sizeBytes": 5200,
+      "sha256": "69ad58fb5d757f2c4b8916d52dab0cfda3a17f70c42a1d132714bae1fd800743"
+    }
+  ],
+  "readme": "# 钢笔彩墨 (Sheen Fountain Ink)\n\n零 C# 纯 SkSL 文字材质包：模拟高浓度孔雀青/蓝黑钢笔彩墨在光滑纸面上的湿润积墨与炫目铜红偏光（Sheen）。\n\n- **浓淡积墨分层**：液态墨水在笔画边缘与内部高密度区自然聚拢成深邃普鲁士蓝黑。\n- **边缘铜红偏光**：金属光泽的紫红—古铜偏光严格沿着积墨边缘环与高光倾角绽放。\n- **湿润液面反光**：依托柔和倒角法线呈现圆润水亮的钢笔墨迹表面高光，透明通道导出完全安全。\n"
+}

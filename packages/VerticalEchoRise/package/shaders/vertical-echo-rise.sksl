@@ -1,0 +1,93 @@
+uniform float progress;
+uniform float echoCount;
+uniform float riseHeightPx;
+uniform float swayPx;
+uniform float widenPx;
+uniform float echoOpacity;
+uniform float swaySign;
+layout(color) uniform float4 echoTintColor;
+
+uniform shader original;
+
+half4 sampleWidened(float2 p, float2 offset, float spread, float4 tint, float alphaMul) {
+    float2 q = p - offset;
+    half4 s;
+    if (spread > 0.25) {
+        half4 sc = original.eval(q);
+        half4 sl = original.eval(q - float2(spread, 0.0));
+        half4 sr = original.eval(q + float2(spread, 0.0));
+        s = half4(float4(sc) * 0.5 + (float4(sl) + float4(sr)) * 0.25);
+    } else {
+        s = original.eval(q);
+    }
+
+    if (s.a <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 straight = clamp(float3(s.rgb) / max(0.001, float(s.a)), 0.0, 1.0);
+    float3 mixed = mix(straight, tint.rgb, clamp(tint.a, 0.0, 0.9));
+    float a = clamp(float(s.a) * alphaMul, 0.0, 1.0);
+    return half4(half3(clamp(mixed * a, 0.0, a)), half(a));
+}
+
+half4 main(float2 p) {
+    float u = clamp(progress, 0.0, 1.0);
+    half4 orig = original.eval(p);
+
+    if (u <= 0.002 || u >= 0.998 || echoOpacity <= 0.002 || riseHeightPx <= 0.1) {
+        return orig;
+    }
+
+    float count = clamp(echoCount, 2.0, 5.0);
+    float span = 0.68;
+    float stepDelay = 0.32 / (count - 1.0);
+
+    float3 accRgb = float3(0.0);
+    float accA = 0.0;
+
+    // 从最先剥离（最高、最淡）到最新剥离（最低、较实）依次叠合
+    for (int idx = 0; idx < 5; idx++) {
+        float k = float(idx);
+        if (k >= count - 0.01) {
+            continue;
+        }
+
+        float delay = k * stepDelay;
+        float lt = clamp((u - delay) / span, 0.0, 1.0);
+        if (lt <= 0.002 || lt >= 0.998) {
+            continue;
+        }
+
+        float riseT = pow(lt, 0.88);
+        float dy = -riseHeightPx * riseT;
+        float swayPhase = lt * 5.2 + k * 1.15;
+        float dx = sin(swayPhase) * swayPx * swaySign * smoothstep(0.0, 0.25, lt) * (0.45 + 0.55 * lt);
+        float spread = widenPx * riseT;
+
+        float fadeIn = smoothstep(0.0, 0.12, lt);
+        float fadeOut = pow(max(0.0, 1.0 - smoothstep(0.28, 1.0, lt)), 1.15);
+        float layerWeight = 0.84 + 0.16 * (k / max(1.0, count - 1.0));
+        float alphaMul = clamp(echoOpacity * fadeIn * fadeOut * layerWeight, 0.0, 1.0);
+        if (alphaMul <= 0.003) {
+            continue;
+        }
+
+        // 随高度增加略微提高薄雾混合感
+        float4 tint = float4(echoTintColor.rgb, clamp(echoTintColor.a * (0.4 + 0.6 * riseT), 0.0, 0.92));
+        half4 echo = sampleWidened(p, float2(dx, dy), spread, tint, alphaMul);
+        if (echo.a <= 0.002) {
+            continue;
+        }
+
+        float ea = float(echo.a);
+        accRgb = float3(echo.rgb) + accRgb * (1.0 - ea);
+        accA = ea + accA * (1.0 - ea);
+    }
+
+    // 原字置于最顶层保持清晰可读
+    float oa = float(orig.a);
+    float outA = clamp(oa + accA * (1.0 - oa), 0.0, 1.0);
+    float3 outRgb = clamp(float3(orig.rgb) + accRgb * (1.0 - oa), 0.0, outA);
+    return half4(half3(outRgb), half(outA));
+}

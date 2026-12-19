@@ -1,0 +1,80 @@
+{
+  "graphVersion": 1,
+  "id": "outline-trace-graph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "trace",
+      "op": "RuntimeShader",
+      "program": "shaders/outline-trace.program.json",
+      "children": {
+        "original": "input:original",
+        "glyph": "input:glyph"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "centerPx": [640.0, 360.0],
+        "halfSizePx": [52.0, 52.0],
+        "outlineWidthPx": 2.4,
+        "dashSegments": 6.0,
+        "glowIntensity": 0.85,
+        "seedOffset": 0.0,
+        "primaryColor": { "r": 0.51, "g": 0.89, "b": 1.0, "a": 1.0 },
+        "secondaryColor": { "r": 0.761, "g": 0.608, "b": 1.0, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 18, "maxExpandPx": 24, "maxSampleOffsetPx": 16 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:trace",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 24 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,68 @@
+uniform float2 center;
+uniform float progress;
+uniform float echoScale;
+uniform float echoOpacity;
+layout(color) uniform float4 primaryColor;
+layout(color) uniform float4 secondaryColor;
+
+uniform shader original;
+
+float easeOutCubic(float t) {
+    float inv = 1.0 - clamp(t, 0.0, 1.0);
+    return 1.0 - inv * inv * inv;
+}
+
+float2 clampedSamplePos(float2 p, float scale) {
+    float2 rel = p - center;
+    float2 target = center + rel / max(1.0, scale);
+    float2 delta = target - p;
+    float len = length(delta);
+    float maxOff = 114.0;
+    if (len > maxOff) {
+        return p + delta * (maxOff / len);
+    }
+    return target;
+}
+
+half4 tintGlyph(half4 s, float3 tintRgb, float alphaMul) {
+    if (s.a <= 0.001 || alphaMul <= 0.001) {
+        return half4(0.0);
+    }
+    float a = float(s.a);
+    float3 straight = float3(s.rgb) / a;
+    float lum = dot(straight, float3(0.299, 0.587, 0.114));
+    // 纯净通透高光染色，避免原字黑描边混合成浑浊暗褐
+    float3 rgb = clamp(tintRgb * (0.82 + 0.32 * lum) + straight * 0.08, 0.0, 1.0);
+    float outA = clamp(a * alphaMul, 0.0, 1.0);
+    return half4(half3(rgb * outA), half(outA));
+}
+
+half4 main(float2 p) {
+    float t = clamp(progress, 0.0, 1.0);
+    if (t <= 0.001 || t >= 0.999) {
+        return original.eval(p);
+    }
+
+    float maxS = clamp(echoScale, 1.05, 1.75);
+    float op = clamp(echoOpacity, 0.0, 1.0);
+
+    // 外层重影：更快扩散放大，暖金外环色调
+    float outerEase = easeOutCubic(t);
+    float sOuter = 1.0 + (maxS - 1.0) * outerEase;
+    float aOuter = op * 0.56 * smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.32, 1.0, t));
+    half4 outer = tintGlyph(original.eval(clampedSamplePos(p, sOuter)), secondaryColor.rgb, aOuter);
+
+    // 内层重影：稍晚一点迸发，青白内环色调
+    float tInner = clamp((t - 0.10) / 0.90, 0.0, 1.0);
+    float innerEase = easeOutCubic(tInner);
+    float sInner = 1.0 + (maxS - 1.0) * 0.56 * innerEase;
+    float aInner = op * 0.78 * smoothstep(0.0, 0.14, tInner) * (1.0 - smoothstep(0.28, 1.0, tInner));
+    half4 inner = tintGlyph(original.eval(clampedSamplePos(p, sInner)), primaryColor.rgb, aInner);
+
+    half4 acc = outer;
+    acc = inner + acc * half(1.0 - float(inner.a));
+
+    // 原字形锐利置顶
+    half4 orig = original.eval(p);
+    return orig + acc * half(1.0 - float(orig.a));
+}

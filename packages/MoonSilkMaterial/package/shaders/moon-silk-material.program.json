@@ -1,0 +1,21 @@
+{
+  "programVersion": 1,
+  "source": "shaders/moon-silk-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "baseColor", "type": "color" },
+    { "name": "celadonColor", "type": "color" },
+    { "name": "mistColor", "type": "color" },
+    { "name": "rippleDepth", "type": "float" },
+    { "name": "gauzeWeave", "type": "float" },
+    { "name": "luminousGlow", "type": "float" },
+    { "name": "windSpeed", "type": "float" },
+    { "name": "opacity", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "bevel", "type": "color" }
+  ]
+}

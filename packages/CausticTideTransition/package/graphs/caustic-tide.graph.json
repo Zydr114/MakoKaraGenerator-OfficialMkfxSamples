@@ -1,0 +1,62 @@
+{
+  "graphVersion": 1,
+  "id": "caustic-tide",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "tide",
+      "op": "RuntimeShader",
+      "program": "shaders/caustic-tide.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "mode": 1.0,
+        "progress": 0.0,
+        "lineRect": [200.0, 280.0, 1080.0, 440.0],
+        "waveAngleRad": 0.279,
+        "crestWidthPx": 92.0,
+        "refractPx": 14.0,
+        "prismPx": 3.5,
+        "seedOffset": 0.0,
+        "causticColor": { "r": 0.38, "g": 0.95, "b": 1.0, "a": 0.90 },
+        "foamColor": { "r": 0.92, "g": 0.99, "b": 1.0, "a": 0.88 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 48, "maxExpandPx": 48, "maxSampleOffsetPx": 48 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:tide",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 48 },
+  "composite": { "mode": "sourceOver" }
+}

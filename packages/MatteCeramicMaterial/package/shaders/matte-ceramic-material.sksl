@@ -1,0 +1,167 @@
+uniform shader coverage;
+uniform shader bevel;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 shadowColor;
+layout(color) uniform float4 rimColor;
+uniform float speckleDensity;
+uniform float matteRoughness;
+uniform float rimSheen;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float2 hash22(float2 p) {
+    return float2(
+        hash21(p + float2(13.7, 29.1)),
+        hash21(p + float2(57.3, 11.9))
+    );
+}
+
+float valueNoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float clayFbm(float2 p) {
+    float v = 0.0;
+    float amp = 0.52;
+    for (int i = 0; i < 3; i++) {
+        v += amp * valueNoise(p);
+        p = float2(p.x * 1.72 - p.y * 0.88, p.x * 0.88 + p.y * 1.72) + float2(9.2, 4.7);
+        amp *= 0.48;
+    }
+    return v;
+}
+
+float mineralSpeckle(float2 p, float cellPx, float threshold, float maxRadius) {
+    float2 uv = p / cellPx;
+    float2 g = floor(uv);
+    float2 f = fract(uv);
+    float mark = 0.0;
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+            float2 o = float2(float(dx), float(dy));
+            float2 id = g + o;
+            float rnd = hash21(id * 1.37 + float2(3.1, 7.7));
+            if (rnd > threshold) {
+                float2 center = o + mix(float2(0.22), float2(0.78), hash22(id));
+                float r = mix(0.08, maxRadius, hash21(id + float2(19.4, 2.3)));
+                float dist = length(f - center);
+                float spot = 1.0 - smoothstep(r * 0.42, r, dist);
+                mark = max(mark, spot * mix(0.55, 1.0, hash21(id + float2(6.5, 43.2))));
+            }
+        }
+    }
+    return mark;
+}
+
+half4 main(float2 p) {
+    float cov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float rough = clamp(matteRoughness, 0.0, 1.0);
+    float spk = clamp(speckleDensity, 0.0, 1.0);
+    float rSheen = clamp(rimSheen, 0.0, 1.0);
+
+    // Soft pillowed contour normal from blurred coverage field
+    float bC = float(bevel.eval(p).a);
+    float bL1 = float(bevel.eval(p - float2(1.2, 0.0)).a);
+    float bR1 = float(bevel.eval(p + float2(1.2, 0.0)).a);
+    float bU1 = float(bevel.eval(p - float2(0.0, 1.2)).a);
+    float bD1 = float(bevel.eval(p + float2(0.0, 1.2)).a);
+
+    float bL2 = float(bevel.eval(p - float2(2.6, 0.0)).a);
+    float bR2 = float(bevel.eval(p + float2(2.6, 0.0)).a);
+    float bU2 = float(bevel.eval(p - float2(0.0, 2.6)).a);
+    float bD2 = float(bevel.eval(p + float2(0.0, 2.6)).a);
+
+    float2 grad = float2(bL1 - bR1, bU1 - bD1) * 0.45 + float2(bL2 - bR2, bU2 - bD2) * 0.55;
+    float gLen = length(grad);
+    float slope = clamp(gLen * 2.2, 0.0, 1.0);
+
+    // Perturb normal slightly with velvety clay micro-relief so light breaks organically
+    float microX = (valueNoise(p * 0.42 + float2(1.7, 3.1)) - 0.5) * 0.22 * rough;
+    float microY = (valueNoise(p * 0.42 + float2(11.3, 7.9)) - 0.5) * 0.22 * rough;
+    float2 nXY = (gLen > 0.0008 ? (grad / gLen) * slope * 0.85 : float2(0.0)) + float2(microX, microY);
+    float nZ = sqrt(max(0.08, 1.0 - min(dot(nXY, nXY), 0.92)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    // Gentle unglazed clay body variation + subtle wheel-thrown horizontal turning striations
+    float bodyVar = clayFbm(p * 0.018);
+    float turning = sin(p.y * 0.24 + clayFbm(p * 0.03) * 3.2) * 0.5 + 0.5;
+    float fineChalk = (valueNoise(p * 0.72) - 0.5) * 0.055 * rough;
+    float coarseClay = (bodyVar - 0.5) * 0.14;
+
+    float3 clayRgb = mix(baseColor.rgb, shadowColor.rgb, clamp(0.10 + (1.0 - bodyVar) * 0.18, 0.0, 0.42));
+    clayRgb += float3((turning - 0.5) * 0.025 * rough + fineChalk + coarseClay);
+
+    // Multi-scale kiln-fired iron & stoneware mineral speckles
+    float darkThresh1 = mix(0.98, 0.62, spk);
+    float darkThresh2 = mix(0.99, 0.70, spk);
+    float warmThresh = mix(0.98, 0.66, spk);
+
+    float bigIron = mineralSpeckle(p, 14.0, darkThresh1, 0.17);
+    float fineIron = mineralSpeckle(p + float2(8.3, 5.1), 7.5, darkThresh2, 0.17);
+    float sandFleck = mineralSpeckle(p + float2(4.7, 13.2), 10.5, warmThresh, 0.19);
+    float grit = smoothstep(0.88, 0.99, hash21(floor(p * 0.95))) * spk * 0.34;
+
+    float3 ironCol = mix(shadowColor.rgb * 0.28, float3(0.14, 0.10, 0.08), 0.62);
+    float3 warmMineralCol = mix(shadowColor.rgb, float3(0.66, 0.48, 0.34), 0.48);
+    clayRgb = mix(clayRgb, ironCol, clamp(bigIron * 0.88 + fineIron * 0.66 + grit, 0.0, 0.90));
+    clayRgb = mix(clayRgb, warmMineralCol, sandFleck * 0.42 * spk);
+
+    // Calm gallery key light drifting subtly over time (Oren-Nayar inspired velvety diffuse)
+    float driftX = sin(timeSeconds * 0.32) * 0.12;
+    float driftY = cos(timeSeconds * 0.24) * 0.08;
+    float3 L = normalize(float3(-0.46 + driftX, -0.72 + driftY, 0.52));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float NdotL = max(dot(N, L), 0.0);
+    float NdotV = max(dot(N, V), 0.001);
+
+    // Wrapped velvety Lambertian + simplified Oren-Nayar powder brightening
+    float wrapDiff = clamp((dot(N, L) + 0.42) / 1.42, 0.0, 1.0);
+    float sigma2 = rough * rough;
+    float A = 1.0 - 0.5 * (sigma2 / (sigma2 + 0.33));
+    float B = 0.45 * (sigma2 / (sigma2 + 0.09));
+    float sinAlpha = sqrt(max(0.0, 1.0 - min(NdotL, NdotV) * min(NdotL, NdotV)));
+    float tanBeta = sqrt(max(0.0, 1.0 - max(NdotL, NdotV) * max(NdotL, NdotV))) / max(max(NdotL, NdotV), 0.15);
+    float orenNayar = wrapDiff * (A + B * max(0.0, 0.4) * sinAlpha * tanBeta);
+
+    // Blend luminous warm bisque ivory with earthy stoneware shadow tone (avoid muddy dark thin strokes)
+    float shade = clamp(orenNayar, 0.0, 1.0);
+    float3 litRgb = mix(mix(shadowColor.rgb, clayRgb, 0.46), clayRgb, smoothstep(0.06, 0.72, shade));
+
+    // Soft velvety satin rim sheen (NO mirror specular! Broad powdery grazing glow)
+    float fresnel = pow(1.0 - NdotV, 2.0);
+    float upperCatch = smoothstep(-0.15, 0.85, -N.y * 0.72 - N.x * 0.55);
+    float velvetRim = fresnel * (0.42 + 0.58 * upperCatch) * slope * rSheen;
+    litRgb = mix(litRgb, rimColor.rgb, clamp(velvetRim * 0.72, 0.0, 0.62));
+
+    // Delicate kiln-fired edge glaze break kept tight to the perimeter so ivory ceramic stays luminous
+    float edgeBreak = 1.0 - smoothstep(0.12, 0.36, bC);
+    float innerShadow = (1.0 - smoothstep(0.28, 0.62, bC)) * smoothstep(0.08, 0.82, N.y * 0.6 + N.x * 0.45);
+    float3 edgeClayCol = mix(shadowColor.rgb, shadowColor.rgb * 0.66, 0.42);
+    litRgb = mix(litRgb, edgeClayCol, edgeBreak * 0.38 + innerShadow * 0.22);
+
+    // Subtle matte gallery top-down softness across canvas height
+    float2 safeCanvas = max(canvasSize, float2(640.0, 360.0));
+    float airFalloff = 1.0 - clamp(p.y / safeCanvas.y, 0.0, 1.0);
+    litRgb *= (0.94 + 0.08 * airFalloff);
+
+    litRgb = clamp(litRgb, float3(0.0), float3(1.0));
+    float outAlpha = clamp(cov * baseColor.a, 0.0, 1.0);
+    return half4(litRgb * outAlpha, outAlpha);
+}
