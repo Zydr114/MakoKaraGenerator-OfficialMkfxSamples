@@ -14,6 +14,13 @@
     "透明安全",
     "SkSL着色器"
   ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "water",
+    "rain"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

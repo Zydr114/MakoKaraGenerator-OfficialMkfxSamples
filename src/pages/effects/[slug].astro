@@ -1,5 +1,6 @@
 ---
 import { marked } from 'marked';
+import EffectCard from '../../components/EffectCard.astro';
 import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
@@ -9,24 +10,35 @@ import {
 	formatDurationUs,
 	formatRequireLabel,
 	loadPublishedPackages,
+	loadTaxonomy,
 } from '../../lib/catalog';
 import { toAbsoluteUrl, withBase } from '../../lib/paths';
 import { buildAppInstallUri } from '../../lib/protocol';
+import { getSimilarPackages, getTermLabel } from '../../lib/query';
 import type { LoadedMarketPackage, MkfxInspectParameter } from '../../lib/types';
 
 export function getStaticPaths() {
-	return loadPublishedPackages().map((pkg) => ({
+	const allPackages = loadPublishedPackages();
+	const taxonomy = loadTaxonomy();
+	return allPackages.map((pkg) => ({
 		params: { slug: pkg.slug },
-		props: { pkg },
+		props: {
+			pkg,
+			taxonomy,
+			similar: getSimilarPackages(pkg, allPackages, 3),
+		},
 	}));
 }
 
 interface Props {
 	pkg: LoadedMarketPackage;
+	taxonomy: ReturnType<typeof loadTaxonomy>;
+	similar: LoadedMarketPackage[];
 }
 
-const { pkg } = Astro.props;
+const { pkg, taxonomy, similar } = Astro.props;
 const categoryMeta = CATEGORY_MAP.get(pkg.category);
+const homeHref = withBase('');
 const downloadHref = withBase(`files/${pkg.slug}/${pkg.archiveFileName}`);
 const detailApiHref = withBase(`api/v1/packages/${pkg.slug}.json`);
 const catalogRelPath = withBase('api/v1/catalog.json');
@@ -109,9 +121,9 @@ function formatParamRange(param: MkfxInspectParameter): string {
 
 <BaseLayout title={`${pkg.name} · ${MARKET_INFO.name}`} description={pkg.summary}>
 	<main class="container detail-wrap">
-		<a class="breadcrumb" href={withBase('')}>
+		<a class="breadcrumb" id="detail-back-link" href={homeHref}>
 			<Icon name="arrow_back" size={16} />
-			<span>返回全部效果</span>
+			<span>返回效果市场</span>
 		</a>
 
 		<div class="detail-top-grid">
@@ -172,8 +184,23 @@ function formatParamRange(param: MkfxInspectParameter): string {
 
 			<aside class="detail-sidebar">
 				<div>
-					<div class="tag-list" style="margin-bottom: 10px;">
-						<span class="md-tag md-tag-primary">{categoryMeta?.label ?? pkg.category}</span>
+					<div class="tag-list" style="margin-bottom: 12px;">
+						{pkg.uses.map((useId) => (
+							<a
+								class="md-tag md-tag-primary md-tag-link"
+								href={`${homeHref}?tab=all&uses=${encodeURIComponent(useId)}`}
+							>
+								{getTermLabel(taxonomy, 'uses', useId)}
+							</a>
+						))}
+						{pkg.looks.map((lookId) => (
+							<a
+								class="md-tag md-tag-link"
+								href={`${homeHref}?tab=all&looks=${encodeURIComponent(lookId)}`}
+							>
+								{getTermLabel(taxonomy, 'looks', lookId)}
+							</a>
+						))}
 						{pkg.transparentSafe && (
 							<span class="md-tag md-tag-ok">
 								<Icon name="verified" size={13} />
@@ -208,6 +235,28 @@ function formatParamRange(param: MkfxInspectParameter): string {
 						<span>在 App 中安装</span>
 					</a>
 
+					<div class="detail-secondary-actions">
+						<button
+							type="button"
+							class="md-btn md-btn-outlined md-btn-sm"
+							id="detail-save-btn"
+							data-save-btn={pkg.packageId}
+							aria-pressed="false"
+						>
+							<span data-save-icon="off"><Icon name="bookmark" size={16} /></span>
+							<span data-save-icon="on" hidden><Icon name="bookmark_filled" size={16} /></span>
+							<span id="detail-save-label">收藏</span>
+						</button>
+						<button
+							type="button"
+							class="md-btn md-btn-outlined md-btn-sm"
+							id="detail-share-btn"
+						>
+							<Icon name="share" size={16} />
+							<span id="detail-share-label">复制链接</span>
+						</button>
+					</div>
+
 					<p class="protocol-hint" id="protocol-fallback-hint" hidden>
 						已尝试唤起 MakoKaraGenerator。若未自动打开，可直接点击上方「下载 .mkfx」并在样式库中导入。
 					</p>
@@ -218,6 +267,10 @@ function formatParamRange(param: MkfxInspectParameter): string {
 						<div class="spec-row">
 							<dt>版本</dt>
 							<dd class="mono">v{pkg.version}</dd>
+						</div>
+						<div class="spec-row">
+							<dt>主分类</dt>
+							<dd>{categoryMeta?.label ?? pkg.category}</dd>
 						</div>
 						<div class="spec-row">
 							<dt>作者</dt>
@@ -231,6 +284,14 @@ function formatParamRange(param: MkfxInspectParameter): string {
 								)}
 							</dd>
 						</div>
+						{pkg.verified && (
+							<div class="spec-row">
+								<dt>人工验收</dt>
+								<dd>
+									已通过{pkg.verifiedAt ? ` · ${pkg.verifiedAt}` : ''}
+								</dd>
+							</div>
+						)}
 						{pkg.recommendedFor.length > 0 && (
 							<div class="spec-row">
 								<dt>适用场景</dt>
@@ -242,6 +303,9 @@ function formatParamRange(param: MkfxInspectParameter): string {
 							<dd>{pkg.license}</dd>
 						</div>
 					</dl>
+					<p class="spec-footnote">
+						网页端仅展示人工验收记录；导入文件身份由 MakoKaraGenerator App 在安装时实际校验。
+					</p>
 				</div>
 			</aside>
 		</div>
@@ -407,18 +471,40 @@ function formatParamRange(param: MkfxInspectParameter): string {
 				)}
 			</div>
 		</details>
+
+		{similar.length > 0 && (
+			<section class="similar-section" aria-label="相似效果推荐">
+				<div class="shelf-head">
+					<h2>相似效果</h2>
+				</div>
+				<div class="effect-grid similar-grid">
+					{similar.map((item) => (
+						<EffectCard pkg={item} taxonomy={taxonomy} />
+					))}
+				</div>
+			</section>
+		)}
 	</main>
 
 	<script>
+		import {
+			loadSavedPackageIds,
+			normalizeCatalogKey,
+			toggleSavedPackageId,
+		} from '../../lib/favorites';
+
 		const installLink = document.getElementById('app-install-link') as HTMLAnchorElement | null;
 		const fallbackHint = document.getElementById('protocol-fallback-hint');
+		const catalogRel = installLink?.dataset.catalogRel || '';
+		const catalogKey = normalizeCatalogKey(
+			catalogRel ? new URL(catalogRel, window.location.origin).toString() : window.location.href,
+		);
 
 		if (installLink) {
-			const rel = installLink.dataset.catalogRel;
 			const packageId = installLink.dataset.packageId;
 			const slug = installLink.dataset.slug;
-			if (rel && packageId && slug) {
-				const liveCatalog = new URL(rel, window.location.origin).toString();
+			if (catalogRel && packageId && slug) {
+				const liveCatalog = new URL(catalogRel, window.location.origin).toString();
 				const query = new URLSearchParams({ catalog: liveCatalog, packageId, slug });
 				installLink.href = `makokara://market/install?${query.toString()}`;
 			}
@@ -427,6 +513,71 @@ function formatParamRange(param: MkfxInspectParameter): string {
 			});
 		}
 
+		// 若从站内列表页跳来，恢复返回链接到原 query
+		const backLink = document.getElementById('detail-back-link') as HTMLAnchorElement | null;
+		if (backLink && document.referrer) {
+			try {
+				const ref = new URL(document.referrer);
+				const base = new URL(backLink.href, window.location.origin);
+				if (ref.origin === base.origin && ref.pathname === base.pathname) {
+					backLink.href = ref.toString();
+				}
+			} catch {
+				// ignore
+			}
+		}
+
+		// 收藏按钮（详情页主按钮 + 相似效果卡片）
+		function syncDetailSaved() {
+			const saved = new Set(loadSavedPackageIds(catalogKey));
+			document.querySelectorAll<HTMLButtonElement>('[data-save-btn]').forEach((btn) => {
+				const pkgId = btn.dataset.saveBtn;
+				if (!pkgId) return;
+				const isSaved = saved.has(pkgId);
+				btn.setAttribute('aria-pressed', String(isSaved));
+				btn.classList.toggle('is-saved', isSaved);
+				const offIcon = btn.querySelector<HTMLElement>('[data-save-icon="off"]');
+				const onIcon = btn.querySelector<HTMLElement>('[data-save-icon="on"]');
+				if (offIcon) offIcon.hidden = isSaved;
+				if (onIcon) onIcon.hidden = !isSaved;
+				if (btn.id === 'detail-save-btn') {
+					const label = document.getElementById('detail-save-label');
+					if (label) label.textContent = isSaved ? '已收藏' : '收藏';
+				}
+			});
+		}
+		syncDetailSaved();
+
+		document.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement | null;
+			const saveBtn = target?.closest<HTMLButtonElement>('[data-save-btn]');
+			if (!saveBtn) return;
+			e.preventDefault();
+			const pkgId = saveBtn.dataset.saveBtn;
+			if (!pkgId) return;
+			toggleSavedPackageId(catalogKey, pkgId);
+			syncDetailSaved();
+		});
+
+		// 复制分享链接
+		const shareBtn = document.getElementById('detail-share-btn');
+		const shareLabel = document.getElementById('detail-share-label');
+		shareBtn?.addEventListener('click', async () => {
+			const url = window.location.href;
+			try {
+				await navigator.clipboard.writeText(url);
+				if (shareLabel) {
+					shareLabel.textContent = '已复制';
+					setTimeout(() => {
+						shareLabel.textContent = '复制链接';
+					}, 1600);
+				}
+			} catch {
+				window.prompt('复制效果链接：', url);
+			}
+		});
+
+		// 深色舞台 / 透明通道切换
 		const stageViewport = document.getElementById('detail-stage-viewport');
 		const videoEl = document.getElementById('detail-preview-video') as HTMLVideoElement | null;
 		const stageModeBtns = Array.from(
@@ -450,5 +601,67 @@ function formatParamRange(param: MkfxInspectParameter): string {
 				}
 			});
 		}
+
+		// 减少动效偏好：详情页视频默认暂停
+		if (videoEl && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			videoEl.autoplay = false;
+			videoEl.pause();
+		}
+
+		// 相似效果卡片悬停/聚焦 250ms 延迟预览
+		let hoverTimer: number | null = null;
+		let activeVideo: HTMLVideoElement | null = null;
+		let activeCard: HTMLElement | null = null;
+
+		const stopHover = () => {
+			if (hoverTimer !== null) {
+				window.clearTimeout(hoverTimer);
+				hoverTimer = null;
+			}
+			if (activeVideo) {
+				activeVideo.pause();
+				activeVideo.removeAttribute('src');
+				activeVideo.load();
+				activeVideo.remove();
+				activeVideo = null;
+			}
+			if (activeCard) {
+				activeCard.classList.remove('is-playing');
+				activeCard = null;
+			}
+		};
+
+		document.addEventListener('pointerover', (e) => {
+			const media = (e.target as HTMLElement | null)?.closest<HTMLElement>('.card-media');
+			if (!media || (e as PointerEvent).pointerType === 'touch') return;
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			const src = media.dataset.previewSrc;
+			if (!src) return;
+			const card = media.closest<HTMLElement>('[data-effect-card]');
+			if (!card || card === activeCard) return;
+			stopHover();
+			hoverTimer = window.setTimeout(() => {
+				if (!media.isConnected) return;
+				const v = document.createElement('video');
+				v.className = 'card-hover-video';
+				v.muted = true;
+				v.loop = true;
+				v.playsInline = true;
+				v.src = src;
+				if (media.dataset.posterSrc) v.poster = media.dataset.posterSrc;
+				activeVideo = v;
+				activeCard = card;
+				media.appendChild(v);
+				card.classList.add('is-playing');
+				v.play().catch(stopHover);
+			}, 250);
+		});
+
+		document.addEventListener('pointerout', (e) => {
+			const media = (e.target as HTMLElement | null)?.closest<HTMLElement>('.card-media');
+			if (!media) return;
+			if (e.relatedTarget instanceof Node && media.contains(e.relatedTarget)) return;
+			stopHover();
+		});
 	</script>
 </BaseLayout>

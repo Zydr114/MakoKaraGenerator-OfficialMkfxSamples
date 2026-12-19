@@ -1,24 +1,108 @@
 ---
 import Icon from './Icon.astro';
-import { DOCS_SITE_URL, REPOSITORY_URL } from '../lib/catalog';
 import { withBase } from '../lib/paths';
+
+interface Props {
+	/** 当前是否为首页（首页页签原地切换视图，详情页通过链接跳转回首页对应页签） */
+	isHome?: boolean;
+	activeTab?: 'home' | 'all' | 'saved';
+}
+
+const { isHome = false, activeTab = 'home' } = Astro.props;
+const homeHref = withBase('');
+const allHref = `${homeHref}?tab=all`;
+const savedHref = `${homeHref}?tab=saved`;
 ---
 
 <header class="md-topbar">
 	<div class="container md-topbar-inner">
-		<a class="brand-link" href={withBase('')}>
-			<img src={withBase('favicon.png')} alt="MakoKara Generator" width="28" height="28" />
-			<span>MakoKara 效果市场</span>
+		<a class="brand-link" href={homeHref} data-market-nav={isHome ? 'home' : undefined}>
+			<img src={withBase('favicon.png')} alt="" width="28" height="28" />
+			<span>MKFX 效果市场</span>
 		</a>
 
-		<nav class="topbar-nav" aria-label="主导航">
-			<a class="topbar-link" href={DOCS_SITE_URL} target="_blank" rel="noreferrer">
-				<span>文档</span>
-			</a>
-			<a class="topbar-link" href={REPOSITORY_URL} target="_blank" rel="noreferrer">
-				<span>GitHub</span>
-			</a>
+		<nav class="topbar-tabs" aria-label="市场导航">
+			{isHome ? (
+				<>
+					<button
+						type="button"
+						class="topbar-tab"
+						data-market-tab="home"
+						aria-current={activeTab === 'home' ? 'page' : undefined}
+					>
+						<span>发现</span>
+					</button>
+					<button
+						type="button"
+						class="topbar-tab"
+						data-market-tab="all"
+						aria-current={activeTab === 'all' ? 'page' : undefined}
+					>
+						<span>全部效果</span>
+					</button>
+					<button
+						type="button"
+						class="topbar-tab"
+						data-market-tab="saved"
+						aria-current={activeTab === 'saved' ? 'page' : undefined}
+					>
+						<span>收藏</span>
+						<span class="tab-badge" data-saved-count hidden>0</span>
+					</button>
+				</>
+			) : (
+				<>
+					<a class="topbar-tab" href={homeHref}>
+						<span>发现</span>
+					</a>
+					<a class="topbar-tab" href={allHref}>
+						<span>全部效果</span>
+					</a>
+					<a class="topbar-tab" href={savedHref}>
+						<span>收藏</span>
+					</a>
+				</>
+			)}
+		</nav>
 
+		<form
+			class="md-search-bar"
+			id="topbar-search-form"
+			action={homeHref}
+			method="get"
+			role="search"
+		>
+			<Icon name="search" size={18} />
+			<input type="hidden" name="tab" value="all" />
+			<input
+				id="market-search-input"
+				name="q"
+				type="search"
+				placeholder="搜索效果、标签、作者或包 ID"
+				aria-label="搜索效果"
+				autocomplete="off"
+			/>
+			<button
+				type="button"
+				class="search-clear-btn"
+				id="market-search-clear"
+				aria-label="清空搜索"
+				hidden
+			>
+				<Icon name="close" size={16} />
+			</button>
+		</form>
+
+		<div class="topbar-actions">
+			<button
+				type="button"
+				class="md-btn md-btn-tonal md-btn-sm topbar-connect-btn"
+				data-open-connect-dialog
+				title="接入 App 市场源"
+			>
+				<Icon name="hub" size={16} />
+				<span>接入 App</span>
+			</button>
 			<button
 				type="button"
 				class="md-icon-btn"
@@ -29,6 +113,6 @@ import { withBase } from '../lib/paths';
 				<span data-theme-icon="light"><Icon name="dark_mode" size={20} /></span>
 				<span data-theme-icon="dark" hidden><Icon name="light_mode" size={20} /></span>
 			</button>
-		</nav>
+		</div>
 	</div>
 </header>

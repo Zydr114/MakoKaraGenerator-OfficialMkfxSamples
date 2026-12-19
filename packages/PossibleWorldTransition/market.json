@@ -14,6 +14,14 @@
     "星棱高光",
     "透明安全"
   ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "prism",
+    "blur",
+    "star"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

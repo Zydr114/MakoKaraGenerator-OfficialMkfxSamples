@@ -11,7 +11,8 @@
 
 ```text
 .
-├── packages/<PackageDir>/         # 官方效果包源码（manifest.json、market.json、脚本/图/着色器、可选 verify.json）
+├── data/                          # 受控词表与策划选集（taxonomy.json、collections.json）
+├── packages/<PackageDir>/         # 官方效果包源码（package/、market.json、verify.json）
 ├── published/<slug>/              # 本地 mkfx 真机验收后产出的可分发产物
 │   ├── <slug>.mkfx                # 确定性打包归档
 │   ├── inspect.json               # mkfx inspect --json 导出的技术元数据
@@ -20,10 +21,15 @@
 │   └── preview-transparent.webm   # 可选透明通道循环预览视频
 ├── schemas/
 │   ├── market.schema.json         # packages/<Dir>/market.json 规范
+│   ├── taxonomy.schema.json       # data/taxonomy.json 规范
+│   ├── collections.schema.json    # data/collections.json 规范
 │   └── catalog-v1.schema.json     # /api/v1/catalog.json 响应契约
 ├── scripts/
 │   ├── publish-package.mjs        # 封装本地 mkfx CLI 的一键验收/打包/预览导出脚本
-│   └── sync-published-assets.mjs  # 构建前同步已验收产物至 public/files/
+│   ├── sync-published-assets.mjs  # 构建前同步已验收产物至 public/files/
+│   └── verify-market.mjs          # 校验词表、选集、检索回归样本与构建产物
+├── tests/fixtures/
+│   └── query-cases.json           # 与主程序共享的检索与筛选回归样本
 ├── src/                           # Astro 7 + MD3 静态站点与 /api/v1/ 端点源码
 ├── public/                        # 站点静态图标与 Cloudflare Pages CORS 头（_headers）
 └── archive/legacy-packages/       # 旧版示例临时归档（待首批核心包完成后移除）
@@ -41,6 +47,7 @@ pnpm run dev            # 本地启动静态展示站（自动同步 published/ 
 pnpm run check          # Astro + TypeScript 严格类型检查
 pnpm run build          # 默认构建（根路径 /，适用于 Cloudflare Pages 与自定义域名）
 pnpm run build:gh-pages # 按 GitHub Pages 项目子路径构建
+pnpm run test:market    # 校验词表、选集、检索回归样本与 dist 最终产物
 ```
 
 ### 多站点部署
@@ -72,8 +79,14 @@ pnpm run build:gh-pages # 按 GitHub Pages 项目子路径构建
 
 | 端点 | 用途 |
 | --- | --- |
-| `GET /api/v1/catalog.json` | 官方市场总索引：含市场元信息、分类定义、所有已验收包的摘要、预览媒体 URL、`.mkfx` 下载地址与 `archive.sha256` 校验值 |
+| `GET /api/v1/catalog.json` | 官方市场总索引：含市场元信息、分类定义、可选增量 `taxonomy` / `collections`、所有已验收包的摘要（含 `uses` / `looks`）、预览媒体 URL、`.mkfx` 下载地址与 `archive.sha256` 校验值 |
 | `GET /api/v1/packages/<slug>.json` | 单包完整详情：除摘要字段外，额外包含完整 `parameters`、`exports`、`emitters`、`files` 与 `readmeMarkdown` |
+
+### 维护词表与策划选集
+
+- **受控词表**：[`data/taxonomy.json`](data/taxonomy.json) 按 `uses`（创作用途）与 `looks`（视觉特征）分组，以稳定英文 ID 为键，维护中文展示名 `label` 与搜索别名 `aliases`。改名保留 ID，禁止别名歧义。
+- **主题选集**：[`data/collections.json`](data/collections.json) 为有序数组，每组含 `id`、`title`、`summary`、`slugs`（首项为初始预览成员，仅引用已验收上架包）。
+- **包标注**：每个官方已上架包在 `packages/<Dir>/market.json` 中填写 `uses`（至少 1 项，首项为主用途）、`looks` 与显式布尔值 `transparentSafe`。修改后运行 `pnpm run build && pnpm run test:market` 验证。
 
 ### 预留深链协议（`makokara://`）
 

@@ -12,6 +12,13 @@
     "方向滑动",
     "透明安全"
   ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "slide"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

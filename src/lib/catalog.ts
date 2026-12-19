@@ -8,7 +8,9 @@ import type {
 	MarketCatalogV1,
 	MarketCategoryId,
 	MarketCategoryMeta,
+	MarketCollection,
 	MarketPackageDetailV1,
+	MarketTaxonomy,
 	MkfxInspectPayload,
 	PackageMarketMeta,
 } from './types';
@@ -90,13 +92,65 @@ export function formatDurationUs(us: number): string {
 
 const VALID_CATEGORIES = new Set<MarketCategoryId>(['controller', 'graph', 'material', 'hybrid']);
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const TERM_ID_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 function readJsonFile<T>(filePath: string): T {
 	const raw = fs.readFileSync(filePath, 'utf-8');
 	return JSON.parse(raw) as T;
 }
 
-function validateMarketMeta(meta: PackageMarketMeta, filePath: string): void {
+function normalizeTermToken(value: string): string {
+	return value.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+function validateTaxonomy(taxonomy: MarketTaxonomy, filePath: string): void {
+	if (!taxonomy || typeof taxonomy !== 'object') {
+		throw new Error(`[taxonomy] 词表必须为对象：${filePath}`);
+	}
+	const seenExplicitTerms = new Map<string, string>();
+	for (const group of ['uses', 'looks'] as const) {
+		const entries = taxonomy[group];
+		if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+			throw new Error(`[taxonomy] 缺少分组 "${group}"：${filePath}`);
+		}
+		const keys = Object.keys(entries);
+		if (keys.length === 0) {
+			throw new Error(`[taxonomy] 分组 "${group}" 不能为空：${filePath}`);
+		}
+		for (const id of keys) {
+			if (!TERM_ID_PATTERN.test(id)) {
+				throw new Error(`[taxonomy] 无效词 ID "${group}.${id}"：${filePath}`);
+			}
+			const term = entries[id];
+			if (!term || typeof term.label !== 'string' || !term.label.trim()) {
+				throw new Error(`[taxonomy] 词 "${group}.${id}" 缺少有效 label：${filePath}`);
+			}
+			if (!Array.isArray(term.aliases)) {
+				throw new Error(`[taxonomy] 词 "${group}.${id}" 的 aliases 必须为数组：${filePath}`);
+			}
+			const seenInTerm = new Set<string>();
+			for (const rawWord of [term.label, ...term.aliases]) {
+				if (typeof rawWord !== 'string' || !rawWord.trim()) {
+					throw new Error(`[taxonomy] 词 "${group}.${id}" 存在空 label 或 alias：${filePath}`);
+				}
+				const norm = normalizeTermToken(rawWord);
+				if (seenInTerm.has(norm)) {
+					throw new Error(`[taxonomy] 词 "${group}.${id}" 内部存在重复别名 "${rawWord}"：${filePath}`);
+				}
+				seenInTerm.add(norm);
+				const prev = seenExplicitTerms.get(norm);
+				if (prev && prev !== `${group}.${id}`) {
+					throw new Error(
+						`[taxonomy] 词 "${rawWord}" 存在歧义：同时映射 "${prev}" 与 "${group}.${id}"（${filePath}）`,
+					);
+				}
+				seenExplicitTerms.set(norm, `${group}.${id}`);
+			}
+		}
+	}
+}
+
+function validateMarketMeta(meta: PackageMarketMeta, filePath: string, taxonomy: MarketTaxonomy): void {
 	if (!meta.slug || !SLUG_PATTERN.test(meta.slug)) {
 		throw new Error(`[market] 无效 slug "${meta.slug}"（仅允许小写 kebab-case）：${filePath}`);
 	}
@@ -115,9 +169,121 @@ function validateMarketMeta(meta: PackageMarketMeta, filePath: string): void {
 	if (!meta.author?.name) {
 		throw new Error(`[market] 缺少 author.name：${filePath}`);
 	}
+	if (meta.verified) {
+		if (typeof meta.transparentSafe !== 'boolean') {
+			throw new Error(`[market] 官方已上架包必须显式声明布尔值 transparentSafe：${filePath}`);
+		}
+		if (!Array.isArray(meta.uses) || meta.uses.length === 0) {
+			throw new Error(`[market] 官方已上架包必须至少声明一个 uses：${filePath}`);
+		}
+	}
+	if (meta.uses !== undefined) {
+		if (!Array.isArray(meta.uses)) {
+			throw new Error(`[market] uses 必须为字符串数组：${filePath}`);
+		}
+		const seen = new Set<string>();
+		for (const id of meta.uses) {
+			if (!taxonomy.uses[id]) {
+				throw new Error(`[market] 未知 uses ID "${id}"：${filePath}`);
+			}
+			if (seen.has(id)) {
+				throw new Error(`[market] 重复 uses ID "${id}"：${filePath}`);
+			}
+			seen.add(id);
+		}
+	}
+	if (meta.looks !== undefined) {
+		if (!Array.isArray(meta.looks)) {
+			throw new Error(`[market] looks 必须为字符串数组：${filePath}`);
+		}
+		const seen = new Set<string>();
+		for (const id of meta.looks) {
+			if (!taxonomy.looks[id]) {
+				throw new Error(`[market] 未知 looks ID "${id}"：${filePath}`);
+			}
+			if (seen.has(id)) {
+				throw new Error(`[market] 重复 looks ID "${id}"：${filePath}`);
+			}
+			seen.add(id);
+		}
+	}
 }
 
+function validateCollections(
+	collections: MarketCollection[],
+	filePath: string,
+	publishedSlugs: Set<string>,
+	unverifiedSlugs: Set<string>,
+): void {
+	if (!Array.isArray(collections)) {
+		throw new Error(`[collections] 选集必须为数组：${filePath}`);
+	}
+	const seenIds = new Set<string>();
+	for (const col of collections) {
+		if (!col || typeof col !== 'object') {
+			throw new Error(`[collections] 选集项必须为对象：${filePath}`);
+		}
+		if (!col.id || !SLUG_PATTERN.test(col.id)) {
+			throw new Error(`[collections] 无效选集 id "${col.id}"：${filePath}`);
+		}
+		if (seenIds.has(col.id)) {
+			throw new Error(`[collections] 重复选集 id "${col.id}"：${filePath}`);
+		}
+		seenIds.add(col.id);
+		if (!col.title?.trim()) {
+			throw new Error(`[collections] 选集 "${col.id}" 缺少 title：${filePath}`);
+		}
+		if (!col.summary?.trim()) {
+			throw new Error(`[collections] 选集 "${col.id}" 缺少 summary：${filePath}`);
+		}
+		if (!Array.isArray(col.slugs) || col.slugs.length === 0) {
+			throw new Error(`[collections] 选集 "${col.id}" 不能为空：${filePath}`);
+		}
+		const seenSlugs = new Set<string>();
+		for (const slug of col.slugs) {
+			if (seenSlugs.has(slug)) {
+				throw new Error(`[collections] 选集 "${col.id}" 包含重复成员 "${slug}"：${filePath}`);
+			}
+			seenSlugs.add(slug);
+			if (unverifiedSlugs.has(slug)) {
+				throw new Error(`[collections] 选集 "${col.id}" 引用了未验收包 "${slug}"：${filePath}`);
+			}
+			if (!publishedSlugs.has(slug)) {
+				throw new Error(`[collections] 选集 "${col.id}" 引用了未知/未上架包 "${slug}"：${filePath}`);
+			}
+		}
+	}
+}
+
+let cachedTaxonomy: MarketTaxonomy | null = null;
+let cachedCollections: MarketCollection[] | null = null;
 let cachedPackages: LoadedMarketPackage[] | null = null;
+let cachedUnverifiedSlugs: Set<string> | null = null;
+
+export function loadTaxonomy(): MarketTaxonomy {
+	if (cachedTaxonomy) return cachedTaxonomy;
+	const filePath = path.join(process.cwd(), 'data', 'taxonomy.json');
+	const taxonomy = readJsonFile<MarketTaxonomy>(filePath);
+	validateTaxonomy(taxonomy, filePath);
+	cachedTaxonomy = taxonomy;
+	return taxonomy;
+}
+
+export function loadCollections(): MarketCollection[] {
+	if (cachedCollections) return cachedCollections;
+	const packages = loadPublishedPackages();
+	const publishedSlugs = new Set(packages.map((p) => p.slug));
+	const unverifiedSlugs = cachedUnverifiedSlugs ?? new Set<string>();
+	const filePath = path.join(process.cwd(), 'data', 'collections.json');
+	if (!fs.existsSync(filePath)) {
+		cachedCollections = [];
+		return cachedCollections;
+	}
+	const collections = readJsonFile<MarketCollection[]>(filePath);
+	validateCollections(collections, filePath, publishedSlugs, unverifiedSlugs);
+	cachedCollections = collections;
+	return collections;
+}
 
 /**
  * 扫描 packages/<Dir>/market.json 与 published/<slug>/inspect.json，
@@ -129,9 +295,12 @@ export function loadPublishedPackages(): LoadedMarketPackage[] {
 	const rootDir = process.cwd();
 	const packagesDir = path.join(rootDir, 'packages');
 	const publishedRoot = path.join(rootDir, 'published');
+	const taxonomy = loadTaxonomy();
+	const unverifiedSlugs = new Set<string>();
 
 	if (!fs.existsSync(packagesDir)) {
 		cachedPackages = [];
+		cachedUnverifiedSlugs = unverifiedSlugs;
 		return cachedPackages;
 	}
 
@@ -147,10 +316,11 @@ export function loadPublishedPackages(): LoadedMarketPackage[] {
 		if (!fs.existsSync(marketPath)) continue;
 
 		const meta = readJsonFile<PackageMarketMeta>(marketPath);
-		validateMarketMeta(meta, marketPath);
+		validateMarketMeta(meta, marketPath, taxonomy);
 
 		if (!meta.verified) {
 			// 未经人工验收的效果包不进入公开市场
+			unverifiedSlugs.add(meta.slug);
 			continue;
 		}
 
@@ -208,6 +378,8 @@ export function loadPublishedPackages(): LoadedMarketPackage[] {
 			shaderProfile: inspect.shaderProfile,
 			category: meta.category,
 			tags: meta.tags.map((t) => t.trim()).filter(Boolean),
+			uses: [...(meta.uses ?? [])],
+			looks: [...(meta.looks ?? [])],
 			author: meta.author,
 			license: meta.license?.trim() || 'MIT',
 			featured: Boolean(meta.featured),
@@ -241,6 +413,7 @@ export function loadPublishedPackages(): LoadedMarketPackage[] {
 	});
 
 	cachedPackages = loaded;
+	cachedUnverifiedSlugs = unverifiedSlugs;
 	return loaded;
 }
 
@@ -259,6 +432,8 @@ export function toCatalogSummary(pkg: LoadedMarketPackage, site?: URL): CatalogP
 		shaderProfile: pkg.shaderProfile,
 		category: pkg.category,
 		tags: pkg.tags,
+		uses: pkg.uses,
+		looks: pkg.looks,
 		author: pkg.author,
 		license: pkg.license,
 		featured: pkg.featured,
@@ -298,7 +473,9 @@ export function toCatalogSummary(pkg: LoadedMarketPackage, site?: URL): CatalogP
 }
 
 export function buildMarketCatalogV1(site?: URL): MarketCatalogV1 {
+	const taxonomy = loadTaxonomy();
 	const packages = loadPublishedPackages();
+	const collections = loadCollections();
 	return {
 		schemaVersion: 1,
 		marketId: MARKET_INFO.marketId,
@@ -310,6 +487,8 @@ export function buildMarketCatalogV1(site?: URL): MarketCatalogV1 {
 		repositoryUrl: REPOSITORY_URL,
 		sdkCompatibility: { ...MARKET_INFO.sdkCompatibility },
 		categories: [...MARKET_CATEGORIES],
+		taxonomy,
+		collections,
 		totalCount: packages.length,
 		packages: packages.map((pkg) => toCatalogSummary(pkg, site)),
 	};

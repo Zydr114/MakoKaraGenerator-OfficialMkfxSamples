@@ -13,6 +13,12 @@
     "纯材质",
     "透明安全"
   ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "halftone"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

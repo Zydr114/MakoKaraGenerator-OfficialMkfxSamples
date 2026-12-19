@@ -14,6 +14,14 @@
     "注音分离",
     "透明安全"
   ],
+  "uses": [
+    "emphasis"
+  ],
+  "looks": [
+    "scale",
+    "bounce",
+    "ruby"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

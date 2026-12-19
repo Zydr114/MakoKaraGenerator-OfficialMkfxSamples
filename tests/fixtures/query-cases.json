@@ -1,0 +1,59 @@
+{
+	"schemaVersion": 1,
+	"description": "官方 MKFX 效果市场查询与分面回归样本（与 MakoKaraGenerator-App 共享同一规则契约）",
+	"cases": [
+		{
+			"id": "sakura-base",
+			"query": "樱花",
+			"expectedCount": 2,
+			"expectedSlugsUnordered": ["scanline-sakura", "sakura-petal-shower"]
+		},
+		{
+			"id": "sakura-cursor-segmented",
+			"query": "樱花扫字",
+			"expectedCount": 1,
+			"expectedSlugs": ["scanline-sakura"]
+		},
+		{
+			"id": "sakura-accent-multi",
+			"query": "樱花 起唱",
+			"expectedCount": 1,
+			"expectedSlugs": ["sakura-petal-shower"]
+		},
+		{
+			"id": "material-facet-and-hybrid",
+			"filters": { "uses": ["material"] },
+			"expectedCount": 6,
+			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "frosted-glass-material"]
+		},
+		{
+			"id": "material-and-glass",
+			"filters": { "uses": ["material"], "looks": ["glass"] },
+			"expectedCount": 2,
+			"expectedSlugsUnordered": ["liquid-glass-material", "frosted-glass-material"]
+		},
+		{
+			"id": "cursor-or-accent-dedupe",
+			"filters": { "uses": ["cursor", "accent"] },
+			"expectedCount": 11,
+			"mustIncludeSlugs": ["hanabi-ember-cursor"]
+		},
+		{
+			"id": "cursor-or-accent-plus-sakura",
+			"filters": { "uses": ["cursor", "accent"], "looks": ["sakura"] },
+			"expectedCount": 2,
+			"expectedSlugsUnordered": ["scanline-sakura", "sakura-petal-shower"]
+		},
+		{
+			"id": "transition-particle-explicit-constraint",
+			"query": "入场粒子",
+			"expectedCount": 1,
+			"expectedSlugs": ["wind-particle-transition"]
+		},
+		{
+			"id": "has-transparent-preview",
+			"filters": { "format": ["alpha"] },
+			"expectedCount": 15
+		}
+	]
+}

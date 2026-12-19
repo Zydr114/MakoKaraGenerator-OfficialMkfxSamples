@@ -1,104 +1,103 @@
 ---
 import Icon from './Icon.astro';
-import { CATEGORY_MAP, formatBytes } from '../lib/catalog';
+import { getTermLabel } from '../lib/query';
 import { withBase } from '../lib/paths';
-import type { LoadedMarketPackage, MarketCategoryId } from '../lib/types';
+import type { LoadedMarketPackage, MarketTaxonomy } from '../lib/types';
 
 interface Props {
 	pkg: LoadedMarketPackage;
+	taxonomy: MarketTaxonomy;
+	/** 是否使用独立卡片实例（发现页与网格可同时包含同一个包，避免 ID 冲突） */
+	compact?: boolean;
 }
 
-const { pkg } = Astro.props;
-const categoryMeta = CATEGORY_MAP.get(pkg.category);
+const { pkg, taxonomy } = Astro.props;
 const detailHref = withBase(`effects/${pkg.slug}/`);
-const downloadHref = withBase(`files/${pkg.slug}/${pkg.archiveFileName}`);
 const coverSrc = pkg.hasCover ? withBase(`files/${pkg.slug}/cover.webp`) : null;
 const previewSrc = pkg.hasPreviewVideo ? withBase(`files/${pkg.slug}/preview.webm`) : null;
 
-const COMPACT_CATEGORY_LABELS: Record<MarketCategoryId, string> = {
-	controller: '控制器',
-	graph: '后处理',
-	material: '材质',
-	hybrid: '混合',
-};
+const primaryUse = pkg.uses[0] ?? null;
+const primaryUseLabel = primaryUse ? getTermLabel(taxonomy, 'uses', primaryUse) : null;
+const topLooks = pkg.looks.slice(0, 2).map((id) => ({
+	id,
+	label: getTermLabel(taxonomy, 'looks', id),
+}));
 
-const categoryBadge = COMPACT_CATEGORY_LABELS[pkg.category] ?? categoryMeta?.label ?? pkg.category;
-
-const searchHaystack = [
-	pkg.name,
-	pkg.subtitle ?? '',
-	pkg.summary,
-	pkg.packageId,
-	pkg.slug,
-	categoryMeta?.label ?? pkg.category,
-	categoryBadge,
-	...pkg.tags,
-	...pkg.requires,
-	...pkg.recommendedFor,
-]
-	.join(' ')
-	.toLowerCase();
+const displayTitle = pkg.name.replace('（扫字线粒子）', '');
 ---
 
 <article
 	class="effect-card"
 	data-effect-card
-	data-category={pkg.category}
-	data-transparent={pkg.transparentSafe ? 'true' : 'false'}
-	data-requires={pkg.requires.join(',')}
-	data-search={searchHaystack}
+	data-slug={pkg.slug}
+	data-package-id={pkg.packageId}
 >
-	<a class="card-media" href={detailHref} aria-label={`查看 ${pkg.name} 详情`}>
+	<a
+		class="card-media"
+		href={detailHref}
+		data-card-link
+		data-preview-src={previewSrc ?? ''}
+		data-poster-src={coverSrc ?? ''}
+		aria-label={`查看 ${pkg.name} 详情`}
+	>
 		{coverSrc ? (
-			<img src={coverSrc} alt={`${pkg.name} 效果预览封面`} loading="lazy" decoding="async" />
+			<img src={coverSrc} alt="" loading="lazy" decoding="async" />
 		) : (
 			<div class="card-media-placeholder">
 				<Icon name="sparkle" size={28} />
-				<span>{pkg.name}</span>
+				<span>{displayTitle}</span>
 			</div>
 		)}
-
 		{previewSrc && (
-			<>
-				<video
-					data-hover-video
-					data-src={previewSrc}
-					muted
-					loop
-					playsinline
-					preload="none"
-					aria-hidden="true"
-				/>
-				<span class="card-play-indicator" aria-hidden="true">
-					<Icon name="play" size={14} />
-				</span>
-			</>
+			<span class="card-play-indicator" aria-hidden="true">
+				<Icon name="play" size={14} />
+			</span>
 		)}
 	</a>
 
 	<div class="card-body">
 		<div class="card-header-row">
 			<h3 class="card-title">
-				<a href={detailHref}>{pkg.name}</a>
+				<a href={detailHref} data-card-link title={pkg.name} aria-label={pkg.name}>
+					{displayTitle}
+				</a>
 			</h3>
-			<span class="card-category">{categoryBadge}</span>
+			<button
+				type="button"
+				class="md-icon-btn card-save-btn"
+				data-save-btn={pkg.packageId}
+				aria-pressed="false"
+				aria-label={`收藏 ${pkg.name}`}
+				title="收藏"
+			>
+				<span data-save-icon="off"><Icon name="bookmark" size={19} /></span>
+				<span data-save-icon="on" hidden><Icon name="bookmark_filled" size={19} /></span>
+			</button>
 		</div>
 
-		<p class="card-summary">{pkg.summary}</p>
-
-		<div class="card-footer">
-			<span class="card-meta mono">
-				v{pkg.version} · {formatBytes(pkg.archiveSizeBytes)}
-			</span>
-			<a
-				class="md-btn md-btn-tonal md-btn-sm"
-				href={downloadHref}
-				download={pkg.archiveFileName}
-				aria-label={`下载 ${pkg.name}`}
-			>
-				<Icon name="download" size={15} />
-				<span>下载</span>
-			</a>
+		<div class="card-meta-tags">
+			{primaryUse && primaryUseLabel && (
+				<a
+					class="card-tag card-tag-use"
+					href={`${withBase('')}?tab=all&uses=${encodeURIComponent(primaryUse)}`}
+					data-filter-link
+					data-filter-group="uses"
+					data-filter-id={primaryUse}
+				>
+					{primaryUseLabel}
+				</a>
+			)}
+			{topLooks.map((look) => (
+				<a
+					class="card-tag"
+					href={`${withBase('')}?tab=all&looks=${encodeURIComponent(look.id)}`}
+					data-filter-link
+					data-filter-group="looks"
+					data-filter-id={look.id}
+				>
+					{look.label}
+				</a>
+			))}
 		</div>
 	</div>
 </article>

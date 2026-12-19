@@ -47,6 +47,25 @@
       "maxItems": 8,
       "uniqueItems": true
     },
+    "uses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "创作用途受控词 ID 列表（首项为卡片主用途），官方上架包要求填写且须在 data/taxonomy.json 的 uses 中定义"
+    },
+    "looks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true,
+      "description": "视觉特征受控词 ID 列表，须在 data/taxonomy.json 的 looks 中定义"
+    },
     "author": {
       "type": "object",
       "required": ["name"],

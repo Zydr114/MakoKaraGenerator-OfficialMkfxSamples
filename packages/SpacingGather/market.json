@@ -13,6 +13,14 @@
     "混合效果",
     "透明安全"
   ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "blur",
+    "ruby"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

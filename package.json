@@ -14,6 +14,7 @@
     "dev": "pnpm run sync:assets && astro dev",
     "start": "pnpm run dev",
     "check": "pnpm run sync:assets && astro check",
+    "test:market": "node scripts/verify-market.mjs",
     "build": "pnpm run sync:assets && astro build",
     "build:gh-pages": "SITE_URL=https://zydr114.github.io BASE_PATH=/MakoKaraGenerator-OfficialMkfxSamples pnpm run build",
     "preview": "astro preview",

@@ -66,6 +66,8 @@ mkfx init packages/<DirName> \
   "summary": "<一句话亮点介绍>",
   "category": "controller",
   "tags": ["逐字强调", "透明安全"],
+  "uses": ["emphasis"],
+  "looks": ["scale", "bounce"],
   "author": { "name": "MakoKara Official" },
   "license": "MIT",
   "featured": true,
@@ -130,4 +132,4 @@ pnpm run publish:pkg <DirName> --with-transparent
 - **单一数据源**：`src/lib/catalog.ts` 聚合 `packages/*/market.json` 与 `published/*/inspect.json`，同时驱动网页与 `/api/v1/` 静态 JSON；`public/files/` 由 `scripts/sync-published-assets.mjs` 在 `dev`/`check`/`build` 前自动镜像生成，不入 Git。
 - **路径与部署兼容**：所有站内链接与静态资源必须通过 `src/lib/paths.ts` 的 `withBase()` / `toAbsoluteUrl()` 生成，保证同时兼容 Cloudflare Pages 根路径（`/`）与 GitHub Pages 子路径（`/MakoKaraGenerator-OfficialMkfxSamples`）。
 - **API v1 契约稳定性**：修改 `/api/v1/catalog.json` 或 `/api/v1/packages/<slug>.json` 字段时，需同步更新 `src/lib/types.ts`、`schemas/catalog-v1.schema.json` 与 `README.md`，避免破坏 `MakoKaraGenerator-App` 客户端兼容性。
-- **必过校验**：修改站点代码或配置后，必须运行 `pnpm run check`、`pnpm run build`（如涉及路径变更另测 `pnpm run build:gh-pages`）确认零错误。
+- **必过校验**：修改站点代码或配置后，必须运行 `pnpm run check`、`pnpm run build`、`pnpm run test:market`（如涉及路径变更另测 `pnpm run build:gh-pages && pnpm run test:market`）确认零错误。

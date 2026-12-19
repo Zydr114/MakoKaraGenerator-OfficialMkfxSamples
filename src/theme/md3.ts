@@ -74,6 +74,11 @@ function buildCssVars(dark: boolean, seed = BRAND_SEED_HEX): string {
 		'on-warn-container': hexFromArgb(warnPalette.tone(dark ? 92 : 22)),
 		stage: hexFromArgb(stagePalette.tone(dark ? 8 : 93)),
 		'stage-high': hexFromArgb(stagePalette.tone(dark ? 15 : 97)),
+		'stage-panel': hexFromArgb(stagePalette.tone(dark ? 14 : 18)),
+		'stage-panel-variant': hexFromArgb(stagePalette.tone(dark ? 22 : 25)),
+		'on-stage-panel': hexFromArgb(stagePalette.tone(95)),
+		'on-stage-panel-muted': hexFromArgb(stagePalette.tone(80)),
+		'stage-accent': hexFromArgb(scheme.primaryPalette.tone(82)),
 	};
 
 	for (const [token, hex] of Object.entries(ext)) {

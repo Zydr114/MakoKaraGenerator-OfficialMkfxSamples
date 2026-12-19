@@ -48,6 +48,14 @@
         }
       }
     },
+    "taxonomy": {
+      "$ref": "./taxonomy.schema.json",
+      "description": "可选增量：受控词表（uses 创作用途 / looks 视觉特征）"
+    },
+    "collections": {
+      "$ref": "./collections.schema.json",
+      "description": "可选增量：策划主题选集（有序数组）"
+    },
     "totalCount": { "type": "integer", "minimum": 0 },
     "packages": {
       "type": "array",
@@ -89,6 +97,16 @@
           "shaderProfile": { "type": "string" },
           "category": { "enum": ["controller", "graph", "material", "hybrid"] },
           "tags": { "type": "array", "items": { "type": "string" } },
+          "uses": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          },
+          "looks": {
+            "type": "array",
+            "items": { "type": "string" },
+            "uniqueItems": true
+          },
           "author": {
             "type": "object",
             "required": ["name"],

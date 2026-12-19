@@ -13,6 +13,13 @@
     "透明安全",
     "多效果叠加"
   ],
+  "uses": [
+    "backdrop"
+  ],
+  "looks": [
+    "rhythm",
+    "geometry"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

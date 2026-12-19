@@ -12,6 +12,23 @@ export interface MarketAuthor {
 	url?: string;
 }
 
+export interface MarketTaxonomyTerm {
+	label: string;
+	aliases: string[];
+}
+
+export interface MarketTaxonomy {
+	uses: Record<string, MarketTaxonomyTerm>;
+	looks: Record<string, MarketTaxonomyTerm>;
+}
+
+export interface MarketCollection {
+	id: string;
+	title: string;
+	summary: string;
+	slugs: string[];
+}
+
 /**
  * 位于 packages/<PackageDir>/market.json 的面向市场的补充元数据。
  * 技术元数据（packageId/version/sdkVersion/sha256/parameters/exports/requires）统一由
@@ -34,6 +51,10 @@ export interface PackageMarketMeta {
 	category: MarketCategoryId;
 	/** 检索标签（建议 2~6 个，例如 ["逐字强调", "音频驱动", "透明安全"]） */
 	tags: string[];
+	/** 创作用途受控词 ID 列表（首项为卡片主用途） */
+	uses?: string[];
+	/** 视觉特征受控词 ID 列表 */
+	looks?: string[];
 	/** 作者信息 */
 	author: MarketAuthor;
 	/** 开源协议标识（默认 MIT） */
@@ -141,6 +162,8 @@ export interface CatalogPackageSummary {
 	shaderProfile: string;
 	category: MarketCategoryId;
 	tags: string[];
+	uses?: string[];
+	looks?: string[];
 	author: MarketAuthor;
 	license: string;
 	featured: boolean;
@@ -187,6 +210,8 @@ export interface MarketCatalogV1 {
 		minSdkVersion: string;
 	};
 	categories: MarketCategoryMeta[];
+	taxonomy?: MarketTaxonomy;
+	collections?: MarketCollection[];
 	totalCount: number;
 	packages: CatalogPackageSummary[];
 }
@@ -220,6 +245,8 @@ export interface LoadedMarketPackage {
 	shaderProfile: string;
 	category: MarketCategoryId;
 	tags: string[];
+	uses: string[];
+	looks: string[];
 	author: MarketAuthor;
 	license: string;
 	featured: boolean;

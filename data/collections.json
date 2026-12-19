@@ -1,0 +1,20 @@
+[
+	{
+		"id": "after-rain",
+		"title": "雨后水光",
+		"summary": "从扫字时落下的雨滴，到歌词退场时散开的涟漪。",
+		"slugs": ["raindrop-ripple-cursor", "rainlight-caustic-material", "ripple-melt-fade"]
+	},
+	{
+		"id": "spring-blossom",
+		"title": "春日花信",
+		"summary": "同样是樱花，沿扫字线飘散和随起唱绽放有什么不同？",
+		"slugs": ["scanline-sakura", "sakura-petal-shower", "wave-scale-emphasis"]
+	},
+	{
+		"id": "neon-refraction",
+		"title": "霓虹折光",
+		"summary": "从玻璃折射到金属反光，对比三种文字表面质感。",
+		"slugs": ["liquid-glass-material", "metallic-foil-material", "holographic-prism-material"]
+	}
+]

@@ -13,6 +13,14 @@
     "SkSL混合",
     "透明安全"
   ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "cloud",
+    "dissolve",
+    "fade"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

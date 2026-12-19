@@ -14,11 +14,15 @@ import { generateMd3ThemeCss } from '../theme/md3';
 interface Props {
 	title?: string;
 	description?: string;
+	isHome?: boolean;
+	activeTab?: 'home' | 'all' | 'saved';
 }
 
 const {
 	title = MARKET_INFO.name,
 	description = MARKET_INFO.description,
+	isHome = false,
+	activeTab = 'home',
 } = Astro.props;
 
 const md3Css = generateMd3ThemeCss();
@@ -47,7 +51,7 @@ const md3Css = generateMd3ThemeCss();
 		</script>
 	</head>
 	<body>
-		<TopAppBar />
+		<TopAppBar isHome={isHome} activeTab={activeTab} />
 
 		<slot />
 

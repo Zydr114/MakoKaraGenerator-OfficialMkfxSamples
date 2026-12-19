@@ -1,0 +1,150 @@
+{
+	"uses": {
+		"transition": {
+			"label": "出入场",
+			"aliases": ["转场", "过渡", "入场", "退场", "transition"]
+		},
+		"cursor": {
+			"label": "扫字轨迹",
+			"aliases": ["扫字线", "扫字粒子", "跟唱", "光标", "拖尾", "cursor", "scanline"]
+		},
+		"material": {
+			"label": "文字材质",
+			"aliases": ["字体材质", "填充", "material"]
+		},
+		"emphasis": {
+			"label": "逐字强调",
+			"aliases": ["唱字强调", "起唱缩放", "emphasis"]
+		},
+		"accent": {
+			"label": "起唱装饰",
+			"aliases": ["起唱粒子", "爆发"]
+		},
+		"backdrop": {
+			"label": "背景装饰",
+			"aliases": ["背景律动"]
+		}
+	},
+	"looks": {
+		"particle": {
+			"label": "粒子",
+			"aliases": ["particles"]
+		},
+		"dissolve": {
+			"label": "消散",
+			"aliases": ["溶解", "消融"]
+		},
+		"blur": {
+			"label": "模糊",
+			"aliases": ["柔焦"]
+		},
+		"glass": {
+			"label": "玻璃",
+			"aliases": ["glass"]
+		},
+		"water": {
+			"label": "水波",
+			"aliases": ["涟漪", "水光", "波纹"]
+		},
+		"sakura": {
+			"label": "樱花",
+			"aliases": ["花瓣", "sakura"]
+		},
+		"star": {
+			"label": "星光",
+			"aliases": ["星芒", "星星"]
+		},
+		"snow": {
+			"label": "雪花",
+			"aliases": ["飘雪", "雪", "snow"]
+		},
+		"note": {
+			"label": "音符",
+			"aliases": ["note"]
+		},
+		"rain": {
+			"label": "雨滴",
+			"aliases": ["下雨", "雨景", "雨天", "细雨"]
+		},
+		"scale": {
+			"label": "缩放",
+			"aliases": ["放大"]
+		},
+		"bounce": {
+			"label": "弹跳",
+			"aliases": ["弹性"]
+		},
+		"ruby": {
+			"label": "注音联动",
+			"aliases": ["ruby", "假名"]
+		},
+		"wave": {
+			"label": "波浪",
+			"aliases": ["起伏"]
+		},
+		"fade": {
+			"label": "淡化",
+			"aliases": ["淡入淡出", "渐隐"]
+		},
+		"slide": {
+			"label": "滑动",
+			"aliases": ["位移"]
+		},
+		"flip": {
+			"label": "翻转",
+			"aliases": ["旋转"]
+		},
+		"wind": {
+			"label": "风沙",
+			"aliases": ["风蚀"]
+		},
+		"prism": {
+			"label": "色散",
+			"aliases": ["棱镜", "虹彩"]
+		},
+		"halftone": {
+			"label": "网点",
+			"aliases": ["半色调", "波普"]
+		},
+		"metal": {
+			"label": "金属",
+			"aliases": ["烫金", "镀铬"]
+		},
+		"reflect": {
+			"label": "反光",
+			"aliases": ["反射"]
+		},
+		"spark": {
+			"label": "火花",
+			"aliases": ["余烬", "火星"]
+		},
+		"feather": {
+			"label": "羽毛",
+			"aliases": ["轻羽"]
+		},
+		"rhythm": {
+			"label": "音频律动",
+			"aliases": ["节拍", "节奏"]
+		},
+		"geometry": {
+			"label": "几何",
+			"aliases": ["织线"]
+		},
+		"stretch": {
+			"label": "拉伸",
+			"aliases": ["拉丝"]
+		},
+		"cloud": {
+			"label": "云雾",
+			"aliases": ["雾气"]
+		},
+		"ink": {
+			"label": "水墨",
+			"aliases": ["墨迹"]
+		},
+		"pixel": {
+			"label": "像素",
+			"aliases": ["像素风"]
+		}
+	}
+}

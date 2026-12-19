@@ -13,6 +13,13 @@
     "透明安全",
     "多效果叠加"
   ],
+  "uses": [
+    "accent"
+  ],
+  "looks": [
+    "sakura",
+    "particle"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

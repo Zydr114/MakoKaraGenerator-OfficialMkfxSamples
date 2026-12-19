@@ -13,6 +13,13 @@
     "纯材质",
     "SkSL着色器"
   ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "prism"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

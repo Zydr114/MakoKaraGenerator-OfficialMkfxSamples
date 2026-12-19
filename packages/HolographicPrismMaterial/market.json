@@ -13,6 +13,13 @@
     "纯材质",
     "透明安全"
   ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "prism",
+    "reflect"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

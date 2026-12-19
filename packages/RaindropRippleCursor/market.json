@@ -13,6 +13,14 @@
     "雨过天晴",
     "透明安全"
   ],
+  "uses": [
+    "cursor"
+  ],
+  "looks": [
+    "rain",
+    "water",
+    "particle"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

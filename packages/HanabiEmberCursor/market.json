@@ -13,6 +13,14 @@
     "起唱爆发",
     "透明安全"
   ],
+  "uses": [
+    "cursor",
+    "accent"
+  ],
+  "looks": [
+    "spark",
+    "particle"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

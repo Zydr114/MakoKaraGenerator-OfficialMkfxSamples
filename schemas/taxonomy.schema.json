@@ -1,0 +1,42 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/Zydr114/MakoKaraGenerator-OfficialMkfxSamples/schemas/taxonomy.schema.json",
+	"title": "MakoKara Official MKFX Market Taxonomy",
+	"description": "上游受控词表（data/taxonomy.json），按 uses（创作用途）与 looks（视觉特征）分组，以稳定英文 ID 为键。",
+	"type": "object",
+	"required": ["uses", "looks"],
+	"additionalProperties": false,
+	"properties": {
+		"uses": {
+			"$ref": "#/$defs/group"
+		},
+		"looks": {
+			"$ref": "#/$defs/group"
+		}
+	},
+	"$defs": {
+		"group": {
+			"type": "object",
+			"minProperties": 1,
+			"propertyNames": {
+				"pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+			},
+			"additionalProperties": {
+				"type": "object",
+				"required": ["label", "aliases"],
+				"additionalProperties": false,
+				"properties": {
+					"label": {
+						"type": "string",
+						"minLength": 1
+					},
+					"aliases": {
+						"type": "array",
+						"items": { "type": "string", "minLength": 1 },
+						"uniqueItems": true
+					}
+				}
+			}
+		}
+	}
+}

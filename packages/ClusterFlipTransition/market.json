@@ -13,6 +13,13 @@
     "注音波浪",
     "透明安全"
   ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "ruby"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

@@ -13,6 +13,13 @@
     "SVG矢量",
     "透明安全"
   ],
+  "uses": [
+    "cursor"
+  ],
+  "looks": [
+    "sakura",
+    "particle"
+  ],
   "author": {
     "name": "MakoKara Official"
   },

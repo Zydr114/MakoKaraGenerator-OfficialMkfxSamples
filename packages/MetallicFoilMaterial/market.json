@@ -13,6 +13,13 @@
     "混合双导出",
     "透明安全"
   ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "reflect"
+  ],
   "author": {
     "name": "MakoKara Official"
   },
