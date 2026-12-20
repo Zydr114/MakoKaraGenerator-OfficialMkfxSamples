@@ -1,0 +1,21 @@
+{
+  "slug": "paper-ink-bleed-material",
+  "packageId": "makokara.official.paper-ink-bleed-material",
+  "title": "宣纸洇墨",
+  "subtitle": "Paper Ink Bleed",
+  "summary": "模拟浓墨在生宣纸上毛细印染的 unmasked 材质，突破字形边缘生成不规则纸纤维墨迹、微渗毛刺与淡墨水晕。",
+  "description": "利用无遮罩外扩多级模糊距离场与各向异性宣纸纤维域扭曲，在字形轮廓外侧自然洇出参差不齐的毛细墨边、积墨干燥环与半透明水晕，并随时间呈现极细微的湿墨呼吸感，适合国风、和风书法与纸感舞台。",
+  "category": "material",
+  "tags": ["文字材质", "水墨", "宣纸洇染", "不规则边缘", "透明安全"],
+  "uses": ["material"],
+  "looks": ["ink", "cloud"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 95,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["国风书法", "和风抒情", "水墨叙事", "浅色宣纸舞台"],
+  "previewNotes": "预览在水墨宣纸底上展示浓墨沿纤维向外洇出不规则毛边与淡墨水晕的层次。"
+}

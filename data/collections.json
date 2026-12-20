@@ -1,9 +1,9 @@
 [
 	{
 		"id": "experimental-showcase",
-		"title": "实验性演出三部曲",
-		"summary": "从星穹吸积盘、齿轮星盘到折射晶格，探索 MKFX 引擎的演出边界。",
-		"slugs": ["celestial-collapse", "chronos-orrery", "prismatic-requiem"]
+		"title": "实验性演出精选",
+		"summary": "从星穹吸积盘、齿轮星盘、折射晶格到四维超立方体裂隙，探索 MKFX 引擎的演出边界。",
+		"slugs": ["celestial-collapse", "chronos-orrery", "prismatic-requiem", "hyperdimensional-overdrive"]
 	},
 	{
 		"id": "after-rain",

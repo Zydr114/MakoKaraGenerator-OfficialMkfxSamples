@@ -1,0 +1,157 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.paper-ink-bleed-material",
+  "name": "宣纸洇墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:50b9b596455391983dcb75049fdd520b3d0f64efd28432770322eb816dc49082",
+  "archiveSizeBytes": 6641,
+  "archiveSha256": "b017e6ab413bbdda8029bfc937d5bab7ac0931e51b7a6847d8369f3307a642d0",
+  "lineExitDurationUs": 0,
+  "requires": [],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "paper-ink-bleed-material",
+      "kind": "material",
+      "name": "宣纸洇墨材质",
+      "graph": "graphs/paper-ink-bleed-material.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "inkColor",
+        "washColor",
+        "bleedExtent",
+        "edgeRoughness",
+        "fiberScale",
+        "poolRing",
+        "waterHalo",
+        "soakSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.14,
+        "g": 0.1,
+        "r": 0.08
+      },
+      "id": "inkColor",
+      "label": "浓墨主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.39,
+        "g": 0.31,
+        "r": 0.25
+      },
+      "id": "washColor",
+      "label": "外缘淡墨水晕",
+      "type": "color"
+    },
+    {
+      "default": 0.72,
+      "id": "bleedExtent",
+      "label": "洇染扩散范围",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.88,
+      "id": "edgeRoughness",
+      "label": "墨边不规则度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "fiberScale",
+      "label": "宣纸纤维尺度",
+      "max": 2.4,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.76,
+      "id": "poolRing",
+      "label": "边缘积墨环",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.68,
+      "id": "waterHalo",
+      "label": "毛细水晕强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "soakSpeed",
+      "label": "毛细呼吸速率",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1069,
+      "sha256": "2cac5509f6e7da20c15cf01a35fae2ef303edc616ba847dd48343f077eeaa06a"
+    },
+    {
+      "path": "graphs/paper-ink-bleed-material.graph.json",
+      "role": "graph",
+      "sizeBytes": 3046,
+      "sha256": "f3336060e8e61a4894ad03ed475b745f708a5aa5579a68ea06f5ffb8737748b8"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 192,
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sizeBytes": 143,
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/paper-ink-bleed-material.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 811,
+      "sha256": "1015f4a950be87280ed6de67f7f647bd837319729e2b7eee1bde42055c42063a"
+    },
+    {
+      "path": "shaders/paper-ink-bleed-material.sksl",
+      "role": "shader",
+      "sizeBytes": 6891,
+      "sha256": "7671feac995cc0fd94256e30d8305de608a803744345fe84381f30700b1f701e"
+    }
+  ],
+  "readme": "# 宣纸洇墨（Paper Ink Bleed）\n\n模拟浓墨在生宣纸上毛细印染的纯材质包（零 C#）。同时读取 `TargetRegionCoverage` 与 `GlyphCoverage` 距离场，将字形轮廓与描边区域自然雕蚀为**不规则宣纸纤维墨边、毛细微刺渗点、边缘积墨环（Coffee-ring）与半透明淡墨水晕**。\n\n## 使用建议\n- 推荐同时挂载到 `unsungFill`、`sungFill` 与 `stroke` 槽位：外圈描边会化作从字芯自然向外渗开的参差墨晕，彻底消除硬矢量边线。\n- 亦可单独挂载到 `sungFill` 作为已唱墨色填充，或将 `inkColor`/`washColor` 改为黛青、朱砂、松烟等色彩适配深色舞台。\n\n## 主要参数\n- `inkColor`：浓墨主色\n- `washColor`：外缘淡墨水晕色\n- `bleedExtent`：洇染扩散范围（0–1）\n- `edgeRoughness`：墨边不规则与毛刺程度（0–1）\n- `fiberScale`：宣纸纤维纹理尺度（0.4–2.4）\n- `poolRing`：边缘积墨环深浅（0–1）\n- `waterHalo`：毛细水晕强度（0–1）\n- `soakSpeed`：实时毛细呼吸速率（0–2）\n"
+}

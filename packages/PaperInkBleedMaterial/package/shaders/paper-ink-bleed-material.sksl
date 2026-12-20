@@ -1,0 +1,150 @@
+uniform shader coverage;
+uniform shader glyph;
+uniform shader tightBlur;
+uniform shader wideBlur;
+
+layout(color) uniform float4 inkColor;
+layout(color) uniform float4 washColor;
+uniform float bleedExtent;
+uniform float edgeRoughness;
+uniform float fiberScale;
+uniform float poolRing;
+uniform float waterHalo;
+uniform float soakSpeed;
+uniform float timeSeconds;
+uniform float2 canvasSize;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0, 0.0));
+    float c = hash21(i + float2(0.0, 1.0));
+    float d = hash21(i + float2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm4(float2 p) {
+    float sum = 0.0;
+    float amp = 0.52;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.04 + float2(13.7, 8.3);
+        amp *= 0.50;
+    }
+    return sum;
+}
+
+float paperFibers(float2 sp) {
+    float2 r1 = float2(sp.x * 0.94 + sp.y * 0.34, -sp.x * 0.34 + sp.y * 0.94);
+    float2 r2 = float2(sp.x * 0.38 - sp.y * 0.92,  sp.x * 0.92 + sp.y * 0.38);
+    float sA = 1.0 - abs(vnoise(float2(r1.x * 0.09, r1.y * 0.46)) * 2.0 - 1.0);
+    float sB = 1.0 - abs(vnoise(float2(r2.x * 0.10, r2.y * 0.52) + float2(19.3, 7.1)) * 2.0 - 1.0);
+    float tooth = vnoise(sp * 0.72 + float2(5.2, 11.8));
+    return clamp(max(pow(sA, 2.0), pow(sB, 2.0)) * 0.64 + tooth * 0.36, 0.0, 1.0);
+}
+
+half4 main(float2 p) {
+    float regCov = clamp(float(coverage.eval(p).a), 0.0, 1.0);
+    if (regCov <= 0.002) {
+        return half4(0.0);
+    }
+
+    float gCov = clamp(float(glyph.eval(p).a), 0.0, 1.0);
+    float minDim = max(min(canvasSize.x, canvasSize.y), 1.0);
+    float scaleNorm = 720.0 / minDim;
+    float fs = clamp(fiberScale, 0.4, 2.4);
+    float2 sp = p * scaleNorm / fs;
+
+    float rough = clamp(edgeRoughness, 0.0, 1.0);
+    float ext = clamp(bleedExtent, 0.0, 1.0);
+    float breathPhase = timeSeconds * max(soakSpeed, 0.0);
+
+    // Paper pulp fibers & multi-scale ink soak blotches
+    float macroBlotch = fbm4(sp * 0.042 + float2(4.2, 9.1));
+    float midBlotch = fbm4(sp * 0.125 + float2(macroBlotch * 2.1, -macroBlotch * 1.7) + float2(11.4, 3.7));
+    float fibers = paperFibers(sp);
+    float fineGrain = vnoise(sp * 1.05 + float2(27.1, 14.3));
+    float capillaryBreath = 0.03 * sin(breathPhase * 1.5 + macroBlotch * 6.28318);
+
+    // Anisotropic domain warp for sampling the glyph distance field
+    float warpAngle = fbm4(sp * 0.088 + float2(17.2, 23.6)) * 6.28318 + fibers * 1.8;
+    float warpPx = (1.5 + 8.5 * rough) * (0.35 + 0.65 * midBlotch) / max(scaleNorm, 0.45);
+    float2 warp = float2(cos(warpAngle), sin(warpAngle)) * warpPx;
+
+    float dTight = float(tightBlur.eval(p + warp * 0.55).a);
+    float dWide = float(wideBlur.eval(p + warp * 1.05).a);
+    float dCenter = float(tightBlur.eval(p).a);
+
+    // Detect whether this pixel lies inside the core glyph fill vs the outer stroke bleed band
+    float isOuterStroke = clamp(1.0 - gCov, 0.0, 1.0);
+
+    // Irregular fiber-carved silhouette threshold:
+    // - On stroke slot (outside glyph): carves the smooth vector stroke into jagged bleeding tendrils + water halo!
+    // - On fill slot (near glyph edge): carves micro paper-tooth raggedness right along the ink margin!
+    float fiberNoise = (midBlotch - 0.5) * 0.46 + (fibers - 0.5) * 0.40 + (fineGrain - 0.5) * 0.18;
+
+    float bleedField = mix(dTight, dWide * 1.15, 0.35 + 0.45 * ext);
+    float outerThresh = mix(0.62, 0.24, ext) - capillaryBreath + fiberNoise * (0.55 + 0.65 * rough);
+    float outerBody = smoothstep(outerThresh - 0.085, outerThresh + 0.085, bleedField);
+
+    // Inner fill edge erosion (keeps stroke skeleton readable while roughening every contour)
+    float innerThresh = mix(0.20, 0.46, rough) + fiberNoise * 0.55 * rough - capillaryBreath * 0.5;
+    float innerEdgeMask = smoothstep(innerThresh - 0.10, innerThresh + 0.12, dTight * 1.18 + gCov * 0.25);
+    float coreSolid = smoothstep(0.44, 0.78, dCenter);
+    float fillMask = max(innerEdgeMask, coreSolid * (0.90 + 0.10 * midBlotch));
+
+    // Combine inner fill mask and outer jagged bleed skirt seamlessly
+    float inkBody = mix(fillMask, outerBody, isOuterStroke);
+
+    // Fine capillary whiskers & detached micro-bleed dots inside the outer bleed skirt
+    float speckField = vnoise(sp * 0.58 + float2(midBlotch * 2.5, fibers * 2.1));
+    float whiskers = smoothstep(0.70, 0.88, speckField * (0.72 + 0.52 * fibers))
+        * smoothstep(0.10, 0.42, dWide)
+        * isOuterStroke * rough * ext;
+
+    // Pale translucent capillary water halo reaching further than the dark ink contour
+    float haloThresh = mix(0.48, 0.19, ext) + (macroBlotch - 0.5) * 0.28 * rough + (fibers - 0.5) * 0.22 * rough;
+    float haloShape = smoothstep(haloThresh - 0.12, haloThresh + 0.14, dWide * (0.90 + 0.40 * macroBlotch));
+    float haloRim = smoothstep(0.10, 0.46, haloShape) * smoothstep(0.92, 0.46, haloShape);
+    float outerFade = smoothstep(0.06, 0.36, dWide);
+    float haloAlpha = haloShape * outerFade * (0.34 + 0.28 * fibers + 0.24 * haloRim) * clamp(waterHalo, 0.0, 1.0) * isOuterStroke;
+
+    float mainMask = clamp(inkBody + whiskers * 0.72, 0.0, 1.0);
+    float finalAlpha = clamp(max(mainMask, haloAlpha) * regCov, 0.0, 1.0);
+    if (finalAlpha <= 0.002) {
+        return half4(0.0);
+    }
+
+    // Coffee-ring / pigment pooling rim where drying ink concentrates darker pigment
+    float rimMain = smoothstep(0.14, 0.55, inkBody) * smoothstep(0.98, 0.52, inkBody);
+    float rimGlyph = smoothstep(0.86, 0.34, dCenter) * smoothstep(0.12, 0.46, dCenter);
+    float pooling = clamp((rimMain * 0.90 + rimGlyph * 0.55) * (0.65 + 0.55 * fibers), 0.0, 1.0)
+        * clamp(poolRing, 0.0, 1.0);
+
+    // Rich wet-ink pigment density + subtle Xuan paper granulation inside the strokes
+    float wetVar = clamp(0.62 + 0.46 * macroBlotch - 0.26 * (1.0 - fibers) * rough + 0.14 * fineGrain, 0.28, 1.25);
+    float3 deepInk = inkColor.rgb * (0.68 + 0.32 * wetVar);
+    float3 dilutedWash = mix(washColor.rgb, inkColor.rgb, 0.18 + 0.28 * haloRim);
+    float3 pooledInk = inkColor.rgb * 0.48;
+
+    float3 rgb = mix(dilutedWash, deepInk, smoothstep(0.06, 0.68, mainMask));
+    rgb = mix(rgb, pooledInk, pooling * 0.76);
+
+    // Subtle dry-brush paper tooth modulation
+    float paperTooth = 1.0 + ((fibers - 0.5) * 0.20 + (fineGrain - 0.5) * 0.12) * (0.45 + 0.55 * rough);
+    rgb = clamp(rgb * paperTooth, float3(0.0), float3(1.0));
+
+    float colorAlpha = mix(washColor.a, inkColor.a, mainMask);
+    finalAlpha = clamp(finalAlpha * colorAlpha, 0.0, 1.0);
+
+    return half4(half3(rgb * finalAlpha), half(finalAlpha));
+}

@@ -1,0 +1,18 @@
+{
+  "svgResourceVersion": 1,
+  "id": "hyper-sigil",
+  "source": "assets/hyper-sigil.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": { "width": 256, "height": 256 },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      { "id": "med", "width": 192, "height": 192 },
+      { "id": "large", "width": 384, "height": 384 }
+    ],
+    "paddingPx": 4,
+    "mipmaps": true
+  }
+}

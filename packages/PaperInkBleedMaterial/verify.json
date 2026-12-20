@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "daylight-paper",
+    "font": "embedded",
+    "fontSizePx": 108,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "宣紙に滲む墨の余韻", "startMs": 1500, "endMs": 4800 },
+      { "text": "筆先から広がる水影", "startMs": 5000, "endMs": 8600 },
+      { "text": "静寂の余白に溶ける", "startMs": 8800, "endMs": 12400 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "paper-ink-bleed-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke"],
+      "overrides": {},
+      "timesMs": [2200, 3400, 4400, 6800, 10400],
+      "background": "daylight-paper",
+      "seed": 19,
+      "preview": {
+        "startMs": 1500,
+        "durationMs": 4200,
+        "coverMs": 3600,
+        "background": "../../assets/preview-backgrounds/ink-wash-paper.png"
+      }
+    },
+    {
+      "name": "heavy-bleed-xuan",
+      "exportId": "paper-ink-bleed-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke"],
+      "overrides": {
+        "bleedExtent": 0.92,
+        "edgeRoughness": 0.98,
+        "waterHalo": 0.88,
+        "poolRing": 0.88
+      },
+      "timesMs": [2400, 3600, 6800],
+      "background": "daylight-paper",
+      "seed": 19
+    },
+    {
+      "name": "indigo-wash-dark",
+      "exportId": "paper-ink-bleed-material",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke"],
+      "overrides": {
+        "inkColor": { "r": 0.18, "g": 0.34, "b": 0.50, "a": 1.0 },
+        "washColor": { "r": 0.58, "g": 0.76, "b": 0.90, "a": 1.0 },
+        "bleedExtent": 0.82,
+        "waterHalo": 0.80
+      },
+      "timesMs": [2400, 3600, 6800],
+      "background": "dark-stage",
+      "seed": 19
+    }
+  ]
+}

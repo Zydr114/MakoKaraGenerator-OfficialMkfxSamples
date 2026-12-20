@@ -1,0 +1,23 @@
+{
+  "programVersion": 1,
+  "source": "shaders/paper-ink-bleed-material.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "inkColor", "type": "color" },
+    { "name": "washColor", "type": "color" },
+    { "name": "bleedExtent", "type": "float" },
+    { "name": "edgeRoughness", "type": "float" },
+    { "name": "fiberScale", "type": "float" },
+    { "name": "poolRing", "type": "float" },
+    { "name": "waterHalo", "type": "float" },
+    { "name": "soakSpeed", "type": "float" },
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "tightBlur", "type": "color" },
+    { "name": "wideBlur", "type": "color" }
+  ]
+}

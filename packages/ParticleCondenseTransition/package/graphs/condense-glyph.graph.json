@@ -1,0 +1,58 @@
+{
+  "graphVersion": 1,
+  "id": "condense-glyph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "condense",
+      "op": "RuntimeShader",
+      "program": "shaders/condense-glyph.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "shatter": 0.0,
+        "flash": 0.0,
+        "cellPx": 6.5,
+        "primaryColor": { "r": 0.78, "g": 0.96, "b": 1.0, "a": 1.0 },
+        "accentColor": { "r": 1.0, "g": 0.83, "b": 0.48, "a": 1.0 },
+        "seedOffset": 0.0
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 18, "maxExpandPx": 18, "maxSampleOffsetPx": 18 },
+      "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:condense",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:fit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 20 },
+  "composite": { "mode": "sourceOver" }
+}

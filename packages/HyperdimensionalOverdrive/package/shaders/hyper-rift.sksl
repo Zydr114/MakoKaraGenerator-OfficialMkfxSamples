@@ -1,0 +1,148 @@
+uniform shader original;
+uniform shader bloomTight;
+uniform shader bloomWide;
+
+uniform float timeSeconds;
+uniform float2 canvasSize;
+uniform float overdrive;
+uniform float beatPulse;
+uniform float chromaticPx;
+uniform float riftEnergy;
+layout(color) uniform float4 primaryColor;
+layout(color) uniform float4 secondaryColor;
+layout(color) uniform float4 goldColor;
+
+float hash21(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+float vnoise(float2 p) {
+    float2 i = floor(p);
+    float2 f = fract(p);
+    float2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(hash21(i), hash21(i + float2(1.0, 0.0)), u.x),
+        mix(hash21(i + float2(0.0, 1.0)), hash21(i + float2(1.0, 1.0)), u.x),
+        u.y);
+}
+
+float fbm4(float2 p) {
+    float sum = 0.0;
+    float amp = 0.52;
+    const float2x2 rot = float2x2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+        sum += amp * vnoise(p);
+        p = rot * p * 2.05 + float2(11.3, 7.9);
+        amp *= 0.50;
+    }
+    return sum;
+}
+
+half4 main(float2 p) {
+    half4 wRaw = bloomWide.eval(p);
+    half4 oRaw = original.eval(p);
+    if (float(wRaw.a) <= 0.002 && float(oRaw.a) <= 0.002) {
+        return half4(0.0);
+    }
+
+    float minDim = max(min(canvasSize.x, canvasSize.y), 1.0);
+    float scaleNorm = 720.0 / minDim;
+    float2 sp = p * scaleNorm;
+    float t = timeSeconds;
+    float od = clamp(overdrive, 0.0, 2.0);
+    float bp = clamp(beatPulse, 0.0, 1.5);
+    float energy = clamp(riftEnergy, 0.0, 2.0);
+
+    // Beat-driven horizontal dimensional phase-slice glitch micro-tears
+    float bandId = floor(sp.y / 8.0 + sin(t * 3.1) * 0.5);
+    float sliceRnd = hash21(float2(bandId, floor(t * 18.0)));
+    float glitchGate = smoothstep(0.74 - 0.20 * bp, 0.96, sliceRnd) * (0.28 + 0.72 * bp) * od;
+    float sliceShift = (hash21(float2(bandId * 3.1, floor(t * 18.0) + 7.0)) - 0.5) * 22.0 * glitchGate / max(scaleNorm, 0.5);
+    float2 gp = p + float2(sliceShift, 0.0);
+
+    // Domain-warped hyperdimensional plasma rift turbulence
+    float2 uv = sp * 0.024;
+    float2 warp = float2(
+        fbm4(uv + float2(t * 0.60, -t * 0.38)) - 0.5,
+        fbm4(uv + float2(-t * 0.45, t * 0.64) + float2(5.2, 9.4)) - 0.5
+    );
+    float plasma = fbm4(uv * 2.1 + warp * 2.4 + float2(t * 0.85, 0.0));
+    float ridge = pow(clamp(1.0 - abs(plasma * 2.0 - 1.0), 0.0, 1.0), 3.0);
+
+    // Crisp 7-tap radial + horizontal spectral prism chromatic aberration
+    float2 centerDir = normalize((p - canvasSize * 0.5) + float2(0.001, 0.001));
+    float cShift = min(chromaticPx * (0.80 + 0.52 * bp + 0.30 * od), 22.0) / max(scaleNorm, 0.5);
+    float2 tangDir = float2(-centerDir.y, centerDir.x);
+    float2 caVec = (centerDir * 0.65 + float2(1.0, 0.0) * 0.55 + tangDir * 0.22 * sin(t * 4.2 + sp.x * 0.018)) * cShift;
+
+    half4 sC = original.eval(gp);
+    half4 sR1 = original.eval(gp + caVec * 0.80);
+    half4 sB1 = original.eval(gp - caVec * 0.80);
+    half4 sR2 = original.eval(gp + caVec * 1.55);
+    half4 sB2 = original.eval(gp - caVec * 1.55);
+
+    // Distorted translucent plasma bloom (keeps background 4D Tesseract visible!)
+    float2 pWarp = warp * min(18.0 * energy / max(scaleNorm, 0.5), 18.0);
+    half4 bTight = bloomTight.eval(gp + pWarp * 0.32);
+    half4 bWide = bloomWide.eval(gp + pWarp * 0.90);
+
+    // Edge gradient for sculpted cyber-metallic rim lighting on glyph strokes
+    float coreA = clamp(float(sC.a), 0.0, 1.0);
+    float tightA = clamp(float(bTight.a), 0.0, 1.0);
+    float wideA = clamp(float(bWide.a), 0.0, 1.0);
+    float edgeRim = clamp(coreA * smoothstep(0.95, 0.28, tightA), 0.0, 1.0);
+
+    // Chromatic ghost fringes (only outside core so they stay razor-sharp & saturated!)
+    float ghostCyanA = clamp((float(sB1.a) * 0.68 + float(sB2.a) * 0.42) * (1.0 - coreA * 0.85), 0.0, 0.85);
+    float ghostMagA = clamp((float(sR1.a) * 0.68 + float(sR2.a) * 0.42) * (1.0 - coreA * 0.85), 0.0, 0.85);
+
+    // Holographic fine scanline interference inside glyph strokes
+    float scan = 0.80 + 0.20 * sin(sp.y * 2.6 - t * 20.0);
+
+    // Deep cosmic obsidian-iridescent forged plasma typography (high contrast — never flat white!)
+    float3 origRgb = coreA > 0.01 ? clamp(float3(sC.rgb) / coreA, float3(0.0), float3(1.0)) : float3(1.0);
+    float hueWave = 0.5 + 0.5 * sin(sp.x * 0.028 - t * 4.8 + plasma * 4.5);
+    float3 neonSpec = mix(primaryColor.rgb, secondaryColor.rgb, hueWave);
+    float3 deepAlloy = mix(float3(0.07, 0.09, 0.22), neonSpec * 0.65, 0.45 + 0.35 * plasma);
+    float3 strokeCore = mix(deepAlloy, origRgb * neonSpec * 1.15, 0.42) * scan;
+    strokeCore += goldColor.rgb * (ridge * 0.95 * energy);
+    strokeCore += mix(primaryColor.rgb, float3(1.0), 0.55) * (edgeRim * (0.85 + 0.45 * bp));
+
+    // Saturated translucent plasma tendrils & outer rift aura (NO whiteout!)
+    float3 deepViolet = float3(0.45, 0.12, 0.95);
+    float3 riftTint = mix(deepViolet, neonSpec, clamp(ridge * 1.1 + 0.35, 0.0, 1.0));
+    riftTint = mix(riftTint, goldColor.rgb, smoothstep(0.62, 0.95, ridge) * 0.55);
+
+    float outerEnv = clamp(wideA * (1.0 - coreA * 0.72), 0.0, 1.0);
+    float plasmaAlpha = clamp(outerEnv * (0.24 + 0.52 * ridge) * min(1.3, energy), 0.0, 0.62);
+    float tightHaloA = clamp(tightA * (1.0 - coreA * 0.75) * 0.36 * min(1.3, energy), 0.0, 0.45);
+
+    // Subtle horizontal anamorphic optical streak
+    float streakDx = min(22.0 / max(scaleNorm, 0.5), 22.0);
+    float anaA = clamp((
+        float(bloomTight.eval(gp + float2(streakDx, 0.0)).a) +
+        float(bloomTight.eval(gp - float2(streakDx, 0.0)).a)
+    ) * 0.16 * (1.0 - coreA * 0.6) * (0.65 + 0.45 * bp), 0.0, 0.36);
+
+    // Composite layers cleanly with rich chromatic saturation
+    float3 bgEnergy = riftTint * plasmaAlpha
+        + mix(primaryColor.rgb, secondaryColor.rgb, 0.38) * tightHaloA
+        + mix(primaryColor.rgb, goldColor.rgb, 0.40) * anaA
+        + primaryColor.rgb * (ghostCyanA * 0.92)
+        + secondaryColor.rgb * (ghostMagA * 0.92);
+
+    float bgAlpha = clamp(plasmaAlpha + tightHaloA * 0.8 + anaA * 0.7 + max(ghostCyanA, ghostMagA) * 0.85, 0.0, 0.82);
+
+    // Source-over crisp forged plasma glyph on top of chromatic ghosts & translucent rift aura
+    float outA = clamp(coreA + bgAlpha * (1.0 - coreA), 0.0, 1.0);
+    if (outA <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 premulRgb = strokeCore * coreA + bgEnergy * (1.0 - coreA * 0.88);
+    premulRgb = clamp(premulRgb, float3(0.0), float3(outA));
+
+    return half4(half3(premulRgb), half(outA));
+}

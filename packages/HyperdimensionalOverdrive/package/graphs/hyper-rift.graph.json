@@ -1,0 +1,70 @@
+{
+  "graphVersion": 1,
+  "id": "hyper-rift",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [],
+  "nodes": [
+    {
+      "id": "bloomTight",
+      "op": "Blur",
+      "input": "input:original",
+      "sigmaPx": 5.5,
+      "bounds": { "expandPx": 18, "maxExpandPx": 18, "maxSampleOffsetPx": 18 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bloomWide",
+      "op": "Blur",
+      "input": "input:original",
+      "sigmaPx": 18.0,
+      "bounds": { "expandPx": 56, "maxExpandPx": 56, "maxSampleOffsetPx": 56 },
+      "edge": "transparent"
+    },
+    {
+      "id": "rift",
+      "op": "RuntimeShader",
+      "program": "shaders/hyper-rift.program.json",
+      "children": {
+        "original": "input:original",
+        "bloomTight": "node:bloomTight",
+        "bloomWide": "node:bloomWide"
+      },
+      "uniforms": {
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize",
+        "overdrive": 1.0,
+        "beatPulse": 0.5,
+        "chromaticPx": 11.0,
+        "riftEnergy": 1.0,
+        "primaryColor": { "r": 0.0, "g": 0.96, "b": 1.0, "a": 1.0 },
+        "secondaryColor": { "r": 1.0, "g": 0.14, "b": 0.66, "a": 1.0 },
+        "goldColor": { "r": 1.0, "g": 0.85, "b": 0.29, "a": 1.0 }
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 52, "maxExpandPx": 52, "maxSampleOffsetPx": 26 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:rift",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 116 },
+  "composite": { "mode": "sourceOver" }
+}

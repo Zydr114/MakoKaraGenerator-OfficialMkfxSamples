@@ -1,0 +1,241 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.particle-condense-transition",
+  "name": "星尘瞬凝",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a7d83a361ee1eab882c8041023731a9f68b845040b7990523fad0822ca05dda7",
+  "archiveSizeBytes": 13384,
+  "archiveSha256": "33e8f6b86cb056de8777b3edacd0929eb80ddbbabebc2c63200a260dd21c4b1c",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "image.graph",
+    "line.exit",
+    "visuals.dots",
+    "visuals.segments",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "particle-condense-transition",
+      "kind": "controller",
+      "name": "星尘瞬凝 · 入退场",
+      "entryType": "ParticleCondenseTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens"
+      ],
+      "parameters": [
+        "enterDuration",
+        "exitDuration",
+        "gatherRatio",
+        "particlesPerChar",
+        "cloudSpreadPx",
+        "primaryColor",
+        "accentColor",
+        "flareIntensity",
+        "streakStrength"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "condense",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "streaks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "particles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "flares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condense-glyph",
+      "kind": "graph",
+      "name": "星尘瞬凝字形图",
+      "graph": "graphs/condense-glyph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "condense",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 680000,
+      "id": "enterDuration",
+      "label": "入场总时长",
+      "max": 1800000,
+      "min": 280000,
+      "type": "duration"
+    },
+    {
+      "default": 720000,
+      "id": "exitDuration",
+      "label": "退场总时长",
+      "max": 1500000,
+      "min": 280000,
+      "type": "duration"
+    },
+    {
+      "default": 0.62,
+      "id": "gatherRatio",
+      "label": "入场蓄力占比",
+      "max": 0.82,
+      "min": 0.25,
+      "type": "number"
+    },
+    {
+      "default": 120,
+      "id": "particlesPerChar",
+      "label": "单字粒子数量",
+      "max": 240,
+      "min": 30,
+      "type": "integer"
+    },
+    {
+      "default": 76,
+      "id": "cloudSpreadPx",
+      "label": "粒子云散布半径（px）",
+      "max": 180,
+      "min": 24,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.96,
+        "r": 0.78
+      },
+      "id": "primaryColor",
+      "label": "主星光色（冰青白）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.48,
+        "g": 0.83,
+        "r": 1
+      },
+      "id": "accentColor",
+      "label": "辅星光色（暖金）",
+      "type": "color"
+    },
+    {
+      "default": 1,
+      "id": "flareIntensity",
+      "label": "瞬凝耀斑强度",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.92,
+      "id": "streakStrength",
+      "label": "高速聚散光丝",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1332,
+      "sha256": "afe909ecdacd41edc765f745bf5305fc39eb990170276b6f62c9e5eb345174f6"
+    },
+    {
+      "path": "assets/star-flare.svg",
+      "role": "svg",
+      "sizeBytes": 1805,
+      "sha256": "c838cf6c0b2f6d78a5f761b56e16ad6a050406919e27f1e03a6ca9e0e775b26c"
+    },
+    {
+      "path": "graphs/condense-glyph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1583,
+      "sha256": "64b557867d2a0479eebc6969ecccac04bd51ba6ce8624c87511c53b7d6ece012"
+    },
+    {
+      "path": "resources/star-flare.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "48a8f745932e0b02e233be9ae0d201b2196058740eb53cd25f5ca790dec3241f"
+    },
+    {
+      "path": "shaders/condense-glyph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 466,
+      "sha256": "f90331e35f31bc8620974bff4815fde17e725908e71df099c925013fd52fea08"
+    },
+    {
+      "path": "shaders/condense-glyph.sksl",
+      "role": "shader",
+      "sizeBytes": 3335,
+      "sha256": "92efd0fcc477c2f6a228db1f7e67754b34638e5fee6b25b799af784308678276"
+    },
+    {
+      "path": "src/ParticleCondenseTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 31438,
+      "sha256": "c4470c830e5501845ddb1bedd70bf9c8cb7f2d3cda866cd6be520b4d637b5072"
+    }
+  ],
+  "readme": "# 星尘瞬凝（Particle Condense）\n\n高爆发星光粒子出入场过渡效果包（`controller` + `IPureVisualEffect` + SkSL `ImageGraph` + SVG 耀斑图集）。\n\n## 动效节奏\n1. **入场前段（粒子云涌现蓄力）**：行显现时字形先保持隐身，在整行位置瞬间涌现数百至上千颗冰青白与暖金星光微粒，围绕各字区域闪烁躁动、缓缓蓄力。\n2. **瞬间凝结（Snap Condensation）**：进入凝结窗口后，所有粒子以陡峭四次方曲线拖曳光丝瞬间向心坍缩，同步触发 SkSL 微粒点阵闭合、磁吸定格缩放与十字星光耀斑，瞬间凝结成清晰锐利的完整字形。\n3. **退场（完全镜像碎散）**：进入 `ExitReplica` 瞬间亮起碎裂闪光，完整字形在百毫秒内瓦解为漫天粒子爆发迸散至行区域周围，随后减速悬浮并如星尘般渐隐熄灭。\n\n## 主要参数\n- `enterDuration` / `exitDuration`：入场与退场总时长\n- `gatherRatio`：入场前段粒子蓄力悬浮时长占比（越大则最后凝结越迅猛）\n- `particlesPerChar`：单字生成的星尘粒子数量（30–240）\n- `cloudSpreadPx`：粒子云散布半径\n- `primaryColor` / `accentColor`：主辅星光双色（默认冰青白 + 暖金）\n- `flareIntensity` / `streakStrength`：瞬凝耀斑强度与高速光丝强度\n"
+}

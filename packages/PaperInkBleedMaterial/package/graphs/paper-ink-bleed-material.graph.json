@@ -1,0 +1,110 @@
+{
+  "graphVersion": 1,
+  "id": "paper-ink-bleed-material",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "inkColor",
+    "washColor",
+    "bleedExtent",
+    "edgeRoughness",
+    "fiberScale",
+    "poolRing",
+    "waterHalo",
+    "soakSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "glyphColor",
+      "op": "RuntimeShader",
+      "program": "shaders/cov-to-color.program.json",
+      "children": {
+        "coverage": "input:glyph"
+      },
+      "uniforms": {},
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "tightBlur",
+      "op": "Blur",
+      "input": "node:glyphColor",
+      "sigmaPx": 2.4,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "wideBlur",
+      "op": "Blur",
+      "input": "node:glyphColor",
+      "sigmaPx": 6.8,
+      "bounds": { "expandPx": 22, "maxExpandPx": 22, "maxSampleOffsetPx": 22 },
+      "edge": "transparent"
+    },
+    {
+      "id": "inkBleed",
+      "op": "RuntimeShader",
+      "program": "shaders/paper-ink-bleed-material.program.json",
+      "children": {
+        "coverage": "input:coverage",
+        "glyph": "input:glyph",
+        "tightBlur": "node:tightBlur",
+        "wideBlur": "node:wideBlur"
+      },
+      "uniforms": {
+        "inkColor": "parameter:inkColor",
+        "washColor": "parameter:washColor",
+        "bleedExtent": "parameter:bleedExtent",
+        "edgeRoughness": "parameter:edgeRoughness",
+        "fiberScale": "parameter:fiberScale",
+        "poolRing": "parameter:poolRing",
+        "waterHalo": "parameter:waterHalo",
+        "soakSpeed": "parameter:soakSpeed",
+        "timeSeconds": "host:timeSeconds",
+        "canvasSize": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 16, "maxExpandPx": 16, "maxSampleOffsetPx": 16 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:inkBleed",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 40 },
+  "composite": { "mode": "sourceOver" }
+}

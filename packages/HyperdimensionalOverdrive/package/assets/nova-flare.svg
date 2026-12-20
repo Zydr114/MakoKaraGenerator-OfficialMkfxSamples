@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="novaGlow" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#00F5FF" stop-opacity="0.40"/>
+      <stop offset="76%" stop-color="#FF24A8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#9D3BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="anamorphic" x1="0%" y1="50%" x2="100%" y2="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#00F5FF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#FF24A8" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FF24A8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#novaGlow)"/>
+  <path d="M2,64 L57,60 L64,4 L71,60 L126,64 L71,68 L64,124 L57,68 Z" fill="#FFFFFF" fill-opacity="0.98"/>
+  <path d="M24,24 L61,59 L64,56 L67,59 L104,24 L69,61 L72,64 L69,67 L104,104 L67,69 L64,72 L61,69 L24,104 L59,67 L56,64 L59,61 Z" fill="#FFFFFF" fill-opacity="0.68"/>
+  <rect x="2" y="61.5" width="124" height="5" rx="2.5" fill="url(#anamorphic)"/>
+  <circle cx="64" cy="64" r="11" fill="#FFFFFF" fill-opacity="0.98"/>
+</svg>

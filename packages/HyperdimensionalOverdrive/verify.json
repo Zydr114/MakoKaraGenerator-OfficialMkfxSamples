@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "neon-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "synthetic-120bpm",
+    "ruby": false,
+    "customLines": [
+      { "text": "次元を裂く閃光の彼方", "startMs": 2000, "endMs": 5000 },
+      { "text": "四次元の星環が廻る夜", "startMs": 5000, "endMs": 8000 },
+      { "text": "虚空へ響く超新星残響", "startMs": 8000, "endMs": 11000 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "hyperdimensional-overdrive",
+      "mount": "instance",
+      "binding": "project",
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {},
+      "timesMs": [2160, 3250, 4400, 5280, 6500],
+      "background": "neon-stage",
+      "seed": 77,
+      "preview": {
+        "startMs": 1900,
+        "durationMs": 4500,
+        "coverMs": 3250,
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
+      }
+    },
+    {
+      "name": "with-ruby-overdrive",
+      "exportId": "hyperdimensional-overdrive",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {
+        "overdriveIntensity": 1.6,
+        "tesseractScale": 1.35,
+        "chromaticPx": 16.0
+      },
+      "timesMs": [2250, 3250, 5300, 6400],
+      "background": "dark-stage",
+      "seed": 77
+    },
+    {
+      "name": "no-audio-fallback",
+      "exportId": "hyperdimensional-overdrive",
+      "mount": "instance",
+      "binding": "project",
+      "audioAnalysis": "none",
+      "overrides": {
+        "fallbackBpm": 160.0,
+        "primaryColor": { "r": 0.35, "g": 1.0, "b": 0.65, "a": 1.0 },
+        "secondaryColor": { "r": 0.68, "g": 0.22, "b": 1.0, "a": 1.0 }
+      },
+      "timesMs": [2300, 3400, 5350],
+      "background": "prism-studio",
+      "seed": 77
+    }
+  ]
+}

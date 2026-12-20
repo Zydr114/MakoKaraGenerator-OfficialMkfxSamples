@@ -1,0 +1,21 @@
+{
+  "programVersion": 1,
+  "source": "shaders/hyper-rift.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "timeSeconds", "type": "float" },
+    { "name": "canvasSize", "type": "float2" },
+    { "name": "overdrive", "type": "float" },
+    { "name": "beatPulse", "type": "float" },
+    { "name": "chromaticPx", "type": "float" },
+    { "name": "riftEnergy", "type": "float" },
+    { "name": "primaryColor", "type": "color" },
+    { "name": "secondaryColor", "type": "color" },
+    { "name": "goldColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "bloomTight", "type": "color" },
+    { "name": "bloomWide", "type": "color" }
+  ]
+}

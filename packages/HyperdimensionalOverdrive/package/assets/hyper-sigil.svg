@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="coreVortex" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="28%" stop-color="#FF24A8" stop-opacity="0.30"/>
+      <stop offset="68%" stop-color="#7D3BFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00F5FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="118" fill="url(#coreVortex)"/>
+  <circle cx="128" cy="128" r="102" fill="none" stroke="#FF24A8" stroke-width="2.2" stroke-dasharray="36 14 8 14" stroke-opacity="0.92"/>
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#FFD84A" stroke-width="2.0" stroke-dasharray="18 10" stroke-opacity="0.88"/>
+  <circle cx="128" cy="128" r="52" fill="none" stroke="#00F5FF" stroke-width="1.6" stroke-opacity="0.92"/>
+  <polygon points="128,28 198,58 228,128 198,198 128,228 58,198 28,128 58,58" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.82"/>
+  <polygon points="128,50 183,73 206,128 183,183 128,206 73,183 50,128 73,73" fill="none" stroke="#00F5FF" stroke-width="1.3" stroke-opacity="0.75"/>
+  <path d="M128,20 L134,54 L128,64 L122,54 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M128,236 L134,202 L128,192 L122,202 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M20,128 L54,122 L64,128 L54,134 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M236,128 L202,122 L192,128 L202,134 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+</svg>

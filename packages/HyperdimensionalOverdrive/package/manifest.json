@@ -1,0 +1,315 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.hyperdimensional-overdrive",
+  "name": "超维裂隙",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "assets/arcane-mandala.svg",
+      "role": "svg",
+      "sha256": "0ec9b9bae69daa2c7b211a5eb7bfa7154bc63158dc2fe512337f53bb7fb3c241"
+    },
+    {
+      "path": "assets/hyper-sigil.svg",
+      "role": "svg",
+      "sha256": "93aa85adc0b85d9e630a393e20d719d4fa419225398e7be1effc8da0c2045b94"
+    },
+    {
+      "path": "assets/nova-flare.svg",
+      "role": "svg",
+      "sha256": "c78cffe61f1b8026e1ccb77ceefce520e4c789eaf7032ef94b46574054fbfe63"
+    },
+    {
+      "path": "resources/arcane-mandala.json",
+      "role": "svgResource",
+      "sha256": "a35b82712da80f5a6d5837f8de0e0850385b58e0146b290053d1c845da30a0d2"
+    },
+    {
+      "path": "resources/hyper-sigil.json",
+      "role": "svgResource",
+      "sha256": "8b931232b1b36824db855f8f5ff8949ac2642a86ba5f6ace6f4fecdd47448c40"
+    },
+    {
+      "path": "resources/nova-flare.json",
+      "role": "svgResource",
+      "sha256": "62ef2b3387a0403fe9296f6989e0266fb3cf05438ed26942b3d4a83b5b215689"
+    },
+    {
+      "path": "graphs/hyper-rift.graph.json",
+      "role": "graph",
+      "sha256": "a74259011410038bab2742de2b6e33aaca4274d26d69334e2b5f45fec3c4a2b2"
+    },
+    {
+      "path": "shaders/hyper-rift.program.json",
+      "role": "shaderProgram",
+      "sha256": "38ff8e4e73f4aa6d1085bb5edb53249add232f19865ef6a23be785b19e4d196b"
+    },
+    {
+      "path": "shaders/hyper-rift.sksl",
+      "role": "shader",
+      "sha256": "c235f9b537b603751729b5b495a4d1c5f1efd9816749c60dd6727e87116abf8a"
+    },
+    {
+      "path": "src/HyperdimensionalOverdrive.cs",
+      "role": "csharp",
+      "sha256": "c0c367b8c3badd037fa5f5d04d8a0eae49c544b71cd73c7bb9122afa2a3b4280"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ff996337e82411383aa700dd4e4cb5ee87a906abf9a25f9a9893f7c0dab26f37"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "overdriveIntensity",
+      "type": "number",
+      "label": "超维过载倍率",
+      "default": 1.25,
+      "min": 0.4,
+      "max": 2.0
+    },
+    {
+      "id": "tesseractScale",
+      "type": "number",
+      "label": "4D 超立方体尺寸",
+      "default": 1.15,
+      "min": 0.5,
+      "max": 1.8
+    },
+    {
+      "id": "chromaticPx",
+      "type": "number",
+      "label": "棱镜色散偏移（px）",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 22.0
+    },
+    {
+      "id": "lightningDensity",
+      "type": "number",
+      "label": "电弧裂隙密度",
+      "default": 1.2,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "warpStrength",
+      "type": "number",
+      "label": "时空网格扭曲",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.6
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "无音频兜底 BPM",
+      "default": 138.0,
+      "min": 60.0,
+      "max": 220.0
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "主裂隙霓虹（电光青）",
+      "default": {
+        "r": 0.0,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "次裂隙等离子（炽洋红）",
+      "default": {
+        "r": 1.0,
+        "g": 0.14,
+        "b": 0.66,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldColor",
+      "type": "color",
+      "label": "奇点核心（耀阳金）",
+      "default": {
+        "r": 1.0,
+        "g": 0.85,
+        "b": 0.29,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "hyperdimensional-overdrive",
+      "kind": "controller",
+      "name": "超维裂隙 · 全栈极限演出",
+      "entryType": "HyperdimensionalOverdrive",
+      "parameters": [
+        "overdriveIntensity",
+        "tesseractScale",
+        "chromaticPx",
+        "lightningDensity",
+        "warpStrength",
+        "fallbackBpm",
+        "primaryColor",
+        "secondaryColor",
+        "goldColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "riftGraph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "rift_stream",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "nova_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "back_rings",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "back_geo",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "lightning",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plasma_dots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "front_flares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "hyper-rift",
+      "kind": "graph",
+      "name": "超维等离子色散图",
+      "graph": "graphs/hyper-rift.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "riftGraph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "token.warp",
+    "style.glow",
+    "image.graph",
+    "line.exit",
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.dots",
+    "visuals.segments",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 1200000
+  },
+  "emitters": [
+    {
+      "id": "rift_stream",
+      "kind": "cursor",
+      "maxLifetimeUs": 1200000
+    },
+    {
+      "id": "nova_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 1500000
+    }
+  ]
+}

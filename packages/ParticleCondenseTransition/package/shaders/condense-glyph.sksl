@@ -1,0 +1,84 @@
+uniform float shatter;
+uniform float flash;
+uniform float cellPx;
+layout(color) uniform float4 primaryColor;
+layout(color) uniform float4 accentColor;
+uniform float seedOffset;
+
+uniform shader original;
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+half4 main(float2 p) {
+    float s = clamp(shatter, 0.0, 1.0);
+    float fl = clamp(flash, 0.0, 1.5);
+
+    // Fast path when fully solidified with only residual impact flash
+    if (s <= 0.002) {
+        half4 baseSrc = original.eval(p);
+        float ba = clamp(float(baseSrc.a), 0.0, 1.0);
+        if (ba <= 0.002) {
+            return half4(0.0);
+        }
+        float3 baseRgb = float3(baseSrc.rgb) / ba;
+        float3 glowTint = mix(primaryColor.rgb, float3(1.0, 0.99, 0.96), 0.55);
+        float3 outRgb = clamp(mix(baseRgb, glowTint, clamp(fl * 0.65, 0.0, 0.85)) + glowTint * (fl * 0.45), float3(0.0), float3(1.0));
+        return half4(half3(outRgb * ba), half(ba));
+    }
+
+    // High-density jittered cellular micro-particle grid inside the glyph
+    float cell = max(3.5, cellPx);
+    float2 seedShift = float2(seedOffset * 31.7, seedOffset * 19.3);
+    float2 g = (p + seedShift) / cell;
+    float2 id = floor(g);
+    float2 lv = fract(g);
+
+    float2 rnd = hash22(id + float2(1.7, 9.2));
+    float2 rnd2 = hash22(id + float2(17.3, 4.9));
+
+    // Each micro-grain flies radially outward/inward as shatter ramps 0 -> 1
+    float angle = rnd.x * 6.2831853;
+    float radialSpeed = (0.35 + 0.85 * rnd.y) * s * s * 15.0;
+    float2 drift = float2(cos(angle), sin(angle)) * radialSpeed;
+    float2 samplePos = p - drift;
+
+    half4 src = original.eval(samplePos);
+    float srcA = clamp(float(src.a), 0.0, 1.0);
+    if (srcA <= 0.04) {
+        return half4(0.0);
+    }
+
+    // Crisp circular stardust dot mask (suppresses faint rectangular shadow tiles)
+    float2 grainCenter = float2(0.28, 0.28) + rnd2 * 0.44;
+    float distToGrain = length(lv - grainCenter);
+
+    // Threshold each cell's disintegration onset so grains break apart staggered in milliseconds
+    float cellOrder = rnd.x * 0.68 + rnd2.y * 0.32;
+    float cellBreak = smoothstep(cellOrder * 0.55, min(0.99, cellOrder * 0.55 + 0.45), s);
+
+    float dotRadius = mix(0.58, 0.14, cellBreak);
+    float grainMask = smoothstep(dotRadius + 0.10, max(0.01, dotRadius - 0.08), distToGrain);
+    float solidFade = smoothstep(0.08, 0.35, srcA);
+    float surviveMask = mix(1.0, grainMask * solidFade, smoothstep(0.04, 0.34, s))
+        * (1.0 - smoothstep(0.65, 1.0, s * (0.78 + 0.44 * cellOrder)));
+
+    float outA = clamp(srcA * surviveMask, 0.0, 1.0);
+    if (outA <= 0.002) {
+        return half4(0.0);
+    }
+
+    float3 baseRgb = float3(src.rgb) / srcA;
+    float3 starTint = mix(primaryColor.rgb, accentColor.rgb, smoothstep(0.32, 0.82, rnd2.x));
+    float3 hotWhite = float3(1.0, 0.99, 0.95);
+
+    // Brighten fractured grains & condensation frontier into luminous stardust energy
+    float energyMix = clamp(cellBreak * 0.92 + fl * 0.72, 0.0, 1.0);
+    float3 rgb = mix(baseRgb, mix(starTint, hotWhite, 0.42 + 0.35 * fl), energyMix);
+    rgb = clamp(rgb + starTint * (fl * 0.50 + cellBreak * 0.38), float3(0.0), float3(1.0));
+
+    return half4(half3(rgb * outA), half(outA));
+}

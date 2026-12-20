@@ -1,0 +1,181 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.paper-ink-bleed-material",
+  "name": "宣纸洇墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/paper-ink-bleed-material.graph.json",
+      "role": "graph",
+      "sha256": "f3336060e8e61a4894ad03ed475b745f708a5aa5579a68ea06f5ffb8737748b8"
+    },
+    {
+      "path": "shaders/cov-to-color.program.json",
+      "role": "shaderProgram",
+      "sha256": "a4b5a66c8a0470e1bfddcf8453844e6eb7765d764bf6c6b76ad085f80e196d50"
+    },
+    {
+      "path": "shaders/cov-to-color.sksl",
+      "role": "shader",
+      "sha256": "ae3d506fa75c2a6bf41310c909589f990df77f315a2099452cae5966252d8d8f"
+    },
+    {
+      "path": "shaders/paper-ink-bleed-material.program.json",
+      "role": "shaderProgram",
+      "sha256": "1015f4a950be87280ed6de67f7f647bd837319729e2b7eee1bde42055c42063a"
+    },
+    {
+      "path": "shaders/paper-ink-bleed-material.sksl",
+      "role": "shader",
+      "sha256": "7671feac995cc0fd94256e30d8305de608a803744345fe84381f30700b1f701e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2cac5509f6e7da20c15cf01a35fae2ef303edc616ba847dd48343f077eeaa06a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "inkColor",
+      "type": "color",
+      "label": "浓墨主色",
+      "default": {
+        "r": 0.08,
+        "g": 0.10,
+        "b": 0.14,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "washColor",
+      "type": "color",
+      "label": "外缘淡墨水晕",
+      "default": {
+        "r": 0.25,
+        "g": 0.31,
+        "b": 0.39,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bleedExtent",
+      "type": "number",
+      "label": "洇染扩散范围",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "edgeRoughness",
+      "type": "number",
+      "label": "墨边不规则度",
+      "default": 0.88,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "fiberScale",
+      "type": "number",
+      "label": "宣纸纤维尺度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.4
+    },
+    {
+      "id": "poolRing",
+      "type": "number",
+      "label": "边缘积墨环",
+      "default": 0.76,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "waterHalo",
+      "type": "number",
+      "label": "毛细水晕强度",
+      "default": 0.68,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "soakSpeed",
+      "type": "number",
+      "label": "毛细呼吸速率",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "paper-ink-bleed-material",
+      "kind": "material",
+      "name": "宣纸洇墨材质",
+      "graph": "graphs/paper-ink-bleed-material.graph.json",
+      "parameters": [
+        "inkColor",
+        "washColor",
+        "bleedExtent",
+        "edgeRoughness",
+        "fiberScale",
+        "poolRing",
+        "waterHalo",
+        "soakSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#141A24FF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#283342FF"
+            },
+            {
+              "offset": 1.0,
+              "color": "#404F63FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

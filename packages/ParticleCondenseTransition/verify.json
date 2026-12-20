@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "ja-standard",
+    "background": "dark-stage",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none",
+    "ruby": false,
+    "customLines": [
+      { "text": "星屑が集い光となる", "startMs": 2000, "endMs": 5000 },
+      { "text": "瞬きの先に浮かぶ言葉", "startMs": 5000, "endMs": 8000 },
+      { "text": "やがて銀河へ還る夢", "startMs": 8000, "endMs": 11000 }
+    ]
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "particle-condense-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [2180, 2400, 2560, 2630, 3400, 5090, 5260, 5580],
+      "background": "dark-stage",
+      "seed": 23,
+      "preview": {
+        "startMs": 1950,
+        "durationMs": 4200,
+        "coverMs": 2575,
+        "background": "../../assets/preview-backgrounds/nebula-deep.png"
+      }
+    },
+    {
+      "name": "with-ruby",
+      "exportId": "particle-condense-transition",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "overrides": {},
+      "timesMs": [2220, 2550, 3250, 5120, 5400],
+      "background": "aurora-stage",
+      "seed": 23
+    },
+    {
+      "name": "cyber-neon-dense",
+      "exportId": "particle-condense-transition",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "particlesPerChar": 180,
+        "primaryColor": { "r": 0.28, "g": 0.96, "b": 1.0, "a": 1.0 },
+        "accentColor": { "r": 1.0, "g": 0.28, "b": 0.78, "a": 1.0 },
+        "flareIntensity": 1.25
+      },
+      "timesMs": [2250, 2570, 5100, 5350],
+      "background": "neon-stage",
+      "seed": 23
+    }
+  ]
+}

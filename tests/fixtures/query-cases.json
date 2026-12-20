@@ -17,14 +17,14 @@
 		{
 			"id": "experimental-facet",
 			"filters": { "uses": ["experimental"] },
-			"expectedCount": 3,
-			"expectedSlugsUnordered": ["celestial-collapse", "chronos-orrery", "prismatic-requiem"]
+			"expectedCount": 4,
+			"expectedSlugsUnordered": ["celestial-collapse", "chronos-orrery", "prismatic-requiem", "hyperdimensional-overdrive"]
 		},
 		{
 			"id": "material-facet-all",
 			"filters": { "uses": ["material"] },
-			"expectedCount": 29,
-			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "crimson-stained-glass-material", "ink-wash-patina-material"]
+			"expectedCount": 30,
+			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "crimson-stained-glass-material", "ink-wash-patina-material", "paper-ink-bleed-material"]
 		},
 		{
 			"id": "material-and-glass",
@@ -35,8 +35,8 @@
 		{
 			"id": "transition-facet-all",
 			"filters": { "uses": ["transition"] },
-			"expectedCount": 37,
-			"mustIncludeSlugs": ["directional-fade-transition", "petal-drift-exit", "crimson-cage-transition", "wind-particle-transition"]
+			"expectedCount": 38,
+			"mustIncludeSlugs": ["directional-fade-transition", "petal-drift-exit", "crimson-cage-transition", "wind-particle-transition", "particle-condense-transition"]
 		},
 		{
 			"id": "particle-facet-all",

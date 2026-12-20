@@ -1,0 +1,318 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "makokara.official.hyperdimensional-overdrive",
+  "name": "超维裂隙",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:6f55b3e1e4b97ecfb9668b9f625a36e74310d07271e14fb033467277e4cd2487",
+  "archiveSizeBytes": 22572,
+  "archiveSha256": "e475895eb83b20b13e7f80f8514bd6fcb2c82671049cf79d22eccf5edf785b2f",
+  "lineExitDurationUs": 1200000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "token.warp",
+    "style.glow",
+    "image.graph",
+    "line.exit",
+    "timeline.index",
+    "particles.continuous",
+    "particles.burst",
+    "visuals.dots",
+    "visuals.segments",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "rift_stream",
+      "kind": "cursor",
+      "maxLifetimeUs": 1200000
+    },
+    {
+      "id": "nova_burst",
+      "kind": "burst",
+      "maxLifetimeUs": 1500000
+    }
+  ],
+  "exports": [
+    {
+      "id": "hyperdimensional-overdrive",
+      "kind": "controller",
+      "name": "超维裂隙 · 全栈极限演出",
+      "entryType": "HyperdimensionalOverdrive",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "overdriveIntensity",
+        "tesseractScale",
+        "chromaticPx",
+        "lightningDensity",
+        "warpStrength",
+        "fallbackBpm",
+        "primaryColor",
+        "secondaryColor",
+        "goldColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "riftGraph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "rift_stream",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "nova_burst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst"
+          ]
+        },
+        {
+          "id": "back_rings",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "back_geo",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "lightning",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "plasma_dots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "front_flares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyper-rift",
+      "kind": "graph",
+      "name": "超维等离子色散图",
+      "graph": "graphs/hyper-rift.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [],
+      "outputs": [
+        {
+          "id": "riftGraph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.25,
+      "id": "overdriveIntensity",
+      "label": "超维过载倍率",
+      "max": 2,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 1.15,
+      "id": "tesseractScale",
+      "label": "4D 超立方体尺寸",
+      "max": 1.8,
+      "min": 0.5,
+      "type": "number"
+    },
+    {
+      "default": 12,
+      "id": "chromaticPx",
+      "label": "棱镜色散偏移（px）",
+      "max": 22,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.2,
+      "id": "lightningDensity",
+      "label": "电弧裂隙密度",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "warpStrength",
+      "label": "时空网格扭曲",
+      "max": 1.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 138,
+      "id": "fallbackBpm",
+      "label": "无音频兜底 BPM",
+      "max": 220,
+      "min": 60,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.96,
+        "r": 0
+      },
+      "id": "primaryColor",
+      "label": "主裂隙霓虹（电光青）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.66,
+        "g": 0.14,
+        "r": 1
+      },
+      "id": "secondaryColor",
+      "label": "次裂隙等离子（炽洋红）",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.29,
+        "g": 0.85,
+        "r": 1
+      },
+      "id": "goldColor",
+      "label": "奇点核心（耀阳金）",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1674,
+      "sha256": "ff996337e82411383aa700dd4e4cb5ee87a906abf9a25f9a9893f7c0dab26f37"
+    },
+    {
+      "path": "assets/arcane-mandala.svg",
+      "role": "svg",
+      "sizeBytes": 2762,
+      "sha256": "0ec9b9bae69daa2c7b211a5eb7bfa7154bc63158dc2fe512337f53bb7fb3c241"
+    },
+    {
+      "path": "assets/hyper-sigil.svg",
+      "role": "svg",
+      "sizeBytes": 1581,
+      "sha256": "93aa85adc0b85d9e630a393e20d719d4fa419225398e7be1effc8da0c2045b94"
+    },
+    {
+      "path": "assets/nova-flare.svg",
+      "role": "svg",
+      "sizeBytes": 1507,
+      "sha256": "c78cffe61f1b8026e1ccb77ceefce520e4c789eaf7032ef94b46574054fbfe63"
+    },
+    {
+      "path": "graphs/hyper-rift.graph.json",
+      "role": "graph",
+      "sizeBytes": 1996,
+      "sha256": "a74259011410038bab2742de2b6e33aaca4274d26d69334e2b5f45fec3c4a2b2"
+    },
+    {
+      "path": "resources/arcane-mandala.json",
+      "role": "svgResource",
+      "sizeBytes": 416,
+      "sha256": "a35b82712da80f5a6d5837f8de0e0850385b58e0146b290053d1c845da30a0d2"
+    },
+    {
+      "path": "resources/hyper-sigil.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "8b931232b1b36824db855f8f5ff8949ac2642a86ba5f6ace6f4fecdd47448c40"
+    },
+    {
+      "path": "resources/nova-flare.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "62ef2b3387a0403fe9296f6989e0266fb3cf05438ed26942b3d4a83b5b215689"
+    },
+    {
+      "path": "shaders/hyper-rift.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 711,
+      "sha256": "38ff8e4e73f4aa6d1085bb5edb53249add232f19865ef6a23be785b19e4d196b"
+    },
+    {
+      "path": "shaders/hyper-rift.sksl",
+      "role": "shader",
+      "sizeBytes": 6547,
+      "sha256": "c235f9b537b603751729b5b495a4d1c5f1efd9816749c60dd6727e87116abf8a"
+    },
+    {
+      "path": "src/HyperdimensionalOverdrive.cs",
+      "role": "csharp",
+      "sizeBytes": 50754,
+      "sha256": "c0c367b8c3badd037fa5f5d04d8a0eae49c544b71cd73c7bb9122afa2a3b4280"
+    }
+  ],
+  "readme": "# 超维裂隙（Hyperdimensional Overdrive）\n\n面向 MKFX SDK v2 上限探索的**全栈满载实验性演出包**（需 Vulkan GPU）。将引擎几乎全部核心能力同时串联至极限，呈现极具冲击力的赛博秘术 × 四维超立方体空间撕裂视觉秀。\n\n## 全栈压榨特性一览\n1. **实时 4D 超立方体（Tesseract）四平面透视投影**：16 个四维顶点与 32 条超棱在 `XW / YW / ZW / XY` 平面实时旋转，经 $4\\text{D}\\to 3\\text{D}\\to 2\\text{D}$ 透视投影并按 4D 深度着色，主超立方体实时追踪当前演唱字，左右裂隙门伴生双副超立方体。\n2. **三套高精 SVG 秘术符文与色散耀斑图集**：三重反向旋转的赛博秘术星阵法环（`BehindText`）与顶点色散耀斑（`AboveText`）。\n3. **5 节点多 Pass Vulkan SkSL 后处理管线**：双级宽幅 Bloom（`sigma = 5.5 / 18.0`）+ 7 采样棱镜 RGB 色散重影 + 域扭曲等离子裂隙脉冲 + 水平变形镜头拉丝 + 音频节拍驱动水平相位切片故障。\n4. **高能分叉等离子闪电链路 + 双曲能量织网 + 多重节拍冲击环**：字符间与 4D 顶点间实时拉起带分支的高压电弧，低频与起唱事件同步引爆扭曲冲击环。\n5. **双原生粒子发射器 + 拖尾彗星丝带**：`CursorEmissionPlan`（带 `BridgePolicy` 与 240ms 拖尾）+ `EventBurstPlan`（`TokenStarted` 超新星爆发），全部由 `EvaluateVisuals` 自定义渲染为高能光丝与星核。\n6. **32 帧零分配 `GridWarp`（32×10 网格）+ 模拟 3D 空间翻折 + `TimelineIndex` 过载递进**：随演唱进度不断攀升过载烈度，退场触发 3D 奇点坍缩与时空撕裂。\n"
+}

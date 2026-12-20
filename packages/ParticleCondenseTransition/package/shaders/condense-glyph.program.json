@@ -1,0 +1,16 @@
+{
+  "programVersion": 1,
+  "source": "shaders/condense-glyph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "shatter", "type": "float" },
+    { "name": "flash", "type": "float" },
+    { "name": "cellPx", "type": "float" },
+    { "name": "primaryColor", "type": "color" },
+    { "name": "accentColor", "type": "color" },
+    { "name": "seedOffset", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

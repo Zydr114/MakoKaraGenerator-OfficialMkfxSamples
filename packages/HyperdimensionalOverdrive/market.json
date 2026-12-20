@@ -1,0 +1,21 @@
+{
+  "slug": "hyperdimensional-overdrive",
+  "packageId": "makokara.official.hyperdimensional-overdrive",
+  "title": "超维裂隙",
+  "subtitle": "Hyperdimensional Overdrive",
+  "summary": "探索 MKFX 上限的全栈极限演出：实时 4D 超立方体透视投影、分叉电弧、多重秘术星阵、双粒子流与多 Pass 等离子色散（需 Vulkan GPU）。",
+  "description": "面向极限视觉表现力的全栈实验性效果包，同时叠加 4D 超立方体实时旋转投影、三套 SVG 秘术符文与耀斑图集、5 节点多 Pass SkSL 棱镜色散等离子管线、分叉高压电弧链路、双原生粒子发射器拖尾彗星、32 帧零分配 GridWarp 与 3D 空间翻折，在严格零分配约束下将 MKFX 引擎能力全面拉满。",
+  "category": "hybrid",
+  "tags": ["实验性", "4D超立方体", "多Pass着色器", "高压电弧", "全栈极限", "Vulkan"],
+  "uses": ["experimental"],
+  "looks": ["cosmos", "prism", "glitch", "neon", "rhythm"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 93,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["极限视觉实验", "电音高潮", "赛博科幻 OP", "Boss 战演出"],
+  "previewNotes": "预览在深空星云底上展示 4D 超立方体、多重旋转秘术星阵、高压分叉闪电、棱镜色散等离子裂隙与双粒子拖尾的全栈协同演出。"
+}

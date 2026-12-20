@@ -1,0 +1,21 @@
+{
+  "slug": "particle-condense-transition",
+  "packageId": "makokara.official.particle-condense-transition",
+  "title": "星尘瞬凝",
+  "subtitle": "Particle Condense",
+  "summary": "大量星光粒子先涌现于歌词行区域蓄力悬浮，随后拖曳光丝瞬间凝结成完整字形，退场时镜像碎裂爆发迸散。",
+  "description": "结合高密度程序化星光粒子场、高速向心光丝、SVG 十字星耀斑与 SkSL 微粒点阵闭合着色器的出入场过渡包。入场先在行位置凝聚密集星尘云，再在百毫秒级瞬凝窗口内爆发耀斑锁死成字；退场瞬间炸裂为粒子云四散渐隐，全程零分配且透明安全。",
+  "category": "hybrid",
+  "tags": ["出入场过渡", "粒子凝结", "星尘耀斑", "SkSL混合", "透明安全"],
+  "uses": ["transition"],
+  "looks": ["star", "dissolve", "burst"],
+  "author": { "name": "MakoKara Official" },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 96,
+  "verified": true,
+  "verifiedAt": "2026-12-20",
+  "transparentSafe": true,
+  "recommendedFor": ["流行副歌", "动漫 OP/ED", "星穹抒情", "电子舞曲"],
+  "previewNotes": "预览展示冰青白与暖金星尘先在行位聚集悬浮、瞬间拖拽光丝凝结为完整歌词，以及退场瞬间爆裂碎散的完整镜像过程。"
+}

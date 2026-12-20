@@ -1,0 +1,238 @@
+{
+  "packageVersion": 3,
+  "packageId": "makokara.official.particle-condense-transition",
+  "name": "星尘瞬凝",
+  "version": "1.0.0",
+  "sdkVersion": "2.0.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "assets/star-flare.svg",
+      "role": "svg",
+      "sha256": "c838cf6c0b2f6d78a5f761b56e16ad6a050406919e27f1e03a6ca9e0e775b26c"
+    },
+    {
+      "path": "resources/star-flare.json",
+      "role": "svgResource",
+      "sha256": "48a8f745932e0b02e233be9ae0d201b2196058740eb53cd25f5ca790dec3241f"
+    },
+    {
+      "path": "graphs/condense-glyph.graph.json",
+      "role": "graph",
+      "sha256": "64b557867d2a0479eebc6969ecccac04bd51ba6ce8624c87511c53b7d6ece012"
+    },
+    {
+      "path": "shaders/condense-glyph.program.json",
+      "role": "shaderProgram",
+      "sha256": "f90331e35f31bc8620974bff4815fde17e725908e71df099c925013fd52fea08"
+    },
+    {
+      "path": "shaders/condense-glyph.sksl",
+      "role": "shader",
+      "sha256": "92efd0fcc477c2f6a228db1f7e67754b34638e5fee6b25b799af784308678276"
+    },
+    {
+      "path": "src/ParticleCondenseTransition.cs",
+      "role": "csharp",
+      "sha256": "c4470c830e5501845ddb1bedd70bf9c8cb7f2d3cda866cd6be520b4d637b5072"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "afe909ecdacd41edc765f745bf5305fc39eb990170276b6f62c9e5eb345174f6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterDuration",
+      "type": "duration",
+      "label": "入场总时长",
+      "default": 680000,
+      "min": 280000,
+      "max": 1800000
+    },
+    {
+      "id": "exitDuration",
+      "type": "duration",
+      "label": "退场总时长",
+      "default": 720000,
+      "min": 280000,
+      "max": 1500000
+    },
+    {
+      "id": "gatherRatio",
+      "type": "number",
+      "label": "入场蓄力占比",
+      "default": 0.62,
+      "min": 0.25,
+      "max": 0.82
+    },
+    {
+      "id": "particlesPerChar",
+      "type": "integer",
+      "label": "单字粒子数量",
+      "default": 120,
+      "min": 30,
+      "max": 240
+    },
+    {
+      "id": "cloudSpreadPx",
+      "type": "number",
+      "label": "粒子云散布半径（px）",
+      "default": 76.0,
+      "min": 24.0,
+      "max": 180.0
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "主星光色（冰青白）",
+      "default": {
+        "r": 0.78,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "辅星光色（暖金）",
+      "default": {
+        "r": 1.0,
+        "g": 0.83,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "flareIntensity",
+      "type": "number",
+      "label": "瞬凝耀斑强度",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.6
+    },
+    {
+      "id": "streakStrength",
+      "type": "number",
+      "label": "高速聚散光丝",
+      "default": 0.92,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "particle-condense-transition",
+      "kind": "controller",
+      "name": "星尘瞬凝 · 入退场",
+      "entryType": "ParticleCondenseTransition",
+      "parameters": [
+        "enterDuration",
+        "exitDuration",
+        "gatherRatio",
+        "particlesPerChar",
+        "cloudSpreadPx",
+        "primaryColor",
+        "accentColor",
+        "flareIntensity",
+        "streakStrength"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "condense",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "streaks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "condense-glyph",
+      "kind": "graph",
+      "name": "星尘瞬凝字形图",
+      "graph": "graphs/condense-glyph.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens"
+      ],
+      "outputs": [
+        {
+          "id": "condense",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "image.graph",
+    "line.exit",
+    "visuals.dots",
+    "visuals.segments",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}
