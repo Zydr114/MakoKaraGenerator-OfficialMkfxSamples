@@ -3,13 +3,13 @@
   "packageId": "makokara.official.possible-world-transition",
   "name": "折光记忆",
   "version": "1.0.0",
-  "sdkVersion": "2.0.0",
+  "sdkVersion": "2.1.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/PossibleWorldTransition.cs",
       "role": "csharp",
-      "sha256": "6df6c08fbad6764a4dec0e92416a2c0536f6f5287a2a7d2c278ac3c44ddc9c64"
+      "sha256": "e4f9ae81884f72de99a258fabedbbf6b630272912bb7c4c5af05e00f6abe59cf"
     },
     {
       "path": "graphs/memory-refract.graph.json",
@@ -345,8 +345,9 @@
   "requires": [
     "token.affine",
     "token.opacity",
-    "style.glow",
+    "style.glow.transient",
     "image.graph",
+    "image.graph.weight",
     "line.exit",
     "visuals.segments",
     "visuals.paths",

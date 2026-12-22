@@ -124,7 +124,7 @@ public sealed class PossibleWorldTransition : IPureKaraokeEffect<PossibleWorldDa
             exitGraphBuilder.Add(new GraphBindingValue(refractGraph, ParameterValues.Empty, exitUniforms, fitTransform));
         }
 
-        // 预建 33 档入/退场柔和折光辉光表（模糊半径 <= 7.5px，安全处于外扩边界内）
+        // 预建 33 档入/退场柔和折光辉光表（峰值不透明度固定在表中，由 AddGlow 连续权重驱动平滑淡入淡出）
         var enterGlowBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
         var exitGlowBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
         for (int g = 0; g <= GlowSteps; g++)
@@ -134,14 +134,14 @@ public sealed class PossibleWorldTransition : IPureKaraokeEffect<PossibleWorldDa
             ColorRgba enterCol = LerpColor(colorA, accentColor, 0.35 + 0.35 * u);
             enterGlowBuilder.Add(new GlowValue(
                 enterCol,
-                Math.Clamp(env * 0.72 * enterCol.Alpha, 0.0, 1.0),
+                Math.Clamp(0.72 * enterCol.Alpha, 0.0, 1.0),
                 3.0 + 4.4 * (1.0 - Curves.EaseOut(u)),
                 0.7 * env));
 
             ColorRgba exitCol = LerpColor(colorB, colorA, 0.40 * u);
             exitGlowBuilder.Add(new GlowValue(
                 exitCol,
-                Math.Clamp(env * 0.75 * exitCol.Alpha, 0.0, 1.0),
+                Math.Clamp(0.75 * exitCol.Alpha, 0.0, 1.0),
                 3.2 + 4.2 * Curves.EaseOut(u),
                 0.8 * env));
         }
@@ -251,12 +251,20 @@ public sealed class PossibleWorldTransition : IPureKaraokeEffect<PossibleWorldDa
 
                 if (d.PrismSpreadPx > 0.1)
                 {
-                    int gIdx = Math.Clamp((int)Math.Round(Math.Pow(u, 0.85) * GraphSteps), 1, GraphSteps);
-                    output.BindGraph(token.WithRuby, d.ExitGraphTable[gIdx]);
+                    double graphWeight = SmoothStep(0.0, 0.15, u);
+                    if ((float)graphWeight > 0f)
+                    {
+                        int gIdx = Math.Clamp((int)Math.Round(Math.Pow(u, 0.85) * GraphSteps), 1, GraphSteps);
+                        output.AppendGraph(token.WithRuby, d.ExitGraphTable[gIdx], graphWeight);
+                    }
                 }
 
-                int glowIdx = Math.Clamp((int)Math.Round(u * GlowSteps), 0, GlowSteps);
-                output.SetGlow(token.WithRuby, TextState.Both, d.ExitGlowTable[glowIdx]);
+                double exitGlowWeight = Math.Clamp(Math.Sin(u * Math.PI), 0.0, 1.0);
+                if ((float)exitGlowWeight > 0f)
+                {
+                    int glowIdx = Math.Clamp((int)Math.Round(u * GlowSteps), 0, GlowSteps);
+                    output.AddGlow(token.WithRuby, TextState.Both, d.ExitGlowTable[glowIdx], exitGlowWeight);
+                }
                 continue;
             }
 
@@ -301,16 +309,21 @@ public sealed class PossibleWorldTransition : IPureKaraokeEffect<PossibleWorldDa
                 output.AppendTransform(token.WithRuby, BuildPivotTransform(pivot, sideShift, lift, s, angle));
             }
 
-            if (d.PrismSpreadPx > 0.1 && remain > 0.015)
+            if (d.PrismSpreadPx > 0.1)
             {
-                int gIdx = Math.Clamp((int)Math.Round(Math.Pow(remain, 0.90) * GraphSteps), 1, GraphSteps);
-                output.BindGraph(token.WithRuby, d.EnterGraphTable[gIdx]);
+                double graphWeight = SmoothStep(0.0, 0.15, remain);
+                if ((float)graphWeight > 0f)
+                {
+                    int gIdx = Math.Clamp((int)Math.Round(Math.Pow(remain, 0.90) * GraphSteps), 1, GraphSteps);
+                    output.AppendGraph(token.WithRuby, d.EnterGraphTable[gIdx], graphWeight);
+                }
             }
 
-            if (enterU < 0.96)
+            double enterGlowWeight = Math.Clamp(Math.Sin(enterU * Math.PI), 0.0, 1.0);
+            if ((float)enterGlowWeight > 0f)
             {
                 int glowIdx = Math.Clamp((int)Math.Round(enterU * GlowSteps), 0, GlowSteps);
-                output.SetGlow(token.WithRuby, TextState.Both, d.EnterGlowTable[glowIdx]);
+                output.AddGlow(token.WithRuby, TextState.Both, d.EnterGlowTable[glowIdx], enterGlowWeight);
             }
         }
     }
@@ -851,6 +864,14 @@ public sealed class PossibleWorldTransition : IPureKaraokeEffect<PossibleWorldDa
             a.Green + (b.Green - a.Green) * u,
             a.Blue + (b.Blue - a.Blue) * u,
             a.Alpha + (b.Alpha - a.Alpha) * u);
+    }
+
+    private static double SmoothStep(double edge0, double edge1, double x)
+    {
+        if (edge1 <= edge0)
+            return x >= edge1 ? 1.0 : 0.0;
+        double t = Math.Clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);
+        return t * t * (3.0 - 2.0 * t);
     }
 
     private static double CleanFloat(double v)
