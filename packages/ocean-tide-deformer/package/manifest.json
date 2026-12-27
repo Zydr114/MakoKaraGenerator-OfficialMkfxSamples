@@ -1,0 +1,148 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.ocean-tide-deformer",
+  "name": "海浪弹性变形链",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/OceanTideDeformer.cs",
+      "role": "csharp",
+      "sha256": "68e0f7a40fd3ec1f522c12ee323c90517cb329cb06dc92c349cd8441ce695813"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "5a3958c99d92ef67f72ceb9c20563ab963bae1d5647082977941de0fc401d055"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "waveAmpPx",
+      "type": "number",
+      "label": "浪涌振幅",
+      "default": 6.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "waveFreq",
+      "type": "number",
+      "label": "波浪频率",
+      "default": 0.042,
+      "min": 0.01,
+      "max": 0.12
+    },
+    {
+      "id": "tideSpeed",
+      "type": "number",
+      "label": "涌动速度",
+      "default": 2.6,
+      "min": 0.2,
+      "max": 8.0
+    },
+    {
+      "id": "bulgeStrength",
+      "type": "number",
+      "label": "浪峰膨胀",
+      "default": 0.22,
+      "min": 0.0,
+      "max": 0.60
+    },
+    {
+      "id": "shearAmount",
+      "type": "number",
+      "label": "浪斜切变",
+      "default": 0.13,
+      "min": 0.0,
+      "max": 0.45
+    },
+    {
+      "id": "audioGain",
+      "type": "number",
+      "label": "低频音频响应",
+      "default": 1.2,
+      "min": 0.0,
+      "max": 3.0
+    },
+    {
+      "id": "crestColor",
+      "type": "color",
+      "label": "浪花高光色",
+      "default": {
+        "r": 0.42,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "crestOpacity",
+      "type": "number",
+      "label": "高光不透明度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "ocean-tide-deformer",
+      "kind": "controller",
+      "name": "海浪弹性变形链",
+      "entryType": "OceanTideDeformer",
+      "parameters": [
+        "waveAmpPx",
+        "waveFreq",
+        "tideSpeed",
+        "bulgeStrength",
+        "shearAmount",
+        "audioGain",
+        "crestColor",
+        "crestOpacity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "deform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "geometry.deformer"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "material.layer.transient"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.deformer",
+    "token.affine",
+    "token.opacity",
+    "material.layer.transient",
+    "audio.spectrum",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

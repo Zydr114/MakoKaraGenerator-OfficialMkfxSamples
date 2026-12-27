@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "tide",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ocean-tide-deformer",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    },
+    {
+      "name": "audio-tide",
+      "exportId": "ocean-tide-deformer",
+      "background": "midnight-silk",
+      "audioAnalysis": "synthetic-120bpm",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    }
+  ]
+}

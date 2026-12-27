@@ -1,0 +1,38 @@
+{
+  "slug": "laser-etch-contour",
+  "packageId": "mako.laser-etch-contour",
+  "title": "激光蚀刻轮廓擦显",
+  "subtitle": "Laser Etch Contour",
+  "summary": "利用字形真实轮廓与扫字探针，操控双色激光束实时蚀刻勾勒笔画并迸溅熔融火花，退场时激光解构擦除。",
+  "category": "controller",
+  "tags": [
+    "激光蚀刻",
+    "字形轮廓",
+    "熔融火花",
+    "科幻演出"
+  ],
+  "uses": [
+    "transition",
+    "particle",
+    "experimental"
+  ],
+  "looks": [
+    "neon",
+    "spark",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 3,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "科幻电音",
+    "机甲主题曲",
+    "赛博摇滚"
+  ]
+}

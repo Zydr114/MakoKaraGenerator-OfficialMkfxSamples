@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "constellation-starweb",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    }
+  ]
+}

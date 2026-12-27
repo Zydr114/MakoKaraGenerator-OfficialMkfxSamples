@@ -1,0 +1,36 @@
+{
+  "slug": "ruby-orbital-dance",
+  "packageId": "mako.ruby-orbital-dance",
+  "title": "注音星轨伴舞",
+  "subtitle": "Ruby Orbital Dance",
+  "summary": "专为带注音歌词设计的字簇级伴舞动效：注音假名沿星轨轻盈跃起摇摆，主字同步呼吸缩放并漾开柔光星晕。",
+  "category": "controller",
+  "tags": [
+    "注音联动",
+    "字簇动画",
+    "星轨跃动",
+    "日音专属"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "ruby",
+    "scale",
+    "star"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 19,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日文注音歌",
+    "清新流行",
+    "动漫主题曲"
+  ]
+}

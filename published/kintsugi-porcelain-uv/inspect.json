@@ -1,0 +1,123 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.kintsugi-porcelain-uv",
+  "name": "金缮青瓷裂纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:89fcc9565819589264d7c4f1c0c967d8ee1ef18785063bc97abb34868d4d7f87",
+  "archiveSizeBytes": 5163,
+  "archiveSha256": "dfaccb7451a0bde9053fb8263950d4fb75ccda1a8ec676756636553c0441ce9f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "kintsugi-porcelain-uv",
+      "kind": "material",
+      "name": "金缮青瓷裂纹",
+      "graph": "graphs/kintsugi-porcelain-uv.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "crackScale",
+        "crackWidth",
+        "goldGlow",
+        "porcelainColor",
+        "goldColor"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1,
+      "id": "crackScale",
+      "label": "裂纹密度",
+      "max": 2.5,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "crackWidth",
+      "label": "金缮线宽",
+      "max": 2.2,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 1.2,
+      "id": "goldGlow",
+      "label": "金釉辉光",
+      "max": 2.5,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.67,
+        "g": 0.72,
+        "r": 0.48
+      },
+      "id": "porcelainColor",
+      "label": "青瓷釉色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.24,
+        "g": 0.78,
+        "r": 1
+      },
+      "id": "goldColor",
+      "label": "赤金釉色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 565,
+      "sha256": "a0aece4387b941996ea5f3432b30ce80da714d31ce9398adb8c6ff07797f2e25"
+    },
+    {
+      "path": "graphs/kintsugi-porcelain-uv.graph.json",
+      "role": "graph",
+      "sizeBytes": 1435,
+      "sha256": "534696107a55331c925de07a5774657e9dca878320993c7eb1880736c04288d4"
+    },
+    {
+      "path": "shaders/kintsugi-porcelain-uv.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 389,
+      "sha256": "8f1bbfe1241f9c2111b7ad2473aa48f643db5de833a249372e39089aaf8a806f"
+    },
+    {
+      "path": "shaders/kintsugi-porcelain-uv.sksl",
+      "role": "shader",
+      "sizeBytes": 6825,
+      "sha256": "8caceb0d1267932490f5ba0230879730ccbf4bea1961325d6d5323fa7c040112"
+    }
+  ],
+  "readme": "# 金缮青瓷裂纹 (`mako.kintsugi-porcelain-uv`)\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf` 与 `sweep.ink` 打造的东方器物风零 C# 文字材质：\n\n- **冰裂纹与赤金修补**：在温润青瓷釉底上生成与字形局部坐标绑定的陶瓷裂纹，裂隙中嵌入随扫字进度流光溢彩的赤金金缮线。\n- **SDF 立体釉边**：利用字形距离场营造圆润瓷釉边缘高光，内置青瓷金渐变透明回退。\n- **核心参数**：可调裂纹密度、金缮线宽、金釉辉光、青瓷釉色与赤金釉色。\n"
+}

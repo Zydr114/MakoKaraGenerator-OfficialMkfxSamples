@@ -1,0 +1,37 @@
+{
+  "slug": "contour-flame-ignition",
+  "packageId": "mako.contour-flame-ignition",
+  "title": "轮廓烈焰蔓延燃烧",
+  "subtitle": "Contour Flame Ignition",
+  "summary": "结合真实字形轮廓、扫字墨迹探针、临时余烬材质与附着火焰粒子，让烈焰沿笔画边缘蔓延引燃整行歌词。",
+  "category": "hybrid",
+  "tags": [
+    "字形轮廓",
+    "烈焰燃烧",
+    "瞬态材质",
+    "附着粒子"
+  ],
+  "uses": [
+    "particle",
+    "experimental"
+  ],
+  "looks": [
+    "spark",
+    "crimson",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 1,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "热血燃曲",
+    "重金属摇滚",
+    "战斗主题曲"
+  ]
+}

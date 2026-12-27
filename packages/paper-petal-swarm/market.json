@@ -1,0 +1,37 @@
+{
+  "slug": "paper-petal-swarm",
+  "packageId": "mako.paper-petal-swarm",
+  "title": "落樱折翼群舞",
+  "subtitle": "Paper Petal Swarm",
+  "summary": "通过批量实例绘制在歌词前后景释放横风飘落的折翼樱瓣群舞，兼顾前景近景景深与行退场收束。",
+  "category": "controller",
+  "tags": [
+    "樱花花瓣",
+    "前后景深",
+    "批量实例",
+    "风吹群舞"
+  ],
+  "uses": [
+    "particle",
+    "composite"
+  ],
+  "looks": [
+    "sakura",
+    "wind",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 18,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "春日花信",
+    "日系抒情",
+    "动漫 OP/ED"
+  ]
+}

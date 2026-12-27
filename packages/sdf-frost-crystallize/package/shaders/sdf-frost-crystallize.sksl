@@ -1,0 +1,108 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+
+uniform shader original;
+uniform shader glyph;
+uniform shader sung;
+uniform shader glyphHalo;
+uniform shader sungHalo;
+
+uniform float frostReachPx;
+uniform float crystalScale;
+uniform float rimSpecularity;
+layout(color) uniform float4 iceColor;
+layout(color) uniform float4 glintColor;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    half glyphCov = glyph.eval(p).a;
+    half sungCov = sung.eval(p).a;
+    float glyphHaloA = float(glyphHalo.eval(p).a);
+    float sungHaloA = float(sungHalo.eval(p).a);
+
+    // Gate outer frost by Mask(TargetColor, GlyphCoverage) blur so faded-out glyphs leave zero phantom frost
+    float glyphVis = saturate01(max(float(orig.a), smoothstep(0.0, 0.045, glyphHaloA)));
+    if (glyphVis <= 0.002) {
+        return half4(0.0);
+    }
+
+    float d = mako.glyphDistance;
+    float3 n = normalize(mako.glyphNormal + float3(0.0, 0.0, 0.0001));
+    float reachCap = clamp(frostReachPx, 3.0, 20.0);
+
+    float isSwept = saturate01(max(float(sungCov), smoothstep(0.0, 0.045, sungHaloA)));
+
+    float age = mako.sweepAge;
+    float growT = (age >= 0.0) ? smoothstep(0.0, 0.28, age) : 0.0;
+    float flashT = (age >= 0.0) ? exp(-age * 3.8) : 0.0;
+    float crystalDrive = saturate01(isSwept * (0.85 + 0.35 * growT));
+
+    // Line-local coordinate for stable crystalline Voronoi facets across all glyphs
+    float scale = max(4.5, crystalScale);
+    float2 lp = mako.lineLocal;
+    float2 cellUv = lp / scale;
+    float2 needleUv = rotate2D(lp / (scale * 0.46), 0.62) + n.xy * 0.42;
+
+    float v1 = voronoi(cellUv);
+    float v2 = voronoi(needleUv + float2(3.7, 2.1));
+    float fineNoise = fbm(lp / (scale * 0.36));
+
+    // Finite-difference crystal facet normal from Voronoi field for 3D specular ice bevels
+    float eps = 0.08;
+    float vx = voronoi(cellUv + float2(eps, 0.0)) - voronoi(cellUv - float2(eps, 0.0));
+    float vy = voronoi(cellUv + float2(0.0, eps)) - voronoi(cellUv - float2(0.0, eps));
+    float3 facetN = normalize(float3(n.x * 0.45 - vx * 3.4, n.y * 0.45 - vy * 3.4, 0.56));
+
+    // Sharp jagged frost needles radiating outward from stroke perimeter (valleys stay tight so kanji counters stay open!)
+    float angle = atan(n.y, n.x);
+    float rayMod = pow(0.5 + 0.5 * cos(angle * 14.0 + v1 * 5.5), 1.7);
+    float spikeShape = saturate01(1.0 - v1 * 1.10) * 0.45 + saturate01(1.0 - v2 * 1.15) * 0.30 + rayMod * 0.45;
+    float activeReach = (1.6 + reachCap * (0.14 + 0.96 * pow(spikeShape, 1.35))) * crystalDrive;
+
+    // Sharp outer frost crystal mask (tight falloff so facets read as crisp crystalline spikes)
+    float outerMask = (1.0 - smoothstep(max(0.4, activeReach - 0.95), activeReach + 0.45, d))
+                    * smoothstep(-0.6, 0.8, d)
+                    * glyphVis
+                    * crystalDrive;
+
+    // Crisp faceted crystal veins & needle highlights
+    float ridge = pow(saturate01(1.0 - abs(v1 - v2) * 3.6), 2.4);
+    float needleTip = pow(saturate01(1.0 - v2 * 1.35), 2.8) * (0.55 + 0.45 * fineNoise);
+    float cellFacet = saturate01(1.0 - v1 * 1.25);
+
+    // Cold specular bevel lighting along glyphNormal and facet normals
+    float3 lightDir1 = normalize(float3(-0.52, -0.74, 0.42));
+    float3 lightDir2 = normalize(float3(0.62, 0.36, 0.69));
+    float3 viewDir = float3(0.0, 0.0, 1.0);
+
+    float glyphBevel = exp(-abs(d - 0.9) * 0.90) * glyphVis * crystalDrive;
+    float rimSpec = pow(saturate01(dot(n, normalize(lightDir1 + viewDir))), 16.0) * rimSpecularity;
+    float rimBack = pow(saturate01(dot(n, normalize(lightDir2 + viewDir))), 12.0) * rimSpecularity * 0.72;
+    float fres = fresnel(n, viewDir, 2.3) * rimSpecularity;
+    float crystalSpec = pow(saturate01(dot(facetN, normalize(lightDir1 + viewDir))), 22.0) * rimSpecularity;
+
+    // Translucent cyan-ice crystal body + crisp HDR white-cyan crystal facet ridges
+    float3 frostBody = mix(iceColor.rgb * 0.76, glintColor.rgb, saturate01(0.16 + ridge * 0.60 + cellFacet * 0.24));
+    float3 frostSpark = glintColor.rgb * (crystalSpec * 1.30 + ridge * 0.75 + needleTip * 0.55 + flashT * 0.38);
+    float3 frostRgb = frostBody + frostSpark;
+
+    float crystalDensity = saturate01(0.38 + ridge * 0.48 + needleTip * 0.36 + cellFacet * 0.22);
+    float frostAlpha = saturate01(outerMask * crystalDensity * iceColor.a);
+
+    // Cold specular bevel highlight around swept glyph contour
+    float3 bevelGlow = mix(iceColor.rgb, glintColor.rgb, saturate01(rimSpec + fres * 0.5))
+                     * (rimSpec * 1.15 + rimBack * 0.72 + fres * 0.58) * glyphBevel;
+
+    // Light frosted rim glaze on inner stroke edge while keeping letter interiors razor-sharp
+    float innerRim = smoothstep(-3.2, -0.2, d) * float(glyphCov) * crystalDrive * float(orig.a);
+    float3 innerGlaze = mix(iceColor.rgb, glintColor.rgb, crystalSpec) * (0.14 + 0.24 * ridge) * innerRim;
+
+    // Composite outer frost needles cleanly around original glyph, preserving sharp letter core
+    float origA = clamp(float(orig.a), 0.0, 1.0);
+    float3 underFrost = frostRgb * frostAlpha * (1.0 - origA);
+    float3 combinedRgb = float3(orig.rgb) + underFrost + bevelGlow + innerGlaze;
+    float outAlpha = saturate01(origA + frostAlpha * (1.0 - origA));
+
+    return half4(max(combinedRgb, float3(0.0)), outAlpha);
+}

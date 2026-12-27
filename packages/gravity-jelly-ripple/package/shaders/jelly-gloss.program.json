@@ -1,0 +1,15 @@
+{
+  "programVersion": 1,
+  "source": "shaders/jelly-gloss.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "glossIntensity", "type": "float" },
+    { "name": "focusU", "type": "float" },
+    { "name": "focusWidth", "type": "float" },
+    { "name": "sheenColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "orig", "type": "color" },
+    { "name": "halo", "type": "color" }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.laser-etch-contour",
+  "name": "激光蚀刻轮廓擦显",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/LaserEtchContour.cs",
+      "role": "csharp",
+      "sha256": "38c2781b23452f459a0575493e8ecafa5bec36b354f57f17c39d1f72e2a34d95"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c73f69e444b76c5d39e2b209a6b18a6e8c52b27819274d36763a24f999677663"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "emitterHeightPx",
+      "type": "number",
+      "label": "激光头悬停高度",
+      "default": 92.0,
+      "min": 36.0,
+      "max": 180.0,
+      "unit": "px"
+    },
+    {
+      "id": "beamWidthPx",
+      "type": "number",
+      "label": "激光束核心宽度",
+      "default": 2.4,
+      "min": 0.8,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "sparkSpreadPx",
+      "type": "number",
+      "label": "熔融火花飞溅扩散",
+      "default": 18.0,
+      "min": 4.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "etchColor",
+      "type": "color",
+      "label": "蚀刻激光主色",
+      "default": {
+        "r": 0.18,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "eraseBeamColor",
+      "type": "color",
+      "label": "解构擦除激光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.22,
+        "b": 0.34,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "laser-etch-contour",
+      "kind": "controller",
+      "name": "激光蚀刻轮廓擦显",
+      "entryType": "LaserEtchContour",
+      "parameters": [
+        "emitterHeightPx",
+        "beamWidthPx",
+        "sparkSpreadPx",
+        "etchColor",
+        "eraseBeamColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "clusterStyle",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "laserHeads",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "laserBeams",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "laserSparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "contourMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sweepMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "cluster.opacity",
+    "token.opacity",
+    "token.affine",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": [
+    {
+      "id": "contourMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 380000
+    },
+    {
+      "id": "sweepMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 420000
+    }
+  ]
+}

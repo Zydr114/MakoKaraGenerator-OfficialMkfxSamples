@@ -1,0 +1,186 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.mirror-water-reflection",
+  "name": "水镜倒影涟漪",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MirrorWaterReflection.cs",
+      "role": "csharp",
+      "sha256": "c6aef60fe9bf1074d942e7bb47bee472519d45fc48a49cf0f49c393e12f708e4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e296208cdf63d19bcb22d25a7ed918d722ea3c7ae00868843e1e4ef3a81550b3"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "reflectionOpacity",
+      "type": "number",
+      "label": "倒影不透明度",
+      "default": 0.62,
+      "min": 0.1,
+      "max": 1.0
+    },
+    {
+      "id": "waterlineGapPx",
+      "type": "number",
+      "label": "水岸间距",
+      "default": 6.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "verticalCompression",
+      "type": "number",
+      "label": "倒影纵向压缩",
+      "default": 0.78,
+      "min": 0.35,
+      "max": 1.2
+    },
+    {
+      "id": "perspectiveFlare",
+      "type": "number",
+      "label": "近大远小张角",
+      "default": 0.08,
+      "min": 0.0,
+      "max": 0.35
+    },
+    {
+      "id": "rippleAmpPx",
+      "type": "number",
+      "label": "水波涟漪振幅",
+      "default": 7.5,
+      "min": 0.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "rippleFreq",
+      "type": "number",
+      "label": "水波频率",
+      "default": 3.4,
+      "min": 0.8,
+      "max": 8.0
+    },
+    {
+      "id": "rippleSpeed",
+      "type": "number",
+      "label": "涟漪流速",
+      "default": 3.2,
+      "min": 0.0,
+      "max": 10.0
+    },
+    {
+      "id": "fadeRate",
+      "type": "number",
+      "label": "深度指数衰减",
+      "default": 2.1,
+      "min": 0.5,
+      "max": 5.0
+    },
+    {
+      "id": "waterTint",
+      "type": "color",
+      "label": "水镜冷色调",
+      "default": {
+        "r": 0.58,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "mirror-water-reflection",
+      "kind": "controller",
+      "name": "水镜倒影涟漪",
+      "entryType": "MirrorWaterReflection",
+      "parameters": [
+        "reflectionOpacity",
+        "waterlineGapPx",
+        "verticalCompression",
+        "perspectiveFlare",
+        "rippleAmpPx",
+        "rippleFreq",
+        "rippleSpeed",
+        "fadeRate",
+        "waterTint"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "reflect-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "reflect-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "reflect-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "reflect-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glints",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.mesh2d",
+    "visuals.layers.extended",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

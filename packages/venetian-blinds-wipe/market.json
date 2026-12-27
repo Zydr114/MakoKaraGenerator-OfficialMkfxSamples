@@ -1,0 +1,36 @@
+{
+  "slug": "venetian-blinds-wipe",
+  "packageId": "mako.venetian-blinds-wipe",
+  "title": "百叶窗切入切出",
+  "subtitle": "Venetian Blinds Wipe",
+  "summary": "使用本体接管与留边切片实现的斜切百叶窗扇叶错峰翻开入场、微浮合拢退场过渡动画。",
+  "category": "controller",
+  "tags": [
+    "百叶窗",
+    "本体替换",
+    "错峰翻开",
+    "留边切片"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 26,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "都市流行",
+    "现代 MV",
+    "节奏过渡"
+  ]
+}

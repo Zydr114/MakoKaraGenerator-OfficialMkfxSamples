@@ -1,0 +1,176 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.chrono-afterimage-echo",
+  "name": "残影重影慢门",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ChronoAfterimageEcho.cs",
+      "role": "csharp",
+      "sha256": "9d988ce7b164ed21ebc4ed4eeb3488758c00c52e1bc5434d62cf21cbe1f6cad3"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a82b03995649d9b63ef1ab1077bf6a2d33572d6960f47824803a62e3f83459df"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ghostCount",
+      "type": "integer",
+      "label": "残影采样层数",
+      "default": 6,
+      "min": 2,
+      "max": 6
+    },
+    {
+      "id": "decay",
+      "type": "number",
+      "label": "残影衰减系数",
+      "default": 0.72,
+      "min": 0.35,
+      "max": 0.92
+    },
+    {
+      "id": "chromaShiftPx",
+      "type": "number",
+      "label": "青品色散偏移",
+      "default": 9.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "音节跃升高度",
+      "default": 18.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "swoopPx",
+      "type": "number",
+      "label": "慢门横掠冲量",
+      "default": 28.0,
+      "min": -48.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "脉冲放大倍率",
+      "default": 1.18,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "音节微光强度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "chrono-afterimage-echo",
+      "kind": "controller",
+      "name": "残影重影慢门",
+      "entryType": "ChronoAfterimageEcho",
+      "parameters": [
+        "ghostCount",
+        "decay",
+        "chromaShiftPx",
+        "liftPx",
+        "swoopPx",
+        "peakScale",
+        "glowOpacity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "ghosts-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ghosts-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ghosts-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ghosts-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.history",
+    "visuals.textSurface",
+    "visuals.mesh2d",
+    "visuals.layers.extended",
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

@@ -1,0 +1,154 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.shoji-unfold",
+  "name": "障子折扇展合",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ShojiUnfold.cs",
+      "role": "csharp",
+      "sha256": "0b050cc0268f10294da63d988f0ff4df80a3b241cf72c52e55c10869d8f32835"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "594fdb41d22701477eaffe271efd233df0b2a94266a241624fdacd8c05db6a6d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "panels",
+      "type": "number",
+      "label": "折扇扇面数",
+      "default": 6,
+      "min": 2,
+      "max": 12
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "展扇时长",
+      "default": 520,
+      "min": 150,
+      "max": 1500,
+      "unit": "ms"
+    },
+    {
+      "id": "exitSlidePx",
+      "type": "number",
+      "label": "合拢滑移",
+      "default": 48,
+      "min": -160,
+      "max": 160,
+      "unit": "px"
+    },
+    {
+      "id": "paddingPx",
+      "type": "number",
+      "label": "描边留边",
+      "default": 64,
+      "min": 16,
+      "max": 140,
+      "unit": "px"
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "演唱微浮",
+      "default": 6.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "暖光半径",
+      "default": 10.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "暖光强度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "纸灯暖色",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.56,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "shoji-unfold",
+      "kind": "controller",
+      "name": "障子折扇展合",
+      "entryType": "ShojiUnfold",
+      "parameters": [
+        "panels",
+        "enterDurationMs",
+        "exitSlidePx",
+        "paddingPx",
+        "liftPx",
+        "glowBlurPx",
+        "glowOpacity",
+        "accentColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines"
+      ],
+      "outputs": [
+        {
+          "id": "replace",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement",
+    "token.affine",
+    "style.glow",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 650000
+  },
+  "emitters": []
+}

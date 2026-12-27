@@ -1,0 +1,25 @@
+{
+  "graphVersion": 1,
+  "id": "ember-tint-graph",
+  "inputs": [],
+  "parameters": ["emberIntensity"],
+  "nodes": [
+    {
+      "id": "paint",
+      "op": "RuntimeShader",
+      "program": "shaders/ember.program.json",
+      "children": {},
+      "uniforms": {
+        "emberIntensity": "parameter:emberIntensity",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:paint",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "token", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

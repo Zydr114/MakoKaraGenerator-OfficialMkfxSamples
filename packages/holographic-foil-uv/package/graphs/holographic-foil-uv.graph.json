@@ -1,0 +1,62 @@
+{
+  "graphVersion": 1,
+  "id": "holographic-foil-uv",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "grooveDensity",
+    "diffractionSpeed",
+    "holoIntensity",
+    "bevelGlint",
+    "baseFoil"
+  ],
+  "nodes": [
+    {
+      "id": "foil",
+      "op": "RuntimeShader",
+      "program": "shaders/holographic-foil-uv.program.json",
+      "children": {},
+      "uniforms": {
+        "grooveDensity": "parameter:grooveDensity",
+        "diffractionSpeed": "parameter:diffractionSpeed",
+        "holoIntensity": "parameter:holoIntensity",
+        "bevelGlint": "parameter:bevelGlint",
+        "baseFoil": "parameter:baseFoil"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:foil",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

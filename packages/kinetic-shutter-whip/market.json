@@ -1,0 +1,37 @@
+{
+  "slug": "kinetic-shutter-whip",
+  "packageId": "mako.kinetic-shutter-whip",
+  "title": "摇镜高速快门",
+  "subtitle": "Kinetic Shutter Whip",
+  "summary": "专为 SDK 2.9 多采样快门运动模糊打造的横向甩镜急停、音拍微震与高速速度线入退场效果。",
+  "category": "controller",
+  "tags": [
+    "快门运动模糊",
+    "横向甩镜",
+    "速度线",
+    "高能转场"
+  ],
+  "uses": [
+    "transition",
+    "experimental"
+  ],
+  "looks": [
+    "slide",
+    "stretch",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 8,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "疾走摇滚",
+    "动漫燃曲 OP",
+    "高速说唱"
+  ]
+}

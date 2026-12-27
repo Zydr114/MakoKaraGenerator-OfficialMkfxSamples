@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "prism-slit-scan",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    },
+    {
+      "name": "slit-optics",
+      "exportId": "prism-slit-scan",
+      "layout": "single",
+      "background": "optics",
+      "ruby": true,
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    }
+  ]
+}

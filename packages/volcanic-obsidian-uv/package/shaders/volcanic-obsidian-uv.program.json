@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/volcanic-obsidian-uv.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "veinScale", "type": "float" },
+    { "name": "flowSpeed", "type": "float" },
+    { "name": "heatIntensity", "type": "float" },
+    { "name": "crustColor", "type": "color" },
+    { "name": "magmaColor", "type": "color" }
+  ],
+  "children": []
+}

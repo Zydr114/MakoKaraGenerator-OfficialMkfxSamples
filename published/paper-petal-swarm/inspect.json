@@ -1,0 +1,157 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.paper-petal-swarm",
+  "name": "落樱折翼群舞",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bf6357dcf5f8b89e00ca663035c821fab487038d9d17be442c8b83a77a29c67d",
+  "archiveSizeBytes": 5396,
+  "archiveSha256": "54111fa99dd5109d3cdc7a94696452f54b742e18585916928efa0c92797ae9c9",
+  "lineExitDurationUs": 1150000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.instances",
+    "visuals.dots",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "paper-petal-swarm",
+      "kind": "controller",
+      "name": "落樱折翼群舞",
+      "entryType": "PaperPetalSwarm",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "petalsPerToken",
+        "petalSizePx",
+        "windSpeedPx",
+        "fallSpeedPx",
+        "petalColor",
+        "foregroundRatio"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "petalsDeep",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "petalsHero",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "pollen",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 5,
+      "id": "petalsPerToken",
+      "label": "单字花瓣数",
+      "max": 12,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 14.5,
+      "id": "petalSizePx",
+      "label": "花瓣基础尺寸",
+      "max": 36,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 88,
+      "id": "windSpeedPx",
+      "label": "横风漂移速度",
+      "max": 220,
+      "min": -220,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 44,
+      "id": "fallSpeedPx",
+      "label": "飘落沉降速度",
+      "max": 180,
+      "min": -80,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 0.84,
+        "g": 0.72,
+        "r": 1
+      },
+      "id": "petalColor",
+      "label": "樱瓣主色",
+      "type": "color"
+    },
+    {
+      "default": 0.32,
+      "id": "foregroundRatio",
+      "label": "前景近景比例",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 585,
+      "sha256": "cd0bb742542dfe5af24ebcfe2b1c80db344b4ba71817deeda81027ce6c435759"
+    },
+    {
+      "path": "src/PaperPetalSwarm.cs",
+      "role": "csharp",
+      "sizeBytes": 13549,
+      "sha256": "211c696c77ba2bccd048f38c26e9ec12654b1f90b4d761b9657c747e791f9e6e"
+    }
+  ],
+  "readme": "# 落樱折翼群舞 (`mako.paper-petal-swarm`)\n\n基于 SDK 2.10 `visuals.instances` 批量实例渲染与 `visuals.layers.extended` 前后景分层打造的折纸樱花瓣漫舞效果：\n\n- **景深双层飘落**：按可调前景比例在文字后方与前方同时撒落旋舞樱瓣，横风漂移与沉降速度自然流畅。\n- **零干扰伴唱**：保留文字清晰可读性，仅叠加柔和微光并在行退场时优雅散去。\n- **核心参数**：可调单字花瓣数、花瓣基础尺寸、横风漂移速度、飘落沉降速度、樱瓣主色与前景近景比例。\n"
+}

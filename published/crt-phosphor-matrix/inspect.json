@@ -1,0 +1,123 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.crt-phosphor-matrix",
+  "name": "阴极荧光像素阵",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:398e4eee067ade63604390b0a9ff3cd0f1f26ed05986a7bcff04352941c934c8",
+  "archiveSizeBytes": 4111,
+  "archiveSha256": "fa0301ca0cc46ad9984d975b532192b33ada3ef0eb18271c6c107ca22f945f81",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "crt-phosphor-matrix",
+      "kind": "material",
+      "name": "阴极荧光像素阵",
+      "graph": "graphs/crt-phosphor-matrix.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "pixelPitchPx",
+        "scanlineDepth",
+        "phosphorBoost",
+        "unsungTint",
+        "sungTint"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6,
+      "id": "pixelPitchPx",
+      "label": "栅距像素",
+      "max": 14,
+      "min": 3,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.36,
+      "id": "scanlineDepth",
+      "label": "扫描线深度",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.25,
+      "id": "phosphorBoost",
+      "label": "荧光余晖",
+      "max": 2.2,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.72,
+        "g": 0.86,
+        "r": 0.28
+      },
+      "id": "unsungTint",
+      "label": "待唱荧光",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.36,
+        "g": 0.84,
+        "r": 1
+      },
+      "id": "sungTint",
+      "label": "已唱荧光",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 615,
+      "sha256": "b3efeb34acca5f44f846324ade23dfade73bb6f96552459bf08fc14830ff85d2"
+    },
+    {
+      "path": "graphs/crt-phosphor-matrix.graph.json",
+      "role": "graph",
+      "sizeBytes": 977,
+      "sha256": "f7379decf2700164aacee19aa6b3052bd289417b754fc031bac4447b5241577c"
+    },
+    {
+      "path": "shaders/crt-phosphor-matrix.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 392,
+      "sha256": "528bbed861605b5f0c88033621556dfa3a9ff82d0702024e395ed86a8f029626"
+    },
+    {
+      "path": "shaders/crt-phosphor-matrix.sksl",
+      "role": "shader",
+      "sizeBytes": 3465,
+      "sha256": "92e88636ff57c0529f02073d8d5359d71043764379733b89afac6ae800b71c25"
+    }
+  ],
+  "readme": "# 阴极荧光像素阵 (`mako.crt-phosphor-matrix`)\n\n基于 SDK 2.10 `material.localUV`、`sweep.ink` 与 `shader.stdlib.v1` 打造的零 C# 复古 CRT 显示器像素阵材质（可用于填充与描边槽位）：\n\n- **字形跟随栅格**：采用局部 UV 空间绘制 RGB 荧光亚像素网格与水平扫描线，字符移动或缩放时栅格紧密随行不滑移。\n- **待唱/已唱双态荧光**：随扫字前缘激发出明亮荧光余晖，并内置线性渐变透明安全回退。\n- **核心参数**：支持调节栅距像素、扫描线深度、荧光余晖、待唱荧光色与已唱荧光色。\n"
+}

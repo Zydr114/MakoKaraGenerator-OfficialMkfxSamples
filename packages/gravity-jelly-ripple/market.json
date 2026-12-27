@@ -1,0 +1,36 @@
+{
+  "slug": "gravity-jelly-ripple",
+  "packageId": "mako.gravity-jelly-ripple",
+  "title": "果冻涟漪波导",
+  "subtitle": "Gravity Jelly Ripple",
+  "summary": "通过 SDK 2.5 弹性变形链与局部字族柔光图混合，让每个唱响音节向邻字传导果冻般的涟漪波导。",
+  "category": "hybrid",
+  "tags": [
+    "弹性变形链",
+    "果冻涟漪",
+    "混合特效",
+    "柔光高光"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "bounce",
+    "wave",
+    "blur"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 14,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "俏皮电音",
+    "可爱流行",
+    "萌系 OP"
+  ]
+}

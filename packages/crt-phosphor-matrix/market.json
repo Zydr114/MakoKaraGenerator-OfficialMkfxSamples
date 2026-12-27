@@ -1,0 +1,36 @@
+{
+  "slug": "crt-phosphor-matrix",
+  "packageId": "mako.crt-phosphor-matrix",
+  "title": "阴极荧光像素阵",
+  "subtitle": "CRT Phosphor Matrix",
+  "summary": "基于局部 UV 与扫字探针的复古阴极射线管 RGB 荧光像素栅格与扫描线余晖文字材质，自带透明安全回退。",
+  "category": "material",
+  "tags": [
+    "CRT像素",
+    "扫描线",
+    "复古电子",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "pixel",
+    "neon",
+    "glitch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 22,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "合成波",
+    "8-bit 电音",
+    "复古赛博"
+  ]
+}

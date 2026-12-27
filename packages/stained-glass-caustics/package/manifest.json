@@ -1,0 +1,165 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.stained-glass-caustics",
+  "name": "彩窗折射焦散",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/stained-glass-caustics.graph.json",
+      "role": "graph",
+      "sha256": "5561190fc8ffa936cc6cd16a1f5f6433094c28065e361a9249ce262affa1c50b"
+    },
+    {
+      "path": "shaders/stained-glass-caustics.program.json",
+      "role": "shaderProgram",
+      "sha256": "8c68e091037184ab91953e3a38e7043dde43aa7ea7e2e9cf2a6abc31b47a7d51"
+    },
+    {
+      "path": "shaders/stained-glass-caustics.sksl",
+      "role": "shader",
+      "sha256": "66c8881c589fbc988c7586b4d41f284c2733c0d52ae3b25338a005eac62fc3a4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "148669b84185a4c2d8e646fbe30a6b9c3694cfa951ccc7aa8e92c920a9eef816"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "采样来源",
+      "default": "media",
+      "values": [
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        },
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        }
+      ]
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "玻璃柔焦",
+      "default": 2.0,
+      "min": 0.0,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "cellScale",
+      "type": "number",
+      "label": "晶格密度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.5
+    },
+    {
+      "id": "refractPx",
+      "type": "number",
+      "label": "折射偏移",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 22.0,
+      "unit": "px"
+    },
+    {
+      "id": "leadWidth",
+      "type": "number",
+      "label": "铅条描边",
+      "default": 0.11,
+      "min": 0.03,
+      "max": 0.25
+    },
+    {
+      "id": "causticBoost",
+      "type": "number",
+      "label": "焦散流光",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "stained-glass-caustics",
+      "kind": "material",
+      "name": "彩窗折射焦散",
+      "graph": "graphs/stained-glass-caustics.graph.json",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "cellScale",
+        "refractPx",
+        "leadWidth",
+        "causticBoost"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 125,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#3868C8FF"
+            },
+            {
+              "offset": 0.35,
+              "color": "#D97C2BFF"
+            },
+            {
+              "offset": 0.7,
+              "color": "#A63B9EFF"
+            },
+            {
+              "offset": 1,
+              "color": "#34B8A8FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

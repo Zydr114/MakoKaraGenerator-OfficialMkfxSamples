@@ -1,0 +1,36 @@
+{
+  "slug": "volcanic-obsidian-uv",
+  "packageId": "mako.volcanic-obsidian-uv",
+  "title": "黑曜岩浆脉络",
+  "subtitle": "Volcanic Obsidian UV",
+  "summary": "深邃玄武岩黑曜石表壳裂开滚烫熔岩脉络的零 C# SDF 文字材质，随扫字进度点燃炽热火山裂隙。",
+  "category": "material",
+  "tags": [
+    "黑曜熔岩",
+    "字形SDF",
+    "暗黑燃系",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "spark",
+    "crimson",
+    "metal"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 27,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "重金属",
+    "暗黑摇滚",
+    "Boss 战燃曲"
+  ]
+}

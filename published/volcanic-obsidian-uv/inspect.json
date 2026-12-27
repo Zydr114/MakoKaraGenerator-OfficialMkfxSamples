@@ -1,0 +1,123 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.volcanic-obsidian-uv",
+  "name": "黑曜岩浆脉络",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7d8f194421373ab56a427f1fd813810d4b0537102e4ea33b782d6901d3055297",
+  "archiveSizeBytes": 4578,
+  "archiveSha256": "680c7a178a1b1ca0d28876b2839702bfba5d8567de90800365d7ec00e1893321",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "volcanic-obsidian-uv",
+      "kind": "material",
+      "name": "黑曜岩浆脉络",
+      "graph": "graphs/volcanic-obsidian-uv.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "veinScale",
+        "flowSpeed",
+        "heatIntensity",
+        "crustColor",
+        "magmaColor"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1,
+      "id": "veinScale",
+      "label": "熔脉密度",
+      "max": 2.5,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "flowSpeed",
+      "label": "岩浆流速",
+      "max": 3,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 1.2,
+      "id": "heatIntensity",
+      "label": "炽热强度",
+      "max": 2.2,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.16,
+        "g": 0.12,
+        "r": 0.11
+      },
+      "id": "crustColor",
+      "label": "玄武岩色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.06,
+        "g": 0.36,
+        "r": 1
+      },
+      "id": "magmaColor",
+      "label": "熔岩炽色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 592,
+      "sha256": "53e953fc78dc016dd4897fb18706621a0f1949c54cae618e6c69ea1fe472d657"
+    },
+    {
+      "path": "graphs/volcanic-obsidian-uv.graph.json",
+      "role": "graph",
+      "sizeBytes": 1433,
+      "sha256": "a7c7f79ed3729288db8c7f9e408a5b61feac025bebe79fcde7bad5bea45baf1e"
+    },
+    {
+      "path": "shaders/volcanic-obsidian-uv.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 388,
+      "sha256": "09d3b389a6403cfe09b539220073d69575c3c01cc016ed2fd37bebab762e930b"
+    },
+    {
+      "path": "shaders/volcanic-obsidian-uv.sksl",
+      "role": "shader",
+      "sizeBytes": 4800,
+      "sha256": "12083d582eb6f9c6ff7b5cc9a4ed4683a9cf25b9b98b6e5ea5d738fe506d004a"
+    }
+  ],
+  "readme": "# 黑曜岩浆脉络 (`mako.volcanic-obsidian-uv`)\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf`、`sweep.ink` 与 `shader.stdlib.v1` 光照/噪声库打造的黑曜熔岩文字材质：\n\n- **黑曜岩壳与熔岩脉络**：在深色玄武岩质地表面生成局部 UV 绑定的流动裂纹，裂隙内部翻涌炽热熔岩光辉。\n- **SDF 立体刃边**：依托字形距离场增强笔画立体起伏，随扫字推进激发岩浆热浪，内置透明安全渐变回退。\n- **核心参数**：可调熔脉密度、岩浆流速、炽热强度、玄武岩色与熔岩炽色。\n"
+}

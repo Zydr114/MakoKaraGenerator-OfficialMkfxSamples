@@ -1,0 +1,149 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.kintsugi-porcelain-uv",
+  "name": "金缮青瓷裂纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/kintsugi-porcelain-uv.graph.json",
+      "role": "graph",
+      "sha256": "534696107a55331c925de07a5774657e9dca878320993c7eb1880736c04288d4"
+    },
+    {
+      "path": "shaders/kintsugi-porcelain-uv.program.json",
+      "role": "shaderProgram",
+      "sha256": "8f1bbfe1241f9c2111b7ad2473aa48f643db5de833a249372e39089aaf8a806f"
+    },
+    {
+      "path": "shaders/kintsugi-porcelain-uv.sksl",
+      "role": "shader",
+      "sha256": "8caceb0d1267932490f5ba0230879730ccbf4bea1961325d6d5323fa7c040112"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a0aece4387b941996ea5f3432b30ce80da714d31ce9398adb8c6ff07797f2e25"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "crackScale",
+      "type": "number",
+      "label": "裂纹密度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.5
+    },
+    {
+      "id": "crackWidth",
+      "type": "number",
+      "label": "金缮线宽",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.2
+    },
+    {
+      "id": "goldGlow",
+      "type": "number",
+      "label": "金釉辉光",
+      "default": 1.2,
+      "min": 0.2,
+      "max": 2.5
+    },
+    {
+      "id": "porcelainColor",
+      "type": "color",
+      "label": "青瓷釉色",
+      "default": {
+        "r": 0.48,
+        "g": 0.72,
+        "b": 0.67,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "goldColor",
+      "type": "color",
+      "label": "赤金釉色",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.24,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "kintsugi-porcelain-uv",
+      "kind": "material",
+      "name": "金缮青瓷裂纹",
+      "graph": "graphs/kintsugi-porcelain-uv.graph.json",
+      "parameters": [
+        "crackScale",
+        "crackWidth",
+        "goldGlow",
+        "porcelainColor",
+        "goldColor"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#A3CCC2FF"
+            },
+            {
+              "offset": 0.52,
+              "color": "#E6E4D8FF"
+            },
+            {
+              "offset": 1,
+              "color": "#F5C442FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

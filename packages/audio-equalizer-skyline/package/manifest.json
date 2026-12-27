@@ -1,0 +1,169 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.audio-equalizer-skyline",
+  "name": "声波天际线柱阵",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AudioEqualizerSkyline.cs",
+      "role": "csharp",
+      "sha256": "77ee42ae3bf7cc1308ed6819ead461c01b500d0b311b3a32e25ba47f0f7734b7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "575d02ad4347b74bf04223b83f8befdc6f2ad5d088f04bd9429262b087478269"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "barCount",
+      "type": "integer",
+      "label": "频谱柱数量",
+      "default": 28,
+      "min": 8,
+      "max": 64
+    },
+    {
+      "id": "maxBarHeightPx",
+      "type": "number",
+      "label": "柱阵最大高度",
+      "default": 68.0,
+      "min": 16.0,
+      "max": 180.0,
+      "unit": "px"
+    },
+    {
+      "id": "barWidthPx",
+      "type": "number",
+      "label": "单柱宽度",
+      "default": 8.0,
+      "min": 2.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "sensitivity",
+      "type": "number",
+      "label": "音频灵敏度",
+      "default": 1.35,
+      "min": 0.2,
+      "max": 3.0
+    },
+    {
+      "id": "barColor",
+      "type": "color",
+      "label": "频谱柱颜色",
+      "default": {
+        "r": 0.16,
+        "g": 0.84,
+        "b": 0.98,
+        "a": 0.84
+      }
+    },
+    {
+      "id": "peakColor",
+      "type": "color",
+      "label": "峰值帽颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.92,
+        "b": 0.56,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "唱字辉光强度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "audio-equalizer-skyline",
+      "kind": "controller",
+      "name": "声波天际线柱阵",
+      "entryType": "AudioEqualizerSkyline",
+      "parameters": [
+        "barCount",
+        "maxBarHeightPx",
+        "barWidthPx",
+        "sensitivity",
+        "barColor",
+        "peakColor",
+        "glowOpacity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "activeBars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "peaks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "audio.spectrum",
+    "visuals.instances",
+    "visuals.segments",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 1000000
+  },
+  "emitters": []
+}

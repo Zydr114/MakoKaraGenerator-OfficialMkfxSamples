@@ -1,0 +1,147 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.kinetic-typewriter-pop",
+  "name": "机械打字机撞击",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/KineticTypewriterPop.cs",
+      "role": "csharp",
+      "sha256": "0e0b0eddd021d97167d1e641378c95161ad6ed42dcec73c9f249b2822487189b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "57228734dd4043a58a36d23f76208ec2f98837e1156a21857a78fc850bd56c5a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "strikeDurationMs",
+      "type": "number",
+      "label": "撞击时长",
+      "default": 180.0,
+      "min": 60.0,
+      "max": 450.0,
+      "unit": "ms"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字间隔",
+      "default": 36.0,
+      "min": 10.0,
+      "max": 120.0,
+      "unit": "ms"
+    },
+    {
+      "id": "impactOvershoot",
+      "type": "number",
+      "label": "撞击过冲",
+      "default": 0.28,
+      "min": 0.0,
+      "max": 0.65
+    },
+    {
+      "id": "recoilPx",
+      "type": "number",
+      "label": "邻字震动位移",
+      "default": 5.5,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "flashIntensity",
+      "type": "number",
+      "label": "墨迹瞬闪强度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "撞击辉光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "carriageExitPx",
+      "type": "number",
+      "label": "回车退场位移",
+      "default": 150.0,
+      "min": 20.0,
+      "max": 400.0,
+      "unit": "px"
+    },
+    {
+      "id": "flashColor",
+      "type": "color",
+      "label": "墨迹瞬闪颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.88,
+        "b": 0.45,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "kinetic-typewriter-pop",
+      "kind": "controller",
+      "name": "机械打字机撞击",
+      "entryType": "KineticTypewriterPop",
+      "parameters": [
+        "strikeDurationMs",
+        "staggerMs",
+        "impactOvershoot",
+        "recoilPx",
+        "flashIntensity",
+        "glowBlurPx",
+        "carriageExitPx",
+        "flashColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "material.layer.transient",
+    "style.glow",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 650000
+  },
+  "emitters": []
+}

@@ -1,0 +1,60 @@
+{
+  "graphVersion": 1,
+  "id": "jelly-gloss",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["glossSigma", "glossIntensity", "sheenColor"],
+  "nodes": [
+    {
+      "id": "blur",
+      "op": "Blur",
+      "input": "input:original",
+      "sigmaPx": "parameter:glossSigma",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:glossSigma)",
+        "maxExpandPx": 30,
+        "maxSampleOffsetPx": 30
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "gloss",
+      "op": "RuntimeShader",
+      "program": "shaders/jelly-gloss.program.json",
+      "children": {
+        "orig": "input:original",
+        "halo": "node:blur"
+      },
+      "uniforms": {
+        "glossIntensity": "parameter:glossIntensity",
+        "focusU": 0.5,
+        "focusWidth": 0.22,
+        "sheenColor": "parameter:sheenColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:gloss",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 30 },
+  "composite": { "mode": "sourceOver" }
+}

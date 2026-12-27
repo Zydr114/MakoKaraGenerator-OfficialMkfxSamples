@@ -1,0 +1,36 @@
+{
+  "slug": "constellation-starweb",
+  "packageId": "mako.constellation-starweb",
+  "title": "星座连线星图",
+  "subtitle": "Constellation Starweb",
+  "summary": "在歌词前后景编织自转星芒、星座连线网络与星云微光，随重音呼吸缩放并平滑退场。",
+  "category": "controller",
+  "tags": [
+    "星座星图",
+    "连线星芒",
+    "星空背景",
+    "重音联动"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "cosmos",
+    "star",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 20,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "星空抒情",
+    "奇幻主题曲",
+    "动漫 ED"
+  ]
+}

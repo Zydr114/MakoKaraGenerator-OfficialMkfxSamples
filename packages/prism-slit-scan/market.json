@@ -1,0 +1,37 @@
+{
+  "slug": "prism-slit-scan",
+  "packageId": "mako.prism-slit-scan",
+  "title": "棱镜狭缝摄影",
+  "subtitle": "Prism Slit Scan",
+  "summary": "基于 SDK 2.10 留边切片（Mesh.FragmentsPadded）与本体接管的狭缝扫描卷帘波浪及棱镜 RGB 色散摄影特效。",
+  "category": "controller",
+  "tags": [
+    "留边切片",
+    "狭缝摄影",
+    "棱镜色散",
+    "SDK 2.10"
+  ],
+  "uses": [
+    "transform",
+    "experimental"
+  ],
+  "looks": [
+    "prism",
+    "wave",
+    "glitch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 2,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "先锋电子",
+    "迷幻摇滚",
+    "视觉系 PV"
+  ]
+}

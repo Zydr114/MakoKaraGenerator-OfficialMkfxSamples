@@ -1,0 +1,37 @@
+{
+  "slug": "chrono-afterimage-echo",
+  "packageId": "mako.chrono-afterimage-echo",
+  "title": "残影重影慢门",
+  "subtitle": "Chrono Afterimage Echo",
+  "summary": "利用 SDK 2.8 几何历史轨迹与文字表面采样，在音节跃动与横掠时拖曳出带青品色散的多层慢门残影。",
+  "category": "controller",
+  "tags": [
+    "慢门残影",
+    "文字表面",
+    "色散重影",
+    "历史轨迹"
+  ],
+  "uses": [
+    "transform",
+    "experimental"
+  ],
+  "looks": [
+    "trail",
+    "prism",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 4,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "高速摇滚",
+    "二次元燃曲",
+    "赛博电音"
+  ]
+}

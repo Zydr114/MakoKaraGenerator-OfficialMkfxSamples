@@ -1,0 +1,37 @@
+{
+  "programVersion": 1,
+  "source": "shaders/ink-curtain.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "revealEdge",
+      "type": "float"
+    },
+    {
+      "name": "exitEdge",
+      "type": "float"
+    },
+    {
+      "name": "noiseScale",
+      "type": "float"
+    },
+    {
+      "name": "edgeSoftness",
+      "type": "float"
+    },
+    {
+      "name": "driftPx",
+      "type": "float"
+    },
+    {
+      "name": "wispColor",
+      "type": "color"
+    }
+  ],
+  "children": [
+    {
+      "name": "image",
+      "type": "color"
+    }
+  ]
+}

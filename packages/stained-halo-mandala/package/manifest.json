@@ -1,0 +1,201 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.stained-halo-mandala",
+  "name": "几何圣环法阵",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/StainedHaloMandala.cs",
+      "role": "csharp",
+      "sha256": "110ff12c5e2ea9bec3f5673f4fc6159d48202e01ba1a8affb88eeb8abe419448"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "02866c1e7ce827d820572ed82c67332a555d4a074213a336e250f46068902973"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "haloRadiusPx",
+      "type": "number",
+      "label": "圣环最大半径",
+      "default": 56.0,
+      "min": 24.0,
+      "max": 110.0,
+      "unit": "px"
+    },
+    {
+      "id": "ringThicknessPx",
+      "type": "number",
+      "label": "法阵环带宽度",
+      "default": 4.5,
+      "min": 1.5,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "sealLineWidthPx",
+      "type": "number",
+      "label": "星阵线宽",
+      "default": 2.0,
+      "min": 0.8,
+      "max": 5.0,
+      "unit": "px"
+    },
+    {
+      "id": "rotationSpeed",
+      "type": "number",
+      "label": "旋转角速度",
+      "default": 1.1,
+      "min": -4.0,
+      "max": 4.0
+    },
+    {
+      "id": "runeCount",
+      "type": "number",
+      "label": "环绕符文数",
+      "default": 8.0,
+      "min": 4.0,
+      "max": 12.0
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "重音缩放",
+      "default": 1.12,
+      "min": 1.0,
+      "max": 1.5
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "圣环辉光半径",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "圣金主色",
+      "default": {
+        "r": 0.96,
+        "g": 0.78,
+        "b": 0.34,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "琉璃副色",
+      "default": {
+        "r": 0.38,
+        "g": 0.82,
+        "b": 0.98,
+        "a": 0.80
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "stained-halo-mandala",
+      "kind": "controller",
+      "name": "几何圣环法阵",
+      "entryType": "StainedHaloMandala",
+      "parameters": [
+        "haloRadiusPx",
+        "ringThicknessPx",
+        "sealLineWidthPx",
+        "rotationSpeed",
+        "runeCount",
+        "peakScale",
+        "glowBlurPx",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "haloRings",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "outerStar",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "innerSeal",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "runeShards",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.mesh2d",
+    "visuals.polyline",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

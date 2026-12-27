@@ -1,0 +1,172 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.origami-flip-cascade",
+  "name": "纸鹤立体翻折",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/OrigamiFlipCascade.cs",
+      "role": "csharp",
+      "sha256": "bfe3a79a964515ed3d383f616e75667aaaecf15c6d1577f6b3cb50f22af219b4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7a5e0b13e461b8f6e454a13ce5e7b2053310fc55b36248351d650d4ad2ea98f1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场翻折时长",
+      "default": 480.0,
+      "min": 120.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "字簇错峰间隔",
+      "default": 42.0,
+      "min": 0.0,
+      "max": 200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "tiltAngleDeg",
+      "type": "number",
+      "label": "斜向折轴角度",
+      "default": 32.0,
+      "min": -85.0,
+      "max": 85.0,
+      "unit": "deg"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场翻飞时长",
+      "default": 880.0,
+      "min": 200.0,
+      "max": 1100.0,
+      "unit": "ms"
+    },
+    {
+      "id": "singLiftPx",
+      "type": "number",
+      "label": "演唱浮纸高度",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "折翼辉光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "辉光不透明度",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "折翼辉光颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.46,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "origami-flip-cascade",
+      "kind": "controller",
+      "name": "纸鹤立体翻折",
+      "entryType": "OrigamiFlipCascade",
+      "parameters": [
+        "enterDurationMs",
+        "staggerMs",
+        "tiltAngleDeg",
+        "exitDurationMs",
+        "singLiftPx",
+        "glowBlurPx",
+        "glowOpacity",
+        "glowColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "clusterStyle",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "tokenTransform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "tokenStyle",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity",
+            "style.glow"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "cluster.opacity",
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

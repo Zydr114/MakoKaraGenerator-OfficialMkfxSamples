@@ -1,0 +1,120 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.holographic-foil-uv",
+  "name": "镭射全息箔片",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:eaf78b9c76abf311192622ea64f16c34d2bf28bdcb9271d472e31fd734186790",
+  "archiveSizeBytes": 4490,
+  "archiveSha256": "0ee7f0f7bb325a814ce51d238ae3a2fd532d065c3fea41f9d43e655f59a1fd69",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "holographic-foil-uv",
+      "kind": "material",
+      "name": "镭射全息箔片",
+      "graph": "graphs/holographic-foil-uv.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "grooveDensity",
+        "diffractionSpeed",
+        "holoIntensity",
+        "bevelGlint",
+        "baseFoil"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1,
+      "id": "grooveDensity",
+      "label": "光栅密度",
+      "max": 2.5,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "diffractionSpeed",
+      "label": "衍射流速",
+      "max": 3,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "holoIntensity",
+      "label": "全息饱和度",
+      "max": 1.5,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "bevelGlint",
+      "label": "浮雕扫光",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.68,
+        "g": 0.6,
+        "r": 0.56
+      },
+      "id": "baseFoil",
+      "label": "底箔银色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 603,
+      "sha256": "89e6b3347cf69c0a92b5a8fe1ccad71e5a9b3f8c47b9e6574adb851e484644a8"
+    },
+    {
+      "path": "graphs/holographic-foil-uv.graph.json",
+      "role": "graph",
+      "sizeBytes": 1450,
+      "sha256": "fdfa2364b1a4d0e968679f13ce44acddad0322883e66fd0cf703e50b9ef524d6"
+    },
+    {
+      "path": "shaders/holographic-foil-uv.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 396,
+      "sha256": "db8a4fc8540512fe73b2368e62a3877a64a30630fbfe471a95c5255c2149f995"
+    },
+    {
+      "path": "shaders/holographic-foil-uv.sksl",
+      "role": "shader",
+      "sizeBytes": 4093,
+      "sha256": "f1bd97e4d36b47a40b5f27437ffbaaf3756161d73f5084c011a0b39e13d23082"
+    }
+  ],
+  "readme": "# 镭射全息箔片 (`mako.holographic-foil-uv`)\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf` 与 `sweep.ink` 实现的零 C# 镭射全息金属箔材质（支持填充与描边槽位）：\n\n- **字形法线立体浮雕**：利用字形距离场 SDF 与法线向量在笔画边缘构建细腻金属倒角与动态扫光。\n- **无滑移衍射光栅**：光栅与全息色彩绑定至字形局部 UV，动画位移过程中纹理丝滑跟随，内置三色透明安全渐变回退。\n- **核心参数**：可调光栅密度、衍射流速、全息饱和度、浮雕扫光与底箔银色。\n"
+}

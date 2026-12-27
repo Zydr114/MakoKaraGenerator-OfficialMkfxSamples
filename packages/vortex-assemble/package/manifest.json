@@ -1,0 +1,180 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.vortex-assemble",
+  "name": "星旋汇聚入退",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VortexAssemble.cs",
+      "role": "csharp",
+      "sha256": "ffc183d45af13d59ea6ba55f2789c4922ff27fc4ff97a668fa8906818ee23a51"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d71375712832af2c9ca887e1da153374e99c4cbb89141e437d3d8f305196ca2d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "spiralTurns",
+      "type": "number",
+      "label": "螺旋圈数",
+      "default": 1.15,
+      "min": 0.25,
+      "max": 3.0
+    },
+    {
+      "id": "spiralRadiusPx",
+      "type": "number",
+      "label": "汇聚螺旋半径",
+      "default": 124.0,
+      "min": 20.0,
+      "max": 320.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场汇聚时长",
+      "default": 620.0,
+      "min": 150.0,
+      "max": 1800.0,
+      "unit": "ms"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "中心错峰间隔",
+      "default": 45.0,
+      "min": 0.0,
+      "max": 200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场旋散时长",
+      "default": 900.0,
+      "min": 200.0,
+      "max": 1100.0,
+      "unit": "ms"
+    },
+    {
+      "id": "arcOpacity",
+      "type": "number",
+      "label": "轨道弧线透明度",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sparkColor",
+      "type": "color",
+      "label": "星芒粒子颜色",
+      "default": {
+        "r": 0.48,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "星芒辉光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "辉光不透明度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "vortex-assemble",
+      "kind": "controller",
+      "name": "星旋汇聚入退",
+      "entryType": "VortexAssemble",
+      "parameters": [
+        "spiralTurns",
+        "spiralRadiusPx",
+        "enterDurationMs",
+        "staggerMs",
+        "exitDurationMs",
+        "arcOpacity",
+        "sparkColor",
+        "glowBlurPx",
+        "glowOpacity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity",
+            "style.glow"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arcs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

@@ -1,0 +1,95 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+#include <mako/lighting>
+
+uniform float flowSpeed;
+uniform float rippleScale;
+uniform float chromeContrast;
+uniform float sweepGlow;
+layout(color) uniform float4 unsungTint;
+layout(color) uniform float4 sungTint;
+
+float mercuryHeight(float2 p, float t, float frontier) {
+    float2 q = float2(
+        fbm(p + float2(t * 0.34, -t * 0.25)),
+        fbm(p + float2(-t * 0.29, t * 0.41) + float2(5.2, 1.3))
+    );
+    float2 warped = p + q * (1.45 + 0.65 * frontier);
+    float h = fbm(warped + float2(t * 0.48, -t * 0.21));
+    float ripple = sin(warped.x * 5.6 + warped.y * 3.8 - t * 4.4);
+    float subWave = cos(warped.x * 2.6 - warped.y * 4.3 + t * 2.7);
+    return h + 0.18 * subWave + 0.24 * frontier * ripple;
+}
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+
+    // Sweeping frontier impulse & smooth sung state transition
+    float frontier = exp(-pow(abs(age) * 4.5, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.6);
+    float sungMask = smoothstep(-0.035, 0.06, age);
+    float activeTime = mako.time * flowSpeed * (0.65 + 0.65 * sungMask) + frontier * 0.65;
+
+    // Hybrid line + glyph local space for seamless molten flow with per-glyph detail
+    float2 flowP = mako.lineLocal * 0.030 * rippleScale + mako.glyphUV * 1.45;
+    float2 rotP = rotate2D(flowP, 0.38 + 0.22 * sungMask);
+
+    float eps = 0.03;
+    float h0 = mercuryHeight(rotP, activeTime, frontier);
+    float hx = mercuryHeight(rotP + float2(eps, 0.0), activeTime, frontier);
+    float hy = mercuryHeight(rotP + float2(0.0, eps), activeTime, frontier);
+    float2 grad = float2(hx - h0, hy - h0) / eps;
+
+    // Steep liquid chrome normal + glyph SDF meniscus bevel
+    float slope = 1.45 + 0.95 * sungMask + 0.85 * frontier;
+    float3 liquidN = normalize(float3(-grad.x * slope, -grad.y * slope, 1.0));
+    float3 sdfN = mako.glyphNormal;
+    float edgeDist = abs(mako.glyphDistance);
+    float meniscus = 1.0 - smoothstep(0.0, 8.0, edgeDist);
+    float3 N = normalize(mix(liquidN, normalize(float3(sdfN.xy * 1.55 + liquidN.xy * 0.55, max(0.22, sdfN.z))), meniscus * 0.72));
+
+    // High-contrast studio chrome reflection environment (kept unclipped for rich wave definition)
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 R = reflect(-V, N);
+    float horizon = smoothstep(-0.14, 0.14, R.y);
+    float skyBand = pow(saturate01(1.0 - abs(R.y - 0.34) * 3.4), 2.4);
+    float chromeRibbon = smoothstep(0.32, 0.92, 0.5 + 0.5 * sin(R.x * 6.5 + R.y * 4.5 + activeTime * 0.9));
+
+    float3 darkAbyss = float3(0.08, 0.11, 0.17);
+    float3 steelMid = float3(0.38, 0.45, 0.56);
+    float3 brightChrome = float3(0.94, 0.97, 1.00);
+
+    float3 env = mix(darkAbyss, steelMid, horizon);
+    env = mix(env, brightChrome, skyBand * 0.88);
+    env = mix(env, float3(0.76, 0.85, 0.96), chromeRibbon * (0.35 + 0.45 * sungMask));
+
+    // Twin specular reflections + Fresnel rim
+    float3 L1 = normalize(float3(-0.55, -0.65, 0.52));
+    float3 L2 = normalize(float3(0.60, 0.35, 0.71));
+    float spec1 = pow(saturate01(dot(N, normalize(L1 + V))), 36.0);
+    float spec2 = pow(saturate01(dot(N, normalize(L2 + V))), 20.0);
+    float fres = fresnel(N, V, 2.8);
+
+    // Distinct unsung silver-slate vs luminous molten platinum sung appearance (no highlight clipping)
+    float3 contrastEnv = pow(clamp(env, 0.0, 1.0), float3(chromeContrast));
+    float3 unsungCol = unsungTint.rgb * (0.28 + 0.82 * contrastEnv)
+        + float3(0.45, 0.55, 0.68) * (spec1 * 0.65 + spec2 * 0.30)
+        + float3(0.34, 0.44, 0.58) * fres * 0.48;
+
+    float3 sungCol = sungTint.rgb * (0.22 + 0.72 * contrastEnv)
+        + float3(0.98, 0.99, 1.0) * (spec1 * 0.85 + spec2 * 0.45)
+        + float3(0.56, 0.84, 1.0) * fres * 0.55;
+
+    float3 rgb = mix(unsungCol, sungCol, sungMask);
+
+    // Molten frontier surge & luminous mercury rim
+    float3 frontierCol = float3(0.78, 0.94, 1.0) * (0.45 + 0.75 * spec1 + 0.55 * fres);
+    rgb += frontierCol * frontier * sweepGlow;
+
+    float innerRim = (1.0 - smoothstep(0.0, 2.2, edgeDist)) * (0.38 + 0.50 * sungMask);
+    rgb += float3(0.80, 0.92, 1.0) * innerRim * 0.48;
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    return half4(rgb, 1.0);
+}

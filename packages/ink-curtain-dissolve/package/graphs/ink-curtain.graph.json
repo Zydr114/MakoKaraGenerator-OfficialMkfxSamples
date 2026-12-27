@@ -1,0 +1,64 @@
+{
+  "graphVersion": 1,
+  "id": "ink-curtain",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "noiseScale",
+    "edgeSoftness",
+    "driftPx",
+    "wispColor"
+  ],
+  "nodes": [
+    {
+      "id": "curtain",
+      "op": "RuntimeShader",
+      "program": "shaders/ink-curtain.program.json",
+      "children": {
+        "image": "input:original"
+      },
+      "uniforms": {
+        "revealEdge": 1.0,
+        "exitEdge": 0.0,
+        "noiseScale": "parameter:noiseScale",
+        "edgeSoftness": "parameter:edgeSoftness",
+        "driftPx": "parameter:driftPx",
+        "wispColor": "parameter:wispColor"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 48,
+        "maxExpandPx": 64,
+        "maxSampleOffsetPx": 64
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:curtain",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 64
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

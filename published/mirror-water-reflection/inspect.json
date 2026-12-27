@@ -1,0 +1,186 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.mirror-water-reflection",
+  "name": "水镜倒影涟漪",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:602cbd37b9779069ce0b576fbb6dd3fa1c521a0f45082139b1876dfa731f7fbc",
+  "archiveSizeBytes": 4074,
+  "archiveSha256": "a6a48016c6eaa7b7e99ac6121b5f9ec9e6a7d15f0d666fa1e9aa436c2c1de7b4",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.textSurface",
+    "visuals.mesh2d",
+    "visuals.layers.extended",
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "mirror-water-reflection",
+      "kind": "controller",
+      "name": "水镜倒影涟漪",
+      "entryType": "MirrorWaterReflection",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "reflectionOpacity",
+        "waterlineGapPx",
+        "verticalCompression",
+        "perspectiveFlare",
+        "rippleAmpPx",
+        "rippleFreq",
+        "rippleSpeed",
+        "fadeRate",
+        "waterTint"
+      ],
+      "outputs": [
+        {
+          "id": "reflect-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "reflect-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "reflect-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "reflect-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glints",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.62,
+      "id": "reflectionOpacity",
+      "label": "倒影不透明度",
+      "max": 1,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 6,
+      "id": "waterlineGapPx",
+      "label": "水岸间距",
+      "max": 40,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.78,
+      "id": "verticalCompression",
+      "label": "倒影纵向压缩",
+      "max": 1.2,
+      "min": 0.35,
+      "type": "number"
+    },
+    {
+      "default": 0.08,
+      "id": "perspectiveFlare",
+      "label": "近大远小张角",
+      "max": 0.35,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 7.5,
+      "id": "rippleAmpPx",
+      "label": "水波涟漪振幅",
+      "max": 28,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 3.4,
+      "id": "rippleFreq",
+      "label": "水波频率",
+      "max": 8,
+      "min": 0.8,
+      "type": "number"
+    },
+    {
+      "default": 3.2,
+      "id": "rippleSpeed",
+      "label": "涟漪流速",
+      "max": 10,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 2.1,
+      "id": "fadeRate",
+      "label": "深度指数衰减",
+      "max": 5,
+      "min": 0.5,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.88,
+        "r": 0.58
+      },
+      "id": "waterTint",
+      "label": "水镜冷色调",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 522,
+      "sha256": "e296208cdf63d19bcb22d25a7ed918d722ea3c7ae00868843e1e4ef3a81550b3"
+    },
+    {
+      "path": "src/MirrorWaterReflection.cs",
+      "role": "csharp",
+      "sizeBytes": 8648,
+      "sha256": "c6aef60fe9bf1074d942e7bb47bee472519d45fc48a49cf0f49c393e12f708e4"
+    }
+  ],
+  "readme": "# 水镜倒影涟漪 (`mirror-water-reflection`)\n\n基于 SDK 2.8 `visuals.textSurface`、`visuals.mesh2d` 与 `visuals.segments` 的实时水面倒影特效：\n- 捕获每个可见行的 `TextSurface`（`TextSurfaceParts.All`），在基线正下方构建 36×18 细分 `Mesh2D`；\n- 翻转 V 坐标形成真实倒影，结合透视张角、随深度渐强的多频正弦波涟漪扭曲与向下指数透明衰减；\n- 透明输出完整保留字形内部镂空与透明通道，并在水岸线叠加微光闪烁线段。\n"
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "origami-flip-cascade",
+  "packageId": "mako.origami-flip-cascade",
+  "title": "纸鹤立体翻折",
+  "subtitle": "Origami Flip Cascade",
+  "summary": "以真实字簇为单位沿斜向折轴错峰立体翻折入场、演唱微浮泛光，并在退场时如纸鹤折翼翩然翻飞。",
+  "category": "controller",
+  "tags": [
+    "立体翻折",
+    "字簇独立",
+    "纸鹤折翼",
+    "入退场"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "ruby",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 17,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情",
+    "治愈校园",
+    "清透民谣"
+  ]
+}

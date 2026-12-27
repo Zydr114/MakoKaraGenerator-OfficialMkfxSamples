@@ -1,0 +1,150 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.kinetic-typewriter-pop",
+  "name": "机械打字机撞击",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bb79b43c162de362c6615fb161b699675dee69a807f8347dcf4c20fb2b03c753",
+  "archiveSizeBytes": 5335,
+  "archiveSha256": "4245049602bcf873111ca83e2edcf424bd44b2fcbdab3d1ed6cfccc2e4c9417b",
+  "lineExitDurationUs": 650000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "material.layer.transient",
+    "style.glow",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "kinetic-typewriter-pop",
+      "kind": "controller",
+      "name": "机械打字机撞击",
+      "entryType": "KineticTypewriterPop",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "strikeDurationMs",
+        "staggerMs",
+        "impactOvershoot",
+        "recoilPx",
+        "flashIntensity",
+        "glowBlurPx",
+        "carriageExitPx",
+        "flashColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 180,
+      "id": "strikeDurationMs",
+      "label": "撞击时长",
+      "max": 450,
+      "min": 60,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 36,
+      "id": "staggerMs",
+      "label": "逐字间隔",
+      "max": 120,
+      "min": 10,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 0.28,
+      "id": "impactOvershoot",
+      "label": "撞击过冲",
+      "max": 0.65,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 5.5,
+      "id": "recoilPx",
+      "label": "邻字震动位移",
+      "max": 20,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "flashIntensity",
+      "label": "墨迹瞬闪强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 12,
+      "id": "glowBlurPx",
+      "label": "撞击辉光半径",
+      "max": 36,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 150,
+      "id": "carriageExitPx",
+      "label": "回车退场位移",
+      "max": 400,
+      "min": 20,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.45,
+        "g": 0.88,
+        "r": 1
+      },
+      "id": "flashColor",
+      "label": "墨迹瞬闪颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 637,
+      "sha256": "57228734dd4043a58a36d23f76208ec2f98837e1156a21857a78fc850bd56c5a"
+    },
+    {
+      "path": "src/KineticTypewriterPop.cs",
+      "role": "csharp",
+      "sizeBytes": 14542,
+      "sha256": "0e0b0eddd021d97167d1e641378c95161ad6ed42dcec73c9f249b2822487189b"
+    }
+  ],
+  "readme": "# 机械打字机撞击 (`mako.kinetic-typewriter-pop`)\n\n基于 SDK 2.10 `token.affine`、`material.layer.transient` 瞬态着色层与 `line.exit` 打造的机械打字机动效：\n\n- **撞击过冲与邻字震动**：每个词元以机械字锤般的短促过冲落位，同时向相邻字符传递微弱物理震动，并叠加一闪而逝的墨迹高亮。\n- **机械回车退场**：行尾结束时整行模拟打字机滑架快速回拉淡出，节奏干净利落。\n- **核心参数**：可调撞击时长、逐字间隔、撞击过冲、邻字震动位移、墨迹瞬闪强度/颜色、撞击辉光半径与回车退场位移。\n"
+}

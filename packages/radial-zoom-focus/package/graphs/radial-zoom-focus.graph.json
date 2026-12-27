@@ -1,0 +1,143 @@
+{
+  "graphVersion": 1,
+  "id": "radial-zoom-focus",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "zoomStrength",
+    "pulseWidthSec",
+    "aberrationMix",
+    "emissionGain",
+    "flareColor"
+  ],
+  "nodes": [
+    {
+      "id": "sungMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:sung",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bright",
+      "op": "ExtractBrightness",
+      "input": "node:sungMask",
+      "threshold": 0.18,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "zoomed",
+      "op": "ZoomBlur",
+      "input": "node:bright",
+      "center": [0.5, 0.5],
+      "radiusPx": 40.0,
+      "bounds": { "expandPx": 40, "maxExpandPx": 40, "maxSampleOffsetPx": 40 },
+      "edge": "transparent"
+    },
+    {
+      "id": "aberration",
+      "op": "ChromaticAberration",
+      "input": "node:zoomed",
+      "offsetPx": [10.0, 3.0],
+      "bounds": { "expandPx": 11, "maxExpandPx": 11, "maxSampleOffsetPx": 11 },
+      "edge": "transparent"
+    },
+    {
+      "id": "haloBlur",
+      "op": "Blur",
+      "input": "node:bright",
+      "sigmaPx": 7.0,
+      "bounds": { "expandPx": 21, "maxExpandPx": 21, "maxSampleOffsetPx": 21 },
+      "edge": "transparent"
+    },
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/radial-zoom-focus.program.json",
+      "children": {
+        "original": "input:original",
+        "zoomed": "node:zoomed",
+        "aberration": "node:aberration",
+        "halo": "node:haloBlur",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "zoomStrength": "parameter:zoomStrength",
+        "pulseWidthSec": "parameter:pulseWidthSec",
+        "aberrationMix": "parameter:aberrationMix",
+        "emissionGain": "parameter:emissionGain",
+        "flareColor": "parameter:flareColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "emit",
+      "op": "Emission",
+      "input": "node:compose",
+      "intensity": 1.15,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:emit",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 60 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,124 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.rubber-hose-swing",
+  "name": "橡皮管摇摆节奏",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/RubberHoseSwing.cs",
+      "role": "csharp",
+      "sha256": "25e0850d0879793014108c9908672a628906c49c54ba3bafbb6f69f0d9cd443f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "80f91323553b898075ae5c010ff52196aeaffb080762dd8df65dbe1acd7b865d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bendStrength",
+      "type": "number",
+      "label": "橡皮管弯折强度",
+      "default": 0.38,
+      "min": 0.0,
+      "max": 0.95
+    },
+    {
+      "id": "twistAngleDeg",
+      "type": "number",
+      "label": "弹性扭转角度",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 35.0
+    },
+    {
+      "id": "hopHeightPx",
+      "type": "number",
+      "label": "节拍弹跳高度",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 45.0,
+      "unit": "px"
+    },
+    {
+      "id": "tiltAngleDeg",
+      "type": "number",
+      "label": "摇摆倾角",
+      "default": 7.0,
+      "min": 0.0,
+      "max": 25.0
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "回退节拍 BPM",
+      "default": 120.0,
+      "min": 60.0,
+      "max": 200.0
+    },
+    {
+      "id": "singingBoost",
+      "type": "number",
+      "label": "演唱振幅增强",
+      "default": 1.35,
+      "min": 1.0,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "rubber-hose-swing",
+      "kind": "controller",
+      "name": "橡皮管摇摆节奏",
+      "entryType": "RubberHoseSwing",
+      "parameters": [
+        "bendStrength",
+        "twistAngleDeg",
+        "hopHeightPx",
+        "tiltAngleDeg",
+        "fallbackBpm",
+        "singingBoost"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "deform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "geometry.deformer"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.deformer",
+    "token.affine",
+    "token.opacity",
+    "audio.rhythm",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 850000
+  },
+  "emitters": []
+}

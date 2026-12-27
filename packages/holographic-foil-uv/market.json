@@ -1,0 +1,36 @@
+{
+  "slug": "holographic-foil-uv",
+  "packageId": "mako.holographic-foil-uv",
+  "title": "镭射全息箔片",
+  "subtitle": "Holographic Foil UV",
+  "summary": "基于局部 UV 与字形距离场 SDF 的全息镭射衍射光栅箔片材质，随扫字进度流转七彩浮雕扫光。",
+  "category": "material",
+  "tags": [
+    "全息镭射",
+    "字形SDF",
+    "局部UV",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "prism",
+    "metal",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 6,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "未来流行",
+    "虚拟歌姬",
+    "华丽副歌"
+  ]
+}

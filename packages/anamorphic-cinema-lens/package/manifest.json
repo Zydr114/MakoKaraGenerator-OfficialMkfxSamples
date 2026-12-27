@@ -1,0 +1,120 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.anamorphic-cinema-lens",
+  "name": "变形宽银幕镜头",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/anamorphic-cinema-lens.graph.json",
+      "role": "graph",
+      "sha256": "d20537078573bf5da15a455a295d345ab6a08b99098de3d0ef5f8c2ad499b926"
+    },
+    {
+      "path": "shaders/anamorphic-cinema-lens.program.json",
+      "role": "shaderProgram",
+      "sha256": "80fb10286f9b8972c0e97d3e434b3e30b35b114072271d8232ab557c1503024d"
+    },
+    {
+      "path": "shaders/anamorphic-cinema-lens.sksl",
+      "role": "shader",
+      "sha256": "5b189f93eb4968af6ad59399a118c6959298eabdc141d665093ec22efc410d08"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bc44da13cabe4ef723f132351053ee7073c90ca5a38554709120798781e5a113"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "streakIntensity",
+      "type": "number",
+      "label": "水平拉丝耀斑强度",
+      "default": 1.35,
+      "min": 0.0,
+      "max": 3.0
+    },
+    {
+      "id": "bloomIntensity",
+      "type": "number",
+      "label": "宽银幕柔光强度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 2.5
+    },
+    {
+      "id": "aberrationMix",
+      "type": "number",
+      "label": "镜头色散权重",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "cyanLensColor",
+      "type": "color",
+      "label": "冷青镀膜色调",
+      "default": {
+        "r": 0.25,
+        "g": 0.78,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "amberLensColor",
+      "type": "color",
+      "label": "琥珀暖斑色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.68,
+        "b": 0.28,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "anamorphic-cinema-lens",
+      "kind": "graph",
+      "name": "变形宽银幕镜头",
+      "graph": "graphs/anamorphic-cinema-lens.graph.json",
+      "parameters": [
+        "streakIntensity",
+        "bloomIntensity",
+        "aberrationMix",
+        "cyanLensColor",
+        "amberLensColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

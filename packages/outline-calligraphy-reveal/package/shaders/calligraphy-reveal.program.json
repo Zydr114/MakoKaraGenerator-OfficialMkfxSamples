@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/calligraphy-reveal.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "inkColor", "type": "color" },
+    { "name": "nibColor", "type": "color" },
+    { "name": "revealU", "type": "float" },
+    { "name": "eraseU", "type": "float" },
+    { "name": "isExit", "type": "float" },
+    { "name": "strokeWidthPx", "type": "float" },
+    { "name": "glintBoost", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

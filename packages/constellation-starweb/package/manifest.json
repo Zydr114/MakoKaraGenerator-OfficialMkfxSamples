@@ -1,0 +1,190 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.constellation-starweb",
+  "name": "星座连线星图",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ConstellationStarweb.cs",
+      "role": "csharp",
+      "sha256": "de21277df92fe09a1194e9860be0e0b0e7030e55e15bc116d6034abf63f8d87b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d46b5ddd0e4f02df4395f1a4dc0c9694ba5be9d1df82fad8c27d342621a29a1f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "starRadiusPx",
+      "type": "number",
+      "label": "星芒半径",
+      "default": 18.0,
+      "min": 6.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "webWidthPx",
+      "type": "number",
+      "label": "星轨连线宽度",
+      "default": 1.8,
+      "min": 0.5,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "orbitSpreadPx",
+      "type": "number",
+      "label": "星点偏移幅度",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "spinSpeed",
+      "type": "number",
+      "label": "星芒自转速度",
+      "default": 1.8,
+      "min": 0.0,
+      "max": 6.0
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "重音缩放",
+      "default": 1.12,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "星光辉光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "goldColor",
+      "type": "color",
+      "label": "星辉金色",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.42,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "cyanColor",
+      "type": "color",
+      "label": "星云青色",
+      "default": {
+        "r": 0.34,
+        "g": 0.88,
+        "b": 0.98,
+        "a": 0.88
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "constellation-starweb",
+      "kind": "controller",
+      "name": "星座连线星图",
+      "entryType": "ConstellationStarweb",
+      "parameters": [
+        "starRadiusPx",
+        "webWidthPx",
+        "orbitSpreadPx",
+        "spinSpeed",
+        "peakScale",
+        "glowBlurPx",
+        "goldColor",
+        "cyanColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "starHalos",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "starFlares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "constellationWeb",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "starNodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

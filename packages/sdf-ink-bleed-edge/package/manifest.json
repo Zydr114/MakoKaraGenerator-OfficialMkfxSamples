@@ -1,0 +1,134 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.sdf-ink-bleed-edge",
+  "name": "轮廓水墨晕染渗透",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/sdf-ink-bleed-edge.graph.json",
+      "role": "graph",
+      "sha256": "beef9b798e129ba5f4eca8c32d2fa0d7c64f74900485c97b78658d5aff076c68"
+    },
+    {
+      "path": "shaders/ink-bleed-field.program.json",
+      "role": "shaderProgram",
+      "sha256": "1a9035c9e68472f37cdb54fbe1be9463a1909fcfc5d91c4f5c4086ecfec08da0"
+    },
+    {
+      "path": "shaders/ink-bleed-field.sksl",
+      "role": "shader",
+      "sha256": "cb62be432cec19edbdab16b2fe4c9f8d73e6fe8f955540753bb4de8c582f35ab"
+    },
+    {
+      "path": "shaders/sdf-ink-bleed-edge.program.json",
+      "role": "shaderProgram",
+      "sha256": "c6c873837f0028a4506c230adf5d790ecdc7d9d2d7a4ecd7e56c31baefcd4318"
+    },
+    {
+      "path": "shaders/sdf-ink-bleed-edge.sksl",
+      "role": "shader",
+      "sha256": "64138d59689a6379a4efb537dddc423b5fd3e41be2783049923fcdd7d921fd14"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "18fcf30a058de45c1732bbdb7487df5be46c02bcc27621c357fd54ec0d276c5e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bleedRadiusPx",
+      "type": "number",
+      "label": "水墨晕染半径",
+      "default": 11.5,
+      "min": 3.0,
+      "max": 18.0,
+      "unit": "px"
+    },
+    {
+      "id": "paperGrainScale",
+      "type": "number",
+      "label": "宣纸纤维尺度",
+      "default": 14.0,
+      "min": 6.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "wetnessBoost",
+      "type": "number",
+      "label": "湿墨扩散强度",
+      "default": 1.15,
+      "min": 0.3,
+      "max": 2.0
+    },
+    {
+      "id": "inkWashColor",
+      "type": "color",
+      "label": "墨韵浸润主色",
+      "default": {
+        "r": 0.16,
+        "g": 0.22,
+        "b": 0.38,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "edgeRimColor",
+      "type": "color",
+      "label": "积墨水线边色",
+      "default": {
+        "r": 0.36,
+        "g": 0.46,
+        "b": 0.64,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "sdf-ink-bleed-edge",
+      "kind": "graph",
+      "name": "轮廓水墨晕染渗透",
+      "graph": "graphs/sdf-ink-bleed-edge.graph.json",
+      "parameters": [
+        "bleedRadiusPx",
+        "paperGrainScale",
+        "wetnessBoost",
+        "inkWashColor",
+        "edgeRimColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "material.glyphSdf",
+    "graph.space.local",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

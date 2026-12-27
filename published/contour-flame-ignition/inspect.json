@@ -1,0 +1,257 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.contour-flame-ignition",
+  "name": "轮廓烈焰蔓延燃烧",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b995ad94961dbc2307df8c1e87deca8eb62f478c678614b013d7a62c8ff6f7f0",
+  "archiveSizeBytes": 8218,
+  "archiveSha256": "ef454c294e33876f18ac173283a63ccbe03136c26ac5fac3a7954f81babdbcc3",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "token.opacity",
+    "line.exit",
+    "style.glow.transient",
+    "material.layer.transient",
+    "material.uniform",
+    "graph.params.dynamic",
+    "material.localUV",
+    "shader.stdlib.v1",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.mesh2d",
+    "visuals.layers.extended",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment"
+  ],
+  "emitters": [
+    {
+      "id": "flameSweep",
+      "kind": "cursor",
+      "maxLifetimeUs": 600000
+    },
+    {
+      "id": "contourFire",
+      "kind": "cursor",
+      "maxLifetimeUs": 550000
+    },
+    {
+      "id": "emberSparks",
+      "kind": "cursor",
+      "maxLifetimeUs": 1000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "contour-flame-ignition",
+      "kind": "controller",
+      "name": "轮廓烈焰蔓延燃烧",
+      "entryType": "ContourFlameIgnition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "flameHeightPx",
+        "emberIntensity",
+        "sparkDensity",
+        "coreColor",
+        "tipColor"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "material.layer.transient",
+            "material.uniform",
+            "graph.params.dynamic",
+            "style.glow.transient"
+          ]
+        },
+        {
+          "id": "flameBack",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "flameCore",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "flameMesh",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "emberDots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "flameSweep",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "contourFire",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "emberSparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ember-tint",
+      "kind": "material",
+      "name": "熔岩余烬材质",
+      "graph": "graphs/ember.json",
+      "regions": [
+        "fill"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "emberIntensity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 44,
+      "id": "flameHeightPx",
+      "label": "烈焰升腾高度",
+      "max": 110,
+      "min": 14,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "emberIntensity",
+      "label": "余烬灼烧强度",
+      "max": 1.5,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 1.15,
+      "id": "sparkDensity",
+      "label": "火焰与火星密度",
+      "max": 2,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.68,
+        "g": 0.94,
+        "r": 1
+      },
+      "id": "coreColor",
+      "label": "焰心白金颜色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.04,
+        "g": 0.22,
+        "r": 1
+      },
+      "id": "tipColor",
+      "label": "焰尖赤红颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 742,
+      "sha256": "bd32d36b7622d572f44e26b1352cddf9af67a2251357db037def18f8963f4f32"
+    },
+    {
+      "path": "graphs/ember.json",
+      "role": "graph",
+      "sizeBytes": 686,
+      "sha256": "00218f52bf2035f2c2d38c5f9165a5126f01ec86af6a89e1bb7ec123d1f44b1b"
+    },
+    {
+      "path": "shaders/ember.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 236,
+      "sha256": "c0d2e3e4b39b94347cc744202805bc5093af1267aeec3c977dc4bc5c978b99d3"
+    },
+    {
+      "path": "shaders/ember.sksl",
+      "role": "shader",
+      "sizeBytes": 966,
+      "sha256": "66125b903fcbb0016a5190fd75a2ab0cf47c0b12e1c2db390a47962324d25b03"
+    },
+    {
+      "path": "src/ContourFlameIgnition.cs",
+      "role": "csharp",
+      "sizeBytes": 18465,
+      "sha256": "eed4995e598b73a664fb4d266b00805211e96d048731990b40a81e92b47229a5"
+    }
+  ],
+  "readme": "# 轮廓烈焰蔓延燃烧 (`mako.contour-flame-ignition`)\n\n综合运用 SDK 2.10 `geometry.outline` 字形轮廓、`sweep.ink` 扫字墨迹探针、`material.layer.transient` 临时余烬材质层以及 `particles.sources.v2` / `particles.attachment` 粒子附着能力的燃系混合特效：\n\n- **沿笔画精准起火**：根据真实字形外轮廓与扫字前缘位置点燃火舌与升腾火星，避免传统包围盒发射脱离笔画的漂浮感。\n- **瞬态灼烧材质**：内置 `ember-tint` 熔岩余烬材质层，随演唱进度向字形内部渗透白金至赤红的灼热余烬渐变。\n- **核心参数**：可调烈焰升腾高度、余烬灼烧强度、火焰与火星密度、焰心白金颜色与焰尖赤红颜色。\n"
+}

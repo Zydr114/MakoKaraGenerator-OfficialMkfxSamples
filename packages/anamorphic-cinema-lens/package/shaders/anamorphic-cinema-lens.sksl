@@ -1,0 +1,51 @@
+#include <mako/math>
+
+uniform shader original;
+uniform shader streak;
+uniform shader bloom;
+uniform shader glyph;
+uniform shader sung;
+uniform float streakIntensity;
+uniform float bloomIntensity;
+uniform float aberrationMix;
+layout(color) uniform float4 cyanLensColor;
+layout(color) uniform float4 amberLensColor;
+
+half4 main(float2 coord) {
+    half4 baseColor = original.eval(coord);
+    half4 anamorphic = streak.eval(coord);
+    half4 halo = bloom.eval(coord);
+    half coreMask = clamp(glyph.eval(coord).a, 0.0, 1.0);
+    half sungMask = clamp(sung.eval(coord).a, 0.0, 1.0);
+
+    // Extract optical streak intensity (compensated for wide horizontal spread)
+    half rawStreak = max(anamorphic.a, max(anamorphic.r, max(anamorphic.g, anamorphic.b)));
+    half streakEnergy = half(pow(saturate01(float(rawStreak) * 3.1), 0.78));
+
+    // Blend iconic cyan-blue anamorphic wings with warm amber core accents and optical dispersion
+    float distFromCursor = saturate01(abs(mako.lineUV.x - clamp(mako.singingProgress, 0.0, 1.0)) * 2.6);
+    float warmMix = saturate01(float(halo.a) * 1.4) * (1.0 - 0.65 * distFromCursor);
+    half3 coatedTint = mix(half3(cyanLensColor.rgb), half3(amberLensColor.rgb), half(warmMix));
+
+    half3 dispersedRgb = anamorphic.rgb * half(2.8);
+    half3 streakRgb = mix(coatedTint * streakEnergy, dispersedRgb * coatedTint + coatedTint * streakEnergy * half(0.45), half(aberrationMix))
+        * half(streakIntensity);
+
+    // Soft bloom halo tinted with subtle cyan-amber cinema warmth
+    half haloEnergy = half(pow(saturate01(float(halo.a) * 1.35), 0.90));
+    half3 haloTint = mix(half3(amberLensColor.rgb), half3(cyanLensColor.rgb), half(0.45 + 0.35 * distFromCursor));
+    half3 haloRgb = (halo.rgb * half(0.55) + haloTint * haloEnergy * half(0.65)) * half(bloomIntensity);
+
+    // Preserve razor-sharp letter cores while letting streaks shine cleanly around & behind strokes
+    half coreProtect = mix(half(1.0), half(0.14), coreMask);
+    half3 flareRgb = (streakRgb + haloRgb) * coreProtect;
+
+    half flareAlpha = clamp(
+        (streakEnergy * half(streakIntensity) * 0.72 + haloEnergy * half(bloomIntensity) * 0.55) * coreProtect,
+        0.0,
+        1.0);
+
+    half outAlpha = clamp(baseColor.a + flareAlpha * (1.0 - baseColor.a), 0.0, 1.0);
+    half3 outRgb = clamp(baseColor.rgb + flareRgb, 0.0, outAlpha);
+    return half4(outRgb, outAlpha);
+}

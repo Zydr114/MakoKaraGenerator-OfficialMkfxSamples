@@ -1,0 +1,37 @@
+{
+  "slug": "stroke-lightning-crawl",
+  "packageId": "mako.stroke-lightning-crawl",
+  "title": "笔画弧光游走电击",
+  "subtitle": "Stroke Lightning Crawl",
+  "summary": "依托真实字形轮廓与扫字墨迹探针，驱动高频闪烁的分叉高压电弧与附着火花沿笔画游走跳跃。",
+  "category": "controller",
+  "tags": [
+    "笔画电弧",
+    "字形轮廓",
+    "高压电击",
+    "附着粒子"
+  ],
+  "uses": [
+    "particle",
+    "transform"
+  ],
+  "looks": [
+    "spark",
+    "neon",
+    "glitch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 13,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电音摇滚",
+    "高燃战斗曲",
+    "赛博节奏"
+  ]
+}

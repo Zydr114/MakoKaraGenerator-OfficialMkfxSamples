@@ -1,26 +1,54 @@
 [
 	{
-		"id": "experimental-showcase",
-		"title": "实验性演出精选",
-		"summary": "从星穹吸积盘、齿轮星盘、折射晶格到四维超立方体裂隙，探索 MKFX 引擎的演出边界。",
-		"slugs": ["celestial-collapse", "chronos-orrery", "prismatic-requiem", "hyperdimensional-overdrive"]
+		"id": "sdk-210-flagships",
+		"title": "SDK 2.10 旗舰演出",
+		"summary": "集中展示 SDK 2.10 字形轮廓、留边切片本体接管、慢门残影与多采样快门模糊等新代际能力。",
+		"slugs": [
+			"contour-flame-ignition",
+			"glass-shatter-exit",
+			"laser-etch-contour",
+			"prism-slit-scan",
+			"chrono-afterimage-echo",
+			"kinetic-shutter-whip"
+		]
 	},
 	{
-		"id": "after-rain",
-		"title": "雨后水光",
-		"summary": "从扫字时落下的细雨涟漪，到雨霁焦散材质与退场时的波纹溶散。",
-		"slugs": ["raindrop-ripple-cursor", "rainlight-caustic-material", "ripple-melt-fade"]
+		"id": "oriental-ink-craft",
+		"title": "东方墨韵器物",
+		"summary": "从轮廓循迹描摹、狂草飞白笔触、距离场湿墨晕染到金缮青瓷与和风障子折扇的东方美学。",
+		"slugs": [
+			"outline-calligraphy-reveal",
+			"sumi-brush-ribbon",
+			"sdf-ink-bleed-edge",
+			"ink-curtain-dissolve",
+			"kintsugi-porcelain-uv",
+			"shoji-unfold"
+		]
 	},
 	{
-		"id": "spring-blossom",
-		"title": "春日花信",
-		"summary": "轻盈花瓣随风飘散、伴唱起舞与花片退场的不同表达。",
-		"slugs": ["scanline-sakura", "sakura-petal-shower", "petal-drift-exit", "petal-whisper"]
+		"id": "optics-and-materials",
+		"title": "光学材质工坊",
+		"summary": "结合局部 UV 与字形距离场 SDF 的全息箔片、液态水银、彩窗焦散、冰霜凝结与宽银幕浮点耀斑。",
+		"slugs": [
+			"anamorphic-cinema-lens",
+			"holographic-foil-uv",
+			"stained-glass-caustics",
+			"liquid-mercury-uv",
+			"sdf-frost-crystallize",
+			"volcanic-obsidian-uv"
+		]
 	},
 	{
-		"id": "crimson-nocturne",
-		"title": "绯色月影",
-		"summary": "暗绯琉璃、织锦丝纹、裂笼退场与羽蝶浮光组成的哥特夜曲组合。",
-		"slugs": ["crimson-stained-glass-material", "crimson-moon-silk-material", "crimson-cage-transition", "feather-butterfly-overlay"]
+		"id": "rhythm-and-kinetic",
+		"title": "律动与弹性物理",
+		"summary": "由实时音频频谱、节拍检测与弹性变形链驱动的声波柱阵、波导果冻、海浪潮涌与弹簧弹跳。",
+		"slugs": [
+			"audio-equalizer-skyline",
+			"gravity-jelly-ripple",
+			"ocean-tide-deformer",
+			"elastic-spring-bounce",
+			"ruby-orbital-dance",
+			"rubber-hose-swing"
+		]
 	}
 ]

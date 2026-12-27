@@ -1,0 +1,130 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.sdf-frost-crystallize",
+  "name": "字形距离场冰霜凝结",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ba73263a334dd36256b2bcf2d4d735b833f5b48da212c67ba623273f4ea5e184",
+  "archiveSizeBytes": 5007,
+  "archiveSha256": "8f29d326b141d1abe22df25abbdaeb2eef24125a4e9ba237ebc3e6ebc5c96cef",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "material.glyphSdf",
+    "graph.space.local",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "sdf-frost-crystallize",
+      "kind": "graph",
+      "name": "字形距离场冰霜凝结",
+      "graph": "graphs/sdf-frost-crystallize.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "frostReachPx",
+        "crystalScale",
+        "rimSpecularity",
+        "iceColor",
+        "glintColor"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 11,
+      "id": "frostReachPx",
+      "label": "冰霜生长半径",
+      "max": 18,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 9.5,
+      "id": "crystalScale",
+      "label": "冰晶尺度",
+      "max": 28,
+      "min": 5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.25,
+      "id": "rimSpecularity",
+      "label": "冷光棱角高光",
+      "max": 2.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.86,
+        "r": 0.48
+      },
+      "id": "iceColor",
+      "label": "冰霜主色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.98,
+        "r": 0.9
+      },
+      "id": "glintColor",
+      "label": "晶棱高光色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 598,
+      "sha256": "b5e319d62f99acf11a46d30eaf3f30d03dfdef890e2126169b481340b753cfa7"
+    },
+    {
+      "path": "graphs/sdf-frost-crystallize.graph.json",
+      "role": "graph",
+      "sizeBytes": 3886,
+      "sha256": "6ecf3d3676abd8055f3d1a02eeaa6cde547de8c295d81b648c5dfee3b80e840a"
+    },
+    {
+      "path": "shaders/sdf-frost-crystallize.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 621,
+      "sha256": "efcf9afb2fae7da5c83f148d155aa4af482f86d1cb4f8f63a6248c0c9a8528f6"
+    },
+    {
+      "path": "shaders/sdf-frost-crystallize.sksl",
+      "role": "shader",
+      "sizeBytes": 5303,
+      "sha256": "a12f919443ffdc6b6567c61c6a5f031d4564d4e9fa832aaed3a01131c4f57373"
+    }
+  ],
+  "readme": "# 字形距离场冰霜凝结（`mako.sdf-frost-crystallize`）\n\n基于 SDK 2.10 `RGBA16F` 浮点图、`material.glyphSdf`（`mako.glyphDistance` / `mako.glyphNormal`）、`line` 局部坐标与 `sweep.ink` 的字形距离场结晶特效。\n\n- 随演唱扫字前沿掠过笔画，沿着真实字形外轮廓（`0 .. +frostReachPx`）凝结出带 3D 晶棱高光的 Voronoi 冰晶与霜刺。\n- 外围冰霜严格受 `TargetColor.a` 调制，淡出或未显现字形不会产生透明残留。\n- 配合 `Bloom` 与 `Emission` 浮点节点呈现冷冽晶莹高光，同时保持字心锐利清晰。\n"
+}

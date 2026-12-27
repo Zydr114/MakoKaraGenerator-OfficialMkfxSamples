@@ -1,0 +1,201 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.laser-etch-contour",
+  "name": "激光蚀刻轮廓擦显",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:c4597911f4a3d32826cf89e18c77533cb03dd20ce67aa40b8a1d8ef29d9fe5ec",
+  "archiveSizeBytes": 7597,
+  "archiveSha256": "17b0e965bdabf83b3e3cbb31f84f65d9a681c824d7e9bf5228905f34c5425092",
+  "lineExitDurationUs": 1100000,
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "cluster.opacity",
+    "token.opacity",
+    "token.affine",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "emitters": [
+    {
+      "id": "contourMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 380000
+    },
+    {
+      "id": "sweepMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 420000
+    }
+  ],
+  "exports": [
+    {
+      "id": "laser-etch-contour",
+      "kind": "controller",
+      "name": "激光蚀刻轮廓擦显",
+      "entryType": "LaserEtchContour",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "emitterHeightPx",
+        "beamWidthPx",
+        "sparkSpreadPx",
+        "etchColor",
+        "eraseBeamColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "clusterStyle",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ]
+        },
+        {
+          "id": "laserHeads",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "laserBeams",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "laserSparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "contourMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "sweepMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 92,
+      "id": "emitterHeightPx",
+      "label": "激光头悬停高度",
+      "max": 180,
+      "min": 36,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.4,
+      "id": "beamWidthPx",
+      "label": "激光束核心宽度",
+      "max": 6,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 18,
+      "id": "sparkSpreadPx",
+      "label": "熔融火花飞溅扩散",
+      "max": 48,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.94,
+        "r": 0.18
+      },
+      "id": "etchColor",
+      "label": "蚀刻激光主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.34,
+        "g": 0.22,
+        "r": 1
+      },
+      "id": "eraseBeamColor",
+      "label": "解构擦除激光色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 733,
+      "sha256": "c73f69e444b76c5d39e2b209a6b18a6e8c52b27819274d36763a24f999677663"
+    },
+    {
+      "path": "src/LaserEtchContour.cs",
+      "role": "csharp",
+      "sizeBytes": 25012,
+      "sha256": "38c2781b23452f459a0575493e8ecafa5bec36b354f57f17c39d1f72e2a34d95"
+    }
+  ],
+  "readme": "# 激光蚀刻轮廓擦显（`mako.laser-etch-contour`）\n\n基于 SDK 2.10 `geometry.outline`、`sweep.ink`、`particles.sources.v2`（`EmitterSource.GlyphOutline()` 与 `EmitterSource.SweepInk()`）、`VisualLayer.Foreground`（`visuals.layers.extended`）与晚期画布绘制的科幻激光轮廓蚀刻特效。\n\n- 在 `Evaluate` 阶段结合字形真实轮廓与扫字墨迹区段驱动逐字冷却霓虹外轮廓辉光，并在 `ExitReplica` 阶段由深红解构光束逐字擦除归零。\n- 在 `EvaluateVisuals` 阶段读取 `GlyphOutline` / `SweepInk` 自定义粒子定位真实笔画交点，从每行上方悬停的光学激光头精准发射多层聚焦激光束，击中轮廓燃起高能焦点与弹道熔融火花。\n"
+}

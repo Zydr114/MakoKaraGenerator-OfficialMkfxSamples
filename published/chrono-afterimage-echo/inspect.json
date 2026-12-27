@@ -1,0 +1,175 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.chrono-afterimage-echo",
+  "name": "残影重影慢门",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ed60c767d86a86c4f48e7d200b264ed07e1d5ced4996fb0830ea892b39689e61",
+  "archiveSizeBytes": 5515,
+  "archiveSha256": "6f055dd0edbfa542e6f0ccbc44cb819dc3ae435cc56485a91f69c7d6f2fa9195",
+  "lineExitDurationUs": 1100000,
+  "requires": [
+    "geometry.history",
+    "visuals.textSurface",
+    "visuals.mesh2d",
+    "visuals.layers.extended",
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "chrono-afterimage-echo",
+      "kind": "controller",
+      "name": "残影重影慢门",
+      "entryType": "ChronoAfterimageEcho",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "ghostCount",
+        "decay",
+        "chromaShiftPx",
+        "liftPx",
+        "swoopPx",
+        "peakScale",
+        "glowOpacity"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "ghosts-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ghosts-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ghosts-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ghosts-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6,
+      "id": "ghostCount",
+      "label": "残影采样层数",
+      "max": 6,
+      "min": 2,
+      "type": "integer"
+    },
+    {
+      "default": 0.72,
+      "id": "decay",
+      "label": "残影衰减系数",
+      "max": 0.92,
+      "min": 0.35,
+      "type": "number"
+    },
+    {
+      "default": 9,
+      "id": "chromaShiftPx",
+      "label": "青品色散偏移",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 18,
+      "id": "liftPx",
+      "label": "音节跃升高度",
+      "max": 48,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 28,
+      "id": "swoopPx",
+      "label": "慢门横掠冲量",
+      "max": 48,
+      "min": -48,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.18,
+      "id": "peakScale",
+      "label": "脉冲放大倍率",
+      "max": 1.6,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "glowOpacity",
+      "label": "音节微光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 657,
+      "sha256": "a82b03995649d9b63ef1ab1077bf6a2d33572d6960f47824803a62e3f83459df"
+    },
+    {
+      "path": "src/ChronoAfterimageEcho.cs",
+      "role": "csharp",
+      "sizeBytes": 17016,
+      "sha256": "9d988ce7b164ed21ebc4ed4eeb3488758c00c52e1bc5434d62cf21cbe1f6cad3"
+    }
+  ],
+  "readme": "# 残影重影慢门 (`chrono-afterimage-echo`)\n\n基于 SDK 2.8 `geometry.history`、`visuals.textSurface` 与 `visuals.mesh2d` 的慢门残影特效：\n- 在 `Declare` 声明 `DeclareHistory(6, 36_000)`，建立 6 档 36ms 间隔的历史几何回溯窗口；\n- 在 `Evaluate` 为入场、演唱脉冲与退场副本赋予流畅的动能横掠与上浮姿态；\n- 在 `EvaluateVisuals` 读取 `frame.Geometry.SampleHistory(...)` 与 `frame.TextSurfaces.Get(..., TextSurfaceParts.All)`，在原字背后（`VisualLayer.BehindText`）绘制逐层衰减的青品双色色散残影网格，并在切镜或重载边界自动截断，防止跨句残影泄漏。\n"
+}

@@ -1,0 +1,191 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.sumi-brush-ribbon",
+  "name": "狂草飞白笔触带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiBrushRibbon.cs",
+      "role": "csharp",
+      "sha256": "4b3f1f791ae036fb77e86277bb84679a1bd19fab947786c69f4a383b3968999d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6a4bf3c4150af48708f68b0c5eb731484a8477c8007b204e8d4cdff45b6b15e5"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ribbonWidthPx",
+      "type": "number",
+      "label": "笔触主带宽度",
+      "default": 28.0,
+      "min": 8.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "bristleCount",
+      "type": "number",
+      "label": "飞白丝缕数",
+      "default": 4.0,
+      "min": 1.0,
+      "max": 8.0
+    },
+    {
+      "id": "splatterIntensity",
+      "type": "number",
+      "label": "飞墨溅射强度",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "重音缩放",
+      "default": 1.14,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "墨晕光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "inkColor",
+      "type": "color",
+      "label": "墨韵主色",
+      "default": {
+        "r": 0.16,
+        "g": 0.34,
+        "b": 0.44,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "朱砂金锋色",
+      "default": {
+        "r": 0.96,
+        "g": 0.44,
+        "b": 0.22,
+        "a": 0.84
+      }
+    },
+    {
+      "id": "bristleColor",
+      "type": "color",
+      "label": "飞白丝缕色",
+      "default": {
+        "r": 0.86,
+        "g": 0.91,
+        "b": 0.95,
+        "a": 0.72
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "sumi-brush-ribbon",
+      "kind": "controller",
+      "name": "狂草飞白笔触带",
+      "entryType": "SumiBrushRibbon",
+      "parameters": [
+        "ribbonWidthPx",
+        "bristleCount",
+        "splatterIntensity",
+        "peakScale",
+        "glowBlurPx",
+        "inkColor",
+        "sheenColor",
+        "bristleColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "brushRibbon",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sheenRibbon",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flyWhite",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "inkDrops",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.ribbon",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

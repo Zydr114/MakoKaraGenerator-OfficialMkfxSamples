@@ -1,0 +1,62 @@
+#include <mako/math>
+
+uniform shader original;
+uniform shader zoomed;
+uniform shader aberration;
+uniform shader halo;
+uniform shader glyph;
+uniform shader sung;
+
+uniform float zoomStrength;
+uniform float pulseWidthSec;
+uniform float aberrationMix;
+uniform float emissionGain;
+layout(color) uniform float4 flareColor;
+
+half4 main(float2 coord) {
+    half4 baseColor = original.eval(coord);
+    half4 zCol = zoomed.eval(coord);
+    half4 caCol = aberration.eval(coord);
+    half4 hCol = halo.eval(coord);
+    half coreCov = glyph.eval(coord).a;
+    half sungCov = sung.eval(coord).a;
+
+    float widthSec = max(pulseWidthSec, 0.05);
+    float age = mako.sweepAge;
+    float agePulse = age >= 0.0
+        ? (1.0 - smoothstep(0.0, widthSec, age)) * smoothstep(-0.02, 0.04, age)
+        : 0.0;
+
+    // Spatial wave behind active singing frontier so surrounding zoom streaks animate cleanly
+    float progress = saturate01(mako.sweepProgress);
+    float frontierDelta = progress - mako.lineUV.x;
+    float frontierBand = smoothstep(-0.06, 0.02, frontierDelta)
+        * (1.0 - smoothstep(0.06, 0.36, frontierDelta));
+    float startGate = smoothstep(0.0, 0.04, progress);
+    float endFade = 1.0 - smoothstep(0.88, 1.0, progress);
+    float burstEnv = max(agePulse, frontierBand) * startGate * (0.25 + 0.75 * endFade);
+
+    half4 zoomBlend = mix(zCol, caCol, half(saturate01(aberrationMix)));
+    half3 tint = half3(flareColor.rgb);
+
+    // Keep glyph cores sharp and legible while bursting rays outward
+    float outerMask = 1.0 - smoothstep(0.15, 0.85, float(coreCov));
+    float rayWeight = zoomStrength * (0.18 + 0.82 * burstEnv) * outerMask;
+    float haloWeight = 0.42 * (0.20 + 0.80 * burstEnv) * outerMask;
+
+    half3 burstRgb = zoomBlend.rgb * mix(half3(1.0), tint, 0.65) * half(rayWeight * emissionGain)
+        + hCol.rgb * tint * half(haloWeight * emissionGain);
+
+    // Subtle crisp sung edge highlight without muddying letter cores
+    half rimPulse = half(0.22 * burstEnv * emissionGain) * sungCov * (1.0 - smoothstep(0.75, 1.0, coreCov));
+    half3 coreHighlight = tint * rimPulse;
+
+    half burstAlpha = clamp(
+        (zoomBlend.a * half(rayWeight) + hCol.a * half(haloWeight)) * half(flareColor.a),
+        0.0,
+        1.0);
+
+    half outAlpha = clamp(baseColor.a + burstAlpha * (1.0 - baseColor.a), 0.0, 1.0);
+    half3 outRgb = baseColor.rgb + burstRgb + coreHighlight;
+    return half4(outRgb, outAlpha);
+}

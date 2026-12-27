@@ -1,0 +1,37 @@
+{
+  "slug": "kinetic-typewriter-pop",
+  "packageId": "mako.kinetic-typewriter-pop",
+  "title": "机械打字机撞击",
+  "subtitle": "Kinetic Typewriter Pop",
+  "summary": "逐字撞击敲入并触发邻字微震与瞬态墨迹闪光，行尾以机械回车位移利落退场的打字机控制器动画。",
+  "category": "controller",
+  "tags": [
+    "机械打字机",
+    "逐字撞击",
+    "瞬态墨闪",
+    "回车退场"
+  ],
+  "uses": [
+    "transition",
+    "transform"
+  ],
+  "looks": [
+    "bounce",
+    "slide",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 19,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "叙事念白",
+    "City Pop",
+    "独立摇滚"
+  ]
+}

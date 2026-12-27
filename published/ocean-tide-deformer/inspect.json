@@ -1,0 +1,151 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.ocean-tide-deformer",
+  "name": "海浪弹性变形链",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:422d693a38f45e664582a5305e022efa695c3d4d21cc13c3bceaed3c9c5fb2dc",
+  "archiveSizeBytes": 4878,
+  "archiveSha256": "b90acae0b6b966e05dbb8b218e50075b1c79d2bcdb389821e93b3a349841d813",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "geometry.deformer",
+    "token.affine",
+    "token.opacity",
+    "material.layer.transient",
+    "audio.spectrum",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ocean-tide-deformer",
+      "kind": "controller",
+      "name": "海浪弹性变形链",
+      "entryType": "OceanTideDeformer",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "waveAmpPx",
+        "waveFreq",
+        "tideSpeed",
+        "bulgeStrength",
+        "shearAmount",
+        "audioGain",
+        "crestColor",
+        "crestOpacity"
+      ],
+      "outputs": [
+        {
+          "id": "deform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "geometry.deformer"
+          ]
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "material.layer.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6,
+      "id": "waveAmpPx",
+      "label": "浪涌振幅",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.042,
+      "id": "waveFreq",
+      "label": "波浪频率",
+      "max": 0.12,
+      "min": 0.01,
+      "type": "number"
+    },
+    {
+      "default": 2.6,
+      "id": "tideSpeed",
+      "label": "涌动速度",
+      "max": 8,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 0.22,
+      "id": "bulgeStrength",
+      "label": "浪峰膨胀",
+      "max": 0.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.13,
+      "id": "shearAmount",
+      "label": "浪斜切变",
+      "max": 0.45,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.2,
+      "id": "audioGain",
+      "label": "低频音频响应",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.96,
+        "r": 0.42
+      },
+      "id": "crestColor",
+      "label": "浪花高光色",
+      "type": "color"
+    },
+    {
+      "default": 0.72,
+      "id": "crestOpacity",
+      "label": "高光不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 642,
+      "sha256": "5a3958c99d92ef67f72ceb9c20563ab963bae1d5647082977941de0fc401d055"
+    },
+    {
+      "path": "src/OceanTideDeformer.cs",
+      "role": "csharp",
+      "sizeBytes": 11373,
+      "sha256": "68e0f7a40fd3ec1f522c12ee323c90517cb329cb06dc92c349cd8441ce695813"
+    }
+  ],
+  "readme": "# 海浪弹性变形链 (`mako.ocean-tide-deformer`)\n\n基于 SDK 2.10 `geometry.deformer` 连续变形链、`audio.spectrum` 低频频谱响应与 `material.layer.transient` 临时浪花高光层实现的流体变形动画：\n\n- **多维海浪变形**：叠加浪涌起伏、浪峰膨胀与浪斜切变，使文字呈现连续柔和的海面浮动感。\n- **低频节拍推波**：同步读取主音轨低频能量放大波浪张力，并在浪峰扫过处叠加清透浪花高光。\n- **核心参数**：可调浪涌振幅、波浪频率、涌动速度、浪峰膨胀、浪斜切变、低频音频响应以及浪花高光色/不透明度。\n"
+}

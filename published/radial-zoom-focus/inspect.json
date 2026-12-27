@@ -1,0 +1,125 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.radial-zoom-focus",
+  "name": "变焦推镜脉冲",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e7566c8510900a5d319c5a02d0be7d4380adfcd29e082e1980ebdf7f8d9c2e9a",
+  "archiveSizeBytes": 4095,
+  "archiveSha256": "9a7c5020e277514dcde7c936fa699226d76d284e05ed0b3ab6413582dc00179a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "radial-zoom-focus",
+      "kind": "graph",
+      "name": "变焦推镜脉冲",
+      "graph": "graphs/radial-zoom-focus.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "zoomStrength",
+        "pulseWidthSec",
+        "aberrationMix",
+        "emissionGain",
+        "flareColor"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.35,
+      "id": "zoomStrength",
+      "label": "变焦拉伸强度",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.42,
+      "id": "pulseWidthSec",
+      "label": "脉冲持续窗口",
+      "max": 1.2,
+      "min": 0.1,
+      "type": "number",
+      "unit": "s"
+    },
+    {
+      "default": 0.72,
+      "id": "aberrationMix",
+      "label": "色散分离混合",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.45,
+      "id": "emissionGain",
+      "label": "高光辉映增益",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.86,
+        "r": 0.38
+      },
+      "id": "flareColor",
+      "label": "推镜光晕色调",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 615,
+      "sha256": "61be3b3d54ae80e1f3d68ab6487aae5f5b4d0c0c462f4fbc2c942f1fbbad0763"
+    },
+    {
+      "path": "graphs/radial-zoom-focus.graph.json",
+      "role": "graph",
+      "sizeBytes": 3899,
+      "sha256": "82eb7e4ceb03d6e80f6441d9bc8b75678ccf4fba8d289057f040f3ec3202fde3"
+    },
+    {
+      "path": "shaders/radial-zoom-focus.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 661,
+      "sha256": "4df090a33965cec92e509eadd8f79a3fa3ec85775c6cc34902f2cda9582d6eff"
+    },
+    {
+      "path": "shaders/radial-zoom-focus.sksl",
+      "role": "shader",
+      "sizeBytes": 2423,
+      "sha256": "7647af9c8d54f68d669508d3b80a0b03491e3c19fef88a505ce280e609460a0f"
+    }
+  ],
+  "readme": "# 变焦推镜脉冲 (`mako.radial-zoom-focus`)\n\n纯 SDK 2.6 `RGBA16F` 浮点光学变焦脉冲图效果：\n- 使用 `ExtractBrightness` + `ZoomBlur`（居中 `[0.5, 0.5]`，`radiusPx: 40`）+ `ChromaticAberration`（`offsetPx: [10, 3]`）+ `Blur` 柔和光晕；\n- 在 `line` 空间的 `RGBA16F` `RuntimeShader` 中结合 `mako.sweepAge` 与 `mako.sweepProgress`，于当前演唱前沿后方迸发外扩射线，同时保护字形核心锐利清晰；\n- 末尾串联 `Emission` 节点输出高动态光辉，并在图与节点上严格声明 `expandPx` / `maxExpandPx` / `maxSampleOffsetPx` 防止射线裁切。\n"
+}

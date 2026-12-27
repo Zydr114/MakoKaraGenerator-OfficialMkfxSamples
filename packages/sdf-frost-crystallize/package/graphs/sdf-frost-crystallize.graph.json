@@ -1,0 +1,149 @@
+{
+  "graphVersion": 1,
+  "id": "sdf-frost-crystallize",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "frostReachPx",
+    "crystalScale",
+    "rimSpecularity",
+    "iceColor",
+    "glintColor"
+  ],
+  "nodes": [
+    {
+      "id": "glyphMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:glyph",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "glyphHalo",
+      "op": "Blur",
+      "input": "node:glyphMask",
+      "sigmaPx": 7.0,
+      "bounds": { "expandPx": 21, "maxExpandPx": 24, "maxSampleOffsetPx": 24 },
+      "edge": "transparent"
+    },
+    {
+      "id": "sungMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:sung",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "sungHalo",
+      "op": "Blur",
+      "input": "node:sungMask",
+      "sigmaPx": 7.0,
+      "bounds": { "expandPx": 21, "maxExpandPx": 24, "maxSampleOffsetPx": 24 },
+      "edge": "transparent"
+    },
+    {
+      "id": "crystallize",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/sdf-frost-crystallize.program.json",
+      "children": {
+        "original": "input:original",
+        "glyph": "input:glyph",
+        "sung": "input:sung",
+        "glyphHalo": "node:glyphHalo",
+        "sungHalo": "node:sungHalo"
+      },
+      "uniforms": {
+        "frostReachPx": "parameter:frostReachPx",
+        "crystalScale": "parameter:crystalScale",
+        "rimSpecularity": "parameter:rimSpecularity",
+        "iceColor": "parameter:iceColor",
+        "glintColor": "parameter:glintColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bloom",
+      "op": "Bloom",
+      "input": "node:crystallize",
+      "threshold": 1.05,
+      "intensity": 0.24,
+      "radiusPx": 4.0,
+      "bounds": { "expandPx": 12, "maxExpandPx": 16, "maxSampleOffsetPx": 16 },
+      "edge": "transparent"
+    },
+    {
+      "id": "emit",
+      "op": "Emission",
+      "input": "node:bloom",
+      "intensity": 1.0,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:emit",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 48
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

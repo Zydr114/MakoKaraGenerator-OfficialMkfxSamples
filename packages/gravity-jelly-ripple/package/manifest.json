@@ -1,0 +1,181 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.gravity-jelly-ripple",
+  "name": "果冻涟漪波导",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GravityJellyRipple.cs",
+      "role": "csharp",
+      "sha256": "46c5d3eb1797b7144294a56a42fc2c930226590a0e1c1ee3ac76640798b598de"
+    },
+    {
+      "path": "graphs/jelly-gloss.graph.json",
+      "role": "graph",
+      "sha256": "e976a672b1fba0b2e84e91ade11fb6d1e316e455afcdca310e1c0ef37b2f35b9"
+    },
+    {
+      "path": "shaders/jelly-gloss.program.json",
+      "role": "shaderProgram",
+      "sha256": "9d4abd8c2a816ee0d4986bf2d554c8a08de72459fa88b60eb3519c025b025365"
+    },
+    {
+      "path": "shaders/jelly-gloss.sksl",
+      "role": "shader",
+      "sha256": "c54b636503cb0262638996024b1a0f26a0d50069eae70725e5487635905bb95f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "59175d27b9ed112f3cbbba0f54de3e136593406df3f912007a460faa2dea0a09"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rippleRadiusPx",
+      "type": "number",
+      "label": "涟漪扩散半径",
+      "default": 360.0,
+      "min": 80.0,
+      "max": 900.0,
+      "unit": "px"
+    },
+    {
+      "id": "jellyAmplitudePx",
+      "type": "number",
+      "label": "果冻弹性振幅",
+      "default": 9.5,
+      "min": 0.0,
+      "max": 22.0,
+      "unit": "px"
+    },
+    {
+      "id": "waveSpeedPx",
+      "type": "number",
+      "label": "波导传播速度",
+      "default": 680.0,
+      "min": 120.0,
+      "max": 1800.0,
+      "unit": "px"
+    },
+    {
+      "id": "glossSigma",
+      "type": "number",
+      "label": "柔光果冻半径",
+      "default": 5.5,
+      "min": 0.0,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "glossIntensity",
+      "type": "number",
+      "label": "果冻高光强度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "柔光高光颜色",
+      "default": {
+        "r": 0.55,
+        "g": 0.92,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "gravity-jelly-ripple",
+      "kind": "controller",
+      "name": "果冻涟漪波导",
+      "entryType": "GravityJellyRipple",
+      "parameters": [
+        "rippleRadiusPx",
+        "jellyAmplitudePx",
+        "waveSpeedPx",
+        "glossSigma",
+        "glossIntensity",
+        "sheenColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "gloss",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "jelly-gloss",
+      "kind": "graph",
+      "name": "果冻柔光包覆",
+      "graph": "graphs/jelly-gloss.graph.json",
+      "parameters": [
+        "glossSigma",
+        "glossIntensity",
+        "sheenColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "gloss",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "geometry.deformer",
+    "material.layer.transient",
+    "graph.params.dynamic",
+    "graph.space.local",
+    "shader.stdlib.v1",
+    "image.graph",
+    "image.graph.weight",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 700000
+  },
+  "emitters": []
+}

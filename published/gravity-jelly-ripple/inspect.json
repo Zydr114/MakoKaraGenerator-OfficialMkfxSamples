@@ -1,0 +1,185 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.gravity-jelly-ripple",
+  "name": "果冻涟漪波导",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:cf78c38244ca9b2b02a01e3ea7583e42c86f902e691e9c1863edcc8389ead0fc",
+  "archiveSizeBytes": 6803,
+  "archiveSha256": "b0c334e3c941a403f48e65979158cfdd9be96b582368d579a36574759b8f375a",
+  "lineExitDurationUs": 700000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "geometry.deformer",
+    "material.layer.transient",
+    "graph.params.dynamic",
+    "graph.space.local",
+    "shader.stdlib.v1",
+    "image.graph",
+    "image.graph.weight",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "gravity-jelly-ripple",
+      "kind": "controller",
+      "name": "果冻涟漪波导",
+      "entryType": "GravityJellyRipple",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rippleRadiusPx",
+        "jellyAmplitudePx",
+        "waveSpeedPx",
+        "glossSigma",
+        "glossIntensity",
+        "sheenColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "gloss",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "jelly-gloss",
+      "kind": "graph",
+      "name": "果冻柔光包覆",
+      "graph": "graphs/jelly-gloss.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glossSigma",
+        "glossIntensity",
+        "sheenColor"
+      ],
+      "outputs": [
+        {
+          "id": "gloss",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 360,
+      "id": "rippleRadiusPx",
+      "label": "涟漪扩散半径",
+      "max": 900,
+      "min": 80,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 9.5,
+      "id": "jellyAmplitudePx",
+      "label": "果冻弹性振幅",
+      "max": 22,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 680,
+      "id": "waveSpeedPx",
+      "label": "波导传播速度",
+      "max": 1800,
+      "min": 120,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 5.5,
+      "id": "glossSigma",
+      "label": "柔光果冻半径",
+      "max": 10,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "glossIntensity",
+      "label": "果冻高光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.92,
+        "r": 0.55
+      },
+      "id": "sheenColor",
+      "label": "柔光高光颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 650,
+      "sha256": "59175d27b9ed112f3cbbba0f54de3e136593406df3f912007a460faa2dea0a09"
+    },
+    {
+      "path": "graphs/jelly-gloss.graph.json",
+      "role": "graph",
+      "sizeBytes": 1583,
+      "sha256": "e976a672b1fba0b2e84e91ade11fb6d1e316e455afcdca310e1c0ef37b2f35b9"
+    },
+    {
+      "path": "shaders/jelly-gloss.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 415,
+      "sha256": "9d4abd8c2a816ee0d4986bf2d554c8a08de72459fa88b60eb3519c025b025365"
+    },
+    {
+      "path": "shaders/jelly-gloss.sksl",
+      "role": "shader",
+      "sizeBytes": 907,
+      "sha256": "c54b636503cb0262638996024b1a0f26a0d50069eae70725e5487635905bb95f"
+    },
+    {
+      "path": "src/GravityJellyRipple.cs",
+      "role": "csharp",
+      "sizeBytes": 13253,
+      "sha256": "46c5d3eb1797b7144294a56a42fc2c930226590a0e1c1ee3ac76640798b598de"
+    }
+  ],
+  "readme": "# 果冻涟漪波导 (`mako.gravity-jelly-ripple`)\n\n结合 SDK 2.10 `geometry.deformer` 弹性变形链、`material.layer.transient` 与局部字族加权 `ImageGraph`（`jelly-gloss`）的混合果冻动效：\n\n- **行内波导传导**：当前演唱词元产生果冻状弹性压缩与起伏，并以可调半径与传播速度向左右邻字传递涟漪波动。\n- **柔光包覆高光**：同步叠加局部字族柔光高光图，凸显饱满 Q 弹的果冻光泽且不裁切同行文字。\n- **核心参数**：可调涟漪扩散半径、果冻弹性振幅、波导传播速度、柔光果冻半径、果冻高光强度与柔光高光颜色。\n"
+}

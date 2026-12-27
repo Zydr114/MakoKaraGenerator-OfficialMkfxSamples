@@ -1,0 +1,142 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.kinetic-shutter-whip",
+  "name": "摇镜高速快门",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/KineticShutterWhip.cs",
+      "role": "csharp",
+      "sha256": "6af2a380294849bc8bfd6a827eec9c77be4d12d62bbbb307b49c29ab6f3bb968"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6c43191a6e3aa09a9bc18fa4dbf195204588c38e89f89d2ad16facaeda4f91b9"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "whipDistancePx",
+      "type": "number",
+      "label": "甩镜行程",
+      "default": 540.0,
+      "min": 120.0,
+      "max": 1200.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场快门时长",
+      "default": 280.0,
+      "min": 100.0,
+      "max": 800.0,
+      "unit": "ms"
+    },
+    {
+      "id": "kickPx",
+      "type": "number",
+      "label": "音拍微震幅",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "shearAmount",
+      "type": "number",
+      "label": "快门切变斜率",
+      "default": 0.26,
+      "min": 0.0,
+      "max": 0.6
+    },
+    {
+      "id": "speedLineOpacity",
+      "type": "number",
+      "label": "速度线不透明度",
+      "default": 0.82,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "speedLineColor",
+      "type": "color",
+      "label": "速度线颜色",
+      "default": {
+        "r": 0.56,
+        "g": 0.90,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "kinetic-shutter-whip",
+      "kind": "controller",
+      "name": "摇镜高速快门",
+      "entryType": "KineticShutterWhip",
+      "parameters": [
+        "whipDistancePx",
+        "enterDurationMs",
+        "kickPx",
+        "shearAmount",
+        "speedLineOpacity",
+        "speedLineColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-transform",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "token-style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "speedlines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.affine",
+    "line.exit",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 560000
+  },
+  "emitters": []
+}

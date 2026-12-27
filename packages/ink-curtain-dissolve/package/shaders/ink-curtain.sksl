@@ -1,0 +1,59 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform shader image;
+uniform float revealEdge;
+uniform float exitEdge;
+uniform float noiseScale;
+uniform float edgeSoftness;
+uniform float driftPx;
+layout(color) uniform float4 wispColor;
+
+half4 main(float2 p) {
+    // Crisp pass-through during singing when neither entrance nor exit is active
+    if (revealEdge >= 0.999 && exitEdge <= 0.001) {
+        return image.eval(p);
+    }
+
+    float soft = max(edgeSoftness, 0.02);
+    float2 uv = mako.lineUV;
+
+    if (exitEdge > 0.001) {
+        // Exit phase: dissolve upward into curling sumi-ink mist
+        float2 curl = curlNoise(uv * noiseScale * 0.9 + float2(0.0, exitEdge * 1.4));
+        float n = fbm(uv * float2(noiseScale, noiseScale * 1.5) + float2(0.0, exitEdge * 1.1));
+
+        float2 samplePos = p + float2(
+            curl.x * driftPx * 0.55 * exitEdge,
+            exitEdge * driftPx + abs(curl.y) * driftPx * 0.35 * exitEdge
+        );
+        half4 src = image.eval(samplePos);
+
+        float field = (1.0 - uv.y) * 0.45 + uv.x * 0.12 + n * 0.43;
+        float sweep = remap(exitEdge, 0.0, 1.0, -soft - 0.15, 1.15 + soft);
+        float remain = smoothstep(sweep - soft, sweep + soft, field);
+        remain *= 1.0 - smoothstep(0.92, 1.0, exitEdge);
+
+        float wisp = smoothstep(0.05, 0.45, remain) * (1.0 - smoothstep(0.45, 0.95, remain));
+        float outA = saturate01(float(src.a) * remain);
+        float3 unpremul = src.a > 1e-4 ? float3(src.rgb) / float(src.a) : float3(0.0);
+        float3 outRgb = mix(unpremul, wispColor.rgb, wisp * 0.72 * wispColor.a);
+        return half4(half3(outRgb * outA), half(outA));
+    }
+
+    // Entrance phase: directional left-to-right ink-curtain materialize
+    float2 enterCurl = curlNoise(uv * noiseScale * 0.85 + float2(mako.time * 0.18, 0.0));
+    float enterNoise = fbm(uv * float2(noiseScale, noiseScale * 1.4));
+    float frontier = remap(revealEdge, 0.0, 1.0, -soft - 0.25, 1.0 + soft + 0.25);
+    float maskField = frontier - uv.x + (enterNoise - 0.5) * soft * 1.8;
+    float mask = smoothstep(-soft, soft, maskField);
+
+    float2 enterOffset = enterCurl * driftPx * 0.38 * (1.0 - mask);
+    half4 enterSrc = image.eval(p + enterOffset);
+
+    float enterWisp = smoothstep(0.05, 0.45, mask) * (1.0 - smoothstep(0.45, 0.95, mask));
+    float enterA = saturate01(float(enterSrc.a) * mask);
+    float3 enterUnpremul = enterSrc.a > 1e-4 ? float3(enterSrc.rgb) / float(enterSrc.a) : float3(0.0);
+    float3 enterRgb = mix(enterUnpremul, wispColor.rgb, enterWisp * 0.68 * wispColor.a);
+    return half4(half3(enterRgb * enterA), half(enterA));
+}

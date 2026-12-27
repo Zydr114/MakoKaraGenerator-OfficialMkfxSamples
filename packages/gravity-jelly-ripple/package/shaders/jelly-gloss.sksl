@@ -1,0 +1,26 @@
+#include <mako/math>
+
+uniform shader orig;
+uniform shader halo;
+uniform float glossIntensity;
+uniform float focusU;
+uniform float focusWidth;
+layout(color) uniform float4 sheenColor;
+
+half4 main(float2 p) {
+    half4 o = orig.eval(p);
+    half4 h = halo.eval(p);
+
+    float distU = abs(mako.lineUV.x - focusU);
+    float span = max(0.06, focusWidth);
+    float spot = exp(-(distU * distU) / (2.0 * span * span));
+    float k = clamp(glossIntensity, 0.0, 1.0) * (0.28 + 0.72 * spot);
+
+    half3 tint = mix(half3(1.0), half3(sheenColor.rgb), 0.72);
+    half4 aura = half4(h.rgb * tint, h.a) * half(0.75 * k);
+
+    half3 baseRgb = o.rgb + o.a * half3(sheenColor.rgb) * half(0.26 * k * (0.35 + 0.65 * clamp(h.a, 0.0, 1.0)));
+    half3 outRgb = aura.rgb * (1.0 - o.a) + baseRgb + aura.rgb * half(0.22) * o.a;
+    half outAlpha = clamp(o.a + aura.a * (1.0 - o.a), 0.0, 1.0);
+    return half4(outRgb, outAlpha);
+}

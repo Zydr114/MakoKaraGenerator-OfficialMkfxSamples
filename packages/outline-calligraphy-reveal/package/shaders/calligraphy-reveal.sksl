@@ -1,0 +1,61 @@
+#include <mako/math>
+
+uniform shader original;
+uniform shader glyph;
+uniform shader sung;
+
+layout(color) uniform float4 inkColor;
+layout(color) uniform float4 nibColor;
+uniform float revealU;
+uniform float eraseU;
+uniform float isExit;
+uniform float strokeWidthPx;
+uniform float glintBoost;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    half glyphCov = glyph.eval(p).a;
+    half sungCov = sung.eval(p).a;
+
+    float d = mako.glyphDistance;
+    float halfW = max(1.0, strokeWidthPx * 0.5);
+    float edgeMask = 1.0 - smoothstep(halfW - 0.85, halfW + 0.85, abs(d));
+    float haloMask = exp(-abs(d) / max(1.6, halfW * 1.9)) * 0.55;
+
+    float angleNorm = atan(mako.glyphNormal.y, mako.glyphNormal.x) / 6.2831853 + 0.5;
+    float uvFlow = clamp(mako.glyphUV.x * 0.58 + mako.glyphUV.y * 0.42, 0.0, 1.0);
+    float pCoord = clamp(uvFlow * 0.82 + angleNorm * 0.18, 0.0, 1.0);
+
+    float strokeAlpha = 0.0;
+    float nibHotspot = 0.0;
+
+    if (isExit > 0.5) {
+        float remain = smoothstep(eraseU - 0.02, eraseU + 0.07, pCoord) * (1.0 - smoothstep(0.93, 1.0, eraseU));
+        float nib = exp(-pow((pCoord - eraseU) * 15.0, 2.0)) * smoothstep(0.0, 0.04, eraseU) * (1.0 - smoothstep(0.90, 1.0, eraseU));
+        strokeAlpha = (edgeMask * 1.15 + haloMask * 0.65) * remain + (edgeMask + haloMask) * nib * 1.35;
+        nibHotspot = nib;
+    } else if (revealU < 0.999) {
+        float startGate = smoothstep(0.0, 0.04, revealU);
+        float drawn = (1.0 - smoothstep(revealU - 0.07, revealU + 0.02, pCoord)) * startGate;
+        float nib = exp(-pow((pCoord - revealU) * 15.0, 2.0)) * startGate * (1.0 - smoothstep(0.92, 1.0, revealU));
+        strokeAlpha = (edgeMask * 1.15 + haloMask * 0.65) * drawn + (edgeMask + haloMask) * nib * 1.45;
+        nibHotspot = nib;
+    } else {
+        float frontier = clamp(4.0 * float(sungCov) * (1.0 - float(sungCov)), 0.0, 1.0);
+        float baseEdge = edgeMask * (0.14 + 0.18 * glintBoost);
+        float sweepEdge = (edgeMask * 1.15 + haloMask * 0.70) * frontier * (0.45 + 0.75 * glintBoost);
+        strokeAlpha = baseEdge + sweepEdge;
+        nibHotspot = frontier * (0.35 + 0.55 * glintBoost);
+    }
+
+    float3 strokeRgb = mix(inkColor.rgb, nibColor.rgb, clamp(nibHotspot, 0.0, 1.0));
+    float aStroke = clamp(strokeAlpha * inkColor.a, 0.0, 1.0);
+
+    // Subtle inner ink sheen on revealed glyph edge
+    float innerEdge = (1.0 - smoothstep(0.0, 2.2, abs(d))) * float(glyphCov);
+    aStroke = clamp(aStroke + innerEdge * nibHotspot * 0.35, 0.0, 1.0);
+
+    float3 outRgb = strokeRgb * aStroke + orig.rgb * (1.0 - aStroke * 0.65);
+    float outAlpha = clamp(aStroke + float(orig.a) * (1.0 - aStroke * 0.65), 0.0, 1.0);
+    return half4(clamp(outRgb, 0.0, outAlpha), outAlpha);
+}

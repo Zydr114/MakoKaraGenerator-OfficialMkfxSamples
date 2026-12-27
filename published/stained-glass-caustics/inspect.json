@@ -1,0 +1,135 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.stained-glass-caustics",
+  "name": "彩窗折射焦散",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:84a9834329271b13caf5a543cee569ff3a4ec4f52f9c6d3ba12f564c9ac361fa",
+  "archiveSizeBytes": 4875,
+  "archiveSha256": "6011e98c86ae810c95eda77adf52eac8e5b1a5bb9af2beb5896d6b4fe083e542",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "stained-glass-caustics",
+      "kind": "material",
+      "name": "彩窗折射焦散",
+      "graph": "graphs/stained-glass-caustics.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "cellScale",
+        "refractPx",
+        "leadWidth",
+        "causticBoost"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "media",
+      "id": "backdropSource",
+      "label": "采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        },
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        }
+      ]
+    },
+    {
+      "default": 2,
+      "id": "blurPx",
+      "label": "玻璃柔焦",
+      "max": 8,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1,
+      "id": "cellScale",
+      "label": "晶格密度",
+      "max": 2.5,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 12,
+      "id": "refractPx",
+      "label": "折射偏移",
+      "max": 22,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.11,
+      "id": "leadWidth",
+      "label": "铅条描边",
+      "max": 0.25,
+      "min": 0.03,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "causticBoost",
+      "label": "焦散流光",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 610,
+      "sha256": "148669b84185a4c2d8e646fbe30a6b9c3694cfa951ccc7aa8e92c920a9eef816"
+    },
+    {
+      "path": "graphs/stained-glass-caustics.graph.json",
+      "role": "graph",
+      "sizeBytes": 2076,
+      "sha256": "5561190fc8ffa936cc6cd16a1f5f6433094c28065e361a9249ce262affa1c50b"
+    },
+    {
+      "path": "shaders/stained-glass-caustics.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 438,
+      "sha256": "8c68e091037184ab91953e3a38e7043dde43aa7ea7e2e9cf2a6abc31b47a7d51"
+    },
+    {
+      "path": "shaders/stained-glass-caustics.sksl",
+      "role": "shader",
+      "sizeBytes": 4883,
+      "sha256": "66c8881c589fbc988c7586b4d41f284c2733c0d52ae3b25338a005eac62fc3a4"
+    }
+  ],
+  "readme": "# 彩窗折射焦散 (`mako.stained-glass-caustics`)\n\n基于 SDK 2.10 `material.localUV`、`sweep.ink` 与 `shader.stdlib.v1` 编写的哥特彩绘玻璃零 C# 文字材质：\n\n- **铅条晶格与光学折射**：以局部 UV 构建彩色玻璃镶嵌格与深色铅条描边，支持玻璃柔焦与像素级折射偏移，并可自由切换采样来源。\n- **扫字焦散流光**：唱字扫过处点亮晶莹焦散光斑，同时提供四色渐变透明回退以保证透明导出稳定。\n- **核心参数**：可调采样来源、玻璃柔焦、晶格密度、折射偏移、铅条描边与焦散流光。\n"
+}

@@ -1,0 +1,106 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+
+uniform float veinScale;
+uniform float flowSpeed;
+uniform float heatIntensity;
+layout(color) uniform float4 crustColor;
+layout(color) uniform float4 magmaColor;
+
+float basaltHeight(float2 p) {
+    float r = fbm(p * 3.8);
+    float facet = 1.0 - abs(noise(p * 2.1) * 2.0 - 1.0);
+    return r * 0.65 + facet * 0.35;
+}
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.08, age);
+    float frontier = exp(-pow(age * 4.2, 2.0)) * (1.0 - smoothstep(0.94, 1.0, progress) * 0.65);
+
+    float t = mako.time * flowSpeed;
+    float2 p = mako.lineLocal * (0.032 * veinScale);
+
+    // Winding curlNoise warped magma veins
+    float2 curl = curlNoise(p * 0.68 + float2(t * 0.14, -t * 0.10));
+    float2 warped = p + curl * 0.78;
+
+    float n1 = fbm(warped * 1.40 + float2(t * 0.10, -t * 0.06));
+    float n2 = fbm(rotate2D(warped * 2.75, 0.72) + float2(-t * 0.12, t * 0.09) + float2(4.2, 1.8));
+    float ridge1 = saturate01(1.0 - abs(n1 * 2.0 - 1.0));
+    float ridge2 = saturate01(1.0 - abs(n2 * 2.0 - 1.0));
+
+    float mainVein = pow(ridge1, 4.2);
+    float subVein = pow(ridge2, 5.8);
+    float veinHeat = saturate01(mainVein + subVein * 0.65);
+    float haloWall = saturate01(pow(ridge1, 2.0) * 0.55 + pow(ridge2, 3.0) * 0.25);
+
+    // Obsidian basalt micro-rock normal + tight glyphNormal specular bevel
+    float eps = 0.035;
+    float h0 = basaltHeight(p);
+    float hx = basaltHeight(p + float2(eps, 0.0));
+    float hy = basaltHeight(p + float2(0.0, eps));
+    float2 rockGrad = float2(hx - h0, hy - h0) / eps;
+
+    float3 sdfN = mako.glyphNormal;
+    float dist = mako.glyphDistance;
+    float absDist = abs(dist);
+    float bevelMask = 1.0 - smoothstep(0.0, 4.5, absDist);
+    float interiorDepth = saturate01(-dist / 10.0);
+
+    float3 rockN = normalize(float3(
+        -rockGrad.x * 0.65 + sdfN.x * bevelMask * 0.95,
+        -rockGrad.y * 0.65 + sdfN.y * bevelMask * 0.95,
+        max(0.36, sdfN.z)
+    ));
+
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 L1 = normalize(float3(-0.52, -0.64, 0.56));
+    float3 L2 = normalize(float3(0.58, 0.38, 0.72));
+    float specGlass = pow(saturate01(dot(rockN, normalize(L1 + V))), 64.0);
+    float specRim = pow(saturate01(dot(rockN, normalize(L2 + V))), 28.0);
+    float fres = fresnel(rockN, V, 3.8);
+
+    // Deep glossy charcoal-obsidian crust + tight cool slate rim highlight for dark/light contrast
+    float3 obsidianBase = crustColor.rgb * (0.42 + 0.62 * h0);
+    float3 obsidianLit = obsidianBase
+        + float3(0.46, 0.54, 0.70) * (specGlass * 0.55 + specRim * 0.22)
+        + float3(0.36, 0.44, 0.58) * fres * 0.24;
+    float innerRim = 1.0 - smoothstep(0.0, 1.6, absDist);
+    obsidianLit += float3(0.42, 0.50, 0.64) * innerRim * 0.34;
+
+    // Multi-stage incandescent magma ramp: deep blood-crimson -> molten orange -> bright gold -> white-hot core
+    float3 deepCrimson = magmaColor.rgb * float3(0.52, 0.07, 0.02);
+    float3 moltenOrange = magmaColor.rgb;
+    float3 brightAmber = mix(magmaColor.rgb, float3(1.0, 0.80, 0.22), 0.65);
+    float3 whiteHot = float3(1.0, 0.95, 0.76);
+
+    float pulse = 0.78 + 0.22 * sin(warped.x * 3.8 + warped.y * 2.9 - t * 3.4);
+
+    // Unsung: dark glossy volcanic obsidian with faint warm smoldering hairline embers
+    float smolder = saturate01(pow(ridge1, 6.5) * 0.75 + pow(ridge2, 8.0) * 0.35) * pulse;
+    float3 unsungEmber = mix(deepCrimson, moltenOrange, smolder * 0.7);
+    float3 unsungRgb = mix(obsidianLit, unsungEmber * clamp(heatIntensity, 0.5, 1.4), smolder * 0.88);
+
+    // Sung: veins + interior fissures erupt with incandescent lava while obsidian islands stay dark
+    float coreEnergy = saturate01((veinHeat * 0.95 + interiorDepth * pow(ridge1, 2.2) * 0.48) * pulse * heatIntensity);
+    float3 lavaCol = mix(deepCrimson, moltenOrange, smoothstep(0.06, 0.42, coreEnergy));
+    lavaCol = mix(lavaCol, brightAmber, smoothstep(0.42, 0.76, coreEnergy));
+    lavaCol = mix(lavaCol, whiteHot, smoothstep(0.76, 1.0, coreEnergy));
+
+    float3 sungCrust = obsidianLit + deepCrimson * (haloWall * 0.42 + interiorDepth * 0.22) * heatIntensity;
+    float sungBlend = saturate01(veinHeat * 1.15 + interiorDepth * pow(ridge1, 2.5) * 0.32);
+    float3 sungRgb = mix(sungCrust, lavaCol, sungBlend);
+    sungRgb += moltenOrange * innerRim * 0.26 * heatIntensity;
+
+    float3 rgb = mix(unsungRgb, sungRgb, sungMask);
+
+    // Erupting incandescent surge right at the active singing sweep frontier
+    float frontierGlow = frontier * (0.28 + 0.95 * saturate01(mainVein + interiorDepth * 0.45));
+    rgb += mix(moltenOrange, whiteHot, 0.52) * frontierGlow * heatIntensity;
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    return half4(rgb, 1.0);
+}

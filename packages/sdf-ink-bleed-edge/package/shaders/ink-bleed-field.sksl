@@ -1,0 +1,57 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+
+uniform shader original;
+uniform shader sungHalo;
+uniform shader glyph;
+uniform shader sung;
+
+uniform float bleedRadiusPx;
+uniform float paperGrainScale;
+uniform float wetnessBoost;
+layout(color) uniform float4 inkWashColor;
+layout(color) uniform float4 edgeRimColor;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    half sungCov = sung.eval(p).a;
+    float haloA = float(sungHalo.eval(p).a);
+
+    float d = mako.glyphDistance;
+    float isSwept = saturate01(max(float(sungCov), smoothstep(0.0, 0.045, haloA)));
+    if (isSwept <= 0.002) {
+        return half4(0.0);
+    }
+
+    // Rice-paper capillary turbulence in lineLocal space
+    float scale = max(5.0, paperGrainScale);
+    float2 lp = mako.lineLocal;
+    float2 curl = curlNoise(lp / (scale * 1.9));
+    float grain = fbm(lp / scale + curl * 0.55);
+    float fineFiber = fbm(rotate2D(lp / (scale * 0.42), 0.72) - curl * 0.35);
+
+    float dWarped = d - ((grain - 0.5) * 6.4 + (fineFiber - 0.5) * 3.0 + curl.x * 2.0);
+
+    // Wet surge on sweep impact followed by partial capillary drying
+    float age = mako.sweepAge;
+    float wetSurge = (age >= 0.0) ? exp(-age * 1.45) : 0.0;
+    float dryMix = (age >= 0.0) ? smoothstep(0.0, 1.35, age) : 0.0;
+
+    float maxBleed = clamp(bleedRadiusPx, 3.0, 18.0);
+    float reach = (2.2 + maxBleed * (0.64 + 0.46 * wetSurge * clamp(wetnessBoost, 0.2, 2.2))) * isSwept;
+
+    float washShape = (1.0 - smoothstep(max(0.8, reach - 2.6), reach + 1.4, dWarped))
+                    * smoothstep(-1.5, 1.0, d);
+    float paperMod = 0.72 + 0.48 * grain;
+    float washAlpha = saturate01(washShape * paperMod * (0.78 + 0.22 * wetSurge) * inkWashColor.a * isSwept);
+
+    // Perceptual OKLCH pigment shift from wet indigo wash to capillary slate edge
+    float3 wetLch = rgbToOklch(clamp(inkWashColor.rgb, 0.002, 1.0));
+    float3 rimLch = rgbToOklch(clamp(edgeRimColor.rgb, 0.002, 1.0));
+    float edgeRatio = saturate01(d / max(1.0, reach));
+    float3 washLch = mix(wetLch, rimLch, saturate01(edgeRatio * 0.65 + dryMix * 0.22));
+    float3 washRgb = clamp(oklchToRgb(washLch), 0.0, 1.0);
+
+    return half4(washRgb * washAlpha, washAlpha);
+}

@@ -1,0 +1,62 @@
+{
+  "graphVersion": 1,
+  "id": "kintsugi-porcelain-uv",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "crackScale",
+    "crackWidth",
+    "goldGlow",
+    "porcelainColor",
+    "goldColor"
+  ],
+  "nodes": [
+    {
+      "id": "kintsugi",
+      "op": "RuntimeShader",
+      "program": "shaders/kintsugi-porcelain-uv.program.json",
+      "children": {},
+      "uniforms": {
+        "crackScale": "parameter:crackScale",
+        "crackWidth": "parameter:crackWidth",
+        "goldGlow": "parameter:goldGlow",
+        "porcelainColor": "parameter:porcelainColor",
+        "goldColor": "parameter:goldColor"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:kintsugi",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

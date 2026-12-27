@@ -1,0 +1,96 @@
+{
+  "graphVersion": 1,
+  "id": "calligraphy-reveal-graph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "token",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "token",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "token",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": ["inkColor", "nibColor", "strokeWidthPx"],
+  "nodes": [
+    {
+      "id": "trace",
+      "op": "RuntimeShader",
+      "program": "shaders/calligraphy-reveal.program.json",
+      "children": {
+        "original": "input:original",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "inkColor": "parameter:inkColor",
+        "nibColor": "parameter:nibColor",
+        "revealU": 1.0,
+        "eraseU": 0.0,
+        "isExit": 0.0,
+        "strokeWidthPx": "parameter:strokeWidthPx",
+        "glintBoost": 0.0
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 10,
+        "maxExpandPx": 16,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:trace",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "token",
+    "source": "targetRegion",
+    "maxExpandPx": 16
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

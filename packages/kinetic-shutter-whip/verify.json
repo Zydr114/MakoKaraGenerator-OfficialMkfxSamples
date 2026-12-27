@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "motionBlur": {
+      "enabled": true,
+      "shutterAngle": 180,
+      "sampleCount": 8,
+      "samplePattern": "Uniform"
+    },
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "kinetic-shutter-whip",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    },
+    {
+      "name": "shutter-whip",
+      "exportId": "kinetic-shutter-whip",
+      "preset": "ja-standard",
+      "mount": "instance",
+      "binding": "project",
+      "timesMs": [2040, 2110, 3040, 5040, 5120, 5340],
+      "overrides": {}
+    }
+  ]
+}

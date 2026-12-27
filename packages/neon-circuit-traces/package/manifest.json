@@ -1,0 +1,171 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.neon-circuit-traces",
+  "name": "赛博电路走线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/NeonCircuitTraces.cs",
+      "role": "csharp",
+      "sha256": "8e7a3bf12f94172fbe5ec28328f127ccd990be0ba2d94b6c2bd4f89f7fadbb75"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1f20322e01fd3a71985ec27d4da992ec19177b2ae9fa0b4e66a0c2cd43013b0f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "traceLengthPx",
+      "type": "number",
+      "label": "走线延伸长度",
+      "default": 54.0,
+      "min": 18.0,
+      "max": 140.0,
+      "unit": "px"
+    },
+    {
+      "id": "traceWidthPx",
+      "type": "number",
+      "label": "走线线宽",
+      "default": 2.4,
+      "min": 1.0,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "pulseSpeed",
+      "type": "number",
+      "label": "脉冲行进倍率",
+      "default": 1.25,
+      "min": 0.3,
+      "max": 3.0
+    },
+    {
+      "id": "traceColor",
+      "type": "color",
+      "label": "电路走线主色",
+      "default": {
+        "r": 0.08,
+        "g": 0.90,
+        "b": 0.98,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "pulseColor",
+      "type": "color",
+      "label": "数据脉冲亮色",
+      "default": {
+        "r": 0.94,
+        "g": 1.0,
+        "b": 0.62,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "viaRadiusPx",
+      "type": "number",
+      "label": "焊盘过孔半径",
+      "default": 3.8,
+      "min": 1.5,
+      "max": 8.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "neon-circuit-traces",
+      "kind": "controller",
+      "name": "赛博电路走线",
+      "entryType": "NeonCircuitTraces",
+      "parameters": [
+        "traceLengthPx",
+        "traceWidthPx",
+        "pulseSpeed",
+        "traceColor",
+        "pulseColor",
+        "viaRadiusPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "traces",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "vias",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "pulses",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "innerBus",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.ribbon",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 950000
+  },
+  "emitters": []
+}

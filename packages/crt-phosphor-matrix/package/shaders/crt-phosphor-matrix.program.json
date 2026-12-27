@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/crt-phosphor-matrix.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "pixelPitchPx", "type": "float" },
+    { "name": "scanlineDepth", "type": "float" },
+    { "name": "phosphorBoost", "type": "float" },
+    { "name": "unsungTint", "type": "color" },
+    { "name": "sungTint", "type": "color" }
+  ],
+  "children": []
+}

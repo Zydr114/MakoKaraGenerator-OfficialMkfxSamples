@@ -1,0 +1,36 @@
+{
+  "slug": "neon-circuit-traces",
+  "packageId": "mako.neon-circuit-traces",
+  "title": "赛博电路走线",
+  "subtitle": "Neon Circuit Traces",
+  "summary": "沿歌词行排布 PCB 折线电路走线、过孔焊盘与高速穿梭的数据光脉冲，营造利落赛博科技舞台。",
+  "category": "controller",
+  "tags": [
+    "赛博电路",
+    "数据脉冲",
+    "科技走线",
+    "背景装饰"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "neon",
+    "geometry",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 21,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "赛博朋克",
+    "电子舞曲",
+    "科技感 PV"
+  ]
+}

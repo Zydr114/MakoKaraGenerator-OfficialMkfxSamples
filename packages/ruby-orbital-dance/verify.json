@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "ruby-orbital-dance",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    },
+    {
+      "name": "ja-ruby",
+      "exportId": "ruby-orbital-dance",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "timesMs": [2120, 2380, 3100, 3380, 4800, 5250],
+      "preview": { "startMs": 1800, "durationMs": 4200, "coverMs": 2380 },
+      "overrides": {}
+    }
+  ]
+}

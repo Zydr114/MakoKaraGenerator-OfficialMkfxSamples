@@ -1,0 +1,158 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+#include <mako/color>
+
+uniform float crackScale;
+uniform float crackWidth;
+uniform float goldGlow;
+layout(color) uniform float4 porcelainColor;
+layout(color) uniform float4 goldColor;
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+// Returns (edgeDistance, cellIdHash) using exact Voronoi border distance + F2 - F1
+float2 voronoiCrack(float2 p) {
+    float2 n = floor(p);
+    float2 f = fract(p);
+
+    float d1 = 8.0;
+    float d2 = 8.0;
+    float2 mr = float2(0.0);
+    float2 mg = float2(0.0);
+    float2 cellSeed = float2(0.0);
+
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = float2(float(i), float(j));
+            float2 o = 0.14 + 0.72 * hash22(n + g);
+            float2 r = g + o - f;
+            float d = dot(r, r);
+            if (d < d1) {
+                d2 = d1;
+                d1 = d;
+                mr = r;
+                mg = g;
+                cellSeed = o;
+            } else if (d < d2) {
+                d2 = d;
+            }
+        }
+    }
+
+    float edgeDist = 8.0;
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = mg + float2(float(i), float(j));
+            float2 o = 0.14 + 0.72 * hash22(n + g);
+            float2 r = g + o - f;
+            float2 diff = r - mr;
+            float len2 = dot(diff, diff);
+            if (len2 > 0.0001) {
+                float perp = dot(0.5 * (mr + r), diff * inversesqrt(len2));
+                edgeDist = min(edgeDist, perp);
+            }
+        }
+    }
+
+    float f2f1 = sqrt(d2) - sqrt(d1);
+    float crackDist = min(edgeDist, f2f1 * 0.85);
+    return float2(crackDist, fract(cellSeed.x * 13.7 + cellSeed.y * 7.3));
+}
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.075, age);
+    float frontier = exp(-pow(age * 4.5, 2.0)) * (1.0 - smoothstep(0.94, 1.0, progress) * 0.65);
+
+    // Anchor Voronoi network in lineLocal space with gentle organic ceramic crazing warp
+    float2 baseP = mako.lineLocal * (0.042 * crackScale);
+    float2 glazeWarp = float2(
+        fbm(baseP * 0.55 + float2(1.7, 4.3)) - 0.5,
+        fbm(baseP * 0.55 + float2(8.1, 2.4)) - 0.5
+    ) * 0.34;
+    float2 p = baseP + glazeWarp;
+
+    float2 primary = voronoiCrack(p);
+    float2 secondary = voronoiCrack(rotate2D(p * 2.1 + float2(5.4, 2.8), 0.65));
+    float edge1 = primary.x;
+    float shardId = primary.y;
+    float edge2 = secondary.x;
+
+    // Crack masks: primary kintsugi gold seams & fine secondary crazing
+    float w1 = 0.068 * crackWidth;
+    float w2 = 0.032 * crackWidth;
+    float mainCrack = 1.0 - smoothstep(w1 * 0.40, w1, edge1);
+    float fineCrack = (1.0 - smoothstep(w2 * 0.35, w2, edge2)) * 0.72;
+    float crackShadow = (1.0 - smoothstep(w1 * 0.85, w1 * 1.9, edge1)) * (1.0 - mainCrack);
+
+    // Porcelain ceramic bevel & glaze depth from glyphNormal & glyphDistance
+    float3 sdfN = mako.glyphNormal;
+    float dist = mako.glyphDistance;
+    float absDist = abs(dist);
+    float bevelMask = 1.0 - smoothstep(0.0, 5.0, absDist);
+    float interiorDepth = saturate01(-dist / 10.0);
+
+    // Subtle shard-to-shard normal tilt so adjacent porcelain shards reflect glaze differently
+    float shardAngle = shardId * 6.2831853;
+    float3 shardN = normalize(float3(
+        sdfN.x * bevelMask * 0.85 + cos(shardAngle) * 0.16 + (fbm(baseP * 1.8) - 0.5) * 0.07,
+        sdfN.y * bevelMask * 0.85 + sin(shardAngle) * 0.16 + (fbm(baseP * 1.8 + 4.1) - 0.5) * 0.07,
+        max(0.36, sdfN.z)
+    ));
+
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 L1 = normalize(float3(-0.48, -0.62, 0.62));
+    float3 L2 = normalize(float3(0.58, 0.42, 0.69));
+    float diff1 = max(0.0, dot(shardN, L1));
+    float specCeramic = pow(saturate01(dot(shardN, normalize(L1 + V))), 44.0);
+    float specWarm = pow(saturate01(dot(shardN, normalize(L2 + V))), 22.0);
+    float fres = fresnel(shardN, V, 3.6);
+
+    // Rich Song-dynasty celadon jade glaze: deep pool at bevel edges, luminous jade-ivory in center
+    float3 deepCeladon = porcelainColor.rgb * float3(0.54, 0.72, 0.70);
+    float3 jadeMid = porcelainColor.rgb;
+    float3 warmCeladonHighlight = mix(porcelainColor.rgb, float3(0.86, 0.91, 0.82), 0.34);
+    float glazeShade = 0.72 + 0.28 * diff1 + (shardId - 0.5) * 0.10;
+    float3 porcelainRgb = mix(deepCeladon, jadeMid, 0.35 + 0.65 * interiorDepth);
+    porcelainRgb = mix(porcelainRgb, warmCeladonHighlight, diff1 * 0.42) * glazeShade;
+    porcelainRgb += float3(0.88, 0.96, 0.92) * (specCeramic * 0.38 + fres * 0.14);
+    porcelainRgb += float3(0.82, 0.92, 0.88) * (1.0 - smoothstep(0.0, 1.8, absDist)) * 0.22;
+
+    // Unsung: crisp dark ink-stoneware hairline fissures + slight glaze edge occlusion
+    float3 fissureCol = porcelainColor.rgb * float3(0.14, 0.20, 0.21);
+    float unsungCrackAmt = saturate01(mainCrack * 0.92 + fineCrack * 0.55);
+    float3 unsungRgb = porcelainRgb * (1.0 - crackShadow * 0.22);
+    unsungRgb = mix(unsungRgb, fissureCol, unsungCrackAmt);
+
+    // Sung: molten 24k metallic gold fills fracture veins with rich amber shadow & bright gold crest
+    float goldWave = 0.5 + 0.5 * sin(mako.lineLocal.x * 0.06 - mako.lineLocal.y * 0.04 - mako.time * 2.4 + shardId * 3.1);
+    float goldSpec = pow(saturate01(dot(normalize(shardN + float3(0.28 * sin(edge1 * 45.0), 0.28, 0.0)), normalize(L1 + V))), 18.0);
+    float3 bronzeRim = goldColor.rgb * float3(0.56, 0.34, 0.06);
+    float3 richGold = goldColor.rgb * float3(1.04, 0.92, 0.68);
+    float3 goldCrest = mix(goldColor.rgb, float3(1.0, 0.95, 0.72), 0.48);
+
+    float3 metallicGold = mix(bronzeRim, richGold, 0.45 + 0.55 * goldWave);
+    metallicGold = mix(metallicGold, goldCrest, saturate01(goldSpec * 0.75 + specWarm * 0.45));
+    metallicGold *= clamp(0.86 + 0.28 * goldGlow, 0.6, 1.35);
+
+    // Dark lacquer under-seam around gold border makes gold veins pop crisply against celadon
+    float3 sungPorcelain = porcelainRgb * (1.0 - crackShadow * 0.32) + goldColor.rgb * crackShadow * 0.14 * goldGlow;
+    float sungCrackAmt = saturate01(mainCrack * 0.98 + fineCrack * 0.78);
+    float3 sungRgb = mix(sungPorcelain, metallicGold, sungCrackAmt);
+
+    float3 rgb = mix(unsungRgb, sungRgb, sungMask);
+
+    // Incandescent molten gold flow surge right at the singing sweep frontier
+    float frontierVein = saturate01(mainCrack * 1.15 + fineCrack * 0.8 + crackShadow * 0.35);
+    float3 hotGold = mix(goldColor.rgb, float3(1.0, 0.96, 0.80), 0.60);
+    rgb += hotGold * frontier * (0.14 + 0.78 * frontierVein) * goldGlow;
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    return half4(rgb, 1.0);
+}

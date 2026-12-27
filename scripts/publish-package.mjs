@@ -60,7 +60,7 @@ function resolveMkfxBinary(explicitPath) {
 	);
 }
 
-function runMkfx(bin, args, { captureStdout = false, timeoutMs = 90_000 } = {}) {
+function runMkfx(bin, args, { captureStdout = false, timeoutMs = 300_000 } = {}) {
 	const display = `${path.basename(bin)} ${args.join(' ')}`;
 	console.log(`\n> ${display}`);
 	return execFileSync(bin, args, {
@@ -110,7 +110,7 @@ function main() {
 	fs.mkdirSync(pubDir, { recursive: true });
 
 	if (!flags.has('--skip-verify')) {
-		runMkfx(mkfxBin, ['verify', pkgDir, '--workshop', '--strict'], { timeoutMs: 90_000 });
+		runMkfx(mkfxBin, ['verify', pkgDir, '--workshop', '--strict'], { timeoutMs: 300_000 });
 	}
 
 	runMkfx(mkfxBin, ['pack', pkgDir, '--refresh', '--strict', '-o', archivePath]);

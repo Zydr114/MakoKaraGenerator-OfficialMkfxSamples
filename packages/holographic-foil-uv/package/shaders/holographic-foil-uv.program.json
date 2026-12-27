@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/holographic-foil-uv.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "grooveDensity", "type": "float" },
+    { "name": "diffractionSpeed", "type": "float" },
+    { "name": "holoIntensity", "type": "float" },
+    { "name": "bevelGlint", "type": "float" },
+    { "name": "baseFoil", "type": "color" }
+  ],
+  "children": []
+}

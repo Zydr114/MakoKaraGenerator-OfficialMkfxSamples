@@ -1,0 +1,20 @@
+{
+  "programVersion": 1,
+  "source": "shaders/radial-zoom-focus.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "zoomStrength", "type": "float" },
+    { "name": "pulseWidthSec", "type": "float" },
+    { "name": "aberrationMix", "type": "float" },
+    { "name": "emissionGain", "type": "float" },
+    { "name": "flareColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "zoomed", "type": "color" },
+    { "name": "aberration", "type": "color" },
+    { "name": "halo", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

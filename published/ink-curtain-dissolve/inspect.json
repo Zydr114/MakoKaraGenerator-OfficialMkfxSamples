@@ -1,0 +1,173 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.ink-curtain-dissolve",
+  "name": "烟墨卷帘消散",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b2cd20b43d999d5a4be330c787163a869ecf6b396828ac158ddbf99208bb5d51",
+  "archiveSizeBytes": 4979,
+  "archiveSha256": "35c3fb4ad328ed8a9878640d1212f451b109427ba4143b1567256b3f030edf69",
+  "lineExitDurationUs": 1100000,
+  "requires": [
+    "image.graph",
+    "image.graph.weight",
+    "graph.space.local",
+    "graph.params.dynamic",
+    "shader.stdlib.v1",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ink-curtain-dissolve",
+      "kind": "controller",
+      "name": "烟墨卷帘消散",
+      "entryType": "InkCurtainDissolve",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterDurationMs",
+        "exitDurationMs",
+        "noiseScale",
+        "edgeSoftness",
+        "driftPx",
+        "wispColor"
+      ],
+      "outputs": [
+        {
+          "id": "curtain",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ink-curtain",
+      "kind": "graph",
+      "name": "烟墨卷帘图",
+      "graph": "graphs/ink-curtain.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "noiseScale",
+        "edgeSoftness",
+        "driftPx",
+        "wispColor"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 680,
+      "id": "enterDurationMs",
+      "label": "入场化墨时长",
+      "max": 2000,
+      "min": 150,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 950,
+      "id": "exitDurationMs",
+      "label": "退场烟散时长",
+      "max": 1100,
+      "min": 200,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 5.5,
+      "id": "noiseScale",
+      "label": "墨纹噪波密度",
+      "max": 16,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": 0.16,
+      "id": "edgeSoftness",
+      "label": "卷帘过渡柔度",
+      "max": 0.45,
+      "min": 0.03,
+      "type": "number"
+    },
+    {
+      "default": 28,
+      "id": "driftPx",
+      "label": "烟雾上浮距离",
+      "max": 60,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.98,
+        "g": 0.8,
+        "r": 0.42
+      },
+      "id": "wispColor",
+      "label": "烟墨锋芒色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 659,
+      "sha256": "dc6a6ad31d4d83dba1afb8220d0a9569815684d1bc7ba143202875657e5f40f4"
+    },
+    {
+      "path": "graphs/ink-curtain.graph.json",
+      "role": "graph",
+      "sizeBytes": 1426,
+      "sha256": "4c7f24a21a693713929dd760bdd277cdb620b8488a4128d7156701969e7606ff"
+    },
+    {
+      "path": "shaders/ink-curtain.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 577,
+      "sha256": "c6bdee164a5a2bf61d17d90e5d2c733ea1da5ec3a7f6cfdbafffb4bf607e40cc"
+    },
+    {
+      "path": "shaders/ink-curtain.sksl",
+      "role": "shader",
+      "sizeBytes": 2608,
+      "sha256": "556491457cc6c721805cb737a676d1cadba64312c97e4aec89a872b37d9c9f39"
+    },
+    {
+      "path": "src/InkCurtainDissolve.cs",
+      "role": "csharp",
+      "sizeBytes": 3716,
+      "sha256": "78323ca28a88b2ff868aafc314a0e05b96d891ad5f8a7038bdc8a5891372293e"
+    }
+  ],
+  "readme": "# 烟墨卷帘消散 (`mako.ink-curtain-dissolve`)\n\n基于 SDK 2.10 `graph.space.local`、`graph.params.dynamic`、`image.graph.weight` 与 `shader.stdlib.v1` 噪声库构建的混合水墨出入场效果：\n\n- **化墨入场 / 烟散退场**：入场时按卷帘方向由分形墨纹凝聚显现，退场时沿噪波流场向上化作青烟墨锋柔和消散。\n- **无裁切局部绑定**：控制器与 `ink-curtain` 后处理图协同动态传参，确保透明导出与多行交错显示边缘干净。\n- **核心参数**：可调入场化墨时长、退场烟散时长、墨纹噪波密度、卷帘过渡柔度、烟雾上浮距离与烟墨锋芒色。\n"
+}

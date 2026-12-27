@@ -1,0 +1,36 @@
+{
+  "slug": "vortex-assemble",
+  "packageId": "mako.vortex-assemble",
+  "title": "星旋汇聚入退",
+  "subtitle": "Vortex Assemble",
+  "summary": "歌词词元沿多圈星轨螺旋汇聚落位，伴随轨道弧线与星芒辉光，退场时反向旋散消失。",
+  "category": "controller",
+  "tags": [
+    "螺旋汇聚",
+    "星轨入退",
+    "轨道弧线",
+    "星芒粒子"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "cosmos",
+    "star",
+    "flip"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 28,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "宇宙科幻",
+    "空灵电音",
+    "奇幻主歌"
+  ]
+}

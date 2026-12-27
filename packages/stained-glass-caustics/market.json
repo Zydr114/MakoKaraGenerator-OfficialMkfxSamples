@@ -1,0 +1,36 @@
+{
+  "slug": "stained-glass-caustics",
+  "packageId": "mako.stained-glass-caustics",
+  "title": "彩窗折射焦散",
+  "subtitle": "Stained Glass Caustics",
+  "summary": "融合哥特彩窗铅条晶格、玻璃柔焦折射与扫字焦散流光的零 C# 艺术彩窗材质，内置透明安全多色回退。",
+  "category": "material",
+  "tags": [
+    "彩绘玻璃",
+    "焦散折射",
+    "铅条晶格",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "prism",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 16,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "哥特交响",
+    "教堂圣咏",
+    "奇幻华丽风"
+  ]
+}

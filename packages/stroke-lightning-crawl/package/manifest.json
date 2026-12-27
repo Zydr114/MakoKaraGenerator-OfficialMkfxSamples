@@ -1,0 +1,201 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.stroke-lightning-crawl",
+  "name": "笔画弧光游走电击",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/StrokeLightningCrawl.cs",
+      "role": "csharp",
+      "sha256": "1758e50f69a39c02659efb06eba2b2140e6d1acebe11192fb41b7b061bf03787"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c1b33f13031c1941cde315d713e8f4dfb1368fa325c45b7fe724536cc60fc79f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "arcReachPx",
+      "type": "number",
+      "label": "电弧跳跃跨度",
+      "default": 68.0,
+      "min": 20.0,
+      "max": 160.0,
+      "unit": "px"
+    },
+    {
+      "id": "jitterAmplitudePx",
+      "type": "number",
+      "label": "折线抖动幅度",
+      "default": 9.5,
+      "min": 2.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "tickHz",
+      "type": "number",
+      "label": "电弧闪烁频率",
+      "default": 24.0,
+      "min": 10.0,
+      "max": 30.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "电离辉光半径",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "coronaColor",
+      "type": "color",
+      "label": "电弧外晕颜色",
+      "default": {
+        "r": 0.22,
+        "g": 0.78,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "coreColor",
+      "type": "color",
+      "label": "电核炽白颜色",
+      "default": {
+        "r": 0.94,
+        "g": 0.99,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "stroke-lightning-crawl",
+      "kind": "controller",
+      "name": "笔画弧光游走电击",
+      "entryType": "StrokeLightningCrawl",
+      "parameters": [
+        "arcReachPx",
+        "jitterAmplitudePx",
+        "tickHz",
+        "glowBlurPx",
+        "coronaColor",
+        "coreColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "arcCorona",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arcCore",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plasmaNodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "outlineNodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sweepNodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": [
+    {
+      "id": "outlineNodes",
+      "kind": "cursor",
+      "maxLifetimeUs": 300000
+    },
+    {
+      "id": "sweepNodes",
+      "kind": "cursor",
+      "maxLifetimeUs": 300000
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+#include <mako/math>
+#include <mako/color>
+
+uniform float pixelPitchPx;
+uniform float scanlineDepth;
+uniform float phosphorBoost;
+layout(color) uniform float4 unsungTint;
+layout(color) uniform float4 sungTint;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.03, 0.06, age);
+
+    // Electric CRT electron beam impulse + decaying phosphor persistence trail
+    float beamCore = exp(-pow(age * 11.0, 2.0));
+    float trail = age >= 0.0 ? exp(-age * 4.2) : exp(age * 14.0);
+    float persistence = saturate01(beamCore * 0.85 + trail * 0.55) * (1.0 - smoothstep(0.94, 1.0, progress) * 0.65);
+
+    // Subtle per-glyph CRT tube curvature vignette in glyphUV
+    float2 gCentered = mako.glyphUV - 0.5;
+    float r2 = dot(gCentered, gCentered);
+    float vignette = clamp(1.0 - 0.24 * r2, 0.72, 1.0);
+
+    // Aperture-grille phosphor triad & scanline grid anchored crisply in lineLocal space
+    float pitch = max(3.0, pixelPitchPx);
+    float2 curvedLocal = mako.lineLocal + gCentered * (r2 * 4.0);
+    float2 cell = curvedLocal / pitch;
+
+    // Smooth raised-cosine RGB subpixel triads + phosphor halation floor for high legibility
+    float subX = fract(cell.x);
+    float rBand = 0.5 + 0.5 * cos((subX - 0.1667) * 6.2831853);
+    float gBand = 0.5 + 0.5 * cos((subX - 0.5000) * 6.2831853);
+    float bBand = 0.5 + 0.5 * cos((subX - 0.8333) * 6.2831853);
+    float3 rawTriad = pow(float3(rBand, gBand, bBand), float3(1.55));
+    // Halation floor ensures thin strokes never look dim while preserving visible RGB grille bands
+    float3 triad = mix(float3(0.54), float3(1.24) * rawTriad + float3(0.28), 0.78);
+
+    // Crisp horizontal scanlines + subtle Trinitron horizontal refresh hum
+    float scanPhase = fract(cell.y);
+    float scanWave = 0.5 - 0.5 * cos(scanPhase * 6.2831853);
+    float scanMask = mix(1.0, 0.26 + 0.92 * pow(scanWave, 0.75), clamp(scanlineDepth, 0.0, 0.88));
+    // Electron beam overdrive widens scanlines along the active phosphor sweep
+    scanMask = mix(scanMask, 1.12, persistence * 0.55);
+
+    float refreshHum = 0.95 + 0.05 * sin(curvedLocal.y * 0.22 - mako.time * 12.0);
+
+    // Interpolate unsung -> sung phosphor tint smoothly via OKLCH
+    float3 unsungOklch = rgbToOklch(clamp(unsungTint.rgb, 0.001, 1.0));
+    float3 sungOklch = rgbToOklch(clamp(sungTint.rgb, 0.001, 1.0));
+    float3 baseTint = mix(unsungTint.rgb, sungTint.rgb, sungMask);
+    // Keep vivid color transition when both endpoints are saturated
+    float dHue = sungOklch.z - unsungOklch.z;
+    if (dHue > 3.1415926) dHue -= 6.2831853;
+    if (dHue < -3.1415926) dHue += 6.2831853;
+    float3 oklchBlend = oklchToRgb(float3(
+        mix(unsungOklch.x, sungOklch.x, sungMask),
+        mix(unsungOklch.y, sungOklch.y, sungMask),
+        unsungOklch.z + dHue * sungMask
+    ));
+    baseTint = mix(baseTint, oklchBlend, 0.65);
+
+    // Combine base tint with RGB aperture-grille subpixel structure and scanlines
+    float3 phosphorRgb = baseTint * triad * scanMask * vignette * refreshHum;
+
+    // Electric phosphor persistence wave right at the active singing sweep frontier
+    float3 flashCol = mix(sungTint.rgb, float3(0.88, 0.98, 1.0), 0.62);
+    float3 bloomSub = mix(float3(0.65), rawTriad + float3(0.45), 0.45);
+    phosphorRgb += flashCol * bloomSub * persistence * phosphorBoost * 0.72;
+
+    float3 rgb = clamp(phosphorRgb, 0.0, 1.0);
+    return half4(rgb, 1.0);
+}

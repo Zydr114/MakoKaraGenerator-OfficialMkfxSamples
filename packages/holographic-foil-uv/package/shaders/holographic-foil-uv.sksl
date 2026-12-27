@@ -1,0 +1,85 @@
+#include <mako/math>
+#include <mako/color>
+#include <mako/lighting>
+
+uniform float grooveDensity;
+uniform float diffractionSpeed;
+uniform float holoIntensity;
+uniform float bevelGlint;
+layout(color) uniform float4 baseFoil;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.035, 0.06, age);
+    float frontier = exp(-pow(abs(age) * 4.8, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.6);
+
+    // Per-glyph UV + visualIndex stagger so each card-foil glyph has its own grating angle
+    float2 gUv = mako.glyphUV - 0.5;
+    float cardIdx = mako.visualIndex;
+    float sectorAngle = 0.58 + 0.42 * sin(cardIdx * 1.6180339);
+    float2 pA = rotate2D(gUv, sectorAngle);
+    float2 pB = rotate2D(gUv, sectorAngle + 1.5707963);
+
+    // Collectible-card micro-grooved anisotropic grating + diamond starburst facets
+    float freq = 62.0 * grooveDensity;
+    float ridgeA = sin(pA.x * freq + pA.y * 10.0);
+    float ridgeB = sin(pB.x * (freq * 0.72) - pB.y * 7.0);
+    float radialAngle = atan(gUv.y, gUv.x);
+    float starburst = sin(radialAngle * 16.0 + length(gUv) * 26.0 * grooveDensity);
+
+    float microRidge = mix(ridgeA, ridgeB, smoothstep(-0.18, 0.18, pA.y)) * 0.72 + starburst * 0.28;
+
+    // Anisotropic micro-groove normal perturbed by glyph SDF bevel normal
+    float3 sdfN = mako.glyphNormal;
+    float edgeDist = abs(mako.glyphDistance);
+    float bevelMask = 1.0 - smoothstep(0.0, 6.5, edgeDist);
+    float3 grooveN = normalize(float3(
+        pA.x * 0.28 + microRidge * 0.45 + sdfN.x * bevelMask * 0.98,
+        pA.y * 0.28 - microRidge * 0.36 + sdfN.y * bevelMask * 0.98,
+        max(0.32, sdfN.z)
+    ));
+
+    // Diffraction grating phase driven by time, sweepProgress, glyphUV, and visualIndex
+    float t = mako.time * diffractionSpeed;
+    float viewTilt = dot(grooveN.xy, float2(cos(t * 0.95), sin(t * 0.75))) * 0.95;
+    float phase = pA.x * 1.25 + pA.y * 0.60 + progress * 1.35 + t * 0.38 + cardIdx * 0.27 + viewTilt + microRidge * 0.10;
+    float hueRad = fract(phase) * 6.2831853;
+
+    // Rich prismatic spectral bands via oklchToRgb (mid-lightness preserves vivid chroma)
+    float chroma = clamp(0.24 * holoIntensity, 0.02, 0.34);
+    float3 rainbow = oklchToRgb(float3(0.67, chroma, hueRad));
+    float3 subRainbow = oklchToRgb(float3(0.76, chroma * 0.92, fract(phase + 0.24) * 6.2831853));
+
+    // Brushed metallic foil sheen & anisotropic laser glint
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 L = normalize(float3(cos(t * 1.15) * 0.75, -0.62, 0.52));
+    float aniso = pow(saturate01(1.0 - abs(dot(grooveN, normalize(L + V)) - 0.86) * 4.5), 2.8);
+    float fres = fresnel(grooveN, V, 3.0);
+    float bevelSpec = pow(saturate01(dot(sdfN, normalize(float3(-0.5, -0.6, 0.62) + V))), 16.0) * bevelMask;
+
+    // Unsung: sleek brushed metallic foil with visible subtle diffraction sheen
+    float brushed = 0.74 + 0.26 * ridgeA;
+    float3 unsungBase = baseFoil.rgb * brushed * (0.58 + 0.42 * fres);
+    float3 unsungCol = mix(unsungBase, rainbow * (0.68 + 0.32 * microRidge), 0.38 * holoIntensity)
+        + subRainbow * bevelMask * 0.22;
+
+    // Sung: high-chroma collectible-card prismatic holofoil + diamond micro-glitter (unclipped)
+    float sparkle = pow(saturate01(ridgeA * ridgeB), 5.0);
+    float3 sungCol = mix(baseFoil.rgb * 0.22, rainbow, 0.88) * (0.66 + 0.34 * microRidge);
+    sungCol += subRainbow * (0.34 * aniso + 0.48 * sparkle);
+    sungCol += float3(0.98, 0.99, 1.0) * (bevelSpec * 0.72 + fres * 0.38) * bevelGlint;
+
+    float3 rgb = mix(unsungCol, sungCol, sungMask);
+
+    // Sweeping laser glint wave at the singing frontier
+    float3 laserFlare = mix(rainbow, float3(1.0, 0.98, 0.95), 0.55);
+    rgb += laserFlare * frontier * (0.48 + 0.62 * aniso + 0.42 * bevelMask) * bevelGlint;
+
+    // Crisp bevel edge highlight
+    float innerRim = 1.0 - smoothstep(0.0, 2.0, edgeDist);
+    rgb += mix(float3(0.82, 0.90, 1.0), rainbow, 0.35 + 0.55 * sungMask) * innerRim * 0.40 * bevelGlint;
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    return half4(rgb, 1.0);
+}

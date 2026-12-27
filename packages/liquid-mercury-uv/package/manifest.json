@@ -1,0 +1,158 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.liquid-mercury-uv",
+  "name": "液态水银流光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/liquid-mercury-uv.graph.json",
+      "role": "graph",
+      "sha256": "968033ec0a3dda7cc79406d68645e4312f6021e8f4c2f8c4d285369af0cc139c"
+    },
+    {
+      "path": "shaders/liquid-mercury-uv.program.json",
+      "role": "shaderProgram",
+      "sha256": "7d0797cb3fcf9c0636153fb1b555d420a710b801f775ecb9c893b29d08a62041"
+    },
+    {
+      "path": "shaders/liquid-mercury-uv.sksl",
+      "role": "shader",
+      "sha256": "8e95f952cd87244e2888f0e606b164893a68f2866c69ea036184b75d612cb866"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e7871ed6839b5992e44996169770c2441bb72e2bc743162ad0eaecc3fb0b7e33"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流速",
+      "default": 1.2,
+      "min": 0.1,
+      "max": 4.0
+    },
+    {
+      "id": "rippleScale",
+      "type": "number",
+      "label": "波纹密度",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 3.0
+    },
+    {
+      "id": "chromeContrast",
+      "type": "number",
+      "label": "金属反差",
+      "default": 1.1,
+      "min": 0.3,
+      "max": 2.0
+    },
+    {
+      "id": "sweepGlow",
+      "type": "number",
+      "label": "扫字高光",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "unsungTint",
+      "type": "color",
+      "label": "未唱银调",
+      "default": {
+        "r": 0.46,
+        "g": 0.51,
+        "b": 0.6,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sungTint",
+      "type": "color",
+      "label": "已唱铂金",
+      "default": {
+        "r": 0.94,
+        "g": 0.97,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "liquid-mercury-uv",
+      "kind": "material",
+      "name": "液态水银流光",
+      "graph": "graphs/liquid-mercury-uv.graph.json",
+      "parameters": [
+        "flowSpeed",
+        "rippleScale",
+        "chromeContrast",
+        "sweepGlow",
+        "unsungTint",
+        "sungTint"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#748296FF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#F0F6FFFF"
+            },
+            {
+              "offset": 1,
+              "color": "#9AA8BCFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

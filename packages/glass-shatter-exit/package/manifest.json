@@ -1,0 +1,163 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.glass-shatter-exit",
+  "name": "琉璃碎散退场",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GlassShatterExit.cs",
+      "role": "csharp",
+      "sha256": "c0d78eb27296f381cb555ce0b2eb366032d50856960c64fd1404da196746a8f2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a715ba25f344cdbe289b3f4f5b232378ffb3a812497541bc429dd80b01bd137e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "columns",
+      "type": "number",
+      "label": "横向碎片数",
+      "default": 8,
+      "min": 2,
+      "max": 16
+    },
+    {
+      "id": "rows",
+      "type": "number",
+      "label": "纵向碎片数",
+      "default": 3,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "id": "gravity",
+      "type": "number",
+      "label": "重力加速度",
+      "default": 620.0,
+      "min": 0.0,
+      "max": 1800.0,
+      "unit": "px/s²"
+    },
+    {
+      "id": "scatterSpeed",
+      "type": "number",
+      "label": "飞散初速",
+      "default": 220.0,
+      "min": 20.0,
+      "max": 600.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "glintIntensity",
+      "type": "number",
+      "label": "晶面闪光强度",
+      "default": 0.90,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glintColor",
+      "type": "color",
+      "label": "琉璃高光色",
+      "default": {
+        "r": 0.78,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "paddingPx",
+      "type": "number",
+      "label": "描边留边",
+      "default": 48.0,
+      "min": 12.0,
+      "max": 120.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "弹性入场时长",
+      "default": 460.0,
+      "min": 150.0,
+      "max": 1200.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "glass-shatter-exit",
+      "kind": "controller",
+      "name": "琉璃碎散退场",
+      "entryType": "GlassShatterExit",
+      "parameters": [
+        "columns",
+        "rows",
+        "gravity",
+        "scatterSpeed",
+        "glintIntensity",
+        "glintColor",
+        "paddingPx",
+        "enterDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines"
+      ],
+      "outputs": [
+        {
+          "id": "replace",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "opacity",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "glints",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement",
+    "token.affine",
+    "token.opacity",
+    "line.exit",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 1400000
+  },
+  "emitters": []
+}

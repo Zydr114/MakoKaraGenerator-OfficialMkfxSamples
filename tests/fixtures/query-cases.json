@@ -1,65 +1,122 @@
 {
 	"schemaVersion": 1,
-	"description": "官方 MKFX 效果市场查询与分面回归样本（与 MakoKaraGenerator-App 共享同一规则契约）",
+	"description": "官方 MKFX 效果市场查询与分面回归样本（SDK 2.10.0，与 MakoKaraGenerator-App 共享同一规则契约）",
 	"cases": [
 		{
-			"id": "sakura-base",
-			"query": "樱花",
-			"expectedCount": 5,
-			"mustIncludeSlugs": ["scanline-sakura", "sakura-petal-shower", "petal-drift-exit", "petal-stardust-particles", "petal-whisper"]
+			"id": "ink-base",
+			"query": "水墨",
+			"expectedCount": 4,
+			"expectedSlugsUnordered": [
+				"ink-curtain-dissolve",
+				"outline-calligraphy-reveal",
+				"sdf-ink-bleed-edge",
+				"sumi-brush-ribbon"
+			]
 		},
 		{
-			"id": "sakura-particle-segmented",
-			"query": "樱花粒子",
-			"expectedCount": 3,
-			"expectedSlugsUnordered": ["scanline-sakura", "sakura-petal-shower", "petal-stardust-particles"]
+			"id": "ink-material-segmented",
+			"query": "水墨材质",
+			"expectedCount": 1,
+			"expectedSlugsUnordered": ["sdf-ink-bleed-edge"]
 		},
 		{
 			"id": "experimental-facet",
 			"filters": { "uses": ["experimental"] },
-			"expectedCount": 4,
-			"expectedSlugsUnordered": ["celestial-collapse", "chronos-orrery", "prismatic-requiem", "hyperdimensional-overdrive"]
+			"expectedCount": 8,
+			"expectedSlugsUnordered": [
+				"chrono-afterimage-echo",
+				"contour-flame-ignition",
+				"glass-shatter-exit",
+				"kinetic-shutter-whip",
+				"laser-etch-contour",
+				"outline-calligraphy-reveal",
+				"prism-slit-scan",
+				"stained-halo-mandala"
+			]
 		},
 		{
 			"id": "material-facet-all",
 			"filters": { "uses": ["material"] },
-			"expectedCount": 30,
-			"mustIncludeSlugs": ["metallic-foil-material", "liquid-glass-material", "crimson-stained-glass-material", "ink-wash-patina-material", "paper-ink-bleed-material"]
+			"expectedCount": 8,
+			"mustIncludeSlugs": [
+				"holographic-foil-uv",
+				"kintsugi-porcelain-uv",
+				"liquid-mercury-uv",
+				"stained-glass-caustics",
+				"volcanic-obsidian-uv",
+				"crt-phosphor-matrix"
+			]
 		},
 		{
-			"id": "material-and-glass",
-			"filters": { "uses": ["material"], "looks": ["glass"] },
-			"expectedCount": 6,
-			"expectedSlugsUnordered": ["liquid-glass-material", "frosted-glass-material", "prism-crystal-material", "crimson-stained-glass-material", "frost-crystal-material", "obsidian-mirror-material"]
+			"id": "material-and-metal",
+			"filters": { "uses": ["material"], "looks": ["metal"] },
+			"expectedCount": 4,
+			"expectedSlugsUnordered": [
+				"holographic-foil-uv",
+				"kintsugi-porcelain-uv",
+				"liquid-mercury-uv",
+				"volcanic-obsidian-uv"
+			]
 		},
 		{
 			"id": "transition-facet-all",
 			"filters": { "uses": ["transition"] },
-			"expectedCount": 38,
-			"mustIncludeSlugs": ["directional-fade-transition", "petal-drift-exit", "crimson-cage-transition", "wind-particle-transition", "particle-condense-transition"]
+			"expectedCount": 11,
+			"mustIncludeSlugs": [
+				"glass-shatter-exit",
+				"ink-curtain-dissolve",
+				"kinetic-shutter-whip",
+				"laser-etch-contour",
+				"outline-calligraphy-reveal",
+				"shoji-unfold",
+				"venetian-blinds-wipe"
+			]
 		},
 		{
 			"id": "particle-facet-all",
 			"filters": { "uses": ["particle"] },
-			"expectedCount": 14,
-			"mustIncludeSlugs": ["scanline-sakura", "hanabi-ember-cursor", "petal-stardust-particles", "feather-butterfly-overlay"]
+			"expectedCount": 4,
+			"expectedSlugsUnordered": [
+				"contour-flame-ignition",
+				"laser-etch-contour",
+				"paper-petal-swarm",
+				"stroke-lightning-crawl"
+			]
 		},
 		{
 			"id": "transform-facet-all",
 			"filters": { "uses": ["transform"] },
-			"expectedCount": 12,
-			"expectedSlugsUnordered": ["pop-scale-emphasis", "wave-scale-emphasis", "karaoke-tilt-pulse", "cross-sparkle-accent", "chromatic-slice-glitch", "retro-ribbon-sweep", "chroma-ghost-burst", "glyph-pulse-echo", "kinetic-trail-echo", "ring-shock-echo", "split-wing-echo", "vertical-echo-rise"]
+			"expectedCount": 11,
+			"mustIncludeSlugs": [
+				"chrono-afterimage-echo",
+				"elastic-spring-bounce",
+				"gravity-jelly-ripple",
+				"ocean-tide-deformer",
+				"prism-slit-scan",
+				"ruby-orbital-dance"
+			]
 		},
 		{
 			"id": "composite-facet-all",
 			"filters": { "uses": ["composite"] },
-			"expectedCount": 9,
-			"mustIncludeSlugs": ["geometric-weave", "neon-vaporwave", "tidal-record", "constellation-echo"]
+			"expectedCount": 10,
+			"mustIncludeSlugs": [
+				"anamorphic-cinema-lens",
+				"audio-equalizer-skyline",
+				"mirror-water-reflection",
+				"stained-halo-mandala",
+				"sumi-brush-ribbon"
+			]
 		},
 		{
-			"id": "has-transparent-preview",
-			"filters": { "format": ["alpha"] },
-			"expectedCount": 15
+			"id": "ruby-look",
+			"filters": { "looks": ["ruby"] },
+			"expectedCount": 3,
+			"expectedSlugsUnordered": [
+				"elastic-spring-bounce",
+				"origami-flip-cascade",
+				"ruby-orbital-dance"
+			]
 		}
 	]
 }

@@ -1,0 +1,36 @@
+{
+  "slug": "liquid-mercury-uv",
+  "packageId": "mako.liquid-mercury-uv",
+  "title": "液态水银流光",
+  "subtitle": "Liquid Mercury UV",
+  "summary": "高反差液态水银流光与 SDF 立体倒角镀铬文字材质，唱字扫过处涌起冷冽铂金液面高光。",
+  "category": "material",
+  "tags": [
+    "液态水银",
+    "镀铬金属",
+    "字形SDF",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "water",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 16,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "未来电子",
+    "暗黑摇滚",
+    "时尚流行"
+  ]
+}

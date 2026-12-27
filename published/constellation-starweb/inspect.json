@@ -1,0 +1,189 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.constellation-starweb",
+  "name": "星座连线星图",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:19dbdbc86b4e64c1867e665eb5c5150330308fa7acea458db3b46feb195ab707",
+  "archiveSizeBytes": 6254,
+  "archiveSha256": "8b4a60e274a45e807dd310dff6616ee89e51a12287ce2b234df5937527bf724b",
+  "lineExitDurationUs": 1100000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "constellation-starweb",
+      "kind": "controller",
+      "name": "星座连线星图",
+      "entryType": "ConstellationStarweb",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "starRadiusPx",
+        "webWidthPx",
+        "orbitSpreadPx",
+        "spinSpeed",
+        "peakScale",
+        "glowBlurPx",
+        "goldColor",
+        "cyanColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "starHalos",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "starFlares",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "constellationWeb",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "starNodes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 18,
+      "id": "starRadiusPx",
+      "label": "星芒半径",
+      "max": 48,
+      "min": 6,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.8,
+      "id": "webWidthPx",
+      "label": "星轨连线宽度",
+      "max": 6,
+      "min": 0.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14,
+      "id": "orbitSpreadPx",
+      "label": "星点偏移幅度",
+      "max": 40,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.8,
+      "id": "spinSpeed",
+      "label": "星芒自转速度",
+      "max": 6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.12,
+      "id": "peakScale",
+      "label": "重音缩放",
+      "max": 1.6,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": 12,
+      "id": "glowBlurPx",
+      "label": "星光辉光半径",
+      "max": 36,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 0.42,
+        "g": 0.84,
+        "r": 1
+      },
+      "id": "goldColor",
+      "label": "星辉金色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.98,
+        "g": 0.88,
+        "r": 0.34
+      },
+      "id": "cyanColor",
+      "label": "星云青色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 651,
+      "sha256": "d46b5ddd0e4f02df4395f1a4dc0c9694ba5be9d1df82fad8c27d342621a29a1f"
+    },
+    {
+      "path": "src/ConstellationStarweb.cs",
+      "role": "csharp",
+      "sizeBytes": 19089,
+      "sha256": "de21277df92fe09a1194e9860be0e0b0e7030e55e15bc116d6034abf63f8d87b"
+    }
+  ],
+  "readme": "# 星座连线星图 (`mako.constellation-starweb`)\n\n基于 SDK 2.10 `visuals.segments`、`visuals.dots`、`visuals.instances` 与 `visuals.layers.extended` 扩展分层实现的星空连线装饰效果：\n\n- **动态星网**：在字符锚点周边排布自转四角星芒并自动连接邻近星点，构筑错落有致的星座连线网。\n- **重音呼吸与行退场**：起唱与重音时星芒轻微放大并点亮星辉，行尾提供 1.1 秒柔顺星散退场。\n- **核心参数**：支持调节星芒半径、星轨连线宽度、星点偏移幅度、星芒自转速度、重音缩放、星光辉光半径以及星辉金/星云青双色。\n"
+}

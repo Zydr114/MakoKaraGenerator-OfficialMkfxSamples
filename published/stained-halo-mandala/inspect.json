@@ -1,0 +1,200 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.stained-halo-mandala",
+  "name": "几何圣环法阵",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7227e52c2c5c5aba8afef6124d19d2c111934c2a5160370c449dcff5e5114b8b",
+  "archiveSizeBytes": 6042,
+  "archiveSha256": "4f899152d669b4b09182682a7cd1210fb4fd9f1c16f419bd11ba6a55a1b6af91",
+  "lineExitDurationUs": 1100000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "visuals.mesh2d",
+    "visuals.polyline",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "stained-halo-mandala",
+      "kind": "controller",
+      "name": "几何圣环法阵",
+      "entryType": "StainedHaloMandala",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "haloRadiusPx",
+        "ringThicknessPx",
+        "sealLineWidthPx",
+        "rotationSpeed",
+        "runeCount",
+        "peakScale",
+        "glowBlurPx",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "haloRings",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "outerStar",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "innerSeal",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "runeShards",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 56,
+      "id": "haloRadiusPx",
+      "label": "圣环最大半径",
+      "max": 110,
+      "min": 24,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 4.5,
+      "id": "ringThicknessPx",
+      "label": "法阵环带宽度",
+      "max": 14,
+      "min": 1.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2,
+      "id": "sealLineWidthPx",
+      "label": "星阵线宽",
+      "max": 5,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.1,
+      "id": "rotationSpeed",
+      "label": "旋转角速度",
+      "max": 4,
+      "min": -4,
+      "type": "number"
+    },
+    {
+      "default": 8,
+      "id": "runeCount",
+      "label": "环绕符文数",
+      "max": 12,
+      "min": 4,
+      "type": "number"
+    },
+    {
+      "default": 1.12,
+      "id": "peakScale",
+      "label": "重音缩放",
+      "max": 1.5,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": 14,
+      "id": "glowBlurPx",
+      "label": "圣环辉光半径",
+      "max": 36,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.34,
+        "g": 0.78,
+        "r": 0.96
+      },
+      "id": "primaryColor",
+      "label": "圣金主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.8,
+        "b": 0.98,
+        "g": 0.82,
+        "r": 0.38
+      },
+      "id": "secondaryColor",
+      "label": "琉璃副色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 668,
+      "sha256": "02866c1e7ce827d820572ed82c67332a555d4a074213a336e250f46068902973"
+    },
+    {
+      "path": "src/StainedHaloMandala.cs",
+      "role": "csharp",
+      "sizeBytes": 17079,
+      "sha256": "110ff12c5e2ea9bec3f5673f4fc6159d48202e01ba1a8affb88eeb8abe419448"
+    }
+  ],
+  "readme": "# 几何圣环法阵 (`mako.stained-halo-mandala`)\n\n基于 SDK 2.10 `visuals.mesh2d`、`visuals.polyline`、`visuals.instances` 与 `visuals.layers.extended` 打造的奇幻几何圣环演出：\n\n- **多层旋转法阵**：在歌词后方绘制同心圣环环带、多边形星阵折线以及可调数量的环绕几何符文，以稳定角速度相向旋转。\n- **重音圣光脉冲**：随演唱重音轻微放大并绽放圣金与琉璃双色辉光，退场时法阵优雅收敛。\n- **核心参数**：可调圣环最大半径、法阵环带宽度、星阵线宽、旋转角速度、环绕符文数、重音缩放、圣环辉光半径以及圣金/琉璃双色。\n"
+}

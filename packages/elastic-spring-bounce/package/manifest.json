@@ -1,0 +1,162 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.elastic-spring-bounce",
+  "name": "弹簧物理弹跳",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ElasticSpringBounce.cs",
+      "role": "csharp",
+      "sha256": "3e8119283600a67b91f889e694b60a4e1a3015380ac6d01c077f05d4bdba025e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "27ab7051adaf539e88be28754681fe39d2a06cd0435a5e91a8aaafaf08b42d66"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "springAmplitude",
+      "type": "number",
+      "label": "弹跳形变幅度",
+      "default": 0.30,
+      "min": 0.05,
+      "max": 0.70
+    },
+    {
+      "id": "bounceLiftPx",
+      "type": "number",
+      "label": "弹起高度",
+      "default": 20.0,
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "naturalFreqHz",
+      "type": "number",
+      "label": "弹簧频率",
+      "default": 3.6,
+      "min": 1.0,
+      "max": 10.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "dampingRatio",
+      "type": "number",
+      "label": "阻尼衰减",
+      "default": 5.0,
+      "min": 1.0,
+      "max": 14.0
+    },
+    {
+      "id": "rubyDelayMs",
+      "type": "number",
+      "label": "注音共振延迟",
+      "default": 45.0,
+      "min": 0.0,
+      "max": 200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "辉光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "辉光强度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "辉光颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.62,
+        "b": 0.85,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "elastic-spring-bounce",
+      "kind": "controller",
+      "name": "弹簧物理弹跳",
+      "entryType": "ElasticSpringBounce",
+      "parameters": [
+        "springAmplitude",
+        "bounceLiftPx",
+        "naturalFreqHz",
+        "dampingRatio",
+        "rubyDelayMs",
+        "glowBlurPx",
+        "glowOpacity",
+        "glowColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "familyTransform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "baseTransform",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "cluster.affine",
+    "style.glow",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

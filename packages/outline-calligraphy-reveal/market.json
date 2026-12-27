@@ -1,0 +1,37 @@
+{
+  "slug": "outline-calligraphy-reveal",
+  "packageId": "mako.outline-calligraphy-reveal",
+  "title": "轮廓循迹描摹显现",
+  "subtitle": "Outline Calligraphy Reveal",
+  "summary": "沿真实字形轮廓循迹描摹光墨与笔锋流光显现文字，结合字形 SDF 显影图与附着粒子演绎现代书法入退场。",
+  "category": "hybrid",
+  "tags": [
+    "字形轮廓",
+    "书法描摹",
+    "字形SDF",
+    "混合入退场"
+  ],
+  "uses": [
+    "transition",
+    "experimental"
+  ],
+  "looks": [
+    "ink",
+    "spark",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 7,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "国风雅韵",
+    "和风抒情",
+    "钢琴独唱"
+  ]
+}

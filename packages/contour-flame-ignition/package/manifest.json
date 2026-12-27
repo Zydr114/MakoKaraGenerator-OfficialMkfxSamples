@@ -1,0 +1,266 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.contour-flame-ignition",
+  "name": "轮廓烈焰蔓延燃烧",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ContourFlameIgnition.cs",
+      "role": "csharp",
+      "sha256": "eed4995e598b73a664fb4d266b00805211e96d048731990b40a81e92b47229a5"
+    },
+    {
+      "path": "graphs/ember.json",
+      "role": "graph",
+      "sha256": "00218f52bf2035f2c2d38c5f9165a5126f01ec86af6a89e1bb7ec123d1f44b1b"
+    },
+    {
+      "path": "shaders/ember.program.json",
+      "role": "shaderProgram",
+      "sha256": "c0d2e3e4b39b94347cc744202805bc5093af1267aeec3c977dc4bc5c978b99d3"
+    },
+    {
+      "path": "shaders/ember.sksl",
+      "role": "shader",
+      "sha256": "66125b903fcbb0016a5190fd75a2ab0cf47c0b12e1c2db390a47962324d25b03"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bd32d36b7622d572f44e26b1352cddf9af67a2251357db037def18f8963f4f32"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "flameHeightPx",
+      "type": "number",
+      "label": "烈焰升腾高度",
+      "default": 44.0,
+      "min": 14.0,
+      "max": 110.0,
+      "unit": "px"
+    },
+    {
+      "id": "emberIntensity",
+      "type": "number",
+      "label": "余烬灼烧强度",
+      "default": 0.85,
+      "min": 0.1,
+      "max": 1.5
+    },
+    {
+      "id": "sparkDensity",
+      "type": "number",
+      "label": "火焰与火星密度",
+      "default": 1.15,
+      "min": 0.4,
+      "max": 2.0
+    },
+    {
+      "id": "coreColor",
+      "type": "color",
+      "label": "焰心白金颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.94,
+        "b": 0.68,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "tipColor",
+      "type": "color",
+      "label": "焰尖赤红颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.22,
+        "b": 0.04,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "contour-flame-ignition",
+      "kind": "controller",
+      "name": "轮廓烈焰蔓延燃烧",
+      "entryType": "ContourFlameIgnition",
+      "parameters": [
+        "flameHeightPx",
+        "emberIntensity",
+        "sparkDensity",
+        "coreColor",
+        "tipColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "material.layer.transient",
+            "material.uniform",
+            "graph.params.dynamic",
+            "style.glow.transient"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flameBack",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flameCore",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flameMesh",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "emberDots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flameSweep",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "contourFire",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "emberSparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "ember-tint",
+      "kind": "material",
+      "name": "熔岩余烬材质",
+      "graph": "graphs/ember.json",
+      "parameters": [
+        "emberIntensity"
+      ],
+      "regions": [
+        "fill"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "solid",
+        "color": "#FF6B18FF"
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "token.opacity",
+    "line.exit",
+    "style.glow.transient",
+    "material.layer.transient",
+    "material.uniform",
+    "graph.params.dynamic",
+    "material.localUV",
+    "shader.stdlib.v1",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.mesh2d",
+    "visuals.layers.extended",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": [
+    {
+      "id": "flameSweep",
+      "kind": "cursor",
+      "maxLifetimeUs": 600000
+    },
+    {
+      "id": "contourFire",
+      "kind": "cursor",
+      "maxLifetimeUs": 550000
+    },
+    {
+      "id": "emberSparks",
+      "kind": "cursor",
+      "maxLifetimeUs": 1000000
+    }
+  ]
+}

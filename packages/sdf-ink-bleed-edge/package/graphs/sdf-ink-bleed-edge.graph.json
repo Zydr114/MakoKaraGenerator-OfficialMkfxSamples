@@ -1,0 +1,145 @@
+{
+  "graphVersion": 1,
+  "id": "sdf-ink-bleed-edge",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "bleedRadiusPx",
+    "paperGrainScale",
+    "wetnessBoost",
+    "inkWashColor",
+    "edgeRimColor"
+  ],
+  "nodes": [
+    {
+      "id": "sungMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:sung",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "sungHalo",
+      "op": "Blur",
+      "input": "node:sungMask",
+      "sigmaPx": 7.0,
+      "bounds": { "expandPx": 21, "maxExpandPx": 24, "maxSampleOffsetPx": 24 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bleedField",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/ink-bleed-field.program.json",
+      "children": {
+        "original": "input:original",
+        "sungHalo": "node:sungHalo",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "bleedRadiusPx": "parameter:bleedRadiusPx",
+        "paperGrainScale": "parameter:paperGrainScale",
+        "wetnessBoost": "parameter:wetnessBoost",
+        "inkWashColor": "parameter:inkWashColor",
+        "edgeRimColor": "parameter:edgeRimColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "softDiffuse",
+      "op": "Blur",
+      "input": "node:bleedField",
+      "sigmaPx": 1.25,
+      "bounds": { "expandPx": 4, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/sdf-ink-bleed-edge.program.json",
+      "children": {
+        "original": "input:original",
+        "diffusedWash": "node:softDiffuse",
+        "sungHalo": "node:sungHalo",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "bleedRadiusPx": "parameter:bleedRadiusPx",
+        "paperGrainScale": "parameter:paperGrainScale",
+        "wetnessBoost": "parameter:wetnessBoost",
+        "inkWashColor": "parameter:inkWashColor",
+        "edgeRimColor": "parameter:edgeRimColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 40
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

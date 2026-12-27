@@ -1,0 +1,143 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.kinetic-shutter-whip",
+  "name": "摇镜高速快门",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:518951ed8c38885eab3a314fccc1ab294c34c29f97b681858aab77af7af1b50b",
+  "archiveSizeBytes": 4687,
+  "archiveSha256": "1e0e2d663bc6122ec3310dc3ce5ff31aae56190cc84b44fb46da0ac874006563",
+  "lineExitDurationUs": 560000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.affine",
+    "line.exit",
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "kinetic-shutter-whip",
+      "kind": "controller",
+      "name": "摇镜高速快门",
+      "entryType": "KineticShutterWhip",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "whipDistancePx",
+        "enterDurationMs",
+        "kickPx",
+        "shearAmount",
+        "speedLineOpacity",
+        "speedLineColor"
+      ],
+      "outputs": [
+        {
+          "id": "line-transform",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "token-transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "token-style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "speedlines",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 540,
+      "id": "whipDistancePx",
+      "label": "甩镜行程",
+      "max": 1200,
+      "min": 120,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 280,
+      "id": "enterDurationMs",
+      "label": "入场快门时长",
+      "max": 800,
+      "min": 100,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 14,
+      "id": "kickPx",
+      "label": "音拍微震幅",
+      "max": 40,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.26,
+      "id": "shearAmount",
+      "label": "快门切变斜率",
+      "max": 0.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.82,
+      "id": "speedLineOpacity",
+      "label": "速度线不透明度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.9,
+        "r": 0.56
+      },
+      "id": "speedLineColor",
+      "label": "速度线颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 664,
+      "sha256": "6c43191a6e3aa09a9bc18fa4dbf195204588c38e89f89d2ad16facaeda4f91b9"
+    },
+    {
+      "path": "src/KineticShutterWhip.cs",
+      "role": "csharp",
+      "sizeBytes": 12066,
+      "sha256": "6af2a380294849bc8bfd6a827eec9c77be4d12d62bbbb307b49c29ab6f3bb968"
+    }
+  ],
+  "readme": "# 摇镜高速快门 (`mako.kinetic-shutter-whip`)\n\n专为 SDK 2.9 多采样快门运动模糊设计的横向摇镜快门效果：\n- **入场高速甩镜**：基于 `load.RevealTimeUs` 以指数衰减高速切入画框并耦合水平切变（`Affine2` 行列式恒为 1），迅速定格为清晰锐利的可读正文；\n- **音拍微震**：每个字起唱瞬间触发 140 ms 短促相机微震与轻微推近冲击；\n- **反向甩镜退场**：进入 `ExitReplica` 后向反方向高速甩出画框；\n- **高速速度线**：`EvaluateVisuals` 在高速度窗口沿行投影范围在文字后方绘制水平光学速度线（`DrawSegments` / `BehindText`）。\n"
+}

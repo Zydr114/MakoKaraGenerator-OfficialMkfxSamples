@@ -1,0 +1,36 @@
+{
+  "slug": "kintsugi-porcelain-uv",
+  "packageId": "mako.kintsugi-porcelain-uv",
+  "title": "金缮青瓷裂纹",
+  "subtitle": "Kintsugi Porcelain UV",
+  "summary": "温润青瓷釉面与字形局部 UV 裂纹中流淌赤金金缮脉络的东方器物材质，支持填充与描边双槽位。",
+  "category": "material",
+  "tags": [
+    "金缮青瓷",
+    "东方美学",
+    "字形SDF",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "geometry",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 15,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "国风古韵",
+    "和风抒情",
+    "器乐纯歌"
+  ]
+}

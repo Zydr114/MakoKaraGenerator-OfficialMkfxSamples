@@ -1,0 +1,116 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.venetian-blinds-wipe",
+  "name": "百叶窗切入切出",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VenetianBlindsWipe.cs",
+      "role": "csharp",
+      "sha256": "c17603787e593ea33a3aa1f384e50db708149274bc0f444eac77bc9edf29862b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a22cf4ae90a2791f7b64b46eca062fc45ff0ee67e89276bbd423d340b68cfcbf"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "slats",
+      "type": "number",
+      "label": "百叶扇叶数",
+      "default": 6,
+      "min": 2,
+      "max": 12
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "扇叶错峰延迟",
+      "default": 36.0,
+      "min": 0.0,
+      "max": 150.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "翻开时长",
+      "default": 360.0,
+      "min": 150.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "shearAmount",
+      "type": "number",
+      "label": "斜切倾角",
+      "default": 0.52,
+      "min": -1.0,
+      "max": 1.0
+    },
+    {
+      "id": "exitDriftPx",
+      "type": "number",
+      "label": "退场上浮",
+      "default": 22.0,
+      "min": -80.0,
+      "max": 80.0,
+      "unit": "px"
+    },
+    {
+      "id": "paddingPx",
+      "type": "number",
+      "label": "描边留边",
+      "default": 56.0,
+      "min": 12.0,
+      "max": 120.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "venetian-blinds-wipe",
+      "kind": "controller",
+      "name": "百叶窗切入切出",
+      "entryType": "VenetianBlindsWipe",
+      "parameters": [
+        "slats",
+        "staggerMs",
+        "enterDurationMs",
+        "shearAmount",
+        "exitDriftPx",
+        "paddingPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines"
+      ],
+      "outputs": [
+        {
+          "id": "replace",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 600000
+  },
+  "emitters": []
+}

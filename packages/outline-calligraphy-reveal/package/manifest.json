@@ -1,0 +1,254 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.outline-calligraphy-reveal",
+  "name": "轮廓循迹描摹显现",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/OutlineCalligraphyReveal.cs",
+      "role": "csharp",
+      "sha256": "1078cb8bfd727e661d2ce73764acfeea599d90a278c5f9046676924d04a5b1da"
+    },
+    {
+      "path": "graphs/calligraphy-reveal.json",
+      "role": "graph",
+      "sha256": "7bd5f19c7673864621a4381fe5c085a21558d9f487edb56c903fd0ff44eab5b0"
+    },
+    {
+      "path": "shaders/calligraphy-reveal.program.json",
+      "role": "shaderProgram",
+      "sha256": "175fa7f788363570fe839f2659a3b181a2803e9d48e4dd06109e12d9cfe7ab8a"
+    },
+    {
+      "path": "shaders/calligraphy-reveal.sksl",
+      "role": "shader",
+      "sha256": "099f193e36b0256e58203fd8d702b956d192542ad560f730b75620a01525a5d8"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6a0a5d40889d35b0fa359a8791eaf0539390e081f31060e516935d9f000ddac7"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterDurationMs",
+      "type": "duration",
+      "label": "描摹入场时长",
+      "default": 550000,
+      "min": 150000,
+      "max": 1200000,
+      "unit": "us"
+    },
+    {
+      "id": "strokeWidthPx",
+      "type": "number",
+      "label": "轮廓描线宽度",
+      "default": 3.4,
+      "min": 1.5,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "nibSparkSizePx",
+      "type": "number",
+      "label": "笔尖流光尺寸",
+      "default": 4.2,
+      "min": 0.0,
+      "max": 12.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "扫字辉光半径",
+      "default": 10.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "inkColor",
+      "type": "color",
+      "label": "描摹光墨颜色",
+      "default": {
+        "r": 0.42,
+        "g": 0.92,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "nibColor",
+      "type": "color",
+      "label": "笔锋高光颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.94,
+        "b": 0.72,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "outline-calligraphy-reveal",
+      "kind": "controller",
+      "name": "轮廓循迹描摹显现",
+      "entryType": "OutlineCalligraphyReveal",
+      "parameters": [
+        "enterDurationMs",
+        "strokeWidthPx",
+        "nibSparkSizePx",
+        "glowBlurPx",
+        "inkColor",
+        "nibColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "clusterStyle",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "outlineGraph",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "nibSegments",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "nibDots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "outlineMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sweepMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "calligraphy-reveal-graph",
+      "kind": "graph",
+      "name": "轮廓循迹描摹图",
+      "graph": "graphs/calligraphy-reveal.json",
+      "parameters": [
+        "inkColor",
+        "nibColor",
+        "strokeWidthPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "cluster.opacity",
+    "token.opacity",
+    "style.glow",
+    "line.exit",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local",
+    "material.glyphSdf",
+    "shader.stdlib.v1",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": [
+    {
+      "id": "outlineMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 400000
+    },
+    {
+      "id": "sweepMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 400000
+    }
+  ]
+}

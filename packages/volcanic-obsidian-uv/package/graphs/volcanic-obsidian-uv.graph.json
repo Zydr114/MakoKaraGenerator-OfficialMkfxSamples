@@ -1,0 +1,62 @@
+{
+  "graphVersion": 1,
+  "id": "volcanic-obsidian-uv",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "veinScale",
+    "flowSpeed",
+    "heatIntensity",
+    "crustColor",
+    "magmaColor"
+  ],
+  "nodes": [
+    {
+      "id": "obsidian",
+      "op": "RuntimeShader",
+      "program": "shaders/volcanic-obsidian-uv.program.json",
+      "children": {},
+      "uniforms": {
+        "veinScale": "parameter:veinScale",
+        "flowSpeed": "parameter:flowSpeed",
+        "heatIntensity": "parameter:heatIntensity",
+        "crustColor": "parameter:crustColor",
+        "magmaColor": "parameter:magmaColor"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:obsidian",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

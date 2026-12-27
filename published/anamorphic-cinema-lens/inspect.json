@@ -1,0 +1,126 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.anamorphic-cinema-lens",
+  "name": "变形宽银幕镜头",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f49db6c158fd113469503dfef917d8c40df5a85df04592c93d22593914498a2c",
+  "archiveSizeBytes": 4092,
+  "archiveSha256": "51b2e8930408ae80fae30314dadc0653865ae63146fdc2afd4b00c4601440da4",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "anamorphic-cinema-lens",
+      "kind": "graph",
+      "name": "变形宽银幕镜头",
+      "graph": "graphs/anamorphic-cinema-lens.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "streakIntensity",
+        "bloomIntensity",
+        "aberrationMix",
+        "cyanLensColor",
+        "amberLensColor"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.35,
+      "id": "streakIntensity",
+      "label": "水平拉丝耀斑强度",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "bloomIntensity",
+      "label": "宽银幕柔光强度",
+      "max": 2.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "aberrationMix",
+      "label": "镜头色散权重",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.78,
+        "r": 0.25
+      },
+      "id": "cyanLensColor",
+      "label": "冷青镀膜色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.28,
+        "g": 0.68,
+        "r": 1
+      },
+      "id": "amberLensColor",
+      "label": "琥珀暖斑色调",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 509,
+      "sha256": "bc44da13cabe4ef723f132351053ee7073c90ca5a38554709120798781e5a113"
+    },
+    {
+      "path": "graphs/anamorphic-cinema-lens.graph.json",
+      "role": "graph",
+      "sizeBytes": 4490,
+      "sha256": "d20537078573bf5da15a455a295d345ab6a08b99098de3d0ef5f8c2ad499b926"
+    },
+    {
+      "path": "shaders/anamorphic-cinema-lens.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 629,
+      "sha256": "80fb10286f9b8972c0e97d3e434b3e30b35b114072271d8232ab557c1503024d"
+    },
+    {
+      "path": "shaders/anamorphic-cinema-lens.sksl",
+      "role": "shader",
+      "sizeBytes": 2388,
+      "sha256": "5b189f93eb4968af6ad59399a118c6959298eabdc141d665093ec22efc410d08"
+    }
+  ],
+  "readme": "# 变形宽银幕镜头 (`anamorphic-cinema-lens`)\n\n基于 SDK 2.6 `RGBA16F` 浮点管线（`graph.surface.float`、`graph.nodes.v2`、`graph.space.local`、`shader.stdlib.v1`）的宽银幕光学特效：\n- 串联 `ExtractBrightness` -> 柔和预处理 `Blur` -> 双级水平 `DirectionalBlur`（`angleDeg: 0`）-> `ChromaticAberration` -> `Bloom` -> `Vignette`；\n- 通过 `RuntimeShader` 将冷青镀膜与琥珀暖斑色散拉丝耀斑叠加到已唱高光区域，同时保护字形核心锐利清晰。\n"
+}

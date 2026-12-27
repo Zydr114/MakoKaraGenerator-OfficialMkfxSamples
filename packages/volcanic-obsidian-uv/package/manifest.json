@@ -1,0 +1,149 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.volcanic-obsidian-uv",
+  "name": "黑曜岩浆脉络",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/volcanic-obsidian-uv.graph.json",
+      "role": "graph",
+      "sha256": "a7c7f79ed3729288db8c7f9e408a5b61feac025bebe79fcde7bad5bea45baf1e"
+    },
+    {
+      "path": "shaders/volcanic-obsidian-uv.program.json",
+      "role": "shaderProgram",
+      "sha256": "09d3b389a6403cfe09b539220073d69575c3c01cc016ed2fd37bebab762e930b"
+    },
+    {
+      "path": "shaders/volcanic-obsidian-uv.sksl",
+      "role": "shader",
+      "sha256": "12083d582eb6f9c6ff7b5cc9a4ed4683a9cf25b9b98b6e5ea5d738fe506d004a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "53e953fc78dc016dd4897fb18706621a0f1949c54cae618e6c69ea1fe472d657"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "veinScale",
+      "type": "number",
+      "label": "熔脉密度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.5
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "岩浆流速",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 3.0
+    },
+    {
+      "id": "heatIntensity",
+      "type": "number",
+      "label": "炽热强度",
+      "default": 1.2,
+      "min": 0.3,
+      "max": 2.2
+    },
+    {
+      "id": "crustColor",
+      "type": "color",
+      "label": "玄武岩色",
+      "default": {
+        "r": 0.11,
+        "g": 0.12,
+        "b": 0.16,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "magmaColor",
+      "type": "color",
+      "label": "熔岩炽色",
+      "default": {
+        "r": 1.0,
+        "g": 0.36,
+        "b": 0.06,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "volcanic-obsidian-uv",
+      "kind": "material",
+      "name": "黑曜岩浆脉络",
+      "graph": "graphs/volcanic-obsidian-uv.graph.json",
+      "parameters": [
+        "veinScale",
+        "flowSpeed",
+        "heatIntensity",
+        "crustColor",
+        "magmaColor"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#262834FF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#A6280AFF"
+            },
+            {
+              "offset": 1,
+              "color": "#FF9A2EFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

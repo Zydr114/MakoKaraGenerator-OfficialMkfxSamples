@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "audio-equalizer-skyline",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    },
+    {
+      "name": "beat",
+      "exportId": "audio-equalizer-skyline",
+      "mount": "instance",
+      "binding": "project",
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {}
+    }
+  ]
+}

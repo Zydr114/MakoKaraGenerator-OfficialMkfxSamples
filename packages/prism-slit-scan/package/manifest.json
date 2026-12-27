@@ -1,0 +1,140 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.prism-slit-scan",
+  "name": "棱镜狭缝摄影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PrismSlitScan.cs",
+      "role": "csharp",
+      "sha256": "bdf6ad16bd53c8bc49810008016f4213c1b09ebeaf102329db1da4ea10ab9d26"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "5dc07bddc629a1de23a77cfab137119ccb50bdc911263be4d284788e38cb24dc"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "slitCount",
+      "type": "integer",
+      "label": "狭缝切片数",
+      "default": 32,
+      "min": 8,
+      "max": 48
+    },
+    {
+      "id": "waveAmplitudePx",
+      "type": "number",
+      "label": "卷帘波幅",
+      "default": 15.0,
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "waveWidthRatio",
+      "type": "number",
+      "label": "波峰宽度占比",
+      "default": 0.24,
+      "min": 0.08,
+      "max": 0.60
+    },
+    {
+      "id": "prismOffsetPx",
+      "type": "number",
+      "label": "棱镜色散偏移",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "prismOpacity",
+      "type": "number",
+      "label": "色散残影透明度",
+      "default": 0.52,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "paddingPx",
+      "type": "number",
+      "label": "留边扩展像素",
+      "default": 48.0,
+      "min": 16.0,
+      "max": 96.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "prism-slit-scan",
+      "kind": "controller",
+      "name": "棱镜狭缝摄影",
+      "entryType": "PrismSlitScan",
+      "parameters": [
+        "slitCount",
+        "waveAmplitudePx",
+        "waveWidthRatio",
+        "prismOffsetPx",
+        "prismOpacity",
+        "paddingPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "stage",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "prism-cyan",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "prism-magenta",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

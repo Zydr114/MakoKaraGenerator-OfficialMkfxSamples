@@ -1,0 +1,156 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.shoji-unfold",
+  "name": "障子折扇展合",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:847ca1ed690e9db8dcaae92bf70ddfb61dfb2b3e4b390323aa53b61380aa5f5a",
+  "archiveSizeBytes": 3937,
+  "archiveSha256": "f5a9ec9fda3557776f43e7f270058553df98e5f587dce89cac48ddde354beae1",
+  "lineExitDurationUs": 650000,
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement",
+    "token.affine",
+    "style.glow",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "shoji-unfold",
+      "kind": "controller",
+      "name": "障子折扇展合",
+      "entryType": "ShojiUnfold",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines"
+      ],
+      "parameters": [
+        "panels",
+        "enterDurationMs",
+        "exitSlidePx",
+        "paddingPx",
+        "liftPx",
+        "glowBlurPx",
+        "glowOpacity",
+        "accentColor"
+      ],
+      "outputs": [
+        {
+          "id": "replace",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ]
+        },
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6,
+      "id": "panels",
+      "label": "折扇扇面数",
+      "max": 12,
+      "min": 2,
+      "type": "number"
+    },
+    {
+      "default": 520,
+      "id": "enterDurationMs",
+      "label": "展扇时长",
+      "max": 1500,
+      "min": 150,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 48,
+      "id": "exitSlidePx",
+      "label": "合拢滑移",
+      "max": 160,
+      "min": -160,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 64,
+      "id": "paddingPx",
+      "label": "描边留边",
+      "max": 140,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 6,
+      "id": "liftPx",
+      "label": "演唱微浮",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 10,
+      "id": "glowBlurPx",
+      "label": "暖光半径",
+      "max": 36,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.65,
+      "id": "glowOpacity",
+      "label": "暖光强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.56,
+        "g": 0.84,
+        "r": 1
+      },
+      "id": "accentColor",
+      "label": "纸灯暖色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 623,
+      "sha256": "594fdb41d22701477eaffe271efd233df0b2a94266a241624fdacd8c05db6a6d"
+    },
+    {
+      "path": "src/ShojiUnfold.cs",
+      "role": "csharp",
+      "sizeBytes": 7677,
+      "sha256": "0b050cc0268f10294da63d988f0ff4df80a3b241cf72c52e55c10869d8f32835"
+    }
+  ],
+  "readme": "# 障子折扇展合 (`mako.shoji-unfold`)\n\n基于 SDK 2.10 `visuals.textSurface`、`visuals.replacement` 本体接管与留边切片实现的和风折扇屏风展合出入场效果：\n\n- **多扇面折叠展合**：将整行歌词表面按可调扇面数切分（自带描边留边保护），入场时如和室障子折扇逐面展开，退场时顺滑折叠合拢滑离。\n- **纸灯暖光氛围**：演唱期间附带柔和微浮与纸灯暖色辉光，质感温润克制。\n- **核心参数**：可调折扇扇面数、展扇时长、合拢滑移、描边留边、演唱微浮以及纸灯暖光半径/强度/颜色。\n"
+}

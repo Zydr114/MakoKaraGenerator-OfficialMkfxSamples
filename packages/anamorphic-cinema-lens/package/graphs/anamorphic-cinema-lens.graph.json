@@ -1,0 +1,163 @@
+{
+  "graphVersion": 1,
+  "id": "anamorphic-cinema-lens",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "streakIntensity",
+    "bloomIntensity",
+    "aberrationMix",
+    "cyanLensColor",
+    "amberLensColor"
+  ],
+  "nodes": [
+    {
+      "id": "sungMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:sung",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bright",
+      "op": "ExtractBrightness",
+      "input": "node:sungMask",
+      "threshold": 0.22,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "preSoften",
+      "op": "Blur",
+      "input": "node:bright",
+      "sigmaPx": 3.5,
+      "bounds": { "expandPx": 11, "maxExpandPx": 11, "maxSampleOffsetPx": 11 },
+      "edge": "transparent"
+    },
+    {
+      "id": "streakInner",
+      "op": "DirectionalBlur",
+      "input": "node:preSoften",
+      "angleDeg": 0.0,
+      "radiusPx": 26.0,
+      "bounds": { "expandPx": 26, "maxExpandPx": 26, "maxSampleOffsetPx": 26 },
+      "edge": "transparent"
+    },
+    {
+      "id": "streak",
+      "op": "DirectionalBlur",
+      "input": "node:streakInner",
+      "angleDeg": 0.0,
+      "radiusPx": 54.0,
+      "bounds": { "expandPx": 54, "maxExpandPx": 54, "maxSampleOffsetPx": 54 },
+      "edge": "transparent"
+    },
+    {
+      "id": "aberration",
+      "op": "ChromaticAberration",
+      "input": "node:streak",
+      "offsetPx": [8.0, 0.0],
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "bloom",
+      "op": "Bloom",
+      "input": "node:sungMask",
+      "threshold": 0.20,
+      "intensity": 1.35,
+      "radiusPx": 16.0,
+      "bounds": { "expandPx": 48, "maxExpandPx": 48, "maxSampleOffsetPx": 48 },
+      "edge": "transparent"
+    },
+    {
+      "id": "vignette",
+      "op": "Vignette",
+      "input": "node:aberration",
+      "center": [0.5, 0.5],
+      "radiusPx": 520.0,
+      "strength": 0.20,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/anamorphic-cinema-lens.program.json",
+      "children": {
+        "original": "input:original",
+        "streak": "node:vignette",
+        "bloom": "node:bloom",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "streakIntensity": "parameter:streakIntensity",
+        "bloomIntensity": "parameter:bloomIntensity",
+        "aberrationMix": "parameter:aberrationMix",
+        "cyanLensColor": "parameter:cyanLensColor",
+        "amberLensColor": "parameter:amberLensColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 112 },
+  "composite": { "mode": "sourceOver" }
+}

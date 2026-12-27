@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/anamorphic-cinema-lens.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "streakIntensity", "type": "float" },
+    { "name": "bloomIntensity", "type": "float" },
+    { "name": "aberrationMix", "type": "float" },
+    { "name": "cyanLensColor", "type": "color" },
+    { "name": "amberLensColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "streak", "type": "color" },
+    { "name": "bloom", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

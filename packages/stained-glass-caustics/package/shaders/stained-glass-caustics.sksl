@@ -1,0 +1,124 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+
+uniform shader background;
+uniform shader coverage;
+uniform float cellScale;
+uniform float refractPx;
+uniform float leadWidth;
+uniform float causticBoost;
+
+float2 cellHash2(float2 p) {
+    float3 q = fract(float3(p.x, p.y, p.x) * float3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.xx + q.yz) * q.zy);
+}
+
+// Returns float4(f1, borderDist, cellIdX, cellIdY)
+float4 glassVoronoi(float2 x) {
+    float2 n = floor(x);
+    float2 f = fract(x);
+
+    float2 mg = float2(0.0);
+    float2 mr = float2(0.0);
+    float2 bestId = float2(0.0);
+    float md = 8.0;
+
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = float2(float(i), float(j));
+            float2 o = cellHash2(n + g);
+            float2 r = g + (0.15 + 0.70 * o) - f;
+            float d = dot(r, r);
+            if (d < md) {
+                md = d;
+                mr = r;
+                mg = g;
+                bestId = o;
+            }
+        }
+    }
+
+    float border = 8.0;
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = mg + float2(float(i), float(j));
+            float2 o = cellHash2(n + g);
+            float2 r = g + (0.15 + 0.70 * o) - f;
+            if (dot(mr - r, mr - r) > 0.00001) {
+                border = min(border, dot(0.5 * (mr + r), normalize(r - mr)));
+            }
+        }
+    }
+
+    return float4(sqrt(md), border, bestId.x, bestId.y);
+}
+
+float3 sampleBgRgb(half4 c) {
+    return c.a > 0.001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.08, 0.11, 0.18);
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.6);
+
+    // Anchor Voronoi stained-glass facets in lineLocal with subtle glyphUV warp
+    float2 cellPos = mako.lineLocal * 0.036 * cellScale + (mako.glyphUV - 0.5) * 0.35;
+    float4 cell = glassVoronoi(cellPos);
+    float f1 = cell.x;
+    float borderDist = cell.y;
+    float2 facetId = cell.zw;
+
+    // Facet tilt normal for refractive chromatic backdrop sampling
+    float2 tilt = (facetId - 0.5) * 2.0;
+    float2 edgeNormal = normalize(tilt + float2(0.001, -0.001));
+    float2 refrOffset = tilt * refractPx * (0.65 + 0.45 * sungMask);
+    float2 dispOffset = edgeNormal * (1.6 + 2.4 * sungMask);
+
+    float3 bgR = sampleBgRgb(background.eval(coord + refrOffset + dispOffset));
+    float3 bgG = sampleBgRgb(background.eval(coord + refrOffset));
+    float3 bgB = sampleBgRgb(background.eval(coord + refrOffset - dispOffset));
+    float3 refractedBg = float3(bgR.r, bgG.g, bgB.b);
+
+    // Jewel-toned cathedral glass hue via oklchToRgb
+    float hue = fract(facetId.x * 0.92 + facetId.y * 0.37 + mako.lineUV.x * 0.45 + 0.08 * sungMask);
+    float3 jewelDark = oklchToRgb(float3(0.56, 0.17, hue * 6.2831853));
+    float3 jewelBright = oklchToRgb(float3(0.79, 0.21, fract(hue + 0.05) * 6.2831853));
+    float3 glassTint = mix(jewelDark, jewelBright, sungMask);
+
+    // Sunlit caustic web using stdlib voronoi
+    float2 cUv = rotate2D(cellPos * 1.45, 0.4) + float2(mako.time * 0.28, -mako.time * 0.21);
+    float vCaustic = voronoi(cUv);
+    float causticNet = pow(saturate01(1.0 - abs(vCaustic - 0.38) * 3.8), 3.0);
+    float causticWave = 0.5 + 0.5 * sin(f1 * 10.0 - mako.time * 2.8 + facetId.x * 6.28);
+    float caustic = (causticNet * 0.72 + causticWave * 0.28) * causticBoost;
+
+    // Combine refracted backdrop with jewel glass transmission & sunlit caustics
+    float3 glassBody = mix(refractedBg, glassTint, 0.48 + 0.14 * sungMask);
+    glassBody *= (0.68 + 0.52 * glassTint);
+    glassBody += glassTint * (0.30 + 0.55 * sungMask) * (1.0 - smoothstep(0.0, 0.75, f1));
+    glassBody += (glassTint * 0.6 + float3(1.0, 0.96, 0.84) * 0.5) * caustic * (0.28 + 0.72 * sungMask);
+
+    // Radiant sunlit sweep frontier flare
+    float3 sunFlash = mix(glassTint, float3(1.0, 0.97, 0.88), 0.7);
+    glassBody += sunFlash * frontier * (0.55 + 0.65 * causticNet) * causticBoost;
+
+    // Crisp dark lead-came borders with subtle metallic ridge
+    float leadMask = 1.0 - smoothstep(leadWidth * 0.65, leadWidth * 1.15, borderDist);
+    float leadRidge = smoothstep(leadWidth * 0.15, leadWidth * 0.65, borderDist) * (1.0 - smoothstep(leadWidth * 0.65, leadWidth * 1.0, borderDist));
+    float3 leadColor = float3(0.09, 0.10, 0.13) + float3(0.24, 0.27, 0.33) * leadRidge * (0.5 + 0.5 * sungMask);
+
+    float3 rgb = mix(glassBody, leadColor, leadMask * 0.92);
+    rgb = clamp(rgb, 0.0, 1.0);
+
+    half alpha = clamp(cov, 0.0, 1.0);
+    return half4(rgb * float(alpha), alpha);
+}

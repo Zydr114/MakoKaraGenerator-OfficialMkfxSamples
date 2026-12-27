@@ -1,0 +1,44 @@
+{
+  "graphVersion": 1,
+  "id": "crt-phosphor-matrix",
+  "inputs": [],
+  "parameters": [
+    "pixelPitchPx",
+    "scanlineDepth",
+    "phosphorBoost",
+    "unsungTint",
+    "sungTint"
+  ],
+  "nodes": [
+    {
+      "id": "crt",
+      "op": "RuntimeShader",
+      "program": "shaders/crt-phosphor-matrix.program.json",
+      "children": {},
+      "uniforms": {
+        "pixelPitchPx": "parameter:pixelPitchPx",
+        "scanlineDepth": "parameter:scanlineDepth",
+        "phosphorBoost": "parameter:phosphorBoost",
+        "unsungTint": "parameter:unsungTint",
+        "sungTint": "parameter:sungTint"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:crt",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

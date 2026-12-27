@@ -1,0 +1,71 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+
+uniform shader original;
+uniform shader diffusedWash;
+uniform shader sungHalo;
+uniform shader glyph;
+uniform shader sung;
+
+uniform float bleedRadiusPx;
+uniform float paperGrainScale;
+uniform float wetnessBoost;
+layout(color) uniform float4 inkWashColor;
+layout(color) uniform float4 edgeRimColor;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    half4 wash = diffusedWash.eval(p);
+    half glyphCov = glyph.eval(p).a;
+    half sungCov = sung.eval(p).a;
+    float haloA = float(sungHalo.eval(p).a);
+
+    float d = mako.glyphDistance;
+    float isSwept = saturate01(max(float(sungCov), smoothstep(0.0, 0.045, haloA)));
+
+    float scale = max(5.0, paperGrainScale);
+    float2 lp = mako.lineLocal;
+    float2 curl = curlNoise(lp / (scale * 1.9));
+    float grain = fbm(lp / scale + curl * 0.55);
+    float fineFiber = fbm(rotate2D(lp / (scale * 0.42), 0.72) - curl * 0.35);
+
+    float dWarped = d - ((grain - 0.5) * 6.4 + (fineFiber - 0.5) * 3.0 + curl.x * 2.0);
+
+    float age = mako.sweepAge;
+    float wetSurge = (age >= 0.0) ? exp(-age * 1.45) : 0.0;
+    float dryMix = (age >= 0.0) ? smoothstep(0.0, 1.35, age) : 0.0;
+
+    float maxBleed = clamp(bleedRadiusPx, 3.0, 18.0);
+    float reach = (2.2 + maxBleed * (0.64 + 0.46 * wetSurge * clamp(wetnessBoost, 0.2, 2.2))) * isSwept;
+
+    // Crisp rice-paper capillary outer accumulation ring (水墨积墨水线) + inner tide mark
+    float outerRing = exp(-pow((dWarped - max(1.0, reach - 0.9)) / 1.55, 2.0));
+    float innerRing = exp(-pow((dWarped - max(0.8, reach * 0.54)) / 1.65, 2.0)) * 0.52;
+    float capillaryRing = saturate01(outerRing + innerRing)
+                        * smoothstep(0.6, 2.5, reach)
+                        * (0.65 + 0.45 * fineFiber)
+                        * isSwept;
+
+    // Subtle velvety calligraphy ink edge settle right along swept glyph perimeter
+    float dryEdge = exp(-abs(d) * 0.95) * isSwept * float(glyphCov) * float(orig.a) * (0.24 + 0.28 * dryMix);
+
+    float3 ringRgb = mix(inkWashColor.rgb * 0.55, edgeRimColor.rgb, 0.55);
+    float ringAlpha = saturate01(capillaryRing * 0.85 * edgeRimColor.a);
+
+    // Combine diffused outer wash + crisp capillary ring behind crisp original karaoke glyph
+    float washA = clamp(float(wash.a) * 1.15, 0.0, 1.0) * isSwept;
+    float3 washRgb = clamp(float3(wash.rgb) * 1.15, 0.0, washA) * isSwept;
+
+    float haloAlpha = saturate01(washA + ringAlpha * (1.0 - washA * 0.45));
+    float3 haloRgb = washRgb * (1.0 - ringAlpha * 0.40) + ringRgb * ringAlpha;
+
+    // Keep original glyph on top razor-sharp & readable on both light washi and dark midnight-silk
+    float origA = clamp(float(orig.a), 0.0, 1.0);
+    float3 tintedOrigRgb = mix(float3(orig.rgb), float3(orig.rgb) * (0.82 + 0.18 * inkWashColor.rgb), dryEdge);
+
+    float outAlpha = saturate01(origA + haloAlpha * (1.0 - origA));
+    float3 outRgb = tintedOrigRgb + haloRgb * (1.0 - origA);
+
+    return half4(clamp(outRgb, 0.0, outAlpha), outAlpha);
+}

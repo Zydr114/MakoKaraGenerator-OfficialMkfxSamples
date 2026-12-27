@@ -1,0 +1,119 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.radial-zoom-focus",
+  "name": "变焦推镜脉冲",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/radial-zoom-focus.graph.json",
+      "role": "graph",
+      "sha256": "82eb7e4ceb03d6e80f6441d9bc8b75678ccf4fba8d289057f040f3ec3202fde3"
+    },
+    {
+      "path": "shaders/radial-zoom-focus.program.json",
+      "role": "shaderProgram",
+      "sha256": "4df090a33965cec92e509eadd8f79a3fa3ec85775c6cc34902f2cda9582d6eff"
+    },
+    {
+      "path": "shaders/radial-zoom-focus.sksl",
+      "role": "shader",
+      "sha256": "7647af9c8d54f68d669508d3b80a0b03491e3c19fef88a505ce280e609460a0f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "61be3b3d54ae80e1f3d68ab6487aae5f5b4d0c0c462f4fbc2c942f1fbbad0763"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "zoomStrength",
+      "type": "number",
+      "label": "变焦拉伸强度",
+      "default": 1.35,
+      "min": 0.0,
+      "max": 3.0
+    },
+    {
+      "id": "pulseWidthSec",
+      "type": "number",
+      "label": "脉冲持续窗口",
+      "default": 0.42,
+      "min": 0.10,
+      "max": 1.20,
+      "unit": "s"
+    },
+    {
+      "id": "aberrationMix",
+      "type": "number",
+      "label": "色散分离混合",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "emissionGain",
+      "type": "number",
+      "label": "高光辉映增益",
+      "default": 1.45,
+      "min": 0.0,
+      "max": 3.0
+    },
+    {
+      "id": "flareColor",
+      "type": "color",
+      "label": "推镜光晕色调",
+      "default": {
+        "r": 0.38,
+        "g": 0.86,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "radial-zoom-focus",
+      "kind": "graph",
+      "name": "变焦推镜脉冲",
+      "graph": "graphs/radial-zoom-focus.graph.json",
+      "parameters": [
+        "zoomStrength",
+        "pulseWidthSec",
+        "aberrationMix",
+        "emissionGain",
+        "flareColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

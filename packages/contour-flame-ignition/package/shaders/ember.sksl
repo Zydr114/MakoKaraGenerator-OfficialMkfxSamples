@@ -1,0 +1,24 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform float emberIntensity;
+uniform float timeSeconds;
+
+half4 main(float2 p) {
+    float2 uv = mako.glyphUV;
+    float turb = fbm(uv * 4.5 - float2(0.0, timeSeconds * 2.2));
+    float sweepAge = mako.sweepAge;
+
+    // Hot white-gold flash right at ignition frontier (sweepAge ~ 0..0.4s), settling to glowing coal
+    float ignitionFlash = (sweepAge >= 0.0) ? exp(-sweepAge * 3.8) : 0.0;
+    float edgeHeat = clamp(1.0 - smoothstep(0.08, 0.48, length(uv - float2(0.5, 0.5))), 0.0, 1.0);
+    float heat = clamp((0.35 + 0.65 * turb + 0.75 * ignitionFlash + 0.25 * (1.0 - edgeHeat)) * emberIntensity, 0.0, 1.0);
+
+    float3 crimson = float3(0.88, 0.14, 0.03);
+    float3 amber = float3(1.0, 0.48, 0.06);
+    float3 hotCore = float3(1.0, 0.92, 0.58);
+
+    float3 rgb = mix(crimson, amber, smoothstep(0.15, 0.65, heat));
+    rgb = mix(rgb, hotCore, smoothstep(0.65, 1.0, heat));
+    return half4(clamp(rgb, 0.0, 1.0), 1.0);
+}

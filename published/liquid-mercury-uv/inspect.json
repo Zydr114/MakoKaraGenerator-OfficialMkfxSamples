@@ -1,0 +1,132 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.liquid-mercury-uv",
+  "name": "液态水银流光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:61f12ee237f0fecd97657c1cd7e959f273200007ec8cb726d73e8601fb7fa7d5",
+  "archiveSizeBytes": 4484,
+  "archiveSha256": "1e595433d2fd0502520f34a0fa493d2f0f3a15e611358c2f65b0913449ef7c1e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "liquid-mercury-uv",
+      "kind": "material",
+      "name": "液态水银流光",
+      "graph": "graphs/liquid-mercury-uv.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "flowSpeed",
+        "rippleScale",
+        "chromeContrast",
+        "sweepGlow",
+        "unsungTint",
+        "sungTint"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.2,
+      "id": "flowSpeed",
+      "label": "流速",
+      "max": 4,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "rippleScale",
+      "label": "波纹密度",
+      "max": 3,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 1.1,
+      "id": "chromeContrast",
+      "label": "金属反差",
+      "max": 2,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "sweepGlow",
+      "label": "扫字高光",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.6,
+        "g": 0.51,
+        "r": 0.46
+      },
+      "id": "unsungTint",
+      "label": "未唱银调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.97,
+        "r": 0.94
+      },
+      "id": "sungTint",
+      "label": "已唱铂金",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 579,
+      "sha256": "e7871ed6839b5992e44996169770c2441bb72e2bc743162ad0eaecc3fb0b7e33"
+    },
+    {
+      "path": "graphs/liquid-mercury-uv.graph.json",
+      "role": "graph",
+      "sizeBytes": 1489,
+      "sha256": "968033ec0a3dda7cc79406d68645e4312f6021e8f4c2f8c4d285369af0cc139c"
+    },
+    {
+      "path": "shaders/liquid-mercury-uv.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 432,
+      "sha256": "7d0797cb3fcf9c0636153fb1b555d420a710b801f775ecb9c893b29d08a62041"
+    },
+    {
+      "path": "shaders/liquid-mercury-uv.sksl",
+      "role": "shader",
+      "sizeBytes": 4247,
+      "sha256": "8e95f952cd87244e2888f0e606b164893a68f2866c69ea036184b75d612cb866"
+    }
+  ],
+  "readme": "# 液态水银流光 (`mako.liquid-mercury-uv`)\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf` 与 `sweep.ink` 实现的液态金属镀铬文字材质：\n\n- **动态水银波纹**：在字形局部空间模拟高对比度液态水银起伏反射，移动或变换字形时金属纹路自然附着。\n- **银调至铂金扫字**：结合字形 SDF 边缘曲面光照与扫字高光带，在未唱银调与已唱铂金间平滑流转，自带透明回退。\n- **核心参数**：可调流速、波纹密度、金属反差、扫字高光、未唱银调与已唱铂金。\n"
+}

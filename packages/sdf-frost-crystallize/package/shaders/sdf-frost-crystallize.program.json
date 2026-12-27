@@ -1,0 +1,19 @@
+{
+  "programVersion": 1,
+  "source": "shaders/sdf-frost-crystallize.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "frostReachPx", "type": "float" },
+    { "name": "crystalScale", "type": "float" },
+    { "name": "rimSpecularity", "type": "float" },
+    { "name": "iceColor", "type": "color" },
+    { "name": "glintColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" },
+    { "name": "glyphHalo", "type": "color" },
+    { "name": "sungHalo", "type": "color" }
+  ]
+}

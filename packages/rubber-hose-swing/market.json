@@ -1,0 +1,36 @@
+{
+  "slug": "rubber-hose-swing",
+  "packageId": "mako.rubber-hose-swing",
+  "title": "橡皮管摇摆节奏",
+  "subtitle": "Rubber Hose Swing",
+  "summary": "结合音频节拍（audio.rhythm）与弹性变形链的复古橡皮管卡通摇摆节奏动效，无音轨时自动按 BPM 律动。",
+  "category": "controller",
+  "tags": [
+    "橡皮管卡通",
+    "音频节拍",
+    "弹性变形链",
+    "摇摆律动"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "bounce",
+    "rhythm",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 24,
+  "verified": true,
+  "verifiedAt": "2026-12-27",
+  "transparentSafe": true,
+  "recommendedFor": [
+    "爵士摇摆",
+    "复古波普",
+    "欢快动画曲"
+  ]
+}
