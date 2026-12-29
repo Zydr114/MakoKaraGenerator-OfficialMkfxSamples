@@ -14,7 +14,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "blue-platform",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -24,15 +24,7 @@
       "exportId": "kinetic-shutter-whip",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
-    },
-    {
-      "name": "shutter-whip",
-      "exportId": "kinetic-shutter-whip",
-      "preset": "ja-standard",
-      "mount": "instance",
-      "binding": "project",
-      "timesMs": [2040, 2110, 3040, 5040, 5120, 5340],
+      "preview": { "background": "blue-platform" },
       "overrides": {}
     }
   ]

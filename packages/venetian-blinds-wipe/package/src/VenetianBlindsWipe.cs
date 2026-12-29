@@ -110,7 +110,7 @@ public sealed class VenetianBlindsWipe : IPureKaraokeEffect<VenetianBlindsWipeDa
                     sy = Math.Max(0.06, 0.06 + 0.94 * ease);
                     shear = data.ShearAmount * (1.0 - ease);
                     driftY = 8.0 * (1.0 - ease);
-                    alpha = Math.Clamp(0.22 + p * 1.25, 0.0, 1.0);
+                    alpha = p <= 0.0 ? 0.0 : Math.Clamp(p * 1.35, 0.0, 1.0);
                 }
 
                 double yMid = r.Top + (row + 0.5) * slatH;

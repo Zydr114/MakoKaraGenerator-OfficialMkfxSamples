@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "firefly-meadow",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,6 +14,7 @@
       "exportId": "ruby-orbital-dance",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "firefly-meadow" },
       "overrides": {}
     },
     {
@@ -23,8 +24,8 @@
       "binding": "project",
       "preset": "ja-ruby",
       "ruby": true,
+      "background": "firefly-meadow",
       "timesMs": [2120, 2380, 3100, 3380, 4800, 5250],
-      "preview": { "startMs": 1800, "durationMs": 4200, "coverMs": 2380 },
       "overrides": {}
     }
   ]

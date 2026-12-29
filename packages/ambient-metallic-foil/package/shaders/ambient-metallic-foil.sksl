@@ -1,0 +1,102 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+
+uniform shader ambientBg;
+uniform shader coverage;
+uniform float ambientBlend;
+layout(color) uniform float4 metalTint;
+uniform float foilWarp;
+uniform float metallicContrast;
+
+float3 sampleStraight(half4 c) {
+    return c.a > 0.001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.18, 0.14, 0.10);
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.4, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    // Sample low-frequency ambient sky & ground tones from blurred backdrop (<= 36px offset)
+    float3 skySample = sampleStraight(ambientBg.eval(coord + float2(0.0, -32.0)));
+    float3 groundSample = sampleStraight(ambientBg.eval(coord + float2(0.0, 32.0)));
+    float3 defaultSky = float3(0.84, 0.89, 0.96);
+    float3 defaultGround = float3(0.45, 0.28, 0.16);
+    float blendAmt = clamp(ambientBlend, 0.0, 1.0);
+    float3 skyCol = mix(defaultSky, clamp(skySample * 1.18 + 0.08, 0.0, 1.0), blendAmt);
+    float3 groundCol = mix(defaultGround, clamp(groundSample * 1.15 + 0.06, 0.0, 1.0), blendAmt);
+
+    // SDF 3D embossed bevel normal
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float bevelSlope = 1.0 - smoothstep(0.0, 9.5, edgeDist);
+    float2 bevelN = mako.glyphNormal.xy;
+
+    // Foil embossing wrinkles in lineLocal space
+    float2 lp = mako.lineLocal;
+    float t = mako.time * 0.85;
+    float warpAmt = clamp(foilWarp, 0.0, 2.0);
+    float2 fCoord = lp * 0.022 + float2(t * 0.14, -t * 0.09);
+    float hC = fbm(fCoord);
+    float hX = fbm(fCoord + float2(0.18, 0.0));
+    float hY = fbm(fCoord + float2(0.0, 0.18));
+    float2 foilGrad = float2(hX - hC, hY - hC) * (2.8 * warpAmt);
+
+    // Fine -22 deg brushed metallic grain
+    float2 brushUv = rotate2D(lp, -0.384);
+    float brushLine = noise(float2(brushUv.x * 0.055, brushUv.y * 0.72)) - 0.5;
+
+    float2 nXY = bevelN * (0.78 * bevelSlope) + foilGrad * 0.42 + float2(-0.375, 0.927) * (brushLine * 0.25);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 R = reflect(-V, N);
+
+    // Anisotropic metallic horizon reflection modulated by ambient sky/ground
+    float horizonCoord = R.y * 1.15 + R.x * 0.34 + 0.16 * sin(lp.x * 0.012 - t * 0.85) + (hC - 0.5) * 0.35 * warpAmt;
+    float sharpHorizon = clamp(horizonCoord * clamp(metallicContrast, 0.5, 2.0), -1.5, 1.5);
+
+    float darkBand = exp(-pow((sharpHorizon + 0.06) * 5.2, 2.0));
+    float skyMask = smoothstep(-0.18, 0.42, -sharpHorizon);
+    float groundMask = smoothstep(-0.12, 0.52, sharpHorizon);
+    float studioBar1 = exp(-pow((sharpHorizon + 0.44) * 6.8, 2.0)) * 0.92;
+    float studioBar2 = exp(-pow((sharpHorizon - 0.52) * 8.2, 2.0)) * 0.58;
+
+    float3 envRefl = mix(skyCol, groundCol, 0.5) * 0.34
+        + skyCol * (skyMask * 0.85)
+        + groundCol * (groundMask * 0.72);
+    envRefl *= (1.0 - 0.70 * darkBand);
+
+    float3 conductor = mix(float3(1.0), metalTint.rgb, 0.72 + 0.10 * sungMask);
+    float3 baseMetal = envRefl * conductor * (0.96 + 0.16 * sungMask);
+    baseMetal *= (1.0 + brushLine * 0.22);
+
+    float3 lightDir = normalize(float3(-0.55, -0.76, 0.35));
+    float bevelSpec = pow(saturate01(dot(N, normalize(lightDir + V))), 24.0) * (0.42 + 0.86 * bevelSlope);
+    float fres = fresnel(N, V, 2.6);
+
+    float sweepWave = pow(saturate01(0.5 + 0.5 * sin(lp.x * 0.010 - lp.y * 0.006 - t * 1.4 + N.x * 0.6)), 6.0);
+    float3 specColor = mix(conductor, float3(1.0), 0.52);
+
+    float3 lit = baseMetal
+        + specColor * (studioBar1 * 0.62 + studioBar2 * 0.42 + bevelSpec * 0.90 + sweepWave * (0.35 + 0.45 * sungMask))
+        + mix(conductor, float3(1.0), 0.65) * (fres * 0.45 * bevelSlope + frontier * 0.55);
+
+    float rimCrease = smoothstep(0.55, 0.98, bevelSlope) * (1.0 - saturate01(dot(N.xy, lightDir.xy) * 0.5 + 0.5));
+    lit *= (1.0 - 0.20 * rimCrease);
+    lit = clamp(lit / (1.0 + 0.22 * max(lit - 0.65, 0.0)), 0.0, 1.0);
+
+    half alpha = clamp(cov, 0.0, 1.0);
+    return half4(half3(lit) * alpha, alpha);
+}

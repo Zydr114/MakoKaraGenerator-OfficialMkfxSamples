@@ -1,0 +1,86 @@
+{
+  "graphVersion": 1,
+  "id": "rain-window-glass",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "background",
+      "source": "parameter:backdropSource",
+      "choices": { "media": "BackgroundMedia", "below": "BackdropBelow" },
+      "type": "color",
+      "availability": "optional",
+      "backgroundRequirement": "media",
+      "space": "canvas"
+    }
+  ],
+  "parameters": ["backdropSource", "dropDensity", "refractPx", "blurPx", "trailSpeed"],
+  "nodes": [
+    {
+      "id": "blur",
+      "op": "Blur",
+      "input": "input:background",
+      "sigmaPx": "parameter:blurPx",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:blurPx)",
+        "maxExpandPx": 48,
+        "maxSampleOffsetPx": 48
+      },
+      "edge": "clamp"
+    },
+    {
+      "id": "rain",
+      "op": "RuntimeShader",
+      "program": "shaders/rain-window-glass.program.json",
+      "children": {
+        "mistyBg": "node:blur",
+        "sharpBg": "input:background",
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "dropDensity": "parameter:dropDensity",
+        "refractPx": "parameter:refractPx",
+        "trailSpeed": "parameter:trailSpeed"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 28 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:rain",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 76 },
+  "composite": { "mode": "sourceOver" }
+}

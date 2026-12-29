@@ -6,7 +6,7 @@
     "layout": "double",
     "background": "midnight-silk",
     "font": "embedded",
-    "audioAnalysis": "none"
+    "audioAnalysis": "synthetic-120bpm"
   },
   "variants": [
     {
@@ -14,14 +14,15 @@
       "exportId": "audio-equalizer-skyline",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {},
+      "preview": { "background": "midnight-silk" }
     },
     {
-      "name": "beat",
+      "name": "fallback",
       "exportId": "audio-equalizer-skyline",
       "mount": "instance",
       "binding": "project",
-      "audioAnalysis": "synthetic-120bpm",
+      "audioAnalysis": "none",
       "overrides": {}
     }
   ]

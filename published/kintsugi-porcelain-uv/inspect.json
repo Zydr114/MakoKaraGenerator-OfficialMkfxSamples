@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:89fcc9565819589264d7c4f1c0c967d8ee1ef18785063bc97abb34868d4d7f87",
-  "archiveSizeBytes": 5163,
-  "archiveSha256": "dfaccb7451a0bde9053fb8263950d4fb75ccda1a8ec676756636553c0441ce9f",
+  "revision": "sha256:cd56aa6f0d3a48729aa746d23a48f884233ff091775e594917f5aa79579bd291",
+  "archiveSizeBytes": 4870,
+  "archiveSha256": "874503158973ef59f452debf823514af22bc8304e52b5cfc8f05c473f42c8fb9",
   "lineExitDurationUs": 0,
   "requires": [
     "material.localUV",
@@ -47,7 +47,7 @@
   ],
   "parameters": [
     {
-      "default": 1,
+      "default": 1.0,
       "id": "crackScale",
       "label": "裂纹密度",
       "max": 2.5,
@@ -55,7 +55,7 @@
       "type": "number"
     },
     {
-      "default": 1,
+      "default": 1.0,
       "id": "crackWidth",
       "label": "金缮线宽",
       "max": 2.2,
@@ -72,7 +72,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.67,
         "g": 0.72,
         "r": 0.48
@@ -83,10 +83,10 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.24,
         "g": 0.78,
-        "r": 1
+        "r": 1.0
       },
       "id": "goldColor",
       "label": "赤金釉色",
@@ -97,8 +97,8 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 565,
-      "sha256": "a0aece4387b941996ea5f3432b30ce80da714d31ce9398adb8c6ff07797f2e25"
+      "sizeBytes": 156,
+      "sha256": "8e135a7d8d84a96c18ea95984ec6ebad6cb3f0301d811eb58949ac314780feab"
     },
     {
       "path": "graphs/kintsugi-porcelain-uv.graph.json",
@@ -119,5 +119,5 @@
       "sha256": "8caceb0d1267932490f5ba0230879730ccbf4bea1961325d6d5323fa7c040112"
     }
   ],
-  "readme": "# 金缮青瓷裂纹 (`mako.kintsugi-porcelain-uv`)\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf` 与 `sweep.ink` 打造的东方器物风零 C# 文字材质：\n\n- **冰裂纹与赤金修补**：在温润青瓷釉底上生成与字形局部坐标绑定的陶瓷裂纹，裂隙中嵌入随扫字进度流光溢彩的赤金金缮线。\n- **SDF 立体釉边**：利用字形距离场营造圆润瓷釉边缘高光，内置青瓷金渐变透明回退。\n- **核心参数**：可调裂纹密度、金缮线宽、金釉辉光、青瓷釉色与赤金釉色。\n"
+  "readme": "# 金缮青瓷裂纹\n\n宋代青瓷釉面与 Voronoi 冰裂纹金缮纯材质，随扫字点亮 24K 赤金脉络与内缘釉光，100% 透明原生一致。\n"
 }

@@ -1,0 +1,36 @@
+{
+  "slug": "transient-tint-pulse",
+  "packageId": "mako.transient-tint-pulse",
+  "title": "瞬态叠色高亮脉冲",
+  "subtitle": "Transient Tint Pulse",
+  "summary": "通过 SDK 2.6 AddMaterialLayer + SetLayerBlendMode 在起唱瞬间无损叠加 Screen/Add/SoftLight 染色脉冲，不覆盖原有材质。",
+  "category": "controller",
+  "tags": [
+    "临时材质层",
+    "叠色脉冲",
+    "无损叠加",
+    "起唱强调"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "burst",
+    "scale",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 221,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "高阶材质叠用",
+    "电子流行 / 古风抒情",
+    "柔和起唱视觉聚焦"
+  ],
+  "verifiedAt": "2026-12-30"
+}

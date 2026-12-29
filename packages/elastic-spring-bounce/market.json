@@ -3,7 +3,7 @@
   "packageId": "mako.elastic-spring-bounce",
   "title": "弹簧物理弹跳",
   "subtitle": "Elastic Spring Bounce",
-  "summary": "带二阶阻尼弹簧物理弹跳、注音字簇共振延迟与柔和辉光的轻快逐字控制器动画。",
+  "summary": "带二阶阻尼弹簧物理弹跳、注音字簇共振延迟与非覆盖瞬态辉光的轻快逐字控制器动画。",
   "category": "controller",
   "tags": [
     "弹簧物理",
@@ -27,11 +27,11 @@
   "featured": true,
   "featuredOrder": 12,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
     "元气流行",
     "偶像快歌",
     "轻快 OP"
-  ]
+  ],
+  "verifiedAt": "2026-12-30"
 }

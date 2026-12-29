@@ -1,0 +1,55 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform int darkInkMode;
+layout(color) uniform float4 unsungColor;
+layout(color) uniform float4 sungColor;
+uniform float fiberDensity;
+uniform float edgeSoftness;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float fDens = clamp(fiberDensity, 0.0, 1.5);
+
+    // Directional long kozo mulberry paper fibers
+    float2 r1 = rotate2D(lp, 0.42);
+    float2 r2 = rotate2D(lp, -0.78);
+    float longFiber1 = smoothstep(0.58, 0.92, noise(float2(r1.x * 0.035, r1.y * 0.48)));
+    float longFiber2 = smoothstep(0.60, 0.94, noise(float2(r2.x * 0.042, r2.y * 0.52) + float2(7.1, 3.3)));
+    float pulpGrain = fbm(lp * 0.085) - 0.5;
+    float fineTooth = (noise(lp * 0.85) - 0.5) * 0.08;
+
+    float fiberMix = (longFiber1 * 0.55 + longFiber2 * 0.45) * fDens;
+
+    // Dark ink mode (for bright washi paper backdrop) vs light handmade washi paper mode
+    float3 darkUnsung = float3(0.24, 0.21, 0.19);
+    float3 darkSung = float3(0.62, 0.22, 0.17); // warm cinnabar-sumi ink
+
+    float3 activeUnsung = (darkInkMode != 0) ? darkUnsung : unsungColor.rgb;
+    float3 activeSung = (darkInkMode != 0) ? darkSung : sungColor.rgb;
+    float3 basePaper = mix(activeUnsung, activeSung, sungMask);
+
+    // Apply paper pulp & kozo fibers
+    float3 fiberTint = (darkInkMode != 0) ? float3(0.46, 0.36, 0.31) : float3(1.0, 0.98, 0.93);
+    float3 paperRgb = basePaper * (1.0 + pulpGrain * 0.14 + fineTooth);
+    paperRgb = mix(paperRgb, fiberTint, clamp(fiberMix * 0.28, 0.0, 0.35));
+
+    // Gentle paper deckle inner shading along SDF perimeter
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float edgeBand = 1.0 - smoothstep(0.0, 3.6, edgeDist);
+    float3 deckleCol = (darkInkMode != 0) ? float3(0.14, 0.11, 0.10) : float3(0.78, 0.72, 0.63);
+    paperRgb = mix(paperRgb, deckleCol, edgeBand * clamp(edgeSoftness, 0.0, 1.0) * 0.36);
+
+    // Subtle sunlit paper warmth at sweep frontier
+    float3 sunGlow = (darkInkMode != 0) ? float3(0.88, 0.45, 0.25) : float3(1.0, 0.96, 0.84);
+    paperRgb += sunGlow * frontier * 0.24;
+    paperRgb = clamp(paperRgb, 0.0, 1.0);
+
+    float outA = clamp(sungColor.a, 0.0, 1.0);
+    return half4(half3(paperRgb) * outA, half(outA));
+}

@@ -9,12 +9,12 @@
     {
       "path": "src/OrigamiFlipCascade.cs",
       "role": "csharp",
-      "sha256": "bfe3a79a964515ed3d383f616e75667aaaecf15c6d1577f6b3cb50f22af219b4"
+      "sha256": "3bbdd36984b4943ab99a1263a4323db0dbecab93a42c715286dcb8fe07eab2d8"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "7a5e0b13e461b8f6e454a13ce5e7b2053310fc55b36248351d650d4ad2ea98f1"
+      "sha256": "7ab4a9c8dc1a02e6d03c003734ceb796d9043ed446add7e9286f9eada112a71a"
     }
   ],
   "parameters": [
@@ -53,15 +53,6 @@
       "min": 200.0,
       "max": 1100.0,
       "unit": "ms"
-    },
-    {
-      "id": "singLiftPx",
-      "type": "number",
-      "label": "演唱浮纸高度",
-      "default": 12.0,
-      "min": 0.0,
-      "max": 48.0,
-      "unit": "px"
     },
     {
       "id": "glowBlurPx",
@@ -103,7 +94,6 @@
         "staggerMs",
         "tiltAngleDeg",
         "exitDurationMs",
-        "singLiftPx",
         "glowBlurPx",
         "glowOpacity",
         "glowColor"
@@ -150,7 +140,7 @@
           "target": "tokenFamily",
           "requires": [
             "token.opacity",
-            "style.glow"
+            "style.glow.transient"
           ],
           "dependsOn": []
         }
@@ -162,7 +152,7 @@
     "cluster.opacity",
     "token.affine",
     "token.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "lineExit": {

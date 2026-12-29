@@ -1,0 +1,153 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.rain-window-glass",
+  "name": "雨窗水滴折射",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/rain-window-glass.graph.json",
+      "role": "graph",
+      "sha256": "1e851c433a8274ba64c8fa93d31fa06f40b6b5e63a7e54eb24ee9a30914d8256"
+    },
+    {
+      "path": "shaders/rain-window-glass.program.json",
+      "role": "shaderProgram",
+      "sha256": "c9638186cde3d65fc46b96ebb824a4acb1309b0e696ed9fc6410dad7bf0c032a"
+    },
+    {
+      "path": "shaders/rain-window-glass.sksl",
+      "role": "shader",
+      "sha256": "5b669794ef84dc10dc2f2777a366cc2e38f1176dc4e4c696917a66fba78a43c8"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4441270a2ea32c8f474264a31a48e9c13ead1228ec710c9ec919f472fe61129a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "采样来源",
+      "default": "media",
+      "values": [
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        },
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        }
+      ]
+    },
+    {
+      "id": "dropDensity",
+      "type": "number",
+      "label": "水滴密度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.2
+    },
+    {
+      "id": "refractPx",
+      "type": "number",
+      "label": "折射强度",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 22.0,
+      "unit": "px"
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "水雾柔焦",
+      "default": 6.0,
+      "min": 0.0,
+      "max": 16.0,
+      "unit": "px"
+    },
+    {
+      "id": "trailSpeed",
+      "type": "number",
+      "label": "水痕流速",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 2.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "rain-window-glass",
+      "kind": "material",
+      "name": "雨窗水滴折射",
+      "graph": "graphs/rain-window-glass.graph.json",
+      "parameters": [
+        "backdropSource",
+        "dropDensity",
+        "refractPx",
+        "blurPx",
+        "trailSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#284664E8"
+            },
+            {
+              "offset": 0.55,
+              "color": "#5E84A8DF"
+            },
+            {
+              "offset": 1,
+              "color": "#D49C5CE6"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

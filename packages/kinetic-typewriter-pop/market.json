@@ -2,18 +2,17 @@
   "slug": "kinetic-typewriter-pop",
   "packageId": "mako.kinetic-typewriter-pop",
   "title": "机械打字机撞击",
-  "subtitle": "Kinetic Typewriter Pop",
-  "summary": "逐字撞击敲入并触发邻字微震与瞬态墨迹闪光，行尾以机械回车位移利落退场的打字机控制器动画。",
+  "subtitle": "Kinetic Typewriter",
+  "summary": "逐字机械敲击落位并触发邻字微震与瞬态叠加辉光，支持归零切换极简打字，行尾回车利落退场。",
   "category": "controller",
   "tags": [
     "机械打字机",
     "逐字撞击",
-    "瞬态墨闪",
+    "瞬态辉光",
     "回车退场"
   ],
   "uses": [
-    "transition",
-    "transform"
+    "transition"
   ],
   "looks": [
     "bounce",
@@ -27,11 +26,11 @@
   "featured": false,
   "featuredOrder": 19,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
     "叙事念白",
     "City Pop",
     "独立摇滚"
-  ]
+  ],
+  "verifiedAt": "2026-12-30"
 }

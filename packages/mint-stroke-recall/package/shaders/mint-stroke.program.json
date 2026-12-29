@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/mint-stroke.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "isExit", "type": "float" },
+    { "name": "strokeP", "type": "float" },
+    { "name": "fillP", "type": "float" },
+    { "name": "outlineWidthPx", "type": "float" },
+    { "name": "mintColor", "type": "color" },
+    { "name": "deepMintColor", "type": "color" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyph", "type": "coverage" }
+  ]
+}

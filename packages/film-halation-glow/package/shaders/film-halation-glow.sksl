@@ -1,0 +1,28 @@
+uniform shader original;
+uniform shader haloBlur;
+uniform shader glyph;
+uniform float halationThreshold;
+uniform float halationIntensity;
+layout(color) uniform float4 halationColor;
+
+half4 main(float2 coord) {
+    half4 base = original.eval(coord);
+    half4 halo = haloBlur.eval(coord);
+    half coreMask = clamp(glyph.eval(coord).a, 0.0, 1.0);
+
+    half luma = max(halo.a, max(halo.r, max(halo.g, halo.b)));
+    half gate = half(smoothstep(clamp(halationThreshold * 0.45, 0.0, 0.9), 0.95, float(luma)));
+    half energy = half(pow(clamp(float(luma), 0.0, 1.0), 0.85)) * gate;
+
+    // Warm orange-red film backing halation near edge, deeper crimson tint farther out
+    half3 warmCore = mix(half3(halationColor.rgb), half3(1.0, 0.74, 0.48), energy * half(0.45));
+    half3 haloRgb = warmCore * energy * half(halationIntensity);
+    half haloAlpha = clamp(energy * half(halationIntensity) * half(0.78), 0.0, 1.0);
+
+    half coreProtect = mix(half(1.0), half(0.18), coreMask);
+    half outAlpha = clamp(base.a + haloAlpha * coreProtect * (1.0 - base.a), 0.0, 1.0);
+    half3 outRgb = base.rgb + haloRgb * coreProtect;
+    outRgb = clamp(outRgb, half3(0.0), half3(outAlpha));
+
+    return half4(outRgb, outAlpha);
+}

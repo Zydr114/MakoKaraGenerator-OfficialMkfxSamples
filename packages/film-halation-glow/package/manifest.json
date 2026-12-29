@@ -1,0 +1,108 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.film-halation-glow",
+  "name": "电影黑柔红晕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/film-halation-glow.graph.json",
+      "role": "graph",
+      "sha256": "cf8344d9441565686b50c43a2d024411f8908d324caea4cba88c25f22d31a143"
+    },
+    {
+      "path": "shaders/film-halation-glow.program.json",
+      "role": "shaderProgram",
+      "sha256": "1293b819ea24213e28dbd91a9ea374172ddf46667b02610b4509ba26cb371767"
+    },
+    {
+      "path": "shaders/film-halation-glow.sksl",
+      "role": "shader",
+      "sha256": "96154abb240f6befb91d7e3c6e12eb449b046f907687879194b86d7fd92cc299"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "cfb71d8c02b2d2cfc4877033abb3726086dca3c693847174e46d318c5ee25a7e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "halationThreshold",
+      "type": "number",
+      "label": "黑柔阈值",
+      "default": 0.24,
+      "min": 0.0,
+      "max": 0.95
+    },
+    {
+      "id": "halationRadius",
+      "type": "number",
+      "label": "红晕扩散半径",
+      "default": 15.0,
+      "min": 4.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "halationIntensity",
+      "type": "number",
+      "label": "红晕强度",
+      "default": 1.2,
+      "min": 0.0,
+      "max": 2.5
+    },
+    {
+      "id": "halationColor",
+      "type": "color",
+      "label": "暖红偏色色调",
+      "default": {
+        "r": 1.0,
+        "g": 0.26,
+        "b": 0.14,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "film-halation-glow",
+      "kind": "graph",
+      "name": "电影黑柔红晕",
+      "graph": "graphs/film-halation-glow.graph.json",
+      "parameters": [
+        "halationThreshold",
+        "halationRadius",
+        "halationIntensity",
+        "halationColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

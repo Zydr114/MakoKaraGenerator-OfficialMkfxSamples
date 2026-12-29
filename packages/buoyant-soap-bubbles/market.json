@@ -1,0 +1,38 @@
+{
+  "slug": "buoyant-soap-bubbles",
+  "packageId": "mako.buoyant-soap-bubbles",
+  "title": "浮升幻彩气泡",
+  "subtitle": "Buoyant Soap Bubbles",
+  "summary": "通透澄澈的青粉幻彩气泡自歌词下方缓缓浮升摇曳，带弧形高光与弹性微颤。",
+  "description": "面向夏日海滨、梦幻流行与水下意境打造的氛围气泡粒子包。采用双态通透 SVG 气泡图集与软弹性缩放动画，随行入场与逐字起唱浮升扩散，零侵入文字本体。",
+  "category": "controller",
+  "tags": [
+    "幻彩气泡",
+    "浮升粒子",
+    "水波通透",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "water",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 35,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "夏日海风与梦幻流行",
+    "水上与澄澈意境 MV",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "泻湖碧水背景展示青粉双色通透幻彩气泡自歌词周遭缓缓浮升。",
+  "verifiedAt": "2026-12-30"
+}

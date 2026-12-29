@@ -1,0 +1,66 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+#include <mako/lighting>
+
+uniform shader coverage;
+layout(color) uniform float4 baseColor;
+uniform float iridescence;
+uniform float fresnelGlow;
+uniform float sweepWake;
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    // Organic nacre shell growth contours in lineLocal
+    float2 lp = mako.lineLocal * 0.018;
+    float t = mako.time * 0.35;
+    float warp = fbm(lp + float2(t * 0.25, -t * 0.18));
+    float contour = 0.5 + 0.5 * sin((lp.x * 0.6 + lp.y * 1.1 + warp * 2.2) * 3.2 - t * 0.6);
+
+    // Soft SDF bevel normal
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float bevel = 1.0 - smoothstep(0.0, 9.0, edgeDist);
+    float2 nXY = mako.glyphNormal.xy * (0.72 * bevel) + float2(warp - 0.5, contour - 0.5) * 0.24;
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.85) {
+        nXY *= inversesqrt(nLenSq / 0.85);
+        nLenSq = 0.85;
+    }
+    float3 N = float3(nXY, sqrt(max(0.15, 1.0 - nLenSq)));
+
+    float3 V = float3(0.0, 0.0, 1.0);
+    float fres = fresnel(N, V, 2.1);
+
+    // Pastel thin-film iridescence (aqua -> soft rose -> lavender) via OKLCH
+    float filmPhase = fract(contour * 0.45 + fres * 0.42 + mako.lineUV.x * 0.35 - t * 0.15);
+    float hueRad = (3.1 + sin(filmPhase * 6.2831853) * 1.65); // gentle cyan-pink-lavender range
+    float3 nacreTint = oklchToRgb(float3(0.86, 0.095 * clamp(iridescence, 0.0, 1.5), hueRad));
+
+    // Creamy base + subtle pearl sheen
+    float3 baseLch = rgbToOklch(baseColor.rgb);
+    float3 softCream = oklchToRgb(float3(max(0.82, baseLch.x), baseLch.y * 0.65, baseLch.z));
+    float iriMix = clamp((0.26 + 0.42 * contour + 0.32 * fres) * clamp(iridescence, 0.0, 1.5) * (0.65 + 0.45 * sungMask), 0.0, 0.82);
+    float3 body = mix(softCream, nacreTint, iriMix);
+
+    // Soft pearl specular & grazing edge halo
+    float3 lightDir = normalize(float3(-0.5, -0.7, 0.5));
+    float spec = pow(saturate01(dot(N, normalize(lightDir + V))), 16.0);
+    float rimLight = fres * bevel * clamp(fresnelGlow, 0.0, 1.5);
+
+    float3 rgb = body * (0.90 + 0.12 * saturate01(dot(N, lightDir)))
+        + float3(1.0, 0.99, 0.98) * (spec * 0.34 * clamp(fresnelGlow, 0.0, 1.5) + rimLight * 0.36)
+        + nacreTint * (frontier * 0.38 * clamp(sweepWake, 0.0, 1.5));
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    half alpha = clamp(cov * half(baseColor.a), 0.0, 1.0);
+    return half4(half3(rgb) * alpha, alpha);
+}

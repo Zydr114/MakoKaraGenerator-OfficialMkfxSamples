@@ -2,19 +2,19 @@
   "packageVersion": 3,
   "packageId": "mako.ocean-tide-deformer",
   "name": "海浪弹性变形链",
-  "version": "1.0.0",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/OceanTideDeformer.cs",
       "role": "csharp",
-      "sha256": "68e0f7a40fd3ec1f522c12ee323c90517cb329cb06dc92c349cd8441ce695813"
+      "sha256": "1ff923eae64d1e63c88fd4bb57ed5861ea273a06b9697bfeaf5cdb40dc750ec0"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "5a3958c99d92ef67f72ceb9c20563ab963bae1d5647082977941de0fc401d055"
+      "sha256": "48571cfb5f97020f71cd7ec3dbda46fa18d9ea482e1e40a0400c86b3efb87d9c"
     }
   ],
   "parameters": [
@@ -136,13 +136,11 @@
   "requires": [
     "geometry.deformer",
     "token.affine",
-    "token.opacity",
     "material.layer.transient",
-    "audio.spectrum",
-    "line.exit"
+    "audio.spectrum"
   ],
   "lineExit": {
-    "durationUs": 900000
+    "durationUs": 0
   },
   "emitters": []
 }

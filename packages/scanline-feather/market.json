@@ -1,0 +1,39 @@
+{
+  "slug": "scanline-feather",
+  "packageId": "mako.scanline-feather",
+  "title": "扫字轻羽",
+  "subtitle": "Scanline Feathers",
+  "summary": "随扫字前沿散落的素雅双色轻羽，带空气阻尼缓降、柔波摇曳与字高自适应。",
+  "description": "空灵抒情与治愈系 MV 专属的扫字轻羽效果包。随卡拉 OK 播放头推进散落素白与晴空浅蓝双色轻羽，结合指数空气阻尼与摇曳翻侧感轻柔飘落。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "轻羽",
+    "治愈系",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "feather",
+    "wind",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 25,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "治愈系与空灵女声",
+    "古风慢歌与回忆段落",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "落日云海背景展示双色轻羽随扫字前沿阻尼缓降飘散效果。",
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.contour-ink-tremor",
+  "name": "轮廓扫字微震弹跳",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ContourInkTremor.cs",
+      "role": "csharp",
+      "sha256": "a9839745baca8d77564eff1ddfed11ec064daafdcd5394f6b386041afc24c57a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b9a76f62bc719e75e2e438e50befe6c288bf749a3ee1a8c1934b5abda76d8934"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "tremorAmpPx",
+      "type": "number",
+      "label": "笔触微震幅度",
+      "default": 4.2,
+      "min": 0.0,
+      "max": 12.0,
+      "unit": "px"
+    },
+    {
+      "id": "densityGain",
+      "type": "number",
+      "label": "多交点增益倍率",
+      "default": 1.5,
+      "min": 1.0,
+      "max": 3.0
+    },
+    {
+      "id": "tremorHz",
+      "type": "number",
+      "label": "微震频率",
+      "default": 28.0,
+      "min": 8.0,
+      "max": 60.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "随动上抬",
+      "default": 5.0,
+      "min": 0.0,
+      "max": 16.0,
+      "unit": "px"
+    },
+    {
+      "id": "syncRuby",
+      "type": "boolean",
+      "label": "注音同步微震",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "contour-ink-tremor",
+      "kind": "controller",
+      "name": "轮廓扫字微震弹跳",
+      "entryType": "ContourInkTremor",
+      "parameters": [
+        "tremorAmpPx",
+        "densityGain",
+        "tremorHz",
+        "liftPx",
+        "syncRuby"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "tremor",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "cluster.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

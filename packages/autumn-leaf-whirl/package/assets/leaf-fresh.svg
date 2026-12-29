@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="freshGrad" gradientUnits="objectBoundingBox" x1="0.2" y1="0.05" x2="0.8" y2="0.95">
+      <stop offset="0%" stop-color="#B9F658"/>
+      <stop offset="55%" stop-color="#66CC4A"/>
+      <stop offset="100%" stop-color="#2E8B3D"/>
+    </linearGradient>
+  </defs>
+  <path d="M72 10 C98 28 104 68 82 92 C70 104 54 108 44 106 C32 94 26 66 36 42 C44 22 58 14 72 10 Z" fill="url(#freshGrad)"/>
+  <path d="M70 18 C64 48 54 84 36 118" fill="none" stroke="#ECFFD0" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M62 46 L82 38 M56 66 L82 60 M50 84 L74 80 M62 48 L44 38 M56 68 L38 60" fill="none" stroke="#ECFFD0" stroke-width="1.8" stroke-linecap="round" opacity="0.52"/>
+</svg>

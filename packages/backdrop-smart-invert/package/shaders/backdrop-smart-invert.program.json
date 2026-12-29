@@ -1,0 +1,15 @@
+{
+  "programVersion": 1,
+  "source": "shaders/backdrop-smart-invert.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "isComplementary", "type": "int" },
+    { "name": "contrast", "type": "float" },
+    { "name": "colorKeep", "type": "float" },
+    { "name": "rimGuard", "type": "float" }
+  ],
+  "children": [
+    { "name": "background", "type": "color" },
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "center-split-reveal",
+  "packageId": "mako.center-split-reveal",
+  "title": "中轴对开显隐",
+  "subtitle": "Center Split Reveal",
+  "summary": "以整行中点为对称轴的优雅对开出入场：左右半句自中线向外舒展滑出或由外向中合拢，100% 保留原字样式。",
+  "category": "controller",
+  "tags": [
+    "中轴对开",
+    "对称展开",
+    "副歌转场",
+    "抒情通用"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "fade",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 16,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "副歌对唱",
+    "抒情慢歌",
+    "主标题句"
+  ],
+  "verifiedAt": "2026-12-30"
+}

@@ -3,13 +3,15 @@
   "packageId": "mako.stained-glass-caustics",
   "title": "彩窗折射焦散",
   "subtitle": "Stained Glass Caustics",
-  "summary": "融合哥特彩窗铅条晶格、玻璃柔焦折射与扫字焦散流光的零 C# 艺术彩窗材质，内置透明安全多色回退。",
+  "summary": "融合哥特彩窗铅条晶格、背景柔焦折射与扫字水波焦散流光的零 C# 艺术彩窗材质。",
+  "description": "保留优化自 SDK 2.10 官方彩窗材质：通过 Voronoi 晶格分割彩绘玻璃区块与金属铅条描边，实时折射背景光线并伴随唱字焦散流光；支持填充与描边多槽位，透明导出自动回退四色宝石渐变。",
   "category": "material",
   "tags": [
     "彩绘玻璃",
     "焦散折射",
-    "铅条晶格",
-    "透明安全"
+    "背景交互",
+    "纯材质",
+    "零C#"
   ],
   "uses": [
     "material"
@@ -17,20 +19,21 @@
   "looks": [
     "glass",
     "prism",
-    "reflect"
+    "water"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 16,
+  "featured": false,
+  "featuredOrder": 999,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "哥特交响",
-    "教堂圣咏",
-    "奇幻华丽风"
-  ]
+    "幻想史诗与教堂合唱",
+    "日系奇幻动画 OP/ED",
+    "森林光束与圣光主题"
+  ],
+  "previewNotes": "推荐在 forest-rays 背景上预览穿窗彩玻折射与焦散流光。",
+  "verifiedAt": "2026-12-30"
 }

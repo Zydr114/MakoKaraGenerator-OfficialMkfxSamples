@@ -1,0 +1,40 @@
+{
+  "slug": "confetti-prism-cursor",
+  "packageId": "mako.confetti-prism-cursor",
+  "title": "彩纸几何碎屑",
+  "subtitle": "Confetti Prism Cursor",
+  "summary": "预建三角、菱形与彩带几何网格随扫字线与起唱喷洒翻滚，零 SVG 纹理轻快欢脱。",
+  "description": "面向流行派对、偶像庆典与轻快曲风的几何彩纸扫字粒子包。通过 SDK 2.5 `VisualPrimitiveKind.Instances` 批量实例化预建几何碎屑，随扫字线与起唱瞬间轻快翻滚飞散。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "几何彩纸",
+    "派对风",
+    "网格实例",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "geometry",
+    "prism",
+    "flip",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 30,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "欢快流行与派对舞曲",
+    "偶像周年庆典演出",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "标尺光学测试背景展示三色几何彩纸碎片沿扫字前沿翻滚飞散效果。",
+  "verifiedAt": "2026-12-30"
+}

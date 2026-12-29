@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "mist-valley",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pine-soot-ink",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke", "sungStroke"],
+      "preview": { "background": "mist-valley" },
+      "overrides": {}
+    }
+  ]
+}

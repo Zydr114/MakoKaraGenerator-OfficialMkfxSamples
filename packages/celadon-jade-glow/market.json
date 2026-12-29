@@ -1,0 +1,38 @@
+{
+  "slug": "celadon-jade-glow",
+  "packageId": "mako.celadon-jade-glow",
+  "title": "温润玉石柔透",
+  "subtitle": "Celadon Jade Glow",
+  "summary": "东方翡翠与羊脂玉伪次表面散射质感，笔画边缘柔润透光且 100% 透明原生一致。",
+  "description": "无背景依赖的通透玉石日常材质：利用字形 SDF 距离模拟次表面透光厚度与柔和玉絮微纹，同时兼具温润蜡质镜面高光与扫字暖玉光晕，透明导出与常规画面完全一致。",
+  "category": "material",
+  "tags": [
+    "玉石",
+    "次表面透光",
+    "国风翡翠",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "古风仙侠与东方美学 MV",
+    "透明通道导出仍需通透质感",
+    "清冷极光或山水夜景"
+  ],
+  "previewNotes": "推荐在 polar-lights 背景上预览翡翠玉石边透柔光。",
+  "verifiedAt": "2026-12-30"
+}

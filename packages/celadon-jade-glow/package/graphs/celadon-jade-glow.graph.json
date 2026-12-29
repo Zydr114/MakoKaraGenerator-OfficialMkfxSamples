@@ -1,0 +1,46 @@
+{
+  "graphVersion": 1,
+  "id": "celadon-jade-glow",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["jadeColor", "edgeColor", "sssDepth", "sweepWarmth", "veinAmount"],
+  "nodes": [
+    {
+      "id": "jade",
+      "op": "RuntimeShader",
+      "program": "shaders/celadon-jade-glow.program.json",
+      "children": {},
+      "uniforms": {
+        "jadeColor": "parameter:jadeColor",
+        "edgeColor": "parameter:edgeColor",
+        "sssDepth": "parameter:sssDepth",
+        "sweepWarmth": "parameter:sweepWarmth",
+        "veinAmount": "parameter:veinAmount"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:jade",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

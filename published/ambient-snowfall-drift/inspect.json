@@ -1,0 +1,201 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.ambient-snowfall-drift",
+  "name": "漫天飘雪寒幕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:57fce6f859d6d5a06a1e9b19ea2c9c331b787f8fe4847fc0679482548b72a406",
+  "archiveSizeBytes": 7654,
+  "archiveSha256": "e31d9db7e213276382b4cac5d9bb16b081d7d112d94c53b63e7919a5bcdc6901",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "enter-snow",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-snow",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "ambient-snowfall-drift",
+      "kind": "controller",
+      "name": "漫天飘雪寒幕",
+      "entryType": "AmbientSnowfallDrift",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "snowDensity",
+        "flakeSizePx",
+        "windAngleDeg",
+        "fallSpeedPx",
+        "snowColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "enter-snow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-snow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "snow-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "snow-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 28,
+      "id": "snowDensity",
+      "label": "降雪密度",
+      "max": 64,
+      "min": 8,
+      "type": "integer",
+      "unit": "片"
+    },
+    {
+      "default": 18.0,
+      "id": "flakeSizePx",
+      "label": "雪花尺寸",
+      "max": 48.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": -24.0,
+      "id": "windAngleDeg",
+      "label": "斜风角度",
+      "max": 65.0,
+      "min": -65.0,
+      "type": "number",
+      "unit": "°"
+    },
+    {
+      "default": 52.0,
+      "id": "fallSpeedPx",
+      "label": "下落速度",
+      "max": 160.0,
+      "min": 12.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.97,
+        "r": 0.94
+      },
+      "id": "snowColor",
+      "label": "雪色透明度",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "景深层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "三层穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 277,
+      "sha256": "675dd76623980d3b2e632e553c0e1e285967c85b8aa845ff8cd66ef794c6c109"
+    },
+    {
+      "path": "assets/flake-crystal.svg",
+      "role": "svg",
+      "sizeBytes": 1395,
+      "sha256": "469ec65e2fdd007013de62413203d889679d3c90d7c3b096e77397624df55178"
+    },
+    {
+      "path": "assets/flake-soft.svg",
+      "role": "svg",
+      "sizeBytes": 794,
+      "sha256": "a9196949ac9125b2dac5e6dff22883b20b28828ba1ce99e36dcb6214ab6887de"
+    },
+    {
+      "path": "resources/flake-crystal.json",
+      "role": "svgResource",
+      "sizeBytes": 414,
+      "sha256": "daf242a0bf01addc8b3a1ade5cac6dbd2037de9cfc481e482fad9113bdec6a5f"
+    },
+    {
+      "path": "resources/flake-soft.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "b9feec5f67c0390d9f3b712212896219192fd333052f4bb0b84f9ca1efa257c5"
+    },
+    {
+      "path": "src/AmbientSnowfallDrift.cs",
+      "role": "csharp",
+      "sizeBytes": 14419,
+      "sha256": "229c07aefc84d785a3516931355596f4c8c9143a0b6036ecea2552c90ebf45ad"
+    }
+  ],
+  "readme": "# 漫天飘雪寒幕 (Ambient Snowfall Drift)\n\nSDK 2.10 纯粒子氛围效果包：自歌词行装载进入 (`BindingEntered`) 起在歌词周遭降下三层景深漫天飘雪，含冰晶与柔雾双造型 SVG 图集，支持斜风角度、字高自适应与前后景穿插。\n"
+}

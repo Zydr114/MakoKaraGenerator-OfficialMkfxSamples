@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "washi",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,7 +14,8 @@
       "exportId": "sumi-brush-ribbon",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {},
+      "preview": { "background": "washi" }
     }
   ]
 }

@@ -1,0 +1,129 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.transient-tint-pulse",
+  "name": "瞬态叠色高亮脉冲",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/TransientTintPulse.cs",
+      "role": "csharp",
+      "sha256": "33dea48fca7def18dd1b0be3b917598db4dbb88dda69133887fbb8be85f363c7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8a292096816f7c6350206a3bda66845ebedb9285a9a91eb6dc1d0bc2627b86ab"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "tintColor",
+      "type": "color",
+      "label": "叠色高亮颜色",
+      "default": {
+        "r": 0.45,
+        "g": 0.94,
+        "b": 0.86,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "blendMode",
+      "type": "enum",
+      "label": "混合模式",
+      "default": "screen",
+      "values": [
+        {
+          "value": "screen",
+          "label": "滤色 (Screen)"
+        },
+        {
+          "value": "add",
+          "label": "叠加 (Add)"
+        },
+        {
+          "value": "softLight",
+          "label": "柔光 (SoftLight)"
+        }
+      ]
+    },
+    {
+      "id": "peakOpacity",
+      "type": "number",
+      "label": "叠色峰值透明度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "pulseMs",
+      "type": "number",
+      "label": "脉冲时长",
+      "default": 340.0,
+      "min": 100.0,
+      "max": 1000.0,
+      "unit": "ms"
+    },
+    {
+      "id": "popScale",
+      "type": "number",
+      "label": "联动微弹比例",
+      "default": 1.08,
+      "min": 1.0,
+      "max": 1.30
+    }
+  ],
+  "exports": [
+    {
+      "id": "transient-tint-pulse",
+      "kind": "controller",
+      "name": "瞬态叠色高亮脉冲",
+      "entryType": "TransientTintPulse",
+      "parameters": [
+        "tintColor",
+        "blendMode",
+        "peakOpacity",
+        "pulseMs",
+        "popScale"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "tint",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "material.layer.transient"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.layer.transient",
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

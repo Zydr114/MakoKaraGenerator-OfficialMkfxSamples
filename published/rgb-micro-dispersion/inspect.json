@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.rgb-micro-dispersion",
+  "name": "RGB微色散",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bdfae0f560eabb079d25c48f70bedfc0f6e2691028fbee9b7e372b3061824a72",
+  "archiveSizeBytes": 3040,
+  "archiveSha256": "f6870f6b15614ba14eb15079e04e5e3c011f2ce0fff9b1d7f1c6d5510e72c3a7",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "rgb-micro-dispersion",
+      "kind": "graph",
+      "name": "RGB微色散",
+      "graph": "graphs/rgb-micro-dispersion.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "offsetPx",
+        "angleDeg",
+        "pulseGain",
+        "chromaSat"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 3.4,
+      "id": "offsetPx",
+      "label": "色散偏移量",
+      "max": 10.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 16.0,
+      "id": "angleDeg",
+      "label": "色散方向角",
+      "max": 180.0,
+      "min": -180.0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "pulseGain",
+      "label": "唱字脉冲增益",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "chromaSat",
+      "label": "色边饱和度",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 197,
+      "sha256": "2eb840e24a78e9e40b5674c892a5fb183ccd519784de5a2c95314a3cae917413"
+    },
+    {
+      "path": "graphs/rgb-micro-dispersion.graph.json",
+      "role": "graph",
+      "sizeBytes": 1842,
+      "sha256": "9f0b6b49beb8da20a746c1c1f0684a5278a64e55108047c29fa1a5d516ed5df0"
+    },
+    {
+      "path": "shaders/rgb-micro-dispersion.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 426,
+      "sha256": "01d3aef7cb4becb32399eba8a1a8254820fac63cf9e61b771c527cbf76233f7f"
+    },
+    {
+      "path": "shaders/rgb-micro-dispersion.sksl",
+      "role": "shader",
+      "sizeBytes": 1361,
+      "sha256": "5bf0a8db0d93fcede03fa624495d55baa409962107d24ec033ef428857a1db25"
+    }
+  ],
+  "readme": "# RGB 微色散（RGB Micro Dispersion）\n\n沿可调方向角执行轻量光学红蓝通道分离，借助字形覆盖率保护文字内部清晰度，并支持随扫字进度微幅呼吸脉冲。\n"
+}

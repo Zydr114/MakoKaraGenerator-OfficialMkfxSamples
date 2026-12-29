@@ -1,0 +1,125 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.breeze-drift-fade",
+  "name": "微风飘落轻浮",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/BreezeDriftFade.cs",
+      "role": "csharp",
+      "sha256": "b42a142d4730eca6e6ab6260ea7d222238bea89171df4abce2f5764a601ec54d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e99e469aa288ae24982fbb9f3e3e52dc4668ba87f5f6f64d289740e974c7eedc"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "fallDistancePx",
+      "type": "number",
+      "label": "飘落高度",
+      "default": 54.0,
+      "min": 10.0,
+      "max": 240.0,
+      "unit": "px"
+    },
+    {
+      "id": "windDriftPx",
+      "type": "number",
+      "label": "风向横移",
+      "default": 68.0,
+      "min": -220.0,
+      "max": 220.0,
+      "unit": "px"
+    },
+    {
+      "id": "tiltDegrees",
+      "type": "number",
+      "label": "微风倾角",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 45.0,
+      "unit": "deg"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错峰",
+      "default": 36.0,
+      "min": 0.0,
+      "max": 120.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 500.0,
+      "min": 100.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 820.0,
+      "min": 150.0,
+      "max": 2000.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "breeze-drift-fade",
+      "kind": "controller",
+      "name": "微风飘落轻浮",
+      "entryType": "BreezeDriftFade",
+      "parameters": [
+        "fallDistancePx",
+        "windDriftPx",
+        "tiltDegrees",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "cluster.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1200000
+  },
+  "emitters": []
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "random-char-fade",
+  "packageId": "mako.random-char-fade",
+  "title": "错序随机显隐",
+  "subtitle": "Random Char Fade",
+  "summary": "利用确定性随机次序让独立字簇微缩轻柔淡入与逐一熄灭，自带超长行自适应压缩且驻留期 100% 透传原字。",
+  "category": "controller",
+  "tags": [
+    "出入场",
+    "随机错序",
+    "字簇显隐",
+    "日常百搭"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "scale"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 24,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "轻快流行",
+    "抒情间奏",
+    "星光/梦幻主题"
+  ],
+  "verifiedAt": "2026-12-30"
+}

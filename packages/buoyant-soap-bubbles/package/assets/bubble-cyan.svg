@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="bubbleBodyCyan" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="62%" stop-color="#E6FCFF" stop-opacity="0.08"/>
+      <stop offset="84%" stop-color="#C8F7FF" stop-opacity="0.46"/>
+      <stop offset="94%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DDF9FF" stop-opacity="0.15"/>
+    </radialGradient>
+    <linearGradient id="bubbleRimCyan" x1="15%" y1="15%" x2="85%" y2="85%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#B8F6FF" stop-opacity="0.72"/>
+      <stop offset="78%" stop-color="#F8D2FF" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="44" fill="url(#bubbleBodyCyan)"/>
+  <circle cx="50" cy="50" r="43" fill="none" stroke="url(#bubbleRimCyan)" stroke-width="2.6"/>
+  <path d="M23 39 C26 26 36 18 49 16 C42 21 32 28 28 40 Z" fill="#FFFFFF" fill-opacity="0.88"/>
+  <ellipse cx="35" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 35 27)" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="71" cy="70" r="4.2" fill="#FFFFFF" fill-opacity="0.45"/>
+</svg>

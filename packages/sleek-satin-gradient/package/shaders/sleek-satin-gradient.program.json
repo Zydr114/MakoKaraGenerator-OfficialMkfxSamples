@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/sleek-satin-gradient.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "unsungColor", "type": "color" },
+    { "name": "sungColor", "type": "color" },
+    { "name": "gradientAngle", "type": "float" },
+    { "name": "sweepHighlight", "type": "float" },
+    { "name": "bevelLift", "type": "float" }
+  ],
+  "children": []
+}

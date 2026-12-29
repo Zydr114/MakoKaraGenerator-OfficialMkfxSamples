@@ -1,0 +1,113 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform shader mistyBg;
+uniform shader sharpBg;
+uniform shader coverage;
+uniform float dropDensity;
+uniform float refractPx;
+uniform float trailSpeed;
+
+float3 hash31(float2 p) {
+    float3 q = fract(float3(p.x, p.y, p.x) * float3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yxz + 33.33);
+    return fract((q.xxy + q.yxx) * q.zyx);
+}
+
+// Returns float3(offsetX, offsetY, trailClearMask)
+float3 rainLayer(float2 uv, float t) {
+    float2 aspect = float2(2.0, 1.0);
+    float2 gv = uv * aspect;
+    float yShift = t * 0.18;
+    gv.y -= yShift;
+
+    float2 id = floor(gv);
+    float2 st = fract(gv) - 0.5;
+    float3 n = hash31(id);
+
+    float x = (n.x - 0.5) * 0.65;
+    float wiggle = sin(uv.y * 14.0 + n.y * 6.2831) * 0.14 * (0.5 - abs(x));
+    x += wiggle;
+
+    float dropCycle = fract(t * 0.24 + n.z);
+    float y = -0.35 * sin(dropCycle * 6.2831853 + sin(dropCycle * 6.2831853) * 0.5);
+    y += (st.x - x) * (st.x - x) * 0.45;
+
+    float2 dropPos = (st - float2(x, y)) / aspect;
+    float drop = smoothstep(0.055, 0.015, length(dropPos));
+
+    // Vertical cleared water trail behind the sliding drop
+    float trailX = smoothstep(0.036, 0.008, abs(st.x - x) / aspect.x);
+    float trailY = smoothstep(-0.02, 0.06, st.y - y) * smoothstep(0.55, 0.0, st.y - y);
+    float trail = trailX * trailY * 0.85;
+
+    // Clinging micro droplets along the upper trail
+    float micro = smoothstep(0.022, 0.006, length(float2(st.x - x, fract(st.y * 5.0) - 0.5) / float2(2.0, 5.0))) * trailY * 0.6;
+
+    float2 lensNormal = dropPos * 18.0 * drop + float2(st.x - x, 0.0) * 6.0 * micro;
+    return float3(lensNormal, clamp(drop + trail + micro, 0.0, 1.0));
+}
+
+float3 sampleStraight(half4 c) {
+    return c.a > 0.001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.08, 0.12, 0.18);
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.5, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float t = mako.time * trailSpeed;
+    float2 p = mako.lineLocal * 0.011 * dropDensity;
+
+    float3 l1 = rainLayer(p, t);
+    float3 l2 = rainLayer(p * 1.47 + float2(4.3, 9.1), t * 0.82);
+
+    // Static clinging mist droplets across the glass
+    float2 staticCell = floor(p * 4.5);
+    float3 sn = hash31(staticCell);
+    float2 sf = fract(p * 4.5) - 0.5 - (sn.xy - 0.5) * 0.45;
+    float staticDrop = smoothstep(0.16, 0.04, length(sf)) * step(0.45, sn.z);
+    float2 staticNormal = -sf * 4.2 * staticDrop;
+
+    float2 totalOffset = (l1.xy + l2.xy * 0.72 + staticNormal) * refractPx;
+    float offLen = length(totalOffset);
+    if (offLen > 24.0) {
+        totalOffset *= 24.0 / offLen;
+    }
+
+    // Inverted convex water bead refraction on sharp backdrop vs misty frosted glass
+    float clearMask = clamp(max(max(l1.z, l2.z), staticDrop * 0.85), 0.0, 1.0);
+    half4 mistySample = mistyBg.eval(coord + totalOffset * 0.25);
+    half4 sharpSample = sharpBg.eval(coord - totalOffset);
+
+    float3 mistyRgb = sampleStraight(mistySample);
+    float3 sharpRgb = sampleStraight(sharpSample);
+
+    // Slight cool mist glaze on foggy zones; crisp vivid streetlamp bokeh inside drops
+    float3 mistTint = mix(float3(0.72, 0.82, 0.94), float3(0.86, 0.92, 0.98), sungMask);
+    mistyRgb = mix(mistyRgb, mistTint, 0.20);
+
+    float3 body = mix(mistyRgb, sharpRgb, clearMask);
+
+    // Specular water bead glints + SDF wet-edge meniscus highlight
+    float dropGlint = pow(saturate01(dot(normalize(float3(l1.xy + staticNormal, 0.65)), normalize(float3(-0.5, -0.7, 0.5)))), 18.0);
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float wetRim = (1.0 - smoothstep(0.0, 5.5, edgeDist)) * (0.35 + 0.45 * sungMask);
+    float rimLight = wetRim * saturate01(0.5 + 0.5 * dot(mako.glyphNormal.xy, float2(-0.6, -0.8)));
+
+    float3 rgb = body
+        + float3(0.85, 0.93, 1.0) * (dropGlint * (0.35 + 0.40 * clearMask) + rimLight * 0.48)
+        + float3(0.80, 0.92, 1.0) * frontier * 0.32;
+    rgb = clamp(rgb, 0.0, 1.0);
+
+    float bgAlpha = mix(float(mistySample.a), float(sharpSample.a), clearMask);
+    half alpha = clamp(cov * half(max(bgAlpha, 0.30)), 0.0, 1.0);
+    return half4(half3(rgb) * alpha, alpha);
+}

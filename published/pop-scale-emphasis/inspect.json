@@ -1,0 +1,228 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.pop-scale-emphasis",
+  "name": "起唱瞬弹（Utopia 经典）",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:5ca727d4e899e3e43b9b05e4389ce65816d4b047153918b183840c54f1464ab6",
+  "archiveSizeBytes": 7303,
+  "archiveSha256": "125c382e4c06405d3ffcbd1f338178cbedf50853bffe0c5f477f01f6b8fe51c3",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "cluster.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pop-scale-emphasis",
+      "kind": "controller",
+      "name": "起唱瞬弹（Utopia 经典）",
+      "entryType": "PopScaleEmphasis",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "envelope",
+        "granularity",
+        "basePeakScale",
+        "rubyPeakScale",
+        "growFraction",
+        "growMaxUs",
+        "curveLevel",
+        "shrinkUs",
+        "baseAnchor",
+        "rubyAnchor",
+        "sliceRubyClusters"
+      ],
+      "outputs": [
+        {
+          "id": "base-scale",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": []
+        },
+        {
+          "id": "cluster-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "utopiaPulse",
+      "id": "envelope",
+      "label": "包络模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "Utopia 瞬弹（前25%上限100ms放大→剩余字长线性缩回）",
+          "value": "utopiaPulse"
+        },
+        {
+          "label": "整字放大（唱字期缓出放大→唱完缓入缩回）",
+          "value": "zoomPulse"
+        }
+      ]
+    },
+    {
+      "default": "cluster",
+      "id": "granularity",
+      "label": "主字作用粒度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "逐字簇",
+          "value": "cluster"
+        },
+        {
+          "label": "逐词元",
+          "value": "token"
+        }
+      ]
+    },
+    {
+      "default": 1.24,
+      "id": "basePeakScale",
+      "label": "主字峰值缩放",
+      "max": 2.5,
+      "min": 1.0,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 1.18,
+      "id": "rubyPeakScale",
+      "label": "注音峰值缩放",
+      "max": 2.5,
+      "min": 1.0,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 0.25,
+      "id": "growFraction",
+      "label": "上升段占字长比例",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 100000,
+      "id": "growMaxUs",
+      "label": "上升段最大时长",
+      "max": 2000000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 1,
+      "id": "curveLevel",
+      "label": "整字放大速度等级",
+      "max": 5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 300000,
+      "id": "shrinkUs",
+      "label": "唱完后缩回时长",
+      "max": 2000000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": "leftBaseline",
+      "id": "baseAnchor",
+      "label": "主字缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字迹左基线（Utopia）",
+          "value": "leftBaseline"
+        },
+        {
+          "label": "字迹左中",
+          "value": "leftCenter"
+        },
+        {
+          "label": "字迹左下",
+          "value": "leftBottom"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框底部中心",
+          "value": "bottom"
+        },
+        {
+          "label": "字框中心",
+          "value": "center"
+        }
+      ]
+    },
+    {
+      "default": "leftBaseline",
+      "id": "rubyAnchor",
+      "label": "注音缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字迹左基线",
+          "value": "leftBaseline"
+        },
+        {
+          "label": "字迹左中",
+          "value": "leftCenter"
+        },
+        {
+          "label": "字迹左下",
+          "value": "leftBottom"
+        },
+        {
+          "label": "字框底部中心",
+          "value": "bottom"
+        },
+        {
+          "label": "字框中心",
+          "value": "center"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "id": "sliceRubyClusters",
+      "label": "注音按字簇逐个切片",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 673,
+      "sha256": "25e8ae7aa316f489a2969bb6226d8e2f312ad4c76c1d7f675e5c8f2f28486071"
+    },
+    {
+      "path": "src/PopScaleEmphasis.cs",
+      "role": "csharp",
+      "sizeBytes": 23847,
+      "sha256": "aeff3b1dfde5e37111da4c687d8385235b6888f581652e69c8b719dff16ae738"
+    }
+  ],
+  "readme": "# 起唱瞬弹（Utopia 经典）\n\n经典日系卡拉 OK Utopia（类 Nicokara）起唱瞬弹缩放控制器：\n\n- **Utopia 瞬弹包络**：每字起唱前 `25%`（上限 `100ms`）线性弹至峰值，随后在剩余扫字时间线性回落至 `1.0×`。\n- **锚点自由切换**：默认以字迹左基线为支点（向右上方撑开，避免碰撞前字），支持左中、左下、底心、中心等 6 种锚点。\n- **注音彻底解耦**：支持主字/注音独立峰值比例、独立支点以及按字簇时间切片。\n- **零冲突叠加**：入场前与行退场期（`ExitReplica`）完全透传，可自由叠加任意出入场、材质与粒子特效。\n"
+}

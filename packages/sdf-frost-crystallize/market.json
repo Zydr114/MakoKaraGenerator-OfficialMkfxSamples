@@ -3,35 +3,35 @@
   "packageId": "mako.sdf-frost-crystallize",
   "title": "字形距离场冰霜凝结",
   "subtitle": "SDF Frost Crystallize",
-  "summary": "利用 SDK 2.10 RGBA16F 浮点图与字形距离场 SDF，让冰霜结晶沿字形轮廓法线生长凝结并折射冷光晶棱。",
+  "summary": "沿字形距离场外缘法线生长晶莹 Voronoi 冰霜枝晶并折射冷光棱角，保留内芯可读性，专攻冬日冷冽字缘霜边。",
   "category": "graph",
   "tags": [
-    "字形SDF",
-    "冰霜结晶",
-    "浮点HDR",
-    "后处理图"
+    "冰霜",
+    "冬日",
+    "晶棱",
+    "SDF",
+    "透明安全"
   ],
   "uses": [
-    "composite",
-    "material"
+    "composite"
   ],
   "looks": [
     "snow",
-    "glass",
-    "reflect"
+    "glass"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 11,
+  "featured": false,
+  "featuredOrder": 20,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "冬日抒情",
-    "冰晶幻想",
-    "空灵女声"
-  ]
+    "冬日氛围",
+    "冷冽抒情",
+    "冰雪主题",
+    "古风奇幻"
+  ],
+  "verifiedAt": "2026-12-30"
 }

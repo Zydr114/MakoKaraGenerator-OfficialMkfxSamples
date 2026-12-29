@@ -1,0 +1,127 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.liquid-glass-refraction",
+  "name": "液态玻璃",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ddf9b11276dc7c24520d9b3f56c6bbe38f2636197431e97abfd1e31becaba03e",
+  "archiveSizeBytes": 4757,
+  "archiveSha256": "83516f0af8fe3b62c24da99b0646316ea270e148f8b0965b6dd7cdb37d0f4752",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "liquid-glass-refraction",
+      "kind": "material",
+      "name": "液态玻璃",
+      "graph": "graphs/liquid-glass-refraction.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "refractPx",
+        "blurPx",
+        "dispersion",
+        "highlight"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "media",
+      "id": "backdropSource",
+      "label": "采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        },
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        }
+      ]
+    },
+    {
+      "default": 18.0,
+      "id": "refractPx",
+      "label": "折射强度",
+      "max": 26.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.8,
+      "id": "blurPx",
+      "label": "玻璃柔焦",
+      "max": 16.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.65,
+      "id": "dispersion",
+      "label": "色散偏移",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 1.05,
+      "id": "highlight",
+      "label": "边缘高光",
+      "max": 1.8,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 318,
+      "sha256": "8142f57ef99428c2c0d38af2abb11346a7d17a7ccf509593cdc7a2d951af9e2d"
+    },
+    {
+      "path": "graphs/liquid-glass-refraction.graph.json",
+      "role": "graph",
+      "sizeBytes": 2462,
+      "sha256": "91df0e57982d5150fa9ee0a4d1cf9ae3fc89303ba23505eb49c2d521da93c03a"
+    },
+    {
+      "path": "shaders/liquid-glass-refraction.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 391,
+      "sha256": "19623a4ad54eeccf5a2cfa44449a8709d2d65feb7a85933da354189d80c1b032"
+    },
+    {
+      "path": "shaders/liquid-glass-refraction.sksl",
+      "role": "shader",
+      "sizeBytes": 4756,
+      "sha256": "665e770ae95ef840b20a2faa32ab721ee72be01b025bc0b1fa0e781267963680"
+    }
+  ],
+  "readme": "# 液态玻璃\n\n基于 SDK 2.10 字形距离场法线与背景折射的零 C# 液态玻璃材质：笔画边缘呈现圆润弯月面凸透镜折射与轻微棱镜色散，伴随菲涅尔冰白高光、内缘焦散反光与扫字液面涟漪；透明导出自动触发 `materialFallback` 回退为晶透冰蓝渐变。\n"
+}

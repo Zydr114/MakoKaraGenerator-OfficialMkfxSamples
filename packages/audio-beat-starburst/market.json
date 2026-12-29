@@ -1,0 +1,39 @@
+{
+  "slug": "audio-beat-starburst",
+  "packageId": "mako.audio-beat-starburst",
+  "title": "音拍星震跃尘",
+  "subtitle": "Audio Beat Starburst",
+  "summary": "随主音轨真实节拍迸发放射星芒与冲击星尘环，无音轨自动按 BPM 兜底。",
+  "description": "SDK 2.7/2.10 音画节拍粒子代表作。结合 `RhythmEmissionPlan` 与 `audio.rhythm` 在真实节拍瞬间迸发放射星芒与星震脉冲环，同时搭配 `audio.spectrum` 频段能量与无音轨 `fallbackBpm` 自动兜底。",
+  "category": "controller",
+  "tags": [
+    "音频节拍",
+    "星芒爆发",
+    "RhythmEmission",
+    "频谱感应",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "rhythm",
+    "star",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 42,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电音节奏与摇滚高潮",
+    "偶像舞台与音游曲风",
+    "音画节拍卡点剪辑"
+  ],
+  "previewNotes": "深蓝绸缎底上展示 120 BPM 节拍瞬间迸发的双色放射星芒与冲击波环。",
+  "verifiedAt": "2026-12-30"
+}

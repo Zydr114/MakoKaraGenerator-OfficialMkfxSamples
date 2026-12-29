@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.chromatic-slice-pulse",
+  "name": "唱字切片错位脉冲",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4c8023bfa8fa7306ac88f0e4989bb0b38f5e671a0532f9228ce0c32be42887da",
+  "archiveSizeBytes": 3785,
+  "archiveSha256": "5ed9e8d157442004e773364e6f47cae1620c94fc69ddee2c847a17e2a52eeaf3",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "chromatic-slice-pulse",
+      "kind": "controller",
+      "name": "唱字切片错位脉冲",
+      "entryType": "ChromaticSlicePulse",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "sliceCount",
+        "maxOffsetPx",
+        "pulseDurationMs",
+        "sliceRandomness",
+        "safePaddingPx"
+      ],
+      "outputs": [
+        {
+          "id": "slice",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6,
+      "id": "sliceCount",
+      "label": "水平切片层数",
+      "max": 8,
+      "min": 4,
+      "type": "number"
+    },
+    {
+      "default": 16.0,
+      "id": "maxOffsetPx",
+      "label": "最大错位幅度",
+      "max": 48.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 170.0,
+      "id": "pulseDurationMs",
+      "label": "冲击持续时间",
+      "max": 200.0,
+      "min": 120.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 0.75,
+      "id": "sliceRandomness",
+      "label": "切片密度随机度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 36.0,
+      "id": "safePaddingPx",
+      "label": "安全留边像素",
+      "max": 80.0,
+      "min": 16.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 303,
+      "sha256": "4e708bdaf403b317020d91cef52181db804ad0c18d050d95498a9bc54f259605"
+    },
+    {
+      "path": "src/ChromaticSlicePulse.cs",
+      "role": "csharp",
+      "sizeBytes": 6986,
+      "sha256": "9e348f060fca006e5ca643dfdcf08f1a45f5202e7936f77c6acf45de374986cc"
+    }
+  ],
+  "readme": "# 唱字切片错位脉冲 (Chromatic Slice Pulse)\n\n仅在每个音节起唱瞬间的 120~200ms 内对当前字元申请 `RequestReplacement`，通过 `Mesh.FragmentsPadded` 横向切分为 4~8 条带留边水平切片并施加确定性短促错位抖动与迅速合拢；静止时段保持零接管。\n"
+}

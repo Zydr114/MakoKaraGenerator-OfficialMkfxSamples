@@ -11,27 +11,30 @@ public sealed record PaperPetalSwarmData(
     ColorRgba PetalColor,
     double ForegroundRatio,
     Mesh2D DeepPetalMesh,
-    Mesh2D HeroPetalMesh,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    Mesh2D HeroPetalMesh) : PreparedEffect;
 
 public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, IPureVisualEffect<PaperPetalSwarmData>
 {
-    private const int GlowSteps = 32;
-    private const long EnterDurationUs = 380_000L;
-    private const double PetalLifeSec = 2.6;
+    private const double RefBoxHeightPx = 56.0;
+    private const long EnterLifeUs = 4_800_000L;
+    private const long TokenLifeUs = 3_000_000L;
+    private const long ExitFadeUs = 900_000L;
 
+    private static readonly EmitterId EnterEmitter = new("enter-petals");
+    private static readonly EmitterId TokenEmitter = new("token-petals");
     private static readonly OutputId PetalsDeepOutput = new("petalsDeep");
     private static readonly OutputId PetalsHeroOutput = new("petalsHero");
     private static readonly OutputId PollenOutput = new("pollen");
 
     public PaperPetalSwarmData Declare(DeclareContext source)
     {
-        int petalsPerToken = (int)Math.Clamp(source.Parameters.GetInteger("petalsPerToken"), 1L, 12L);
-        double petalSizePx = Math.Clamp(source.Parameters.GetNumber("petalSizePx"), 4.0, 36.0);
-        double windSpeedPx = Math.Clamp(source.Parameters.GetNumber("windSpeedPx"), -220.0, 220.0);
-        double fallSpeedPx = Math.Clamp(source.Parameters.GetNumber("fallSpeedPx"), -80.0, 180.0);
-        ColorRgba petalColor = source.Parameters.GetColor("petalColor");
-        double foregroundRatio = Math.Clamp(source.Parameters.GetNumber("foregroundRatio"), 0.0, 1.0);
+        var p = source.Parameters;
+        int petalsPerToken = (int)Math.Clamp(p.GetInteger("petalsPerToken"), 1L, 12L);
+        double petalSizePx = Math.Clamp(p.GetNumber("petalSizePx"), 4.0, 36.0);
+        double windSpeedPx = Math.Clamp(p.GetNumber("windSpeedPx"), -220.0, 220.0);
+        double fallSpeedPx = Math.Clamp(p.GetNumber("fallSpeedPx"), -80.0, 180.0);
+        ColorRgba petalColor = p.GetColor("petalColor");
+        double foregroundRatio = Math.Clamp(p.GetNumber("foregroundRatio"), 0.0, 1.0);
 
         Path2 petalPath = BuildSakuraPetalPath();
         ColorRgba deepColor = petalColor.WithAlpha(Math.Clamp(petalColor.Alpha * 0.88, 0.0, 1.0));
@@ -41,11 +44,51 @@ public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, I
         Mesh2D deepPetalMesh = Mesh.FromPath(petalPath, deepColor);
         Mesh2D heroPetalMesh = Mesh.FromPath(petalPath, heroColor);
 
-        var glowBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-        for (int i = 0; i <= GlowSteps; i++)
+        long endUs = ResolveEndUs(source);
+        var loadRange = new TimeRange(0L, endUs + 1_500_000L);
+        var loads = source.Indexes.Presentations.GetRange(loadRange, new SourceFilter.Project());
+
+        var enterSpec = new ParticleSpec
         {
-            double t = i / (double)GlowSteps;
-            glowBuilder.Add(new GlowValue(petalColor, Math.Clamp(0.65 * t, 0.0, 1.0), 11.0 * t + 2.0, spreadPx: 1.0 * t));
+            LifetimeUs = EnterLifeUs,
+            SizePx = petalSizePx,
+            Color = petalColor,
+            SpreadPx = 0.0,
+            TrailDurationUs = 0L,
+            Velocity = Vector2.Zero,
+            Rendering = ParticleRenderMode.Custom,
+            Layer = OverlayLayer.BehindText,
+            SeedStreamKey = "paper-petal-enter",
+            Motion = ParticleMotion.ConstantVelocity,
+        };
+
+        var tokenSpec = enterSpec with
+        {
+            LifetimeUs = TokenLifeUs,
+            SeedStreamKey = "paper-petal-token",
+        };
+
+        var enterSelector = new TimelineSelector(TimelineEventKind.BindingEntered, new TimelineScope.Project());
+        var enterRows = ImmutableArray.CreateBuilder<BurstEventRow>();
+        int enterCount = source.Timeline.Count(enterSelector);
+        int enterBurst = Math.Clamp(petalsPerToken * 3, 6, 32);
+        for (int i = 0; i < enterCount; i++)
+        {
+            if (source.Timeline.Nth(enterSelector, i) is BindingEntered ev)
+            {
+                enterRows.Add(new BurstEventRow(ev.EventId, enterBurst, new BurstAnchor.SourceLine(ev.Binding.LineId), enterSpec));
+            }
+        }
+
+        var tokenSelector = new TimelineSelector(TimelineEventKind.TokenStarted, new TimelineScope.Project());
+        var tokenRows = ImmutableArray.CreateBuilder<BurstEventRow>();
+        int tokenCount = source.Timeline.Count(tokenSelector);
+        for (int i = 0; i < tokenCount; i++)
+        {
+            if (source.Timeline.Nth(tokenSelector, i) is TokenStarted ev && HasActivePresentationLoad(loads, ev.LineId, ev.TimeUs))
+            {
+                tokenRows.Add(new BurstEventRow(ev.EventId, petalsPerToken, new BurstAnchor.SourceToken(ev.TokenId), tokenSpec));
+            }
         }
 
         return new PaperPetalSwarmData(
@@ -56,9 +99,14 @@ public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, I
             petalColor,
             foregroundRatio,
             deepPetalMesh,
-            heroPetalMesh,
-            glowBuilder.MoveToImmutable())
+            heroPetalMesh)
         {
+            Particles = new ParticleSchedule(
+                [],
+                [
+                    new EventBurstPlan(EnterEmitter, enterSelector, enterRows.ToImmutable()),
+                    new EventBurstPlan(TokenEmitter, tokenSelector, tokenRows.ToImmutable()),
+                ]),
             VisualOutputs =
             [
                 new VisualOutputDeclaration(PetalsDeepOutput, VisualPrimitiveKind.Instances, VisualLayer.BehindText, 24576),
@@ -68,209 +116,140 @@ public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, I
         };
     }
 
-    private static Path2 BuildSakuraPetalPath()
-    {
-        // Sculpted notched sakura-petal / origami-wing silhouette centered near (0, 0)
-        return new Path2Builder()
-            .MoveTo(new Point2(0.0, -0.74))
-            .QuadTo(new Point2(0.32, -1.04), new Point2(0.64, -0.70))
-            .QuadTo(new Point2(0.82, -0.18), new Point2(0.46, 0.44))
-            .LineTo(new Point2(0.0, 1.02))
-            .LineTo(new Point2(-0.46, 0.44))
-            .QuadTo(new Point2(-0.82, -0.18), new Point2(-0.64, -0.70))
-            .QuadTo(new Point2(-0.32, -1.04), new Point2(0.0, -0.74))
-            .Close()
-            .Build(0.10);
-    }
-
     public void Evaluate(in TextFrame frame, PaperPetalSwarmData data, TextOutput output)
     {
-        var tokens = frame.Presentations.TokensInBinding;
-        var loads = frame.LineLoads;
-        var geometries = frame.Geometry;
-
-        for (int i = 0; i < tokens.Length; i++)
-        {
-            var token = tokens[i];
-            TextLineLoad? load = null;
-            for (int l = 0; l < loads.Length; l++)
-            {
-                if (loads[l].Line.BindingId == token.BindingId)
-                {
-                    load = loads[l];
-                    break;
-                }
-            }
-
-            if (load is { Phase: TextLinePhase.ExitReplica })
-            {
-                double u = Math.Clamp(load.ExitProgress, 0.0, 1.0);
-                double alpha = Math.Clamp(1.0 - u * u, 0.0, 1.0);
-                output.MultiplyOpacity(token.WithRuby, alpha);
-                if (alpha > 0.001)
-                {
-                    double driftX = (data.WindSpeedPx * 0.24) * u;
-                    double driftY = (data.FallSpeedPx * 0.20) * u;
-                    output.AppendTransform(token.WithRuby, Affine2.Translation(driftX, driftY));
-                }
-                continue;
-            }
-
-            SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(token.BindingId);
-            long revealUs = pres?.RevealTimeUs ?? 0L;
-            long enterElapsed = frame.TimeUs - revealUs;
-            if (enterElapsed < EnterDurationUs)
-            {
-                double u = Math.Clamp(enterElapsed / (double)EnterDurationUs, 0.0, 1.0);
-                double ease = Ease.OutCubic(u);
-                output.MultiplyOpacity(token.WithRuby, ease);
-                output.AppendTransform(token.WithRuby, Affine2.Translation(0.0, 12.0 * (1.0 - ease)));
-            }
-
-            if (!token.Performance.IsCurrent || token.Performance.Progress is not { } progress)
-                continue;
-
-            double envelope = Math.Sin(Math.Clamp(progress, 0.0, 1.0) * Math.PI);
-            if (envelope <= 1e-4)
-                continue;
-
-            for (int g = 0; g < geometries.Length; g++)
-            {
-                var geometry = geometries[g];
-                if (geometry.WithRuby != token.WithRuby || !geometry.BaseGeometry.CanTransformIndependently)
-                    continue;
-
-                double scale = Math.Max(0.05, 1.0 + 0.09 * envelope);
-                Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
-                output.AppendTransform(token.WithRuby,
-                    Affine2.Translation(0.0, -5.0 * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
-
-                int bucket = Math.Clamp((int)Math.Round(envelope * GlowSteps), 1, GlowSteps);
-                output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
-                break;
-            }
-        }
+        // Pure particle package: zero intrusion into text transforms, opacity, or style.
     }
 
     public void EvaluateVisuals(in VisualFrame frame, PaperPetalSwarmData data, VisualOutput output)
     {
-        var tokens = frame.FinalGeometry.Presentations.TokensInBinding;
-        var geoms = frame.FinalGeometry.Tokens;
+        var alive = frame.Particles.Alive;
+        if (alive.Length == 0)
+        {
+            output.DrawInstances(PetalsDeepOutput, data.DeepPetalMesh, ImmutableArray<Affine2>.Empty);
+            output.DrawInstances(PetalsHeroOutput, data.HeroPetalMesh, ImmutableArray<Affine2>.Empty);
+            output.DrawDots(PollenOutput, ImmutableArray<Dot>.Empty, OverlayLayer.AboveText);
+            return;
+        }
 
+        var lines = frame.FinalGeometry.Lines;
         var deepTransforms = ImmutableArray.CreateBuilder<Affine2>();
         var heroTransforms = ImmutableArray.CreateBuilder<Affine2>();
         var pollenDots = ImmutableArray.CreateBuilder<Dot>();
 
         ColorRgba pollenTint = ColorRgba.Lerp(data.PetalColor, new ColorRgba(1.0, 0.94, 0.72, 1.0), 0.55);
+        double fallbackScale = Math.Clamp(frame.CanvasSize.Y / 390.0, 0.5, 4.0);
+        long now = frame.TimeUs;
 
-        for (int i = 0; i < tokens.Length; i++)
+        for (int i = 0; i < alive.Length; i++)
         {
-            var token = tokens[i];
-            if (token.Performance.TimeRange is not { } timeRange)
+            ParticleView particle = alive[i];
+            bool isEnter = particle.Id.EmitterId == EnterEmitter;
+            if (!isEnter && particle.Id.EmitterId != TokenEmitter)
                 continue;
 
-            long tokenSpanUs = Math.Max(120_000L, timeRange.DurationUs);
-
-            // Locate mapped geometry for this token
-            int geomIdx = -1;
-            for (int g = 0; g < geoms.Length; g++)
-            {
-                if (geoms[g].WithRuby == token.WithRuby)
-                {
-                    geomIdx = g;
-                    break;
-                }
-            }
-            if (geomIdx < 0)
+            long ageUs = now - particle.BirthUs;
+            if (ageUs < 0L)
                 continue;
 
-            var baseGeom = geoms[geomIdx].BaseGeometry;
-            Rect2 adv = baseGeom.AdvanceBounds;
-            if (adv.Width < 1.0 || adv.Height < 1.0)
+            long lifeUs = Math.Max(1L, particle.DeathUs - particle.BirthUs);
+            double lifeU = Math.Clamp(ageUs / (double)lifeUs, 0.0, 1.0);
+            if (lifeU >= 0.99)
                 continue;
 
-            SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(token.BindingId);
+            SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(particle.Source.BindingId);
             double lineExitFade = 1.0;
-            if (pres?.HideTimeUs is { } hideUs && frame.TimeUs >= hideUs)
+            if (pres?.HideTimeUs is { } hideUs && now >= hideUs)
             {
-                double exitU = Math.Clamp((frame.TimeUs - hideUs) / 1_150_000.0, 0.0, 1.0);
+                double exitU = Math.Clamp((now - hideUs) / (double)ExitFadeUs, 0.0, 1.0);
                 lineExitFade = Math.Clamp(1.0 - exitU, 0.0, 1.0);
+                if (lineExitFade <= 0.02)
+                    continue;
             }
-            if (lineExitFade <= 0.03)
+
+            double sizeScale = fallbackScale;
+            double worldBoxW = 360.0 * fallbackScale;
+            double worldBoxH = RefBoxHeightPx * fallbackScale;
+            double axX = 1.0;
+            double axY = 0.0;
+            double ayX = 0.0;
+            double ayY = 1.0;
+
+            LineGeometrySample? lineGeom = FindLineGeometry(lines, particle.Source.BindingId);
+            if (lineGeom is not null)
+            {
+                Rect2 box = lineGeom.BaseGeometry.InkBounds is { Width: > 1.0, Height: > 1.0 } ink
+                    ? ink
+                    : lineGeom.BaseGeometry.AdvanceBounds;
+                Point2 c = box.Center;
+                Vector2 rightVec = lineGeom.BaseGeometry.MapVectorAt(c, new Vector2(Math.Max(12.0, box.Width), 0.0));
+                Vector2 downVec = lineGeom.BaseGeometry.MapVectorAt(c, new Vector2(0.0, Math.Max(8.0, box.Height)));
+                worldBoxW = Math.Max(12.0, Math.Sqrt(rightVec.X * rightVec.X + rightVec.Y * rightVec.Y));
+                worldBoxH = Math.Max(8.0, Math.Sqrt(downVec.X * downVec.X + downVec.Y * downVec.Y));
+                axX = rightVec.X / worldBoxW;
+                axY = rightVec.Y / worldBoxW;
+                ayX = downVec.X / worldBoxH;
+                ayY = downVec.Y / worldBoxH;
+                sizeScale = Math.Clamp(worldBoxH / RefBoxHeightPx, 0.4, 6.0);
+            }
+
+            ulong seed = ComputeParticleSeed(particle);
+            double rSize = frame.Random.GetUnitDouble("petal_size", seed);
+            double rLayer = frame.Random.GetUnitDouble("petal_layer", seed);
+            double rPhase = frame.Random.GetUnitDouble("petal_phase", seed);
+            double rSpeed = frame.Random.GetUnitDouble("petal_speed", seed);
+            double rOx = frame.Random.GetUnitDouble("petal_ox", seed);
+            double rOy = frame.Random.GetUnitDouble("petal_oy", seed);
+
+            double ageSec = ageUs / 1_000_000.0;
+            double bloomIn = Ease.OutCubic(Math.Clamp(ageSec / 0.16, 0.0, 1.0));
+            double fadeOut = Math.Clamp((1.0 - lifeU) / 0.30, 0.0, 1.0);
+            double envelope = bloomIn * fadeOut * lineExitFade;
+            if (envelope <= 0.06)
                 continue;
 
-            for (int k = 0; k < data.PetalsPerToken; k++)
+            bool isHero = rLayer < data.ForegroundRatio;
+            double parallax = isHero ? 1.38 : 0.88;
+
+            double localOriginX = isEnter
+                ? (rOx - 0.5) * (worldBoxW + 120.0 * sizeScale)
+                : (rOx - 0.5) * 42.0 * sizeScale;
+            double localOriginY = isEnter
+                ? (rOy - 0.65) * worldBoxH * 1.4
+                : (rOy - 0.5) * worldBoxH * 0.72;
+
+            double gustX = Math.Sin(ageSec * 2.4 + rPhase * Math.PI * 2.0) * 16.0 * parallax * sizeScale;
+            double flutterY = Math.Cos(ageSec * 3.1 + rPhase * 4.7) * 9.0 * parallax * sizeScale;
+            double vx = data.WindSpeedPx * (0.72 + 0.56 * rSpeed) * parallax * sizeScale;
+            double vy = data.FallSpeedPx * (0.75 + 0.50 * rSize) * parallax * sizeScale;
+
+            double dx = localOriginX + vx * ageSec + gustX;
+            double dy = localOriginY + vy * ageSec + flutterY;
+
+            double px = particle.Birth.BirthPosition.X + axX * dx + ayX * dy;
+            double py = particle.Birth.BirthPosition.Y + axY * dx + ayY * dy;
+
+            double baseScale = data.PetalSizePx * 0.58 * sizeScale * (0.68 + 0.55 * rSize) * (isHero ? 1.32 : 0.92);
+            double scale = Math.Max(data.PetalSizePx * 0.08 * sizeScale, baseScale * Math.Max(0.08, envelope));
+
+            double rx = ageSec * (2.0 + 1.4 * rSpeed) + rPhase * 5.0;
+            double ry = ageSec * (2.6 + 1.6 * rSize) + rPhase * 3.1;
+            double rz = ageSec * (1.4 + 1.2 * rOx) + rPhase * 6.28;
+
+            Affine2 xf = BuildSafe3DPetalMatrix(px, py, scale, rx, ry, rz);
+            if (isHero)
+                heroTransforms.Add(xf);
+            else
+                deepTransforms.Add(xf);
+
+            if ((seed & 1UL) == 0UL && lifeU < 0.85)
             {
-                ulong seed = (ulong)(i * 31 + k * 7 + 13);
-                double rSpawn = frame.Random.GetUnitDouble("petal_spawn", seed);
-                double rSize = frame.Random.GetUnitDouble("petal_size", seed);
-                double rLayer = frame.Random.GetUnitDouble("petal_layer", seed);
-                double rPhase = frame.Random.GetUnitDouble("petal_phase", seed);
-                double rSpeed = frame.Random.GetUnitDouble("petal_speed", seed);
-                double rOffsetX = frame.Random.GetUnitDouble("petal_ox", seed);
-                double rOffsetY = frame.Random.GetUnitDouble("petal_oy", seed);
-
-                long spawnUs = timeRange.StartUs + (long)(rSpawn * tokenSpanUs * 0.65);
-                if (frame.TimeUs < spawnUs)
-                    continue;
-
-                double ageSec = (frame.TimeUs - spawnUs) / 1_000_000.0;
-                if (ageSec < 0.0 || ageSec > PetalLifeSec)
-                    continue;
-
-                double lifeU = ageSec / PetalLifeSec;
-                // Smooth bloom-in and shrink-out envelope (keeping scale floor >= 0.08 * baseSize)
-                double bloomIn = Ease.OutCubic(Math.Clamp(ageSec / 0.14, 0.0, 1.0));
-                double fadeOut = Math.Clamp((1.0 - lifeU) / 0.35, 0.0, 1.0);
-                double envelope = bloomIn * fadeOut * lineExitFade;
-                if (envelope <= 0.08)
-                    continue;
-
-                Point2 localOrigin = new(
-                    adv.Left + adv.Width * (0.20 + 0.60 * rOffsetX),
-                    adv.Top + adv.Height * (0.22 + 0.56 * rOffsetY));
-                Point2 canvasOrigin = baseGeom.MapPoint(localOrigin);
-
-                bool isHero = rLayer < data.ForegroundRatio;
-                double parallax = isHero ? 1.48 : 0.92;
-
-                double gustX = Math.Sin(ageSec * 2.6 + rPhase * Math.PI * 2.0) * 18.0 * parallax;
-                double flutterY = Math.Cos(ageSec * 3.4 + rPhase * 4.7) * 10.0 * parallax;
-
-                double vx = data.WindSpeedPx * (0.72 + 0.56 * rSpeed) * parallax;
-                double vy = data.FallSpeedPx * (0.75 + 0.50 * rSize) * parallax;
-
-                double px = canvasOrigin.X + vx * ageSec + gustX;
-                double py = canvasOrigin.Y + vy * ageSec + flutterY;
-
-                double baseScale = data.PetalSizePx * (0.68 + 0.55 * rSize) * (isHero ? 1.38 : 0.94);
-                double scale = Math.Max(data.PetalSizePx * 0.08, baseScale * Math.Max(0.08, envelope));
-
-                // 3D tumbling orientation with guaranteed invertible cosine floor (>= 0.12)
-                double rx = ageSec * (2.1 + 1.4 * rSpeed) + rPhase * 5.0;
-                double ry = ageSec * (2.7 + 1.6 * rSize) + rPhase * 3.1;
-                double rz = ageSec * (1.5 + 1.2 * rSpawn) + rPhase * 6.28;
-
-                Affine2 xf = BuildSafe3DPetalMatrix(px, py, scale, rx, ry, rz);
-                if (isHero)
-                {
-                    heroTransforms.Add(xf);
-                }
-                else
-                {
-                    deepTransforms.Add(xf);
-                }
-
-                // Delicate blossom pollen dot paired with selected petals
-                if ((k & 1) == 0 && lifeU < 0.85)
-                {
-                    double dotAlpha = Math.Clamp(0.75 * envelope * (1.0 - lifeU), 0.0, 1.0);
-                    double dotRadius = 1.6 + 1.4 * rSize;
-                    pollenDots.Add(new Dot(
-                        new Point2(px - gustX * 0.35 + 6.0, py - flutterY * 0.35 - 5.0),
-                        dotRadius,
-                        pollenTint.WithAlpha(dotAlpha)));
-                }
+                double dotAlpha = Math.Clamp(0.68 * envelope * (1.0 - lifeU), 0.0, 1.0);
+                double dotRadius = (1.3 + 1.1 * rSize) * sizeScale;
+                pollenDots.Add(new Dot(
+                    new Point2(px - gustX * 0.35 + 5.0 * sizeScale, py - flutterY * 0.35 - 4.0 * sizeScale),
+                    dotRadius,
+                    pollenTint.WithAlpha(dotAlpha)));
             }
         }
 
@@ -290,6 +269,20 @@ public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, I
             OverlayLayer.AboveText);
     }
 
+    private static Path2 BuildSakuraPetalPath()
+    {
+        return new Path2Builder()
+            .MoveTo(new Point2(0.0, -0.74))
+            .QuadTo(new Point2(0.32, -1.04), new Point2(0.64, -0.70))
+            .QuadTo(new Point2(0.82, -0.18), new Point2(0.46, 0.44))
+            .LineTo(new Point2(0.0, 1.02))
+            .LineTo(new Point2(-0.46, 0.44))
+            .QuadTo(new Point2(-0.82, -0.18), new Point2(-0.64, -0.70))
+            .QuadTo(new Point2(-0.32, -1.04), new Point2(0.0, -0.74))
+            .Close()
+            .Build(0.10);
+    }
+
     private static Affine2 BuildSafe3DPetalMatrix(double px, double py, double scale, double rx, double ry, double rz)
     {
         double rawCosX = Math.Cos(rx);
@@ -299,7 +292,6 @@ public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, I
         double cosZ = Math.Cos(rz);
         double sinZ = Math.Sin(rz);
 
-        // Preserve sign and enforce >= 0.12 floor so determinant = scale^2 * cosX * cosY is never singular
         double cosX = (rawCosX >= 0.0 ? 1.0 : -1.0) * Math.Max(Math.Abs(rawCosX), 0.12);
         double cosY = (rawCosY >= 0.0 ? 1.0 : -1.0) * Math.Max(Math.Abs(rawCosY), 0.12);
 
@@ -309,5 +301,45 @@ public sealed class PaperPetalSwarm : IPureKaraokeEffect<PaperPetalSwarmData>, I
         double d = scale * (cosZ * cosX - sinZ * sinY * sinX);
 
         return new Affine2(a, b, c, d, px, py);
+    }
+
+    private static long ResolveEndUs(DeclareContext source)
+    {
+        long endUs = Math.Max(1L, source.ProjectDurationUs ?? 1L);
+        var lines = source.Content.Lines;
+        for (int i = 0; i < lines.Length; i++)
+            if (lines[i].TimeRange is { IsValid: true } r) endUs = Math.Max(endUs, r.EndUs);
+        var tokens = source.Content.Tokens;
+        for (int i = 0; i < tokens.Length; i++)
+            if (tokens[i].TimeRange is { IsValid: true } r) endUs = Math.Max(endUs, r.EndUs);
+        return endUs;
+    }
+
+    private static LineGeometrySample? FindLineGeometry(ImmutableArray<LineGeometrySample> lines, BindingId bindingId)
+    {
+        for (int i = 0; i < lines.Length; i++)
+            if (lines[i].Target.BindingId == bindingId) return lines[i];
+        return null;
+    }
+
+    private static bool HasActivePresentationLoad(ImmutableArray<SourcePresentationLoad> loads, LineId lineId, long timeUs)
+    {
+        for (int i = 0; i < loads.Length; i++)
+            if (loads[i].Binding.LineId == lineId && loads[i].Contains(timeUs)) return true;
+        return false;
+    }
+
+    private static ulong ComputeParticleSeed(ParticleView particle)
+    {
+        ulong h = unchecked((ulong)particle.BirthUs) ^ 0x9E3779B97F4A7C15UL;
+        if (particle.Id.Origin is ParticleOrigin.Burst burst)
+        {
+            h ^= unchecked((ulong)burst.ParticleOrdinal) * 0xBF58476D1CE4E5B9UL;
+            h ^= unchecked((ulong)burst.PlanOrdinal) * 0x94D049BB133111EBUL;
+        }
+        h ^= h >> 30; h *= 0xBF58476D1CE4E5B9UL;
+        h ^= h >> 27; h *= 0x94D049BB133111EBUL;
+        h ^= h >> 31;
+        return h;
     }
 }

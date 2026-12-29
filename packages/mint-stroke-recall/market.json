@@ -1,0 +1,35 @@
+{
+  "slug": "mint-stroke-recall",
+  "packageId": "mako.mint-stroke-recall",
+  "title": "薄荷回笔真轮廓",
+  "subtitle": "Mint Stroke Recall",
+  "summary": "真实字形轮廓与 SDF 驱动的薄荷青空心描边入场、清白扫薄荷渐变、退场褪填逆向回笔擦除，100% 透明安全。",
+  "category": "hybrid",
+  "tags": [
+    "真轮廓",
+    "空心描边",
+    "薄荷配色",
+    "回笔擦除"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 27,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "清新日系",
+    "治愈抒情",
+    "ACG OP/ED"
+  ],
+  "verifiedAt": "2026-12-30"
+}

@@ -77,18 +77,18 @@ half4 main(float2 coord) {
         + float3(0.45, 0.55, 0.68) * (spec1 * 0.65 + spec2 * 0.30)
         + float3(0.34, 0.44, 0.58) * fres * 0.48;
 
-    float3 sungCol = sungTint.rgb * (0.22 + 0.72 * contrastEnv)
-        + float3(0.98, 0.99, 1.0) * (spec1 * 0.85 + spec2 * 0.45)
-        + float3(0.56, 0.84, 1.0) * fres * 0.55;
+    float3 sungCol = sungTint.rgb * (0.14 + 0.76 * contrastEnv)
+        + float3(0.98, 0.99, 1.0) * (spec1 * 0.68 + spec2 * 0.36)
+        + float3(0.56, 0.84, 1.0) * fres * 0.48;
 
     float3 rgb = mix(unsungCol, sungCol, sungMask);
 
     // Molten frontier surge & luminous mercury rim
-    float3 frontierCol = float3(0.78, 0.94, 1.0) * (0.45 + 0.75 * spec1 + 0.55 * fres);
+    float3 frontierCol = float3(0.78, 0.94, 1.0) * (0.42 + 0.65 * spec1 + 0.48 * fres);
     rgb += frontierCol * frontier * sweepGlow;
 
-    float innerRim = (1.0 - smoothstep(0.0, 2.2, edgeDist)) * (0.38 + 0.50 * sungMask);
-    rgb += float3(0.80, 0.92, 1.0) * innerRim * 0.48;
+    float innerRim = (1.0 - smoothstep(0.0, 2.2, edgeDist)) * (0.32 + 0.40 * sungMask);
+    rgb += float3(0.80, 0.92, 1.0) * innerRim * 0.34;
 
     rgb = clamp(rgb, 0.0, 1.0);
     return half4(rgb, 1.0);

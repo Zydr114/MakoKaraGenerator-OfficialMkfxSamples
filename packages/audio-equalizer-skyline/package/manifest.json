@@ -9,12 +9,12 @@
     {
       "path": "src/AudioEqualizerSkyline.cs",
       "role": "csharp",
-      "sha256": "77ee42ae3bf7cc1308ed6819ead461c01b500d0b311b3a32e25ba47f0f7734b7"
+      "sha256": "35219176b3b56235541eb1393f8691c3dfe80c925782ecba19a024cd1b446e95"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "575d02ad4347b74bf04223b83f8befdc6f2ad5d088f04bd9429262b087478269"
+      "sha256": "3a7affa981439b5e676c53b382d0d58a19ece043b23cb9dda8d9de0dc39a2c1c"
     }
   ],
   "parameters": [
@@ -30,7 +30,7 @@
       "id": "maxBarHeightPx",
       "type": "number",
       "label": "柱阵最大高度",
-      "default": 68.0,
+      "default": 52.0,
       "min": 16.0,
       "max": 180.0,
       "unit": "px"
@@ -78,9 +78,17 @@
       "id": "glowOpacity",
       "type": "number",
       "label": "唱字辉光强度",
-      "default": 0.65,
+      "default": 0.40,
       "min": 0.0,
       "max": 1.0
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "唱字微缩",
+      "default": 1.05,
+      "min": 1.0,
+      "max": 1.35
     }
   ],
   "exports": [
@@ -96,7 +104,8 @@
         "sensitivity",
         "barColor",
         "peakColor",
-        "glowOpacity"
+        "glowOpacity",
+        "peakScale"
       ],
       "bindingKinds": [
         "project",

@@ -1,0 +1,38 @@
+#include <mako/math>
+
+uniform shader original;
+uniform shader glyph;
+uniform float offsetPx;
+uniform float angleDeg;
+uniform float pulseGain;
+uniform float chromaSat;
+
+half4 main(float2 coord) {
+    float rad = radians(angleDeg);
+    float2 dir = float2(cos(rad), sin(rad));
+
+    float sweepPulse = sin(saturate01(mako.sweepProgress) * 3.14159265);
+    float effOffset = clamp(offsetPx, 0.0, 10.0) * (1.0 + clamp(pulseGain, 0.0, 1.0) * (0.25 + 0.75 * sweepPulse));
+    effOffset = clamp(effOffset, 0.0, 20.0);
+
+    half4 cMid = original.eval(coord);
+    half4 cPos = original.eval(coord + dir * effOffset);
+    half4 cNeg = original.eval(coord - dir * effOffset);
+    half coreMask = clamp(glyph.eval(coord).a, 0.0, 1.0);
+
+    half edgeAlpha = max(cPos.a, cNeg.a);
+    half outAlpha = clamp(max(cMid.a, edgeAlpha * half(0.75)), 0.0, 1.0);
+    if (outAlpha <= 0.001) {
+        return half4(0.0);
+    }
+
+    // Separate R/B along directional dispersion axis while keeping glyph interior razor-sharp
+    half3 dispersed = half3(cPos.r, cMid.g, cNeg.b);
+    half3 fringeColor = mix(cMid.rgb, dispersed, half(clamp(chromaSat, 0.0, 1.5) * 0.85));
+
+    half corePreserve = mix(half(1.0), half(0.28), coreMask);
+    half3 outRgb = mix(cMid.rgb, fringeColor, corePreserve);
+    outRgb = clamp(outRgb, half3(0.0), half3(outAlpha));
+
+    return half4(outRgb, outAlpha);
+}

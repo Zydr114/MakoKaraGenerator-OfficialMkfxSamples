@@ -11,12 +11,12 @@ public sealed record ElasticSpringBounceData(
     double OmegaRadPerSec,
     double DampingRatio,
     long RubyDelayUs,
-    ImmutableDictionary<RubyId, ImmutableArray<RubySegmentSpan>> RubySegments,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    bool HasGlow,
+    GlowValue PeakGlow,
+    ImmutableDictionary<RubyId, ImmutableArray<RubySegmentSpan>> RubySegments) : PreparedEffect;
 
 public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounceData>
 {
-    private const int GlowSteps = 48;
     private const long EnterCharUs = 320_000;
     private const long EnterStaggerUs = 55_000;
     private const long EnterMaxWindowUs = 700_000;
@@ -30,8 +30,8 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
         double freqHz = source.Parameters.GetNumber("naturalFreqHz");
         double dampingRatio = source.Parameters.GetNumber("dampingRatio");
         double rubyDelayMs = source.Parameters.GetNumber("rubyDelayMs");
-        double glowBlurPx = source.Parameters.GetNumber("glowBlurPx");
-        double glowOpacity = source.Parameters.GetNumber("glowOpacity");
+        double glowBlurPx = Math.Clamp(source.Parameters.GetNumber("glowBlurPx"), 0.0, 48.0);
+        double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
         ColorRgba glowColor = source.Parameters.GetColor("glowColor");
 
         var rubyBuilder = ImmutableDictionary.CreateBuilder<RubyId, ImmutableArray<RubySegmentSpan>>();
@@ -52,18 +52,8 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
             rubyBuilder[ruby.Id] = spanBuilder.MoveToImmutable();
         }
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0 && glowOpacity > 0.0)
-        {
-            var gBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                double op = Math.Clamp(glowOpacity * t, 0.0, 1.0);
-                gBuilder.Add(new GlowValue(glowColor, op, glowBlurPx, spreadPx: 1.6 * t));
-            }
-            glowTable = gBuilder.MoveToImmutable();
-        }
+        bool hasGlow = glowBlurPx > 1e-4 && glowOpacity > 1e-4 && glowColor.Alpha > 1e-4;
+        GlowValue peakGlow = new GlowValue(glowColor, glowOpacity, glowBlurPx, spreadPx: 1.6);
 
         return new ElasticSpringBounceData(
             springAmplitude,
@@ -71,8 +61,9 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
             2.0 * Math.PI * freqHz,
             dampingRatio,
             (long)Math.Round(rubyDelayMs * 1000.0),
-            rubyBuilder.ToImmutable(),
-            glowTable);
+            hasGlow,
+            peakGlow,
+            rubyBuilder.ToImmutable());
     }
 
     public void Evaluate(in TextFrame frame, ElasticSpringBounceData data, TextOutput output)
@@ -145,7 +136,6 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
                     continue;
                 }
 
-                // Staggered crisp elastic entrance
                 long lineRevealUs = load.RevealTimeUs;
                 long availEnterUs = EnterMaxWindowUs;
                 if (load.HideTimeUs is { } hideUs && hideUs > lineRevealUs)
@@ -171,7 +161,6 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
                         Affine2.Translation(0.0, enterOffsetY).Compose(Affine2.ScaleAt(enterScale, squashPivot)));
                 }
 
-                // Base token underdamped harmonic oscillator triggered at singing onset
                 TimeRange? tokenRange = token.Performance.TimeRange;
                 if (tokenRange is { } range && frame.TimeUs >= range.StartUs)
                 {
@@ -182,11 +171,9 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
                         double attack = Ease.OutCubic(Math.Clamp(tSec / 0.018, 0.0, 1.0));
                         double osc = attack * decay * Math.Cos(data.OmegaRadPerSec * tSec);
 
-                        // Volume-preserving squash & stretch (sx * sy == 1)
                         double sy = Math.Clamp(1.0 - data.SpringAmplitude * osc, 0.55, 1.75);
                         double sx = Math.Clamp(1.0 / sy, 0.05, 4.0);
 
-                        // Upward bounce on rebound halves (when osc < 0 or positive half-sine hop)
                         double hopFactor = Math.Max(0.0, -osc) + 0.45 * decay * Math.Abs(Math.Sin(data.OmegaRadPerSec * 0.5 * tSec));
                         double liftY = data.BounceLiftPx * Math.Min(1.25, hopFactor) * attack;
 
@@ -194,16 +181,15 @@ public sealed class ElasticSpringBounce : IPureKaraokeEffect<ElasticSpringBounce
                             .Compose(ScaleAtXY(sx, sy, squashPivot));
                         output.AppendTransform(token.BaseOnly, baseXf);
 
-                        if (!data.GlowTable.IsEmpty)
+                        if (data.HasGlow)
                         {
                             double glowWeight = Math.Clamp(decay * (0.45 + 0.55 * Math.Abs(osc)), 0.0, 1.0);
-                            int bucket = Math.Clamp((int)Math.Round(glowWeight * GlowSteps), 1, GlowSteps);
-                            output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
+                            if (glowWeight > 0.01)
+                                output.AddGlow(token.WithRuby, TextState.Sung, data.PeakGlow, glowWeight);
                         }
                     }
                 }
 
-                // Independent Ruby clusters with delayed secondary spring resonance
                 ApplyRubySprings(frame.TimeUs, token, rubyClusters, data, output);
             }
         }

@@ -1,0 +1,118 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.squash-stretch-perspective",
+  "name": "透视仰倾与挤压拉伸",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:cfbc809d080afb78e6b3b000a25d318b28e1f2042f947bc0e8a3190ae3aa60c7",
+  "archiveSizeBytes": 4757,
+  "archiveSha256": "57d9f473cb2d558385ac6af46a5d1f854d28d8a05ecee76cbc26701aaea130ad",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.warp",
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "squash-stretch-perspective",
+      "kind": "controller",
+      "name": "透视仰倾与挤压拉伸",
+      "entryType": "SquashStretchPerspective",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "stretchTension",
+        "squashAmount",
+        "perspectiveTilt",
+        "anchorMode",
+        "motionSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "warp",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.warp",
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.34,
+      "id": "stretchTension",
+      "label": "拉伸张力",
+      "max": 0.65,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.18,
+      "id": "squashAmount",
+      "label": "回弹挤压量",
+      "max": 0.4,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.26,
+      "id": "perspectiveTilt",
+      "label": "仰倾透视度",
+      "max": 0.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": "bottomStable",
+      "id": "anchorMode",
+      "label": "锚点模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底边稳固",
+          "value": "bottomStable"
+        },
+        {
+          "label": "字心对称",
+          "value": "center"
+        }
+      ]
+    },
+    {
+      "default": 1.0,
+      "id": "motionSpeed",
+      "label": "动效速度倍率",
+      "max": 2.2,
+      "min": 0.4,
+      "type": "number",
+      "unit": "倍"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 249,
+      "sha256": "352e550e1e327af70a5203a845eee500cd0d12770b0b147678a2d97232e64710"
+    },
+    {
+      "path": "src/SquashStretchPerspective.cs",
+      "role": "csharp",
+      "sizeBytes": 11307,
+      "sha256": "dae8ccc988237912abb60dea5a3bf71a98e6e98de80bedaa5cac69b9d8d0b194"
+    }
+  ],
+  "readme": "# 透视仰倾与挤压拉伸 (Squash & Tilt GridWarp)\n\n基于传统手绘动画 Squash & Stretch 原则，起唱瞬间通过 `GridWarp` 梯形透视映射实现底边稳固微宽、顶部弹性拉长后仰，回落期微幅压扁再回弹定格。\n"
+}

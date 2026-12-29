@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "mist-valley",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "transient-tint-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "mist-valley" },
+      "overrides": {}
+    },
+    {
+      "name": "add-blend-soft-pop",
+      "exportId": "transient-tint-pulse",
+      "layout": "single",
+      "background": "mist-valley",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "blendMode": "add",
+        "tintColor": { "r": 1.0, "g": 0.78, "b": 0.36, "a": 1.0 }
+      }
+    }
+  ]
+}

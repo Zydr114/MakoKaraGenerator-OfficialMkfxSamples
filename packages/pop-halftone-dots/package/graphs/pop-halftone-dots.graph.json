@@ -1,0 +1,65 @@
+{
+  "graphVersion": 1,
+  "id": "pop-halftone-dots",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "regionCov",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    }
+  ],
+  "parameters": ["dotShape", "dotPitchPx", "unsungColor", "sungColor", "misregisterPx"],
+  "nodes": [
+    {
+      "id": "halftone",
+      "op": "RuntimeShader",
+      "program": "shaders/pop-halftone-dots.program.json",
+      "children": {
+        "regionCov": "input:regionCov"
+      },
+      "uniforms": {
+        "dotShape": "parameter:dotShape",
+        "dotPitchPx": "parameter:dotPitchPx",
+        "unsungColor": "parameter:unsungColor",
+        "sungColor": "parameter:sungColor",
+        "misregisterPx": "parameter:misregisterPx"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:halftone",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

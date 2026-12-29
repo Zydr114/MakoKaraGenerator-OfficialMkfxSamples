@@ -1,0 +1,45 @@
+{
+  "graphVersion": 1,
+  "id": "rainlight-watercolor",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["unsungColor", "sungColor", "rippleAmount", "rimGlow"],
+  "nodes": [
+    {
+      "id": "watercolor",
+      "op": "RuntimeShader",
+      "program": "shaders/rainlight-watercolor.program.json",
+      "children": {},
+      "uniforms": {
+        "unsungColor": "parameter:unsungColor",
+        "sungColor": "parameter:sungColor",
+        "rippleAmount": "parameter:rippleAmount",
+        "rimGlow": "parameter:rimGlow"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:watercolor",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,77 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform shader original;
+uniform shader softSource;
+uniform shader mistHalo;
+uniform shader glyph;
+uniform shader sung;
+
+uniform float rayAngleDeg;
+uniform float rayLengthPx;
+layout(color) uniform float4 rayTint;
+uniform float rayStrength;
+
+half4 main(float2 coord) {
+    half4 base = original.eval(coord);
+    half4 mist = mistHalo.eval(coord);
+    half coreMask = clamp(glyph.eval(coord).a, 0.0, 1.0);
+    half sungMask = clamp(sung.eval(coord).a, 0.0, 1.0);
+
+    float rad = radians(clamp(rayAngleDeg, -65.0, 65.0));
+    // Positive Y is downward; negative rayAngleDeg streams from upper-left to lower-right
+    float2 rayDir = float2(-sin(rad), cos(rad));
+    float2 perpDir = float2(rayDir.y, -rayDir.x);
+
+    float lengthPx = clamp(rayLengthPx, 4.0, 72.0);
+    float2 lp = mako.lineLocal;
+    float perpCoord = dot(lp, perpDir);
+    float alongCoord = dot(lp, rayDir);
+
+    // Subtle volumetric ray shaft modulation perpendicular to beam direction
+    float shaftFine = 0.5 + 0.5 * sin(perpCoord * 0.42 + 0.6 * sin(perpCoord * 0.13));
+    float shaftNoise = fbm(float2(perpCoord * 0.055, alongCoord * 0.008 - mako.time * 0.14));
+    float shaftGate = mix(0.62, 1.18, shaftFine * 0.55 + shaftNoise * 0.45);
+
+    // Asymmetric 8-tap directional march back toward the upper light source
+    float3 accumRgb = float3(0.0);
+    float accumAlpha = 0.0;
+    float weightSum = 0.0;
+
+    for (int i = 1; i <= 8; i++) {
+        float t = float(i) / 8.0;
+        float dist = lengthPx * pow(t, 1.15);
+        float w = exp(-t * 1.65) * (1.0 - 0.15 * t);
+        half4 s = softSource.eval(coord - rayDir * dist);
+        float sSung = float(sung.eval(coord - rayDir * dist).a);
+        float sungBoost = 1.0 + 0.35 * sSung;
+        accumRgb += float3(s.rgb) * w * sungBoost;
+        accumAlpha += float(s.a) * w * sungBoost;
+        weightSum += w;
+    }
+
+    float norm = 1.0 / max(0.001, weightSum);
+    float3 raySrcRgb = accumRgb * norm;
+    float raySrcA = saturate01(accumAlpha * norm);
+
+    float strength = clamp(rayStrength, 0.0, 1.8) * rayTint.a;
+    float3 warmTint = clamp(rayTint.rgb, 0.0, 1.0);
+    float3 beamRgb = mix(raySrcRgb, warmTint * max(raySrcA, length(raySrcRgb) * 0.58), 0.72) * shaftGate;
+    float beamAlpha = saturate01(raySrcA * shaftGate * 0.88) * strength;
+
+    // Gentle atmospheric bloom veil around strokes
+    float mistA = saturate01(float(mist.a) * 0.38) * strength;
+    float3 mistRgb = mix(float3(mist.rgb), warmTint * float(mist.a), 0.65) * 0.38 * strength;
+
+    // Protect inner letter core readability while letting diagonal sunbeams pass around & gently kiss edges
+    float coreProtect = mix(1.0, 0.16 + 0.12 * float(sungMask), float(coreMask));
+    float3 finalRaysRgb = (beamRgb * strength + mistRgb) * coreProtect;
+    float finalRaysA = saturate01((beamAlpha + mistA * 0.55) * coreProtect);
+
+    float origA = clamp(float(base.a), 0.0, 1.0);
+    float outAlpha = saturate01(origA + finalRaysA * (1.0 - origA));
+    float3 outRgb = float3(base.rgb) + finalRaysRgb * (1.0 - origA * 0.72);
+    outRgb = clamp(outRgb, float3(0.0), float3(outAlpha));
+
+    return half4(outRgb, outAlpha);
+}

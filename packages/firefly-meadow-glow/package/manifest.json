@@ -1,0 +1,173 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.firefly-meadow-glow",
+  "name": "萤火虫浮光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FireflyMeadowGlow.cs",
+      "role": "csharp",
+      "sha256": "24493437b6bee316a8986108d712d9e6d2ff741742e544b90a5fd76bcb348591"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b31354d49c40c1e4a4afcf85628c29530da7126b3fe525a4933234d7041f1499"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "fireflyCount",
+      "type": "integer",
+      "label": "萤火数量",
+      "default": 22,
+      "min": 6,
+      "max": 48,
+      "unit": "只"
+    },
+    {
+      "id": "wanderRadiusPx",
+      "type": "number",
+      "label": "游走幅度",
+      "default": 56.0,
+      "min": 16.0,
+      "max": 140.0,
+      "unit": "px"
+    },
+    {
+      "id": "blinkSpeedHz",
+      "type": "number",
+      "label": "呼吸闪烁频",
+      "default": 0.85,
+      "min": 0.2,
+      "max": 3.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "glowRadiusPx",
+      "type": "number",
+      "label": "光晕半径",
+      "default": 12.0,
+      "min": 5.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "fireflyColor",
+      "type": "color",
+      "label": "萤光主色",
+      "default": {
+        "r": 0.72,
+        "g": 0.98,
+        "b": 0.36,
+        "a": 0.95
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "firefly-meadow-glow",
+      "kind": "controller",
+      "name": "萤火虫浮光",
+      "entryType": "FireflyMeadowGlow",
+      "parameters": [
+        "fireflyCount",
+        "wanderRadiusPx",
+        "blinkSpeedHz",
+        "glowRadiusPx",
+        "fireflyColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "enter-fireflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-fireflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fireflies-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fireflies-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "enter-fireflies",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-fireflies",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ]
+}

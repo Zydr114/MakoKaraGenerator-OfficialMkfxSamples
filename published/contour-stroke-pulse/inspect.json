@@ -1,0 +1,183 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.contour-stroke-pulse",
+  "name": "笔画弧光强调",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:05be48c631fd6d646a2ebf4e1efcc7bfac29e54b51e464bc503cd74132bb89da",
+  "archiveSizeBytes": 6270,
+  "archiveSha256": "bf48a58b3b339228fe99125ef5967c80c0162a2b8ff4d2e38745607bbb771a4a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "token.affine",
+    "style.glow.transient",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [
+    {
+      "id": "stroke-tip-ink",
+      "kind": "cursor",
+      "maxLifetimeUs": 600000
+    }
+  ],
+  "exports": [
+    {
+      "id": "contour-stroke-pulse",
+      "kind": "controller",
+      "name": "笔画弧光强调",
+      "entryType": "ContourStrokePulse",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "arcWidthPx",
+        "arcLengthRatio",
+        "arcColor",
+        "dwellMs",
+        "liftPx"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "glow",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient"
+          ]
+        },
+        {
+          "id": "stroke-tip-ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "sweep.ink"
+          ]
+        },
+        {
+          "id": "arc-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "arc-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "arc-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "arc-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 3.8,
+      "id": "arcWidthPx",
+      "label": "弧光描边宽度",
+      "max": 10.0,
+      "min": 1.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.35,
+      "id": "arcLengthRatio",
+      "label": "弧段追踪长度",
+      "max": 0.8,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.88,
+        "r": 0.42
+      },
+      "id": "arcColor",
+      "label": "弧光主色",
+      "type": "color"
+    },
+    {
+      "default": 240.0,
+      "id": "dwellMs",
+      "label": "笔尖停留时长",
+      "max": 600.0,
+      "min": 60.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 5.0,
+      "id": "liftPx",
+      "label": "底字微浮幅度",
+      "max": 16.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 341,
+      "sha256": "9465401bb0c2aa03aa72ea92b1b9dbfa8d4ce052304c16e1c7fecdce0e11bf59"
+    },
+    {
+      "path": "src/ContourStrokePulse.cs",
+      "role": "csharp",
+      "sizeBytes": 18956,
+      "sha256": "5069f44ae49da04e839ba9d6b5d3f6ed7eb9130bd0ec0cbeb86f83b1d9573eff"
+    }
+  ],
+  "readme": "# 笔画弧光强调\n\n结合 SDK 2.3 `frame.Shapes.TryGetOutline`、`sweep.TryAge` 与 `EmitterSource.SweepInk` 截取扫字笔尖附近弧段，在 `VisualLayer.BetweenStrokeAndFill` 绘制紧贴真实笔画行进的矢量弧光并伴随底字轻盈微浮，绝不向字外扩散同心波纹，入场前与 `ExitReplica` 零干扰透传。\n"
+}

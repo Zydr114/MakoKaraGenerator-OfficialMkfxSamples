@@ -1,23 +1,39 @@
 {
   "packageVersion": 3,
   "packageId": "mako.ruby-orbital-dance",
-  "name": "注音星轨伴舞",
-  "version": "1.0.0",
+  "name": "注音随动伴舞",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/RubyOrbitalDance.cs",
       "role": "csharp",
-      "sha256": "449fefb5236ed9ece2b6b7329705a51c5f68092a2d003d44e56f3cb43af1e529"
+      "sha256": "10cce82d9647f5e8749442c5c824fc06720ee2053f51da31288f5c5c51c29640"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "050d46ac9f1be5b08e6c92c1adb83c37c18cc40469ba5be2866ad57c201cd893"
+      "sha256": "785c8a5d0223eaa2346af4f4612e80afc7105836147d0aa726c35a06df14eb3b"
     }
   ],
   "parameters": [
+    {
+      "id": "danceStyle",
+      "type": "enum",
+      "label": "伴舞风格",
+      "default": "orbital",
+      "values": [
+        {
+          "value": "orbital",
+          "label": "星轨弧摆"
+        },
+        {
+          "value": "gentleLift",
+          "label": "轻盈微抬"
+        }
+      ]
+    },
     {
       "id": "rubyArcHeightPx",
       "type": "number",
@@ -66,7 +82,7 @@
       "id": "glowOpacity",
       "type": "number",
       "label": "星晕不透明度",
-      "default": 0.85,
+      "default": 0.65,
       "min": 0.0,
       "max": 1.0
     },
@@ -86,9 +102,10 @@
     {
       "id": "ruby-orbital-dance",
       "kind": "controller",
-      "name": "注音星轨伴舞",
+      "name": "注音随动伴舞",
       "entryType": "RubyOrbitalDance",
       "parameters": [
+        "danceStyle",
         "rubyArcHeightPx",
         "rubyTiltDeg",
         "baseScale",
@@ -117,7 +134,9 @@
           "id": "baseStyle",
           "kind": "StyleModulation",
           "target": "baseToken",
-          "requires": [],
+          "requires": [
+            "style.glow.transient"
+          ],
           "dependsOn": []
         },
         {
@@ -142,7 +161,7 @@
     "token.opacity",
     "cluster.affine",
     "cluster.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "lineExit": {

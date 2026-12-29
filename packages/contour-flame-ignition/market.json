@@ -3,35 +3,37 @@
   "packageId": "mako.contour-flame-ignition",
   "title": "轮廓烈焰蔓延燃烧",
   "subtitle": "Contour Flame Ignition",
-  "summary": "结合真实字形轮廓、扫字墨迹探针、临时余烬材质与附着火焰粒子，让烈焰沿笔画边缘蔓延引燃整行歌词。",
+  "summary": "烈焰沿真实笔画轮廓蔓延引燃，融合临时余烬材质层与升腾火星。",
+  "description": "SDK 2.10 轮廓粒子与临时材质层融合标杆包。通过 `geometry.outline`、`sweep.ink` 驱动轮廓火舌、前景热浪网格与升腾火星，并附加 `ember-tint` 临时余烬材质层呈现笔画灼烧质感。",
   "category": "hybrid",
   "tags": [
+    "轮廓烈焰",
+    "余烬材质",
     "字形轮廓",
-    "烈焰燃烧",
-    "瞬态材质",
-    "附着粒子"
+    "混合特效",
+    "透明安全"
   ],
   "uses": [
-    "particle",
-    "experimental"
+    "particle"
   ],
   "looks": [
     "spark",
-    "crimson",
-    "burst"
+    "trail",
+    "dissolve"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 1,
+  "featuredOrder": 44,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "热血燃曲",
-    "重金属摇滚",
-    "战斗主题曲"
-  ]
+    "史诗燃曲与战斗番 OP",
+    "烈焰摇滚与暗黑风格",
+    "透明通道叠加后期"
+  ],
+  "previewNotes": "暖铜琥珀背景上展示笔画轮廓烈焰蔓延、临时余烬灼烧层与火星升腾。",
+  "verifiedAt": "2026-12-30"
 }

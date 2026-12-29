@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.scanline-feather",
+  "name": "扫字轻羽",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e86f480dc5ae82ff23fd487368238b1e83641b68b1906f29c007c90533efa125",
+  "archiveSizeBytes": 5584,
+  "archiveSha256": "5402da4575712a826e111c5fdff2d201fd7a9eb3e66a7f95c5baf4a90e727d7f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3200000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-feather",
+      "kind": "controller",
+      "name": "扫字轻羽",
+      "entryType": "ScanlineFeather",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "drag",
+        "fallSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 13.0,
+      "id": "rate",
+      "label": "轻羽密度",
+      "max": 60.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "羽/秒"
+    },
+    {
+      "default": 1150000,
+      "id": "lifeUs",
+      "label": "飘落寿命",
+      "max": 3200000,
+      "min": 300000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 26.0,
+      "id": "sizePx",
+      "label": "羽毛尺寸",
+      "max": 72.0,
+      "min": 10.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.6,
+      "id": "drag",
+      "label": "空气阻力",
+      "max": 5.0,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 42.0,
+      "id": "fallSpeed",
+      "label": "缓降速度",
+      "max": 160.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "素白羽色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 1.0,
+        "g": 0.92,
+        "r": 0.85
+      },
+      "id": "colorB",
+      "label": "晴空辅色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "图层层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 194,
+      "sha256": "7ff2a2abee7b08e5b601370b882f79e61c27ed791c13fcd28093a15abe3f143b"
+    },
+    {
+      "path": "assets/feather.svg",
+      "role": "svg",
+      "sizeBytes": 799,
+      "sha256": "0daab82b8a7c6f0b997a8ec19f996be46d3f36be4999cadd47d80c6103244222"
+    },
+    {
+      "path": "resources/feather.json",
+      "role": "svgResource",
+      "sizeBytes": 402,
+      "sha256": "ed1539fcf1fac9e9c4ab538d9fbb89d274694e94a8fe7da6e3e559e169df1456"
+    },
+    {
+      "path": "src/ScanlineFeather.cs",
+      "role": "csharp",
+      "sizeBytes": 10209,
+      "sha256": "f8d647f85d5ee8f780fa7168fd5f5976e49175ba8c28bfd3f35fd76a99005542"
+    }
+  ],
+  "readme": "# 扫字轻羽（Scanline Feathers）\n\n随扫字前沿散落素雅双色轻羽，结合空气阻尼缓降、柔波摇曳与伪 3D 翻侧缩放，适合治愈系、古风与空灵抒情曲目。\n"
+}

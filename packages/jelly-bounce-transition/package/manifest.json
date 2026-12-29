@@ -1,0 +1,133 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.jelly-bounce-transition",
+  "name": "果冻网格弹落",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/JellyBounceTransition.cs",
+      "role": "csharp",
+      "sha256": "9546847b5b83879220e32d2c9c5dc9ab92f0372ddc217f4b3351eaca9e055e98"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bcbe0409699ee19c39bdfd8286cf5cea28c6342c2b6f6c155d3ee8c7642a8e61"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "dropHeightPx",
+      "type": "number",
+      "label": "坠落高度",
+      "default": 96.0,
+      "min": 20.0,
+      "max": 260.0,
+      "unit": "px"
+    },
+    {
+      "id": "squashStrength",
+      "type": "number",
+      "label": "Q弹挤压幅度",
+      "default": 0.34,
+      "min": 0.1,
+      "max": 0.65
+    },
+    {
+      "id": "wobbleCycles",
+      "type": "number",
+      "label": "余震弹性频率",
+      "default": 2.0,
+      "min": 1.0,
+      "max": 4.0
+    },
+    {
+      "id": "topLag",
+      "type": "number",
+      "label": "顶部滞后惯性",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字延迟",
+      "default": 36.0,
+      "min": 0.0,
+      "max": 120.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场弹落时长",
+      "default": 540.0,
+      "min": 200.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场弹射时长",
+      "default": 550.0,
+      "min": 180.0,
+      "max": 1200.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "jelly-bounce-transition",
+      "kind": "controller",
+      "name": "果冻网格弹落",
+      "entryType": "JellyBounceTransition",
+      "parameters": [
+        "dropHeightPx",
+        "squashStrength",
+        "wobbleCycles",
+        "topLag",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.warp",
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": []
+}

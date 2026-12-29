@@ -1,0 +1,126 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.neon-outer-tube",
+  "name": "霓虹外发光管",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e76639dacf41e66ccef0e4a6f477679355dccd980e2bb5145079156d23e3ab5b",
+  "archiveSizeBytes": 3906,
+  "archiveSha256": "8320bd5a6a01ab918178a3bbda47f64c8be267ca0b7fc7e7690ce11759eba268",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "neon-outer-tube",
+      "kind": "graph",
+      "name": "霓虹外发光管",
+      "graph": "graphs/neon-outer-tube.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "neonColor",
+        "tubeBlurPx",
+        "glowIntensity",
+        "pulseAmp"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.16
+      },
+      "id": "neonColor",
+      "label": "霓虹发光色",
+      "type": "color"
+    },
+    {
+      "default": 12.0,
+      "id": "tubeBlurPx",
+      "label": "灯管光晕半径",
+      "max": 32.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.35,
+      "id": "glowIntensity",
+      "label": "外晕扩散强度",
+      "max": 3.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.14,
+      "id": "pulseAmp",
+      "label": "微幅呼吸闪烁",
+      "max": 0.5,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 212,
+      "sha256": "dc50226a0685b9496ed829ec2e9ad7f6ed0aeacc04992561959755ec4585edfe"
+    },
+    {
+      "path": "graphs/neon-outer-tube.graph.json",
+      "role": "graph",
+      "sizeBytes": 3064,
+      "sha256": "cff3b7a372a296fe3a84aa6f4916ea6370e2cf25c1eb8efe933778e756443c0c"
+    },
+    {
+      "path": "shaders/neon-outer-tube.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 520,
+      "sha256": "9bc654f3c6ce182f56b5451695764ab50969d50441957bc78b8f2312c2777f93"
+    },
+    {
+      "path": "shaders/neon-outer-tube.sksl",
+      "role": "shader",
+      "sizeBytes": 1628,
+      "sha256": "fb70dfe97d4c1a395ebbd6ebc0d02733750ed6397ae82bf991d0fd1cbe91c7c3"
+    },
+    {
+      "path": "shaders/tube-tint.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 232,
+      "sha256": "35e50522cb04cb133a7244d5fb421c524c0b8cff7d548a5ef7c3034c775e0931"
+    },
+    {
+      "path": "shaders/tube-tint.sksl",
+      "role": "shader",
+      "sizeBytes": 186,
+      "sha256": "5732d72ca7141edf702bb90de903ec712dabf9e8291678e09a54a050359e5f7a"
+    }
+  ],
+  "readme": "# 霓虹外发光管（Neon Outer Tube）\n\n借助 `Dilate` 与双层浮点模糊在文字外缘构造炽白内边与彩色外晕的双层霓虹灯管效果，不覆盖文字内部填充色，100% 透明安全。\n"
+}

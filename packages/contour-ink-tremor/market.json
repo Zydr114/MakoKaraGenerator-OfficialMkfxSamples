@@ -1,0 +1,36 @@
+{
+  "slug": "contour-ink-tremor",
+  "packageId": "mako.contour-ink-tremor",
+  "title": "轮廓扫字微震弹跳",
+  "subtitle": "Contour Ink Tremor",
+  "summary": "利用 TryGetOutline 与 GetInkSpans 探测扫字前沿笔画交点密度，在多笔画交点处触发细腻微震与轻抬，字孔空白静默。",
+  "category": "controller",
+  "tags": [
+    "字形轮廓",
+    "扫字探针",
+    "笔触微震",
+    "逐簇变换"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "bounce",
+    "ink",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 219,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风电子",
+    "节奏摇滚",
+    "精细笔画手写感歌词"
+  ],
+  "verifiedAt": "2026-12-30"
+}

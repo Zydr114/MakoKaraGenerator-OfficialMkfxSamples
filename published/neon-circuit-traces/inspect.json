@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:43b27734c1ab78286be330db8bb708a73205981c07fa385403c354b6a349bc13",
-  "archiveSizeBytes": 6102,
-  "archiveSha256": "64cc537c92e9cd14dbe55f6d264b00d1c1515a58e37f76d125cfe672d7221ab9",
+  "revision": "sha256:203bb6582e02b97c9cbf6d3238ee52610b20daca37755cc9525e51ec722c4d1c",
+  "archiveSizeBytes": 5992,
+  "archiveSha256": "2a2e08e4f80c6927bc86440e663873710ea2d6b293c9b96c7f61d9ec04b2955f",
   "lineExitDurationUs": 950000,
   "requires": [
     "token.affine",
@@ -42,7 +42,9 @@
         "pulseSpeed",
         "traceColor",
         "pulseColor",
-        "viaRadiusPx"
+        "viaRadiusPx",
+        "peakScale",
+        "glowOpacity"
       ],
       "outputs": [
         {
@@ -95,11 +97,11 @@
   ],
   "parameters": [
     {
-      "default": 54,
+      "default": 54.0,
       "id": "traceLengthPx",
       "label": "走线延伸长度",
-      "max": 140,
-      "min": 18,
+      "max": 140.0,
+      "min": 18.0,
       "type": "number",
       "unit": "px"
     },
@@ -107,8 +109,8 @@
       "default": 2.4,
       "id": "traceWidthPx",
       "label": "走线线宽",
-      "max": 6,
-      "min": 1,
+      "max": 6.0,
+      "min": 1.0,
       "type": "number",
       "unit": "px"
     },
@@ -116,7 +118,7 @@
       "default": 1.25,
       "id": "pulseSpeed",
       "label": "脉冲行进倍率",
-      "max": 3,
+      "max": 3.0,
       "min": 0.3,
       "type": "number"
     },
@@ -133,9 +135,9 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.62,
-        "g": 1,
+        "g": 1.0,
         "r": 0.94
       },
       "id": "pulseColor",
@@ -146,25 +148,41 @@
       "default": 3.8,
       "id": "viaRadiusPx",
       "label": "焊盘过孔半径",
-      "max": 8,
+      "max": 8.0,
       "min": 1.5,
       "type": "number",
       "unit": "px"
+    },
+    {
+      "default": 1.04,
+      "id": "peakScale",
+      "label": "重音缩放",
+      "max": 1.35,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "glowOpacity",
+      "label": "唱字辉光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
     }
   ],
   "files": [
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 624,
-      "sha256": "1f20322e01fd3a71985ec27d4da992ec19177b2ae9fa0b4e66a0c2cd43013b0f"
+      "sizeBytes": 147,
+      "sha256": "015101c7e86226d89285fcc6588de7a1e93c8a68ce1f18e750f3b2c3c26dd71c"
     },
     {
       "path": "src/NeonCircuitTraces.cs",
       "role": "csharp",
-      "sizeBytes": 17659,
-      "sha256": "8e7a3bf12f94172fbe5ec28328f127ccd990be0ba2d94b6c2bd4f89f7fadbb75"
+      "sizeBytes": 18398,
+      "sha256": "364d6603fa61350bee2f225d4fcf659d9bdbb0358758e69d790e51ec8957ec3b"
     }
   ],
-  "readme": "# 赛博电路走线 (`mako.neon-circuit-traces`)\n\n基于 SDK 2.10 `visuals.segments`、`visuals.ribbon`、`visuals.instances` 与 `visuals.layers.extended` 打造的电路板走线背景与前景光效：\n\n- **PCB 折线与焊盘过孔**：根据歌词行几何自动生成 45°/90° 折角电路走线及圆环过孔焊盘，避免遮挡文字可读性。\n- **数据光脉穿梭**：亮色数据脉冲沿走线随演唱进度高速巡游，行尾同步渐隐断电退场。\n- **核心参数**：可调走线延伸长度、走线线宽、脉冲行进倍率、电路走线主色、数据脉冲亮色与焊盘过孔半径。\n"
+  "readme": "# 赛博电路走线\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

@@ -1,0 +1,36 @@
+{
+  "slug": "contour-stroke-pulse",
+  "packageId": "mako.contour-stroke-pulse",
+  "title": "笔画弧光强调",
+  "subtitle": "Contour Stroke Arc Pulse",
+  "summary": "利用 TryGetOutline 与 TryAge 截取扫字笔尖弧段，在 BetweenStrokeAndFill 绘制紧贴真实笔画的矢量弧光并联动底字轻浮。",
+  "category": "controller",
+  "tags": [
+    "笔画弧光",
+    "字形轮廓",
+    "描边夹层",
+    "扫字强调"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "ink",
+    "spark",
+    "bounce"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 220,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "清冽雪景 / 日系抒情",
+    "ACG 动漫主题曲",
+    "粗描边高对比字幕"
+  ],
+  "verifiedAt": "2026-12-30"
+}

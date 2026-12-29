@@ -1,0 +1,37 @@
+{
+  "slug": "spectrum-minimal-line",
+  "packageId": "mako.spectrum-minimal-line",
+  "title": "极简音画波形线",
+  "subtitle": "Minimal Audio Spectrum Line",
+  "summary": "在歌词基线下方绘制极细平滑的实时对数频谱折线，低干扰且极具音乐制作质感，支持无音轨缺省节拍波形回退。",
+  "category": "controller",
+  "tags": [
+    "频谱",
+    "波形线",
+    "音画联动",
+    "极简",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "rhythm",
+    "ribbon"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 36,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "极简MV",
+    "电子音乐",
+    "抒情演奏",
+    "音频可视化"
+  ],
+  "verifiedAt": "2026-12-30"
+}

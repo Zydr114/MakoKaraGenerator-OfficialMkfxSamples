@@ -1,0 +1,7 @@
+uniform shader cov;
+layout(color) uniform float4 neonColor;
+
+half4 main(float2 coord) {
+    half a = clamp(cov.eval(coord).a, 0.0, 1.0);
+    return half4(half3(neonColor.rgb) * a, a);
+}

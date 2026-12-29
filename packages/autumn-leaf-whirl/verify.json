@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "mist-valley",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "autumn-leaf-whirl",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "mist-valley" }
+    },
+    {
+      "name": "fresh",
+      "exportId": "autumn-leaf-whirl",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": { "leafStyle": "fresh" },
+      "preview": { "background": "mist-valley" }
+    },
+    {
+      "name": "clover",
+      "exportId": "autumn-leaf-whirl",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": { "leafStyle": "clover" },
+      "preview": { "background": "mist-valley" }
+    }
+  ]
+}

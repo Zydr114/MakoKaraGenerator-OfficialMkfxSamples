@@ -1,0 +1,211 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.gilded-ink-splatter",
+  "name": "金粉墨点飞溅",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4436aa7ae07ef9f24f523863f0dec70c37ea0caf285ad91eb86db59de5c8802f",
+  "archiveSizeBytes": 5138,
+  "archiveSha256": "a01ff019d28990d8865a613ab66db1b81a01585e77a98249380eb6c6a737d30a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "geometry.outline",
+    "sweep.ink",
+    "visuals.instances",
+    "visuals.dots",
+    "visuals.segments"
+  ],
+  "emitters": [
+    {
+      "id": "sweep-ink-splatter",
+      "kind": "cursor",
+      "maxLifetimeUs": 2200000
+    }
+  ],
+  "exports": [
+    {
+      "id": "gilded-ink-splatter",
+      "kind": "controller",
+      "name": "金粉墨点飞溅",
+      "entryType": "GildedInkSplatter",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "goldRatio",
+        "sizePx",
+        "scatterSpeed",
+        "inkColor",
+        "goldColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "sweep-ink-splatter",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "sweep.ink"
+          ]
+        },
+        {
+          "id": "gold-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "gold-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "ink-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "ink-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "streaks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "streaks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 36.0,
+      "id": "rate",
+      "label": "飞溅密度",
+      "max": 120.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "粒/秒"
+    },
+    {
+      "default": 0.48,
+      "id": "goldRatio",
+      "label": "金箔比例",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 5.2,
+      "id": "sizePx",
+      "label": "墨点粒径",
+      "max": 14.0,
+      "min": 1.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 95.0,
+      "id": "scatterSpeed",
+      "label": "散射力度",
+      "max": 260.0,
+      "min": 20.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.13,
+        "g": 0.12,
+        "r": 0.14
+      },
+      "id": "inkColor",
+      "label": "墨点主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.2,
+        "g": 0.66,
+        "r": 0.88
+      },
+      "id": "goldColor",
+      "label": "碎金箔色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 296,
+      "sha256": "efcabcf4c30475eea00d5f4b58f77d9b19e54e30e556b702408aaf340a3a88d8"
+    },
+    {
+      "path": "src/GildedInkSplatter.cs",
+      "role": "csharp",
+      "sizeBytes": 13080,
+      "sha256": "76bb143af4a72a45fe573fc862f526ec5c58f2a27f5b95b650ae63d3e25527db"
+    }
+  ],
+  "readme": "# 金粉墨点飞溅（Gilded Ink Splatter）\n\n国风与新中式高实用扫字粒子：严格基于 `geometry.outline` 与 `sweep.ink`（`EmitterSource.SweepInk`）探测真实笔画交点，仅在扫中实心笔画时迸溅浓墨飞白微滴与不规则碎金箔，字孔与停顿零误触。\n"
+}

@@ -1,0 +1,12 @@
+{
+  "programVersion": 1,
+  "source": "shaders/rainlight-watercolor.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "unsungColor", "type": "color" },
+    { "name": "sungColor", "type": "color" },
+    { "name": "rippleAmount", "type": "float" },
+    { "name": "rimGlow", "type": "float" }
+  ],
+  "children": []
+}

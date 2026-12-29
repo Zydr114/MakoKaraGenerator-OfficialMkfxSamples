@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pop-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "midnight-silk" },
+      "overrides": {}
+    },
+    {
+      "name": "ja-ruby-utopia",
+      "exportId": "pop-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-ruby",
+      "ruby": true,
+      "background": "midnight-silk",
+      "timesMs": [2040, 2280, 3040, 3550, 4540],
+      "overrides": {}
+    }
+  ]
+}

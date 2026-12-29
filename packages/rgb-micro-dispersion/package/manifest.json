@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.rgb-micro-dispersion",
+  "name": "RGB微色散",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/rgb-micro-dispersion.graph.json",
+      "role": "graph",
+      "sha256": "9f0b6b49beb8da20a746c1c1f0684a5278a64e55108047c29fa1a5d516ed5df0"
+    },
+    {
+      "path": "shaders/rgb-micro-dispersion.program.json",
+      "role": "shaderProgram",
+      "sha256": "01d3aef7cb4becb32399eba8a1a8254820fac63cf9e61b771c527cbf76233f7f"
+    },
+    {
+      "path": "shaders/rgb-micro-dispersion.sksl",
+      "role": "shader",
+      "sha256": "5bf0a8db0d93fcede03fa624495d55baa409962107d24ec033ef428857a1db25"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2eb840e24a78e9e40b5674c892a5fb183ccd519784de5a2c95314a3cae917413"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "offsetPx",
+      "type": "number",
+      "label": "色散偏移量",
+      "default": 3.4,
+      "min": 0.0,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "angleDeg",
+      "type": "number",
+      "label": "色散方向角",
+      "default": 16.0,
+      "min": -180.0,
+      "max": 180.0
+    },
+    {
+      "id": "pulseGain",
+      "type": "number",
+      "label": "唱字脉冲增益",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "chromaSat",
+      "type": "number",
+      "label": "色边饱和度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "rgb-micro-dispersion",
+      "kind": "graph",
+      "name": "RGB微色散",
+      "graph": "graphs/rgb-micro-dispersion.graph.json",
+      "parameters": [
+        "offsetPx",
+        "angleDeg",
+        "pulseGain",
+        "chromaSat"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

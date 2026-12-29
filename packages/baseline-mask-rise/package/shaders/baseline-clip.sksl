@@ -1,0 +1,16 @@
+#include <mako/math>
+
+uniform shader image;
+uniform float clipCanvasY;
+uniform float featherPx;
+
+half4 main(float2 p) {
+    half4 src = image.eval(p);
+    if (src.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    float f = max(featherPx, 0.5);
+    float mask = 1.0 - smoothstep(clipCanvasY - f, clipCanvasY + f, p.y);
+    return src * half(saturate01(mask));
+}

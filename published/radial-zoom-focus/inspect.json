@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:e7566c8510900a5d319c5a02d0be7d4380adfcd29e082e1980ebdf7f8d9c2e9a",
-  "archiveSizeBytes": 4095,
-  "archiveSha256": "9a7c5020e277514dcde7c936fa699226d76d284e05ed0b3ab6413582dc00179a",
+  "revision": "sha256:6ef4eebe199c2ab82ec1ad9a009be448c80de9e51c7a353985525152a5344d39",
+  "archiveSizeBytes": 4130,
+  "archiveSha256": "d9fa8fe0bf2fee359c312f8202d234de221df113ed1bab0cb9e6e212661439a0",
   "lineExitDurationUs": 0,
   "requires": [
     "image.graph",
@@ -54,8 +54,8 @@
       "default": 1.35,
       "id": "zoomStrength",
       "label": "变焦拉伸强度",
-      "max": 3,
-      "min": 0,
+      "max": 3.0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -71,22 +71,22 @@
       "default": 0.72,
       "id": "aberrationMix",
       "label": "色散分离混合",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 1.45,
       "id": "emissionGain",
       "label": "高光辉映增益",
-      "max": 3,
-      "min": 0,
+      "max": 3.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.86,
         "r": 0.38
       },
@@ -117,8 +117,8 @@
     {
       "path": "shaders/radial-zoom-focus.sksl",
       "role": "shader",
-      "sizeBytes": 2423,
-      "sha256": "7647af9c8d54f68d669508d3b80a0b03491e3c19fef88a505ce280e609460a0f"
+      "sizeBytes": 2553,
+      "sha256": "70bbbee0c7bf15e4151223e0428b0ce6d0c516af11aa8cfe3dd119015f6d81c8"
     }
   ],
   "readme": "# 变焦推镜脉冲 (`mako.radial-zoom-focus`)\n\n纯 SDK 2.6 `RGBA16F` 浮点光学变焦脉冲图效果：\n- 使用 `ExtractBrightness` + `ZoomBlur`（居中 `[0.5, 0.5]`，`radiusPx: 40`）+ `ChromaticAberration`（`offsetPx: [10, 3]`）+ `Blur` 柔和光晕；\n- 在 `line` 空间的 `RGBA16F` `RuntimeShader` 中结合 `mako.sweepAge` 与 `mako.sweepProgress`，于当前演唱前沿后方迸发外扩射线，同时保护字形核心锐利清晰；\n- 末尾串联 `Emission` 节点输出高动态光辉，并在图与节点上严格声明 `expandPx` / `maxExpandPx` / `maxSampleOffsetPx` 防止射线裁切。\n"

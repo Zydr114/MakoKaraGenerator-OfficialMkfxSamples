@@ -1,0 +1,207 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.scanline-snow",
+  "name": "扫字雪花",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e8474dd9a03a1122146dcacfcec185ccf793eef4d927842aa4bbce65338b15b1",
+  "archiveSizeBytes": 6549,
+  "archiveSha256": "492051ac1c315276140be6a5535cd3ed17510efb29368e8e071731c45e8efbf6",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-snow",
+      "kind": "controller",
+      "name": "扫字雪花",
+      "entryType": "ScanlineSnow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "windX",
+        "fallSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 18.0,
+      "id": "rate",
+      "label": "飘雪密度",
+      "max": 80.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "片/秒"
+    },
+    {
+      "default": 850000,
+      "id": "lifeUs",
+      "label": "飘落寿命",
+      "max": 3000000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 20.0,
+      "id": "sizePx",
+      "label": "雪花尺寸",
+      "max": 64.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": -38.0,
+      "id": "windX",
+      "label": "横风飘速",
+      "max": 180.0,
+      "min": -180.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 48.0,
+      "id": "fallSpeed",
+      "label": "下落速度",
+      "max": 200.0,
+      "min": 5.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "主雪色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.93,
+        "r": 0.8
+      },
+      "id": "colorB",
+      "label": "冰蓝辅色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前景/后景",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 180,
+      "sha256": "89ba3bdb890b67b05f32d883fda42fc5d0e85adae0b36ce4375b5af58917dc5f"
+    },
+    {
+      "path": "assets/snow-crystal.svg",
+      "role": "svg",
+      "sizeBytes": 1116,
+      "sha256": "31bf1097ba71d7e0f23c7d89ff1301add086264a1aaa6a88de8a2508800e6a22"
+    },
+    {
+      "path": "assets/snow-star.svg",
+      "role": "svg",
+      "sizeBytes": 866,
+      "sha256": "2ff5f171dcaf7b70d9df8ea33698b10ca84db0b1a072c54dd7a28cf3777fc81a"
+    },
+    {
+      "path": "resources/snow-crystal.json",
+      "role": "svgResource",
+      "sizeBytes": 412,
+      "sha256": "5ec9b5259e0d62a3279ff2b30c14ff3643f2cb9a12fb94a476ddaf4119a5240b"
+    },
+    {
+      "path": "resources/snow-star.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "2f5dc0edd43a1809dacb901d53be2550ab1f2f6beba67918b22a610de06c4136"
+    },
+    {
+      "path": "src/ScanlineSnow.cs",
+      "role": "csharp",
+      "sizeBytes": 10291,
+      "sha256": "2704bc39e2b1647a684fa4adeb001d14e89485f67db0b9da7baf8bf9d6ec3f60"
+    }
+  ],
+  "readme": "# 扫字雪花（Scanline Snowflakes）\n\n随扫字线连续飘散的双形态六角冰晶雪花粒子，支持四档景深旋转缓降、字高自适应与文字前后景穿插。\n"
+}

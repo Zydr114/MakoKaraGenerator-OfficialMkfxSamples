@@ -1,0 +1,150 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.sheen-fountain-ink",
+  "name": "钢笔彩墨偏光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/sheen-fountain-ink.graph.json",
+      "role": "graph",
+      "sha256": "0ffbad59a41ada6964131ba0115e6d4caa3f87b4fd50ccdaac5f9390129ec616"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink.program.json",
+      "role": "shaderProgram",
+      "sha256": "42a90401435b56c48bd2d14b9136e0fdc6a640d3b5894f48cf2850d4ee4f368b"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink.sksl",
+      "role": "shader",
+      "sha256": "6eb22c05673e5342e81f7a8b5d7dee34996f0132ddd64d7cfd3259f8277588ef"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c341c5ad71bc245449be097228d1cff2aba93b60d18d32c0f618fc354dbe9407"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "inkColor",
+      "type": "color",
+      "label": "彩墨主色",
+      "default": {
+        "r": 0.08,
+        "g": 0.42,
+        "b": 0.54,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "金属偏光色",
+      "default": {
+        "r": 0.90,
+        "g": 0.18,
+        "b": 0.52,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "poolEdgeWidth",
+      "type": "number",
+      "label": "积墨边缘宽度",
+      "default": 4.5,
+      "min": 1.5,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "sheenIntensity",
+      "type": "number",
+      "label": "偏光强度",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "wetGloss",
+      "type": "number",
+      "label": "湿润水光",
+      "default": 0.75,
+      "min": 0.0,
+      "max": 1.2
+    }
+  ],
+  "exports": [
+    {
+      "id": "sheen-fountain-ink",
+      "kind": "material",
+      "name": "钢笔彩墨偏光",
+      "graph": "graphs/sheen-fountain-ink.graph.json",
+      "parameters": [
+        "inkColor",
+        "sheenColor",
+        "poolEdgeWidth",
+        "sheenIntensity",
+        "wetGloss"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#146B8AFF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#0C3D5CFF"
+            },
+            {
+              "offset": 1,
+              "color": "#E62E85FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

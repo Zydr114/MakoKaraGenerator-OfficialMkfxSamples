@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/celadon-jade-glow.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "jadeColor", "type": "color" },
+    { "name": "edgeColor", "type": "color" },
+    { "name": "sssDepth", "type": "float" },
+    { "name": "sweepWarmth", "type": "float" },
+    { "name": "veinAmount", "type": "float" }
+  ],
+  "children": []
+}

@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "ember",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,7 +14,8 @@
       "exportId": "contour-flame-ignition",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {},
+      "preview": { "background": "ember" }
     }
   ]
 }

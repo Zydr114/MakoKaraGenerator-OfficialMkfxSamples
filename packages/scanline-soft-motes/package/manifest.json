@@ -1,0 +1,177 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.scanline-soft-motes",
+  "name": "扫字素雪微球",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ScanlineSoftMotes.cs",
+      "role": "csharp",
+      "sha256": "e64a2c6e3bfca7d10bb8392b1c98a961ea4993e75f7aab544f42a1f0e6667580"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d914ab4b5f0fe1f097ce43db33886c7fbaad34d9e373aea3a0eae1b82bfed997"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "粒子密度",
+      "default": 20.0,
+      "min": 4.0,
+      "max": 100.0,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "飘散寿命",
+      "default": 720000,
+      "min": 200000,
+      "max": 3000000,
+      "unit": "us"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "微球半径",
+      "default": 4.8,
+      "min": 1.5,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "softness",
+      "type": "number",
+      "label": "散景柔晕",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "driftY",
+      "type": "number",
+      "label": "垂直漂速",
+      "default": 24.0,
+      "min": -120.0,
+      "max": 120.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "主微球色",
+      "default": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 0.94
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "副柔光色",
+      "default": {
+        "r": 0.88,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "图层位置",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-soft-motes",
+      "kind": "controller",
+      "name": "扫字素雪微球",
+      "entryType": "ScanlineSoftMotes",
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "softness",
+        "driftY",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "motes-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "motes-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

@@ -4,9 +4,9 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "halftone",
+    "background": "ember",
     "font": "embedded",
-    "audioAnalysis": "none"
+    "audioAnalysis": "synthetic-120bpm"
   },
   "variants": [
     {
@@ -14,16 +14,19 @@
       "exportId": "rubber-hose-swing",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "ember" },
       "overrides": {}
     },
     {
-      "name": "rhythm-120bpm",
+      "name": "fallback-bpm",
       "exportId": "rubber-hose-swing",
-      "background": "midnight-silk",
-      "audioAnalysis": "synthetic-120bpm",
+      "background": "ember",
+      "audioAnalysis": "none",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {
+        "fallbackBpm": 136.0
+      }
     }
   ]
 }

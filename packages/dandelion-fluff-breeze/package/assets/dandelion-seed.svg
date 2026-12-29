@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="seedAura" cx="56%" cy="32%" r="42%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="60%" stop-color="#FFFDF6" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="56" cy="30" r="34" fill="url(#seedAura)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.92">
+    <path d="M55 38 C50 28 40 19 26 16"/>
+    <path d="M55 38 C53 26 48 15 39 8"/>
+    <path d="M55 38 C56 25 56 14 55 6"/>
+    <path d="M55 38 C59 26 64 16 70 9"/>
+    <path d="M55 38 C62 29 72 22 83 18"/>
+    <path d="M55 38 C65 34 75 32 86 33"/>
+    <path d="M55 38 C44 33 34 31 24 34"/>
+  </g>
+  <path d="M55 38 C51 54 45 68 38 82" fill="none" stroke="#F8F2E2" stroke-width="1.9" stroke-linecap="round"/>
+  <ellipse cx="37" cy="84" rx="2.5" ry="5.0" transform="rotate(24 37 84)" fill="#EAE0C8" fill-opacity="0.96"/>
+  <circle cx="55" cy="38" r="2.2" fill="#FFFFFF"/>
+</svg>

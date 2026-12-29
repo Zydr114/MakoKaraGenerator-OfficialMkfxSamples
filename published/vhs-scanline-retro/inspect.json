@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.vhs-scanline-retro",
+  "name": "VHS扫描线复古",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:cc3d6ab637ae8a1af7e7e0441004f189058a71f84f68a92e539395d81648d6df",
+  "archiveSizeBytes": 3234,
+  "archiveSha256": "b4a7c7748330e634f675e993c45232297d398e37cbdb7426032d9e3b717ef6e5",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "vhs-scanline-retro",
+      "kind": "graph",
+      "name": "VHS扫描线复古",
+      "graph": "graphs/vhs-scanline-retro.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "scanDensity",
+        "scanDarkness",
+        "tapeJitterPx",
+        "chromaBleed"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 130.0,
+      "id": "scanDensity",
+      "label": "扫描线密度",
+      "max": 240.0,
+      "min": 40.0,
+      "type": "number"
+    },
+    {
+      "default": 0.28,
+      "id": "scanDarkness",
+      "label": "扫描线暗度",
+      "max": 0.65,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 2.4,
+      "id": "tapeJitterPx",
+      "label": "磁带微晃幅度",
+      "max": 8.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 4.2,
+      "id": "chromaBleed",
+      "label": "色度渗色度",
+      "max": 10.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 207,
+      "sha256": "e2af571a52e853fce1709cc0303d37d7cd2c99345753799085b514f3cd1611b9"
+    },
+    {
+      "path": "graphs/vhs-scanline-retro.graph.json",
+      "role": "graph",
+      "sizeBytes": 1427,
+      "sha256": "cb0bca0369a1d3386025229b80ae74e366f34c8770ed691b48c7d9eb875927b4"
+    },
+    {
+      "path": "shaders/vhs-scanline-retro.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 439,
+      "sha256": "ebbb40522c73ae1b76f54a17b71e1400f031c449fd62e0e8f53a04deaf44a549"
+    },
+    {
+      "path": "shaders/vhs-scanline-retro.sksl",
+      "role": "shader",
+      "sizeBytes": 1897,
+      "sha256": "2fcc533af1578d41d9580e4040037636796d5b33f1b5b088a032a95e969551b0"
+    }
+  ],
+  "readme": "# VHS 扫描线复古（VHS Scanline Retro）\n\n在整行图层施加细密水平扫描线、柔和磁头追踪抖动与模拟色度渗色，保持透明导出安全且可与任意文字填充材质叠用。\n"
+}

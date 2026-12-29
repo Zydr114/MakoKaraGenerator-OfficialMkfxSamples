@@ -14,6 +14,8 @@
       "exportId": "crt-phosphor-matrix",
       "mount": "material",
       "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke", "sungStroke"],
+      "preview": { "background": "midnight-silk" },
       "overrides": {}
     }
   ]

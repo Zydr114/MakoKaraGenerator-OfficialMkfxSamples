@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "coastal-morning",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "film-grain-matte",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "coastal-morning" }
+    }
+  ]
+}

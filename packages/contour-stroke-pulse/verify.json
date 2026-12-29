@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "snow-pines",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "contour-stroke-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "snow-pines" },
+      "overrides": {}
+    },
+    {
+      "name": "stroke-arc-ruby",
+      "exportId": "contour-stroke-pulse",
+      "layout": "single",
+      "background": "snow-pines",
+      "ruby": true,
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    }
+  ]
+}

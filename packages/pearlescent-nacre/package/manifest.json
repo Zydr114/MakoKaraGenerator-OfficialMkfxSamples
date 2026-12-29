@@ -1,0 +1,137 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.pearlescent-nacre",
+  "name": "柔和珍珠母贝",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/pearlescent-nacre.graph.json",
+      "role": "graph",
+      "sha256": "e43ac543d8df711809d4f53c8b67fe6dd60e09667c19aa136b50613a8f0d0191"
+    },
+    {
+      "path": "shaders/pearlescent-nacre.program.json",
+      "role": "shaderProgram",
+      "sha256": "b4534209248c54ef47b15b516c8925c4c8fad1d83a0aead4b591e829ee93a339"
+    },
+    {
+      "path": "shaders/pearlescent-nacre.sksl",
+      "role": "shader",
+      "sha256": "1525a4e0df3859d3ab69415bc7a7dcf1b63e1ac3d84470750380333381b75543"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f01db067704f7ccfeac85b4d1b42ada235aff15d29474ece6567e3c654a34ff0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "母贝底色",
+      "default": {
+        "r": 0.96,
+        "g": 0.95,
+        "b": 0.93,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "iridescence",
+      "type": "number",
+      "label": "珠光虹彩强度",
+      "default": 0.75,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "fresnelGlow",
+      "type": "number",
+      "label": "掠角泛光",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "sweepWake",
+      "type": "number",
+      "label": "扫字唤醒",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "pearlescent-nacre",
+      "kind": "material",
+      "name": "柔和珍珠母贝",
+      "graph": "graphs/pearlescent-nacre.graph.json",
+      "parameters": [
+        "baseColor",
+        "iridescence",
+        "fresnelGlow",
+        "sweepWake"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F7F3EEFF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#E6F4F5FF"
+            },
+            {
+              "offset": 1,
+              "color": "#F6EBF4FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,149 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.celadon-jade-glow",
+  "name": "温润玉石柔透",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/celadon-jade-glow.graph.json",
+      "role": "graph",
+      "sha256": "8cfaeceb63983e30937fd345465ed370b16edbc9389b9b9b5e5db842badad73d"
+    },
+    {
+      "path": "shaders/celadon-jade-glow.program.json",
+      "role": "shaderProgram",
+      "sha256": "e41f0681ea1ff1284217d70e6254120add390a86434771ed907b2fd6cbd2ba7f"
+    },
+    {
+      "path": "shaders/celadon-jade-glow.sksl",
+      "role": "shader",
+      "sha256": "5f82a76027639abfd0495bdd6a116e07100cb662157a82bcc464799e29afd166"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3b4b0cbb82bc028b249790545150ae2cbe58ed01b8906214741d7b5d27e40087"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "jadeColor",
+      "type": "color",
+      "label": "玉石主色",
+      "default": {
+        "r": 0.56,
+        "g": 0.80,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "edgeColor",
+      "type": "color",
+      "label": "透光边色",
+      "default": {
+        "r": 0.90,
+        "g": 0.97,
+        "b": 0.91,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sssDepth",
+      "type": "number",
+      "label": "通透厚度",
+      "default": 0.85,
+      "min": 0.1,
+      "max": 1.5
+    },
+    {
+      "id": "sweepWarmth",
+      "type": "number",
+      "label": "扫字暖晕",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "veinAmount",
+      "type": "number",
+      "label": "玉絮微纹",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "celadon-jade-glow",
+      "kind": "material",
+      "name": "温润玉石柔透",
+      "graph": "graphs/celadon-jade-glow.graph.json",
+      "parameters": [
+        "jadeColor",
+        "edgeColor",
+        "sssDepth",
+        "sweepWarmth",
+        "veinAmount"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#E6F7E8FF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#8FCCB8FF"
+            },
+            {
+              "offset": 1,
+              "color": "#64A694FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

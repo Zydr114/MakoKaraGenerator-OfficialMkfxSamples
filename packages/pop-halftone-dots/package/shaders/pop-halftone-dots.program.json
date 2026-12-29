@@ -1,0 +1,15 @@
+{
+  "programVersion": 1,
+  "source": "shaders/pop-halftone-dots.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "dotShape", "type": "int" },
+    { "name": "dotPitchPx", "type": "float" },
+    { "name": "unsungColor", "type": "color" },
+    { "name": "sungColor", "type": "color" },
+    { "name": "misregisterPx", "type": "float" }
+  ],
+  "children": [
+    { "name": "regionCov", "type": "coverage" }
+  ]
+}

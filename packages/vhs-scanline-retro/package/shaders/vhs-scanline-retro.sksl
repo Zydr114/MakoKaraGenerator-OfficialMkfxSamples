@@ -1,0 +1,51 @@
+#include <mako/math>
+
+uniform shader original;
+uniform float scanDensity;
+uniform float scanDarkness;
+uniform float tapeJitterPx;
+uniform float chromaBleed;
+uniform float timeSeconds;
+
+float hash11(float p) {
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
+half4 main(float2 coord) {
+    float jitterMax = clamp(tapeJitterPx, 0.0, 8.0);
+    float bleedMax = clamp(chromaBleed, 0.0, 10.0);
+
+    // Gentle VHS tape tracking wobble + subtle rolling tracking bar
+    float lineY = mako.lineLocal.y;
+    float wobble = sin(lineY * 0.14 + timeSeconds * 7.5) * 0.55
+        + (hash11(floor(lineY * 0.45) + floor(timeSeconds * 14.0) * 19.3) - 0.5) * 0.9;
+    float trackBar = exp(-pow(fract(mako.lineUV.y - timeSeconds * 0.28) * 5.0 - 2.5, 2.0));
+    float dx = clamp(wobble * jitterMax * (0.45 + 0.55 * trackBar), -8.0, 8.0);
+
+    float2 p = float2(coord.x + dx, coord.y);
+    half4 cMid = original.eval(p);
+    half4 cL = original.eval(float2(p.x - bleedMax, p.y));
+    half4 cR = original.eval(float2(p.x + bleedMax, p.y));
+
+    half outAlpha = clamp(max(cMid.a, max(cL.a, cR.a) * half(0.68)), 0.0, 1.0);
+    if (outAlpha <= 0.001) {
+        return half4(0.0);
+    }
+
+    // Horizontal Y/C chroma bleed while preserving clean central luminance
+    half3 bleedRgb = half3(cR.r, cMid.g, cL.b);
+    half3 rgb = mix(cMid.rgb, bleedRgb, half(0.65));
+
+    // Classic analog horizontal scanlines
+    float freq = clamp(scanDensity, 40.0, 240.0) * 0.015;
+    float scanWave = 0.5 + 0.5 * sin(mako.screenUV.y * 720.0 * freq * 0.25 + timeSeconds * 4.0);
+    float scanAtten = 1.0 - clamp(scanDarkness, 0.0, 0.65) * scanWave;
+
+    // Slight warm phosphor afterglow tint on bright tracking band
+    rgb = rgb * half(scanAtten) + half3(0.06, 0.08, 0.07) * half(trackBar * 0.22) * outAlpha;
+    rgb = clamp(rgb, half3(0.0), half3(outAlpha));
+    return half4(rgb, outAlpha);
+}

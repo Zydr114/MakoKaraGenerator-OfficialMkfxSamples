@@ -1,0 +1,140 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.rainlight-watercolor",
+  "name": "雨霁水彩水光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/rainlight-watercolor.graph.json",
+      "role": "graph",
+      "sha256": "91ab95319fcee388cc340e0d926aef031a3f45b61bee6251f3fa61e1255a1dd2"
+    },
+    {
+      "path": "shaders/rainlight-watercolor.program.json",
+      "role": "shaderProgram",
+      "sha256": "a3f4aa72a3eb614d53134d92d7bcd4f2fc5588731fb17c86c5f73e6cdaa7ddce"
+    },
+    {
+      "path": "shaders/rainlight-watercolor.sksl",
+      "role": "shader",
+      "sha256": "735e344cde95cf420fe8a1ac7a72290d5d40059c8200d46e9051cb760e3c2f7e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9fb85b738271574107b01d08b93a38b99889c144228ac982da5d8cedc3afb346"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "unsungColor",
+      "type": "color",
+      "label": "未唱天青",
+      "default": {
+        "r": 0.48,
+        "g": 0.75,
+        "b": 0.88,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sungColor",
+      "type": "color",
+      "label": "已唱晴暖",
+      "default": {
+        "r": 0.96,
+        "g": 0.78,
+        "b": 0.61,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "rippleAmount",
+      "type": "number",
+      "label": "水光波纹",
+      "default": 0.75,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "rimGlow",
+      "type": "number",
+      "label": "水润边光",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "rainlight-watercolor",
+      "kind": "material",
+      "name": "雨霁水彩水光",
+      "graph": "graphs/rainlight-watercolor.graph.json",
+      "parameters": [
+        "unsungColor",
+        "sungColor",
+        "rippleAmount",
+        "rimGlow"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 120,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#7ABFE0FF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#B8E0D8FF"
+            },
+            {
+              "offset": 1,
+              "color": "#F5C79CFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

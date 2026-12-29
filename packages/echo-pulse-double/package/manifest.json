@@ -1,0 +1,188 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.echo-pulse-double",
+  "name": "字心缩放虚影脉冲",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/EchoPulseDouble.cs",
+      "role": "csharp",
+      "sha256": "278905262c02f3df109697de6f3ab8de39af170c86a5dcff09aaa6c228de9f0e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d721c10609d1b595c395452bbb28434af66ced972f9cf2eb493b330dde236200"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "echoScale",
+      "type": "number",
+      "label": "虚影扩散倍率",
+      "default": 1.48,
+      "min": 1.05,
+      "max": 2.20,
+      "unit": "倍"
+    },
+    {
+      "id": "echoLayers",
+      "type": "number",
+      "label": "虚影层数",
+      "default": 3,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "id": "pulseDurationMs",
+      "type": "number",
+      "label": "脉冲时长",
+      "default": 420.0,
+      "min": 120.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "tilt3dDeg",
+      "type": "number",
+      "label": "2.5D微仰角",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 28.0,
+      "unit": "°"
+    },
+    {
+      "id": "echoOpacity",
+      "type": "number",
+      "label": "虚影起始透明度",
+      "default": 0.62,
+      "min": 0.05,
+      "max": 0.95
+    }
+  ],
+  "exports": [
+    {
+      "id": "echo-pulse-double",
+      "kind": "controller",
+      "name": "字心缩放虚影脉冲",
+      "entryType": "EchoPulseDouble",
+      "parameters": [
+        "echoScale",
+        "echoLayers",
+        "pulseDurationMs",
+        "tilt3dDeg",
+        "echoOpacity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "transform.25d"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-4",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-5",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-6",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echo-7",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "transform.25d",
+    "visuals.textSurface",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

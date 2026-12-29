@@ -1,0 +1,187 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.stardust-sand-ribbon",
+  "name": "星尘细砂流光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:fc0d05ecab8d47225cee9c05f86696b74b2101ccc125c86044626551f0f48bf4",
+  "archiveSizeBytes": 4569,
+  "archiveSha256": "4a20788afd03a741bae56117e1fb3958a86f68cde41ae63146363801dcc72be6",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [
+    {
+      "id": "sand-stream",
+      "kind": "cursor",
+      "maxLifetimeUs": 2200000
+    }
+  ],
+  "exports": [
+    {
+      "id": "stardust-sand-ribbon",
+      "kind": "controller",
+      "name": "星尘细砂流光",
+      "entryType": "StardustSandRibbon",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "windSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "sand-stream",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "flecks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "flecks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "sand-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "sand-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 64.0,
+      "id": "rate",
+      "label": "细砂密度",
+      "max": 180.0,
+      "min": 12.0,
+      "type": "number",
+      "unit": "粒/秒"
+    },
+    {
+      "default": 620000,
+      "id": "lifeUs",
+      "label": "流光拖尾",
+      "max": 2200000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 2.4,
+      "id": "sizePx",
+      "label": "砂粒粗细",
+      "max": 8.0,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 68.0,
+      "id": "windSpeed",
+      "label": "风漂速度",
+      "max": 240.0,
+      "min": 10.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.56,
+        "g": 0.86,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "星砂金主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.97,
+        "r": 0.94
+      },
+      "id": "colorB",
+      "label": "微光冰白",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 263,
+      "sha256": "326d4370f386f350febd0aaf0f30d00da90e6e66f512e8da0a0024bf30e57e84"
+    },
+    {
+      "path": "src/StardustSandRibbon.cs",
+      "role": "csharp",
+      "sizeBytes": 10553,
+      "sha256": "2465181480bc61db45d66b8c5d9b6177c108a5b695b695617bc1d03e8cc6d68e"
+    }
+  ],
+  "readme": "# 星尘细砂流光（Stardust Sand Stream）\n\n现代高实用扫字细砂流光粒子：微米级星砂微粒与微光短丝紧贴扫字前沿向后倾泻飘散，借助 `BridgePolicy` 在短字距停顿间顺滑延续，形成丝绸般柔和的金砂尾迹。\n"
+}

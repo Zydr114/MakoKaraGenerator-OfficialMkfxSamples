@@ -1,0 +1,187 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.karaoke-tilt-pulse",
+  "name": "轻快弹跳微倾",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:498843c71d029eca50f61c9d170b4020816d579967e40897ca50be786fd9ee6c",
+  "archiveSizeBytes": 4113,
+  "archiveSha256": "19f624e14ac1c9d4f72174dea6b00f5533abfe1d7b4632db7afa4d092507b6cc",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "style.glow.transient",
+    "style.shadow.transient"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "karaoke-tilt-pulse",
+      "kind": "controller",
+      "name": "轻快弹跳微倾",
+      "entryType": "KaraokeTiltPulse",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "peakScale",
+        "maxTiltDeg",
+        "liftPx",
+        "attackDuration",
+        "tailDecayDuration",
+        "enableRandomTilt",
+        "glowOpacity",
+        "glowBlurPx",
+        "glowColor",
+        "auraOpacity",
+        "auraBlurPx",
+        "auraColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient",
+            "style.shadow.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.2,
+      "id": "peakScale",
+      "label": "瞬态放大倍率",
+      "max": 2.0,
+      "min": 0.9,
+      "type": "number"
+    },
+    {
+      "default": 7.5,
+      "id": "maxTiltDeg",
+      "label": "最大微倾角度",
+      "max": 25.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 6.0,
+      "id": "liftPx",
+      "label": "上浮像素",
+      "max": 60.0,
+      "min": -40.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 85000,
+      "id": "attackDuration",
+      "label": "脉冲起弹时长",
+      "max": 600000,
+      "min": 10000,
+      "type": "duration"
+    },
+    {
+      "default": 180000,
+      "id": "tailDecayDuration",
+      "label": "唱后回落时长",
+      "max": 1000000,
+      "min": 0,
+      "type": "duration"
+    },
+    {
+      "default": true,
+      "id": "enableRandomTilt",
+      "label": "双向随机微倾",
+      "type": "boolean"
+    },
+    {
+      "default": 0.65,
+      "id": "glowOpacity",
+      "label": "脉冲辉光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 12.0,
+      "id": "glowBlurPx",
+      "label": "脉冲辉光半径",
+      "max": 36.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.85,
+        "g": 0.65,
+        "r": 1.0
+      },
+      "id": "glowColor",
+      "label": "脉冲辉光颜色",
+      "type": "color"
+    },
+    {
+      "default": 0.35,
+      "id": "auraOpacity",
+      "label": "底光柔影强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 14.0,
+      "id": "auraBlurPx",
+      "label": "底光柔影半径",
+      "max": 40.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.78,
+        "g": 0.48,
+        "r": 1.0
+      },
+      "id": "auraColor",
+      "label": "底光柔影颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 522,
+      "sha256": "54ce4974a7bd3f717345ea95adea8227d1ee193953f9bad9e57a3454c0497651"
+    },
+    {
+      "path": "src/KaraokeTiltPulse.cs",
+      "role": "csharp",
+      "sizeBytes": 7490,
+      "sha256": "4a1e41c83ff5bea5252fafeb3c1023d6b613f15ab5ed45dde4656881509f03eb"
+    }
+  ],
+  "readme": "# 轻快弹跳微倾\n\n面向流行、轻摇滚与 ACG 曲风的日常唱字强调控制器（SDK 2.10 原生重构）：\n\n- **确定性交替微倾**：起唱瞬间轻弹放大并向确定性交替/随机方向微倾，保证回放与导出帧严格一致不闪烁。\n- **非覆盖瞬态光效**：全面采用 SDK 2.1 `AddGlow` + `AddShadow` 叠加脉冲底光，100% 保留用户原有字体配色、渐变与材质。\n- **零干扰透传**：仅在唱字区间触发，退场（`ExitReplica`）期自动让位透传。\n"
+}

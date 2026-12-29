@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "moon-ripples",
+    "font": "embedded",
+    "audioAnalysis": "synthetic-120bpm"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "spectrum-minimal-line",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "moon-ripples" }
+    },
+    {
+      "name": "fallback",
+      "exportId": "spectrum-minimal-line",
+      "mount": "instance",
+      "binding": "project",
+      "audioAnalysis": "none",
+      "overrides": {}
+    }
+  ]
+}

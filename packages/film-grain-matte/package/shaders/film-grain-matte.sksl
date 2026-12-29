@@ -1,0 +1,47 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform shader original;
+uniform float grainSize;
+uniform float grainStrength;
+uniform float highlightProtect;
+uniform float stepFps;
+uniform float timeSeconds;
+
+float hash21(float2 p) {
+    p = fract(p * float2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 coord) {
+    half4 base = original.eval(coord);
+    if (base.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    float a = clamp(float(base.a), 0.001, 1.0);
+    float3 straightRgb = clamp(float3(base.rgb) / a, 0.0, 1.0);
+
+    float fps = clamp(stepFps, 4.0, 30.0);
+    float frameTick = floor(timeSeconds * fps);
+    float2 cell = floor(mako.lineLocal / clamp(grainSize, 0.8, 4.0));
+    float2 jitter = float2(
+        hash21(float2(frameTick, 1.7)) * 137.0,
+        hash21(float2(frameTick, 9.3)) * 251.0
+    );
+
+    float fine = hash21(cell + jitter);
+    float organic = noise(cell * 0.52 + jitter * 0.13);
+    float grainVal = (fine * 0.65 + organic * 0.35) - 0.5;
+
+    float luma = dot(straightRgb, float3(0.2126, 0.7152, 0.0722));
+    float protection = 1.0 - clamp(highlightProtect, 0.0, 1.0) * smoothstep(0.45, 1.0, luma) * 0.75;
+
+    // Gentle matte film shadow lift + silver-halide grain modulation
+    float3 matteRgb = straightRgb * 0.96 + float3(0.025, 0.023, 0.020);
+    float delta = grainVal * clamp(grainStrength, 0.0, 0.75) * protection;
+    float3 outRgb = clamp(matteRgb + float3(delta), 0.0, 1.0);
+
+    return half4(half3(outRgb * a), half(a));
+}

@@ -3,34 +3,34 @@
   "packageId": "mako.ink-curtain-dissolve",
   "title": "烟墨卷帘消散",
   "subtitle": "Ink Curtain Dissolve",
-  "summary": "由局部空间噪声图与动态参数驱动的烟墨卷帘出入场过渡，化墨凝聚浮现、烟雾上浮消散。",
+  "summary": "局部空间 FBM 旋度烟墨噪声驱动的卷帘显隐转场，入场化墨凝聚、退场烟雾上浮消散，演唱驻留期零开销透传原字。",
   "category": "hybrid",
   "tags": [
-    "烟墨卷帘",
-    "水墨消散",
-    "动态图参数",
-    "入退场"
+    "烟墨消散",
+    "卷帘转场",
+    "国风意境",
+    "噪波着色器"
   ],
   "uses": [
     "transition"
   ],
   "looks": [
     "ink",
-    "cloud",
-    "dissolve"
+    "dissolve",
+    "cloud"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 11,
+  "featured": false,
+  "featuredOrder": 30,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "古风国风",
-    "和风物语",
-    "抒情叙事"
-  ]
+    "国风古风",
+    "诗意抒情",
+    "古装OST"
+  ],
+  "verifiedAt": "2026-12-30"
 }

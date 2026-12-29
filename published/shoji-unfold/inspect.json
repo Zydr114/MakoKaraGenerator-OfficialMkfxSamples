@@ -6,15 +6,15 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:847ca1ed690e9db8dcaae92bf70ddfb61dfb2b3e4b390323aa53b61380aa5f5a",
-  "archiveSizeBytes": 3937,
-  "archiveSha256": "f5a9ec9fda3557776f43e7f270058553df98e5f587dce89cac48ddde354beae1",
+  "revision": "sha256:9d2395edd11fec0247df772316a6e8dc3a2eacf53f50f2fdbee72f5b64cb5797",
+  "archiveSizeBytes": 3329,
+  "archiveSha256": "c6039215aa5f374c3992ed75b6272f44ddb4d560fb1bdfb92356f280a103ba8e",
   "lineExitDurationUs": 650000,
   "requires": [
     "visuals.textSurface",
     "visuals.replacement",
     "token.affine",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "emitters": [],
@@ -34,7 +34,6 @@
         "enterDurationMs",
         "exitSlidePx",
         "paddingPx",
-        "liftPx",
         "glowBlurPx",
         "glowOpacity",
         "accentColor"
@@ -101,20 +100,11 @@
       "unit": "px"
     },
     {
-      "default": 6,
-      "id": "liftPx",
-      "label": "演唱微浮",
-      "max": 24,
-      "min": 0,
-      "type": "number",
-      "unit": "px"
-    },
-    {
-      "default": 10,
+      "default": 10.0,
       "id": "glowBlurPx",
       "label": "暖光半径",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -122,16 +112,16 @@
       "default": 0.65,
       "id": "glowOpacity",
       "label": "暖光强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.56,
         "g": 0.84,
-        "r": 1
+        "r": 1.0
       },
       "id": "accentColor",
       "label": "纸灯暖色",
@@ -142,15 +132,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 623,
-      "sha256": "594fdb41d22701477eaffe271efd233df0b2a94266a241624fdacd8c05db6a6d"
+      "sizeBytes": 147,
+      "sha256": "b9b61f733cd7a63f71830273686e785876029c68517025168dfc3e1a9879f770"
     },
     {
       "path": "src/ShojiUnfold.cs",
       "role": "csharp",
-      "sizeBytes": 7677,
-      "sha256": "0b050cc0268f10294da63d988f0ff4df80a3b241cf72c52e55c10869d8f32835"
+      "sizeBytes": 6809,
+      "sha256": "d23279a7294bd24b62c90fad950a4b91a63ec319b4bfee49f4a35a711e4381bb"
     }
   ],
-  "readme": "# 障子折扇展合 (`mako.shoji-unfold`)\n\n基于 SDK 2.10 `visuals.textSurface`、`visuals.replacement` 本体接管与留边切片实现的和风折扇屏风展合出入场效果：\n\n- **多扇面折叠展合**：将整行歌词表面按可调扇面数切分（自带描边留边保护），入场时如和室障子折扇逐面展开，退场时顺滑折叠合拢滑离。\n- **纸灯暖光氛围**：演唱期间附带柔和微浮与纸灯暖色辉光，质感温润克制。\n- **核心参数**：可调折扇扇面数、展扇时长、合拢滑移、描边留边、演唱微浮以及纸灯暖光半径/强度/颜色。\n"
+  "readme": "# 障子折扇展合\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

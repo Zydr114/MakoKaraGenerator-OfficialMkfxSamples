@@ -1,0 +1,56 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+
+layout(color) uniform float4 unsungColor;
+layout(color) uniform float4 sungColor;
+uniform float rippleAmount;
+uniform float rimGlow;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float t = mako.time * 0.9;
+
+    // Gentle organic watercolor wash modulation in lineLocal & lineUV
+    float pigment = fbm(lp * 0.012 + float2(t * 0.10, -t * 0.07));
+    float washGrad = saturate01(mako.lineUV.y * 0.65 + (pigment - 0.5) * 0.35 + 0.15);
+
+    float3 coolAqua = mix(unsungColor.rgb, float3(0.75, 0.92, 0.96), 0.32);
+    float3 warmWash = mix(sungColor.rgb, float3(0.99, 0.89, 0.78), 0.28);
+
+    // OKLCH smooth watercolor blend between unsung sky blue and sung sunlit coral
+    float3 unsungBody = mix(unsungColor.rgb, coolAqua, washGrad);
+    float3 sungBody = mix(warmWash, sungColor.rgb, washGrad);
+    float3 baseLch = mix(rgbToOklch(unsungBody), rgbToOklch(sungBody), sungMask);
+    float3 baseRgb = oklchToRgb(baseLch);
+
+    // Watercolor pigment pooling near SDF stroke edges
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float edgePool = 1.0 - smoothstep(0.0, 4.0, edgeDist);
+    float breath = 0.88 + 0.16 * fbm(lp * 0.022 - float2(t * 0.08, t * 0.06));
+    baseRgb *= breath;
+    baseRgb = mix(baseRgb, baseRgb * 0.84, edgePool * 0.28);
+
+    // Delicate rainlight shimmer ripples (non-distracting, stays clean on thin strokes)
+    float w1 = sin(lp.x * 0.055 + lp.y * 0.032 - t * 1.6 + pigment * 3.0);
+    float w2 = cos(lp.x * 0.042 - lp.y * 0.062 + t * 1.3 - pigment * 2.5);
+    float shimmer = pow(saturate01(0.5 + 0.25 * (w1 + w2)), 4.0) * clamp(rippleAmount, 0.0, 1.5);
+
+    // Moist SDF meniscus rim
+    float2 nXY = mako.glyphNormal.xy;
+    float topRim = smoothstep(0.05, 0.85, -nXY.y * 0.70 - nXY.x * 0.35) * (1.0 - smoothstep(0.0, 6.5, edgeDist));
+    float3 rimTint = mix(float3(0.92, 0.98, 1.0), float3(1.0, 0.97, 0.90), sungMask);
+
+    float3 rgb = baseRgb
+        + rimTint * (shimmer * (0.20 + 0.22 * sungMask) + topRim * 0.32 * clamp(rimGlow, 0.0, 1.5))
+        + float3(1.0, 0.98, 0.94) * frontier * 0.35;
+    rgb = clamp(rgb, 0.0, 1.0);
+
+    float outA = clamp(sungColor.a, 0.0, 1.0);
+    return half4(half3(rgb) * outA, half(outA));
+}

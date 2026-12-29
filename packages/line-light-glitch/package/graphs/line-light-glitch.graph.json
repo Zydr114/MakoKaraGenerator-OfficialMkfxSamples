@@ -1,0 +1,54 @@
+{
+  "graphVersion": 1,
+  "id": "line-light-glitch",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "glitchFreq",
+    "shiftPx",
+    "sliceDensity",
+    "chromaSplit"
+  ],
+  "nodes": [
+    {
+      "id": "glitch",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/line-light-glitch.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "glitchFreq": "parameter:glitchFreq",
+        "shiftPx": "parameter:shiftPx",
+        "sliceDensity": "parameter:sliceDensity",
+        "chromaSplit": "parameter:chromaSplit",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 30, "maxExpandPx": 30, "maxSampleOffsetPx": 30 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:glitch",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 30 },
+  "composite": { "mode": "sourceOver" }
+}

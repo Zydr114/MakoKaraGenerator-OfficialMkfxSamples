@@ -1,0 +1,185 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.contour-stroke-pulse",
+  "name": "笔画弧光强调",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ContourStrokePulse.cs",
+      "role": "csharp",
+      "sha256": "5069f44ae49da04e839ba9d6b5d3f6ed7eb9130bd0ec0cbeb86f83b1d9573eff"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9465401bb0c2aa03aa72ea92b1b9dbfa8d4ce052304c16e1c7fecdce0e11bf59"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "arcWidthPx",
+      "type": "number",
+      "label": "弧光描边宽度",
+      "default": 3.8,
+      "min": 1.0,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "arcLengthRatio",
+      "type": "number",
+      "label": "弧段追踪长度",
+      "default": 0.35,
+      "min": 0.10,
+      "max": 0.80
+    },
+    {
+      "id": "arcColor",
+      "type": "color",
+      "label": "弧光主色",
+      "default": {
+        "r": 0.42,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "dwellMs",
+      "type": "number",
+      "label": "笔尖停留时长",
+      "default": 240.0,
+      "min": 60.0,
+      "max": 600.0,
+      "unit": "ms"
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "底字微浮幅度",
+      "default": 5.0,
+      "min": 0.0,
+      "max": 16.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "contour-stroke-pulse",
+      "kind": "controller",
+      "name": "笔画弧光强调",
+      "entryType": "ContourStrokePulse",
+      "parameters": [
+        "arcWidthPx",
+        "arcLengthRatio",
+        "arcColor",
+        "dwellMs",
+        "liftPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glow",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "stroke-tip-ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "sweep.ink"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arc-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arc-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arc-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "arc-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "token.affine",
+    "style.glow.transient",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "stroke-tip-ink",
+      "kind": "cursor",
+      "maxLifetimeUs": 600000
+    }
+  ]
+}

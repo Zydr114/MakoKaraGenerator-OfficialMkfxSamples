@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="cloverGrad" gradientUnits="objectBoundingBox" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0%" stop-color="#A8F58C"/>
+      <stop offset="58%" stop-color="#45C468"/>
+      <stop offset="100%" stop-color="#1E7D44"/>
+    </radialGradient>
+  </defs>
+  <path d="M64 60 C54 44 40 20 56 14 C62 12 64 22 64 24 C64 22 66 12 72 14 C88 20 74 44 64 60 Z" fill="url(#cloverGrad)"/>
+  <path d="M64 60 C80 50 104 36 110 52 C112 58 102 60 100 60 C102 60 112 62 110 68 C104 84 80 70 64 60 Z" fill="url(#cloverGrad)"/>
+  <path d="M64 60 C74 76 88 100 72 106 C66 108 64 98 64 96 C64 98 62 108 56 106 C40 100 54 76 64 60 Z" fill="url(#cloverGrad)"/>
+  <path d="M64 60 C48 70 24 84 18 68 C16 62 26 60 28 60 C26 60 16 58 18 52 C24 36 48 50 64 60 Z" fill="url(#cloverGrad)"/>
+  <path d="M64 62 C64 82 68 102 78 120" fill="none" stroke="#2D8B4E" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="64" cy="60" r="4" fill="#D8FFBE" opacity="0.85"/>
+</svg>

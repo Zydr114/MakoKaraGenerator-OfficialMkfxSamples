@@ -1,0 +1,69 @@
+#include <mako/math>
+
+uniform shader original;
+uniform float glitchFreq;
+uniform float shiftPx;
+uniform float sliceDensity;
+uniform float chromaSplit;
+uniform float timeSeconds;
+
+float hash11(float p) {
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 37.91);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 coord) {
+    float freq = clamp(glitchFreq, 0.2, 4.0);
+    float maxShift = clamp(shiftPx, 0.0, 20.0);
+    float maxSplit = clamp(chromaSplit, 0.0, 8.0);
+    float density = clamp(sliceDensity, 4.0, 32.0);
+
+    // Quantized glitch cadence: crisp most of the time, snappy horizontal tears during burst windows
+    float tick = floor(timeSeconds * (6.0 * freq));
+    float burstRoll = hash11(tick * 1.37);
+    float burstActive = step(0.58, burstRoll);
+    float burstPower = burstActive * (0.45 + 0.55 * hash11(tick * 2.91));
+
+    float bandIdx = floor(mako.lineUV.y * density);
+    float bandRoll = hash21(float2(bandIdx, tick));
+    float bandActive = step(0.66, bandRoll);
+    float bandDir = hash21(float2(bandIdx + 17.3, tick)) * 2.0 - 1.0;
+
+    float dx = bandActive * burstPower * bandDir * maxShift;
+
+    // Subtle micro block jitter on occasional strips
+    float blockIdx = floor(mako.lineUV.x * 10.0);
+    float blockTear = step(0.90, hash21(float2(blockIdx + bandIdx * 3.1, tick))) * burstPower;
+    dx += (hash21(float2(tick, blockIdx)) - 0.5) * 6.0 * blockTear;
+    dx = clamp(dx, -20.0, 20.0);
+
+    // Subtle persistent edge split + amplified split during burst
+    float split = clamp(maxSplit * (0.28 + 0.72 * burstPower), 0.0, 8.0);
+
+    float2 sampleCoord = float2(coord.x + dx, coord.y);
+    half4 cMid = original.eval(sampleCoord);
+    half4 cRed = original.eval(float2(sampleCoord.x + split, sampleCoord.y));
+    half4 cBlue = original.eval(float2(sampleCoord.x - split, sampleCoord.y));
+
+    half outAlpha = clamp(max(cMid.a, max(cRed.a, cBlue.a) * half(0.72)), 0.0, 1.0);
+    if (outAlpha <= 0.001) {
+        return half4(0.0);
+    }
+
+    // Subtle cyan/magenta digital glitch fringe
+    half3 rgb = half3(cRed.r, cMid.g, cBlue.b);
+    rgb = mix(cMid.rgb, rgb, half(0.85));
+
+    // Faint scan-slice brightness flicker inside torn bands
+    float flicker = 1.0 - 0.14 * blockTear;
+    rgb = clamp(rgb * half(flicker), half3(0.0), half3(outAlpha));
+    return half4(rgb, outAlpha);
+}

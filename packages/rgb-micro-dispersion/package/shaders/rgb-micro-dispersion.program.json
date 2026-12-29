@@ -1,0 +1,15 @@
+{
+  "programVersion": 1,
+  "source": "shaders/rgb-micro-dispersion.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "offsetPx", "type": "float" },
+    { "name": "angleDeg", "type": "float" },
+    { "name": "pulseGain", "type": "float" },
+    { "name": "chromaSat", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyph", "type": "coverage" }
+  ]
+}

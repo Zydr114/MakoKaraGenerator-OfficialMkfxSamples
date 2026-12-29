@@ -6,14 +6,14 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:bbae9ca42285376f230a208d8d99b626e9393bde6dc8b804f3fb241b924c7abb",
-  "archiveSizeBytes": 5959,
-  "archiveSha256": "1199d87a9f8ac57d0fd6480f7127ee6a0c447184dfade02bd9edeb1359cf6803",
+  "revision": "sha256:ea1646e9025994f5d6139c9c0d9c6c052c624921429baff6ce618653e5f86b41",
+  "archiveSizeBytes": 5188,
+  "archiveSha256": "6fff88c293894e3942c8401a42abe174b01eaccc40e3deb28ed126f5f24e5ca2",
   "lineExitDurationUs": 1100000,
   "requires": [
     "token.affine",
     "token.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit",
     "visuals.segments",
     "visuals.dots"
@@ -59,7 +59,7 @@
           "target": "tokenFamily",
           "requires": [
             "token.opacity",
-            "style.glow"
+            "style.glow.transient"
           ]
         },
         {
@@ -86,43 +86,43 @@
       "default": 1.15,
       "id": "spiralTurns",
       "label": "螺旋圈数",
-      "max": 3,
+      "max": 3.0,
       "min": 0.25,
       "type": "number"
     },
     {
-      "default": 124,
+      "default": 124.0,
       "id": "spiralRadiusPx",
       "label": "汇聚螺旋半径",
-      "max": 320,
-      "min": 20,
+      "max": 320.0,
+      "min": 20.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 620,
+      "default": 620.0,
       "id": "enterDurationMs",
       "label": "入场汇聚时长",
-      "max": 1800,
-      "min": 150,
+      "max": 1800.0,
+      "min": 150.0,
       "type": "number",
       "unit": "ms"
     },
     {
-      "default": 45,
+      "default": 45.0,
       "id": "staggerMs",
       "label": "中心错峰间隔",
-      "max": 200,
-      "min": 0,
+      "max": 200.0,
+      "min": 0.0,
       "type": "number",
       "unit": "ms"
     },
     {
-      "default": 900,
+      "default": 900.0,
       "id": "exitDurationMs",
       "label": "退场旋散时长",
-      "max": 1100,
-      "min": 200,
+      "max": 1100.0,
+      "min": 200.0,
       "type": "number",
       "unit": "ms"
     },
@@ -130,14 +130,14 @@
       "default": 0.78,
       "id": "arcOpacity",
       "label": "轨道弧线透明度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.88,
         "r": 0.48
       },
@@ -146,11 +146,11 @@
       "type": "color"
     },
     {
-      "default": 12,
+      "default": 12.0,
       "id": "glowBlurPx",
       "label": "星芒辉光半径",
-      "max": 40,
-      "min": 0,
+      "max": 40.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -158,8 +158,8 @@
       "default": 0.72,
       "id": "glowOpacity",
       "label": "辉光不透明度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     }
   ],
@@ -167,15 +167,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 616,
-      "sha256": "d71375712832af2c9ca887e1da153374e99c4cbb89141e437d3d8f305196ca2d"
+      "sizeBytes": 147,
+      "sha256": "0554c862c9cada38acb7c6fbffb04602065a4cb436b0637604543703cb34d988"
     },
     {
       "path": "src/VortexAssemble.cs",
       "role": "csharp",
-      "sizeBytes": 20192,
-      "sha256": "ffc183d45af13d59ea6ba55f2789c4922ff27fc4ff97a668fa8906818ee23a51"
+      "sizeBytes": 17259,
+      "sha256": "64f80d3ad0e322f7302278b829e335502b47698ff5ddce6b890763b32c2fb01c"
     }
   ],
-  "readme": "# 星旋汇聚入退 (`mako.vortex-assemble`)\n\n基于 SDK 2.10 `token.affine`、`token.opacity`、`visuals.segments` 与 `visuals.dots` 打造的螺旋星轨入退场动画：\n\n- **中心错峰螺旋汇聚**：字符从预设螺旋半径与圈数沿星轨弧线旋转飞入归位，沿途绘制清透轨道弧线与星芒微粒。\n- **对称旋散退场**：行尾结束时整行按可调时长反向旋散淡出，视觉流畅连贯。\n- **核心参数**：可调螺旋圈数、汇聚螺旋半径、入场汇聚时长、中心错峰间隔、退场旋散时长、轨道弧线透明度及星芒颜色/辉光参数。\n"
+  "readme": "# 星旋汇聚入退\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

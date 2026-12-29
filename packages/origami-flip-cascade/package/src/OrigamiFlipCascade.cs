@@ -8,12 +8,11 @@ public sealed record OrigamiFlipCascadeData(
     long StaggerUs,
     double TiltAngleRad,
     long ExitDurationUs,
-    double SingLiftPx,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    double GlowOpacity,
+    GlowValue? FoldGlow) : PreparedEffect;
 
 public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeData>
 {
-    private const int GlowSteps = 32;
     private const double MinCosFloor = 0.05;
 
     public OrigamiFlipCascadeData Declare(DeclareContext source)
@@ -22,30 +21,22 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
         long staggerUs = Math.Max(0L, (long)Math.Round(source.Parameters.GetNumber("staggerMs") * 1000.0));
         double tiltRad = source.Parameters.GetNumber("tiltAngleDeg") * (Math.PI / 180.0);
         long exitUs = Math.Clamp((long)Math.Round(source.Parameters.GetNumber("exitDurationMs") * 1000.0), 200_000L, 1_100_000L);
-        double singLiftPx = source.Parameters.GetNumber("singLiftPx");
         double glowBlurPx = source.Parameters.GetNumber("glowBlurPx");
-        double glowOpacity = source.Parameters.GetNumber("glowOpacity");
+        double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
         ColorRgba glowColor = source.Parameters.GetColor("glowColor");
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0 && glowOpacity > 0.0)
-        {
-            var builder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                double opacity = Math.Clamp(glowOpacity * t, 0.0, 1.0);
-                builder.Add(new GlowValue(glowColor, opacity, glowBlurPx, spreadPx: 1.25 * t));
-            }
-            glowTable = builder.MoveToImmutable();
-        }
+        GlowValue? foldGlow = glowBlurPx > 0.0 && glowOpacity > 0.0
+            ? new GlowValue(glowColor, glowOpacity, glowBlurPx, spreadPx: 1.2)
+            : null;
 
-        return new OrigamiFlipCascadeData(enterUs, staggerUs, tiltRad, exitUs, singLiftPx, glowTable);
+        return new OrigamiFlipCascadeData(enterUs, staggerUs, tiltRad, exitUs, glowOpacity, foldGlow);
     }
 
     public void Evaluate(in TextFrame frame, OrigamiFlipCascadeData data, TextOutput output)
     {
         var loads = frame.LineLoads;
+        var tokens = frame.Presentations.TokensInBinding;
+
         for (int l = 0; l < loads.Length; l++)
         {
             var load = loads[l];
@@ -65,20 +56,19 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
 
             if (load.Phase == TextLinePhase.Active)
             {
-                EvaluateEntrance(frame, load, baseClusters, rubyClusters, data, output);
+                EvaluateEntrance(frame, load, tokens, baseClusters, rubyClusters, data, output);
             }
             else if (load.Phase == TextLinePhase.ExitReplica)
             {
-                EvaluateExit(frame, load, baseClusters, rubyClusters, data, output);
+                EvaluateExit(frame, load, tokens, baseClusters, rubyClusters, data, output);
             }
         }
-
-        EvaluateSinging(frame, data, output);
     }
 
     private static void EvaluateEntrance(
         in TextFrame frame,
         TextLineLoad load,
+        ImmutableArray<FrameToken> tokens,
         ImmutableArray<TextClusterGeometrySample> baseClusters,
         ImmutableArray<TextClusterGeometrySample> rubyClusters,
         OrigamiFlipCascadeData data,
@@ -95,6 +85,7 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
         var ranks = Stagger.Forward(baseClusters.Length);
         var windows = new Window(load.RevealTimeUs, availUs).Fit(ranks, data.EnterDurationUs, data.StaggerUs);
 
+        double maxLandingGlow = 0.0;
         for (int i = 0; i < baseClusters.Length; i++)
         {
             var cluster = baseClusters[i];
@@ -109,6 +100,14 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
             }
 
             ApplyEntranceFold(cluster, u, i, data.TiltAngleRad, output);
+
+            // Subtle landing shimmer around u in [0.45, 1.0)
+            if (u > 0.45)
+            {
+                double g = Math.Sin(((u - 0.45) / 0.55) * Math.PI);
+                if (g > maxLandingGlow)
+                    maxLandingGlow = g;
+            }
         }
 
         for (int r = 0; r < rubyClusters.Length; r++)
@@ -127,11 +126,40 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
 
             ApplyEntranceFold(ruby, u, hostIdx >= 0 ? hostIdx : r, data.TiltAngleRad * 0.85, output);
         }
+
+        if (data.FoldGlow is not null && maxLandingGlow > 0.02)
+        {
+            for (int t = 0; t < tokens.Length; t++)
+            {
+                var token = tokens[t];
+                if (token.BindingId != load.Line.BindingId)
+                    continue;
+
+                double tokenGlow = 0.0;
+                for (int i = 0; i < baseClusters.Length; i++)
+                {
+                    if (!BelongsToToken(baseClusters[i], token.TokenId))
+                        continue;
+                    double u = windows[i].Normalize(frame.TimeUs);
+                    if (u > 0.45 && u < 1.0)
+                    {
+                        double g = Math.Sin(((u - 0.45) / 0.55) * Math.PI);
+                        if (g > tokenGlow)
+                            tokenGlow = g;
+                    }
+                }
+                if (tokenGlow > 0.02)
+                {
+                    output.AddGlow(token.WithRuby, TextState.Both, data.FoldGlow, tokenGlow);
+                }
+            }
+        }
     }
 
     private static void EvaluateExit(
         in TextFrame frame,
         TextLineLoad load,
+        ImmutableArray<FrameToken> tokens,
         ImmutableArray<TextClusterGeometrySample> baseClusters,
         ImmutableArray<TextClusterGeometrySample> rubyClusters,
         OrigamiFlipCascadeData data,
@@ -177,6 +205,34 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
 
                 ApplyExitTumble(ruby, u, hostIdx >= 0 ? hostIdx : r, data.TiltAngleRad * 0.85, output);
             }
+
+            if (data.FoldGlow is not null)
+            {
+                for (int t = 0; t < tokens.Length; t++)
+                {
+                    var token = tokens[t];
+                    if (token.BindingId != load.Line.BindingId)
+                        continue;
+
+                    double tokenGlow = 0.0;
+                    for (int i = 0; i < baseClusters.Length; i++)
+                    {
+                        if (!BelongsToToken(baseClusters[i], token.TokenId))
+                            continue;
+                        double u = windows[i].Normalize(frame.TimeUs);
+                        if (u > 0.02 && u < 0.72)
+                        {
+                            double g = Math.Sin((u / 0.72) * Math.PI);
+                            if (g > tokenGlow)
+                                tokenGlow = g;
+                        }
+                    }
+                    if (tokenGlow > 0.02)
+                    {
+                        output.AddGlow(token.WithRuby, TextState.Both, data.FoldGlow, tokenGlow);
+                    }
+                }
+            }
         }
 
         // Fallback for any shared/non-independent token in this exiting line
@@ -190,47 +246,6 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
             if (!geom.BaseGeometry.CanTransformIndependently || baseClusters.Length == 0)
             {
                 output.MultiplyOpacity(geom.WithRuby, fallbackAlpha);
-            }
-        }
-    }
-
-    private static void EvaluateSinging(in TextFrame frame, OrigamiFlipCascadeData data, TextOutput output)
-    {
-        var tokens = frame.Presentations.TokensInBinding;
-        var geometries = frame.Geometry;
-
-        for (int i = 0; i < tokens.Length; i++)
-        {
-            var token = tokens[i];
-            var load = frame.GeometryIndex.GetLineLoad(token.BindingId);
-            if (load is null || load.Phase != TextLinePhase.Active)
-                continue;
-
-            if (!token.Performance.IsCurrent || token.Performance.Progress is not { } progress)
-                continue;
-
-            double env = Math.Sin(Math.Clamp(progress, 0.0, 1.0) * Math.PI);
-            if (env <= 1e-4)
-                continue;
-
-            for (int g = 0; g < geometries.Length; g++)
-            {
-                var geom = geometries[g];
-                if (geom.WithRuby != token.WithRuby || !geom.BaseGeometry.CanTransformIndependently)
-                    continue;
-
-                Point2 pivot = geom.BaseGeometry.AdvanceBounds.Center;
-                double scale = Math.Max(0.05, 1.0 + 0.08 * env);
-                Affine2 lift = Affine2.Translation(0.0, -data.SingLiftPx * env)
-                    .Compose(Affine2.ScaleAt(scale, pivot));
-                output.AppendTransform(token.WithRuby, lift);
-
-                if (!data.GlowTable.IsEmpty)
-                {
-                    int bucket = Math.Clamp((int)Math.Round(env * GlowSteps), 1, GlowSteps);
-                    output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
-                }
-                break;
             }
         }
     }
@@ -319,5 +334,16 @@ public sealed class OrigamiFlipCascade : IPureKaraokeEffect<OrigamiFlipCascadeDa
             }
         }
         return bestIdx;
+    }
+
+    private static bool BelongsToToken(TextClusterGeometrySample unit, TokenId tokenId)
+    {
+        var owners = unit.OwnerTokens;
+        for (int i = 0; i < owners.Length; i++)
+        {
+            if (owners[i] == tokenId)
+                return true;
+        }
+        return false;
     }
 }

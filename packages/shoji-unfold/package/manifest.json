@@ -9,12 +9,12 @@
     {
       "path": "src/ShojiUnfold.cs",
       "role": "csharp",
-      "sha256": "0b050cc0268f10294da63d988f0ff4df80a3b241cf72c52e55c10869d8f32835"
+      "sha256": "d23279a7294bd24b62c90fad950a4b91a63ec319b4bfee49f4a35a711e4381bb"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "594fdb41d22701477eaffe271efd233df0b2a94266a241624fdacd8c05db6a6d"
+      "sha256": "b9b61f733cd7a63f71830273686e785876029c68517025168dfc3e1a9879f770"
     }
   ],
   "parameters": [
@@ -51,15 +51,6 @@
       "default": 64,
       "min": 16,
       "max": 140,
-      "unit": "px"
-    },
-    {
-      "id": "liftPx",
-      "type": "number",
-      "label": "演唱微浮",
-      "default": 6.0,
-      "min": 0.0,
-      "max": 24.0,
       "unit": "px"
     },
     {
@@ -102,7 +93,6 @@
         "enterDurationMs",
         "exitSlidePx",
         "paddingPx",
-        "liftPx",
         "glowBlurPx",
         "glowOpacity",
         "accentColor"
@@ -144,7 +134,7 @@
     "visuals.textSurface",
     "visuals.replacement",
     "token.affine",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "lineExit": {

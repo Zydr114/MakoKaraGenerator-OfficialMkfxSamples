@@ -1,0 +1,186 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.baseline-mask-rise",
+  "name": "基线裁切浮现",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:861e0a5f4c4817601aa7fdfd3144c13cf63b58e3282b727e2cf551acdd55020f",
+  "archiveSizeBytes": 5324,
+  "archiveSha256": "5fa08f52268ea2692400fff7eb60ee44a95e89f021c038b726ba1559f5f55975",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "shader.stdlib.v1",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "baseline-mask-rise",
+      "kind": "controller",
+      "name": "基线裁切浮现",
+      "entryType": "BaselineMaskRise",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "clipOffsetPx",
+        "slidePx",
+        "staggerMode",
+        "featherPx",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "clip",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "baseline-clip",
+      "kind": "graph",
+      "name": "基线水平裁切图",
+      "graph": "graphs/baseline-clip.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "featherPx"
+      ],
+      "outputs": [
+        {
+          "id": "clip",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 4.0,
+      "id": "clipOffsetPx",
+      "label": "基线裁切偏移",
+      "max": 36.0,
+      "min": -20.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 108.0,
+      "id": "slidePx",
+      "label": "破土滑移距离",
+      "max": 240.0,
+      "min": 24.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": "charWave",
+      "id": "staggerMode",
+      "label": "错峰模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "整行同步破土",
+          "value": "wholeLine"
+        },
+        {
+          "label": "逐字波浪浮出",
+          "value": "charWave"
+        }
+      ]
+    },
+    {
+      "default": 4.0,
+      "id": "featherPx",
+      "label": "切边羽化像素",
+      "max": 24.0,
+      "min": 0.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 540.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1400.0,
+      "min": 140.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 560.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1400.0,
+      "min": 140.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 213,
+      "sha256": "2009b831b3c4cbbee6adb0ed8338c954f3de70bfb97aaada4a8fa5982b759406"
+    },
+    {
+      "path": "graphs/baseline-clip.graph.json",
+      "role": "graph",
+      "sizeBytes": 1143,
+      "sha256": "6eefbac27d5acb70ada18d650db5ba155ef060caf96275acc8ea1bd0b4ee1e6c"
+    },
+    {
+      "path": "shaders/baseline-clip.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 283,
+      "sha256": "fc3dc82260434b17bcc26429e4cf8f2da4ef0cc48dd3821c4bdc9b0babdd1703"
+    },
+    {
+      "path": "shaders/baseline-clip.sksl",
+      "role": "shader",
+      "sizeBytes": 363,
+      "sha256": "9b1bff313c7c28588ff664d5dfc09f039cc7a5ae22a9132756e914af649819dc"
+    },
+    {
+      "path": "src/BaselineMaskRise.cs",
+      "role": "csharp",
+      "sizeBytes": 10117,
+      "sha256": "fdcafaa2620ab5f62d17eff8de50fbbfbe66789e7833a566957489114437e72d"
+    }
+  ],
+  "readme": "# 基线裁切浮现 (Baseline Mask Rise)\n\n现代歌词 MV 高频裁切浮现混合包：文字自隐形水平裁切线下方滑出并显影，驻留期严格跳过图绑定，退场沉回裁切线下方消隐。\n"
+}

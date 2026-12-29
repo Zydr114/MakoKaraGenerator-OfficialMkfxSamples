@@ -1,0 +1,22 @@
+{
+  "programVersion": 1,
+  "source": "shaders/contour-echo-ripples.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "rippleRadiusPx", "type": "float" },
+    { "name": "ringDensity", "type": "float" },
+    { "name": "rippleColor", "type": "color" },
+    { "name": "accentColor", "type": "color" },
+    { "name": "sweepSensitivity", "type": "float" },
+    { "name": "contourBoost", "type": "float" },
+    { "name": "sweepImpulse", "type": "float" },
+    { "name": "ripplePhase", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyphHalo", "type": "color" },
+    { "name": "sungHalo", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

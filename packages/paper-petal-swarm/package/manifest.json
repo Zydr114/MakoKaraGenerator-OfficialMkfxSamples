@@ -9,12 +9,12 @@
     {
       "path": "src/PaperPetalSwarm.cs",
       "role": "csharp",
-      "sha256": "211c696c77ba2bccd048f38c26e9ec12654b1f90b4d761b9657c747e791f9e6e"
+      "sha256": "d341dec8cbc69c5e49e5c1fbb10f8e0f0e720ba06f282e242e25d268894e6e2a"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "cd0bb742542dfe5af24ebcfe2b1c80db344b4ba71817deeda81027ce6c435759"
+      "sha256": "528e70cdfef4674111fc6b0d9689c87afd5bd1365bb53cf6372a284556baadf7"
     }
   ],
   "parameters": [
@@ -97,17 +97,23 @@
       ],
       "outputs": [
         {
-          "id": "transform",
-          "kind": "VisualTransform",
-          "target": "tokenFamily",
-          "requires": [],
+          "id": "enter-petals",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
           "dependsOn": []
         },
         {
-          "id": "style",
-          "kind": "StyleModulation",
-          "target": "tokenFamily",
-          "requires": [],
+          "id": "token-petals",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
           "dependsOn": []
         },
         {
@@ -142,16 +148,25 @@
     }
   ],
   "requires": [
-    "token.affine",
-    "token.opacity",
-    "style.glow",
-    "line.exit",
+    "particles.burst",
+    "timeline.index",
     "visuals.instances",
     "visuals.dots",
     "visuals.layers.extended"
   ],
   "lineExit": {
-    "durationUs": 1150000
+    "durationUs": 0
   },
-  "emitters": []
+  "emitters": [
+    {
+      "id": "enter-petals",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-petals",
+      "kind": "burst",
+      "maxLifetimeUs": 3500000
+    }
+  ]
 }

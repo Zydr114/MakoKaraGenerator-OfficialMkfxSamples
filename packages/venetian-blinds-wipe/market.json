@@ -3,13 +3,13 @@
   "packageId": "mako.venetian-blinds-wipe",
   "title": "百叶窗切入切出",
   "subtitle": "Venetian Blinds Wipe",
-  "summary": "使用本体接管与留边切片实现的斜切百叶窗扇叶错峰翻开入场、微浮合拢退场过渡动画。",
+  "summary": "基于 SDK 2.10 本体替换与留边切片的斜切百叶窗转场，扇叶错峰翻开显影、微浮合拢退场，完整保留框外描边与辉光。",
   "category": "controller",
   "tags": [
     "百叶窗",
-    "本体替换",
-    "错峰翻开",
-    "留边切片"
+    "留边切片",
+    "斜切转场",
+    "本体替换"
   ],
   "uses": [
     "transition"
@@ -17,20 +17,20 @@
   "looks": [
     "flip",
     "geometry",
-    "slide"
+    "fade"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": false,
-  "featuredOrder": 26,
+  "featuredOrder": 28,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
     "都市流行",
-    "现代 MV",
-    "节奏过渡"
-  ]
+    "节奏律动",
+    "现代MV"
+  ],
+  "verifiedAt": "2026-12-30"
 }

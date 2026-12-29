@@ -1,0 +1,129 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.soft-vignette-frame",
+  "name": "焦点暗角柔框",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:acd6add4111b9841d82216097e547f5bddd6766ba1c77f0feb992ea3d824dc59",
+  "archiveSizeBytes": 3290,
+  "archiveSha256": "f075ec272e8c2bf9c7dfaa3ce56215f90c14fee0c1a3ce1b4004e86002f16af4",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "soft-vignette-frame",
+      "kind": "controller",
+      "name": "焦点暗角柔框",
+      "entryType": "SoftVignetteFrame",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "vignetteColor",
+        "centerOpacity",
+        "horizontalScale",
+        "featherRatio"
+      ],
+      "outputs": [
+        {
+          "id": "vignette-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "vignette-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "vignette-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "vignette-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.14,
+        "g": 0.08,
+        "r": 0.03
+      },
+      "id": "vignetteColor",
+      "label": "暗角色调",
+      "type": "color"
+    },
+    {
+      "default": 0.56,
+      "id": "centerOpacity",
+      "label": "中心压暗透明度",
+      "max": 0.9,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 1.28,
+      "id": "horizontalScale",
+      "label": "横向包络系数",
+      "max": 2.0,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 0.55,
+      "id": "featherRatio",
+      "label": "边缘羽化比例",
+      "max": 0.85,
+      "min": 0.15,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 220,
+      "sha256": "8ae565587e6722d4b0bdde6d00bb0c2d5bb674f0ba44c384b903262deac330e4"
+    },
+    {
+      "path": "src/SoftVignetteFrame.cs",
+      "role": "csharp",
+      "sizeBytes": 7562,
+      "sha256": "655662fd5cda68fb864965c5515c7745515b69c3a508a5f2b25bf5ad9cedacb1"
+    }
+  ],
+  "readme": "# 焦点暗角柔框 (Soft Vignette Focus Frame)\n\n在当前可见歌词行后景层铺设局部椭圆径向羽化暗角衬底，避免全局压暗画面，在高光或水面 MV 背景下自然聚焦突出字幕主体。\n"
+}

@@ -1,0 +1,128 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.ambient-metallic-foil",
+  "name": "环境光感烫金箔",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:57c8cc766f62038a57de0d5c6668534c1579d957dd4823c4951c942d3242014c",
+  "archiveSizeBytes": 4593,
+  "archiveSha256": "90cabda5d994f137c2bca206b8b2ff3b32f74fbe38d73fa5a7f507d9ea994050",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ambient-metallic-foil",
+      "kind": "material",
+      "name": "环境光感烫金箔",
+      "graph": "graphs/ambient-metallic-foil.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "ambientBlend",
+        "metalTint",
+        "foilWarp",
+        "metallicContrast"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "media",
+      "id": "backdropSource",
+      "label": "采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        },
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        }
+      ]
+    },
+    {
+      "default": 0.72,
+      "id": "ambientBlend",
+      "label": "环境融合度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.43,
+        "g": 0.79,
+        "r": 0.95
+      },
+      "id": "metalTint",
+      "label": "金属底色",
+      "type": "color"
+    },
+    {
+      "default": 0.85,
+      "id": "foilWarp",
+      "label": "箔面褶皱",
+      "max": 2.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 1.2,
+      "id": "metallicContrast",
+      "label": "浮雕高光",
+      "max": 2.0,
+      "min": 0.5,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 277,
+      "sha256": "3ccdd713173677e9ebe38a694a0907173bf07b094934350ee0d1697f490e927f"
+    },
+    {
+      "path": "graphs/ambient-metallic-foil.graph.json",
+      "role": "graph",
+      "sizeBytes": 2408,
+      "sha256": "25c483fcac1ca492c51aabcbcf7f15de205a47942a47ca2ea52328176293cb06"
+    },
+    {
+      "path": "shaders/ambient-metallic-foil.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 442,
+      "sha256": "6cd00b5ba6464ed75f4f5de8ea1bb4edb6d84f227db0fe7def2ef96f70a2bac8"
+    },
+    {
+      "path": "shaders/ambient-metallic-foil.sksl",
+      "role": "shader",
+      "sizeBytes": 4415,
+      "sha256": "e4c641f61c22b15d4fc0fed8f3722593de485a814f02c4118b4e358e175adc59"
+    }
+  ],
+  "readme": "# 环境光感烫金箔\n\n无需 C# 代码，通过大半径 `Blur` 图节点提取歌词背后的环境光色温与明暗，实时融入 3D 烫金箔褶皱、拉丝金属高光与 SDF 浮雕倒角；透明导出自动触发 `materialFallback` 回退为暖香槟烫金渐变。\n"
+}

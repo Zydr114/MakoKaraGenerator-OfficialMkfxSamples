@@ -1,0 +1,14 @@
+{
+  "programVersion": 1,
+  "source": "shaders/frosted-acrylic-glass.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "grainAmount", "type": "float" },
+    { "name": "vibrancy", "type": "float" },
+    { "name": "bevelHighlight", "type": "float" }
+  ],
+  "children": [
+    { "name": "background", "type": "color" },
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

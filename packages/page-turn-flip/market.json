@@ -1,0 +1,35 @@
+{
+  "slug": "page-turn-flip",
+  "packageId": "mako.page-turn-flip",
+  "title": "轻盈翻页",
+  "subtitle": "Page Turn Flip",
+  "summary": "基于 2.5D 透视投影的书页轻掀翻折出入场，支持整行上缘、整行左侧与逐字书页三种翻折轴向，100% 透明安全。",
+  "category": "controller",
+  "tags": [
+    "2.5D翻页",
+    "立体翻折",
+    "书页转场",
+    "抒情通用"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 14,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情",
+    "民谣故事",
+    "歌词本风"
+  ],
+  "verifiedAt": "2026-12-30"
+}

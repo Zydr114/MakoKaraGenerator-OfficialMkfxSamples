@@ -1,0 +1,40 @@
+{
+  "slug": "rain-window-glass",
+  "packageId": "mako.rain-window-glass",
+  "title": "雨窗水滴折射",
+  "subtitle": "Raindrop Window Glass",
+  "summary": "贴合字面的动态水珠与滑落水痕，微凸水滴清晰折射底层街灯画面，周围保留湿润雾气柔焦。",
+  "description": "雨夜氛围背景交互材质：利用双路图输入同时采样模糊雾面与清晰背景，让附着水滴与滑落水痕清晰折射倒映底层夜景，配合 SDF 玻璃边缘积水亮边；透明导出自动回退雨夜蓝琥珀渐变。",
+  "category": "material",
+  "tags": [
+    "雨窗",
+    "水滴折射",
+    "背景交互",
+    "纯材质",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "rain",
+    "glass",
+    "water",
+    "blur"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "雨夜抒情与伤感流行",
+    "都市街灯夜景 MV",
+    "Lo-Fi 与独立民谣"
+  ],
+  "previewNotes": "推荐在 rain-window 背景上预览水珠对街灯的局部透镜折射。",
+  "verifiedAt": "2026-12-30"
+}

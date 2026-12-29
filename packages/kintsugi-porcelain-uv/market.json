@@ -2,35 +2,38 @@
   "slug": "kintsugi-porcelain-uv",
   "packageId": "mako.kintsugi-porcelain-uv",
   "title": "金缮青瓷裂纹",
-  "subtitle": "Kintsugi Porcelain UV",
-  "summary": "温润青瓷釉面与字形局部 UV 裂纹中流淌赤金金缮脉络的东方器物材质，支持填充与描边双槽位。",
+  "subtitle": "Kintsugi Porcelain",
+  "summary": "温润宋代青瓷釉面与字内冰裂纹中流淌赤金金缮脉络的东方器物纯材质，100% 透明原生一致。",
+  "description": "东方美学器物材质：基于 Voronoi 裂纹网格与 glyphNormal 釉面光泽构建青瓷冰裂纹，待唱时呈古朴暗墨开片，演唱扫过瞬间以 24K 赤金金缮脉络点亮裂隙并迸发熔金流光，普通与透明导出完全一致。",
   "category": "material",
   "tags": [
-    "金缮青瓷",
+    "金缮",
+    "青瓷",
+    "冰裂纹",
     "东方美学",
-    "字形SDF",
-    "透明安全"
+    "零C#"
   ],
   "uses": [
     "material"
   ],
   "looks": [
     "metal",
-    "geometry",
-    "reflect"
+    "reflect",
+    "geometry"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 15,
+  "featured": false,
+  "featuredOrder": 999,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "国风古韵",
-    "和风抒情",
-    "器乐纯歌"
-  ]
+    "国风古韵与东方禅意曲目",
+    "戏腔抒情与剧场 OST",
+    "器物质感标题字幕"
+  ],
+  "previewNotes": "推荐在 lagoon 上预览青瓷釉面深度与赤金金缮裂纹流光。",
+  "verifiedAt": "2026-12-30"
 }

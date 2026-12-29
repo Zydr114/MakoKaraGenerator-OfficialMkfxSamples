@@ -1,0 +1,35 @@
+{
+  "slug": "float-up-stack",
+  "packageId": "mako.float-up-stack",
+  "title": "双行交替上浮",
+  "subtitle": "Float Up Stack",
+  "summary": "专为双行交错与连续接力歌词打磨的基础转场：新句自下方轻柔上浮淡入，旧句顺势上推让位淡出，零冲突叠用。",
+  "category": "controller",
+  "tags": [
+    "出入场",
+    "双行交错",
+    "上浮过渡",
+    "日常基础"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 26,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "双行交错歌词",
+    "弹唱/抒情 MV",
+    "全曲风通用"
+  ],
+  "verifiedAt": "2026-12-30"
+}

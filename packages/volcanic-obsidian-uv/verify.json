@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "solid",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,6 +14,8 @@
       "exportId": "volcanic-obsidian-uv",
       "mount": "material",
       "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke", "sungStroke"],
+      "preview": { "background": "solid" },
       "overrides": {}
     }
   ]

@@ -9,7 +9,7 @@
     {
       "path": "src/KineticShutterWhip.cs",
       "role": "csharp",
-      "sha256": "6af2a380294849bc8bfd6a827eec9c77be4d12d62bbbb307b49c29ab6f3bb968"
+      "sha256": "ccbf51da4da516819ae02c237581b8e53d8dd2d4e04adc971e64bece2aadcb09"
     },
     {
       "path": "README.md",
@@ -39,7 +39,7 @@
     {
       "id": "kickPx",
       "type": "number",
-      "label": "音拍微震幅",
+      "label": "急停回弹幅度",
       "default": 14.0,
       "min": 0.0,
       "max": 40.0,

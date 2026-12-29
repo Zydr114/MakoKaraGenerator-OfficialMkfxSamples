@@ -52,11 +52,11 @@
   ],
   "parameters": [
     {
-      "default": 11,
+      "default": 11.0,
       "id": "frostReachPx",
       "label": "冰霜生长半径",
-      "max": 18,
-      "min": 4,
+      "max": 18.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
@@ -64,8 +64,8 @@
       "default": 9.5,
       "id": "crystalScale",
       "label": "冰晶尺度",
-      "max": 28,
-      "min": 5,
+      "max": 28.0,
+      "min": 5.0,
       "type": "number",
       "unit": "px"
     },
@@ -74,13 +74,13 @@
       "id": "rimSpecularity",
       "label": "冷光棱角高光",
       "max": 2.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.86,
         "r": 0.48
       },
@@ -90,8 +90,8 @@
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.98,
         "r": 0.9
       },

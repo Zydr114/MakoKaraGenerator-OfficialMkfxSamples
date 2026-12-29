@@ -1,0 +1,39 @@
+{
+  "slug": "scanline-sakura",
+  "packageId": "mako.scanline-sakura",
+  "title": "扫字樱瓣",
+  "subtitle": "Scanline Sakura Petals",
+  "summary": "随扫字线旋舞飘散的双态樱花花瓣粒子，支持伪 3D 翻面缩放与字高自适应。",
+  "description": "面向日系 ACG 与春日抒情曲目打造的扫字线樱花花瓣效果包。随播放头推进洒出双造型樱花瓣，呈现柔和的横风飘飞与空中翻转质感，可无冲突叠加任意字幕样式。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "樱花瓣",
+    "春日系",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "sakura",
+    "wind",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 23,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系 ACG 与动画 OP/ED",
+    "春日告白与治愈系情歌",
+    "多效果自由叠加"
+  ],
+  "previewNotes": "海岸清晨亮底背景展示双色樱花瓣沿扫字前沿翻飞飘散效果。",
+  "verifiedAt": "2026-12-30"
+}

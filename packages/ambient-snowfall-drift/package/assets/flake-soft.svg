@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="softSnowOrb" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="0.45" stop-color="#F5FAFF" stop-opacity="0.62"/>
+      <stop offset="0.82" stop-color="#E4F1FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="42" fill="url(#softSnowOrb)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.82">
+    <path d="M50 26 V74"/>
+    <path d="M29.2 38 L70.8 62"/>
+    <path d="M70.8 38 L29.2 62"/>
+  </g>
+  <circle cx="50" cy="50" r="6" fill="#FFFFFF" opacity="0.92"/>
+</svg>

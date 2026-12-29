@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "polar-lights",
+    "font": "embedded",
+    "audioAnalysis": "synthetic-120bpm"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "geometric-weave-rings",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "polar-lights" }
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.audio-beat-starburst",
+  "name": "音拍星震跃尘",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AudioBeatStarburst.cs",
+      "role": "csharp",
+      "sha256": "c1c029236802b7016892e04b86ceeaa19d254e336af07f2fe94ca8dbed3cbbfd"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7c0c9ad065fe8a4d477239950d851014fa3492c8435407d810e97d5b34b36235"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "burstCount",
+      "type": "integer",
+      "label": "爆星颗粒数",
+      "default": 18,
+      "min": 6,
+      "max": 36,
+      "unit": "颗"
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "备用 BPM",
+      "default": 120.0,
+      "min": 60.0,
+      "max": 200.0,
+      "unit": "BPM"
+    },
+    {
+      "id": "sensitivity",
+      "type": "number",
+      "label": "节拍灵敏度",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 2.0
+    },
+    {
+      "id": "burstRadiusPx",
+      "type": "number",
+      "label": "星尘扩散径",
+      "default": 115.0,
+      "min": 40.0,
+      "max": 260.0,
+      "unit": "px"
+    },
+    {
+      "id": "bassColor",
+      "type": "color",
+      "label": "低频星震色",
+      "default": {
+        "r": 0.42,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "trebleColor",
+      "type": "color",
+      "label": "高频星尘色",
+      "default": {
+        "r": 1.0,
+        "g": 0.62,
+        "b": 0.94,
+        "a": 0.92
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "audio-beat-starburst",
+      "kind": "controller",
+      "name": "音拍星震跃尘",
+      "entryType": "AudioBeatStarburst",
+      "parameters": [
+        "burstCount",
+        "fallbackBpm",
+        "sensitivity",
+        "burstRadiusPx",
+        "bassColor",
+        "trebleColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "beat-starburst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "particles.sources.v2",
+            "audio.rhythm"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ambient-stardust",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-stardust",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "rays-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments",
+            "audio.spectrum",
+            "audio.rhythm"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "rays-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments",
+            "audio.spectrum",
+            "audio.rhythm"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dust-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots",
+            "audio.spectrum",
+            "audio.rhythm"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dust-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots",
+            "audio.spectrum",
+            "audio.rhythm"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "particles.sources.v2",
+    "timeline.index",
+    "audio.rhythm",
+    "audio.spectrum",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "beat-starburst",
+      "kind": "burst",
+      "maxLifetimeUs": 880000
+    },
+    {
+      "id": "ambient-stardust",
+      "kind": "burst",
+      "maxLifetimeUs": 4600000
+    },
+    {
+      "id": "token-stardust",
+      "kind": "burst",
+      "maxLifetimeUs": 2400000
+    }
+  ]
+}

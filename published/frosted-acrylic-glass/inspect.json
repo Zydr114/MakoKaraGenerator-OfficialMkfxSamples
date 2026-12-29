@@ -1,0 +1,126 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.frosted-acrylic-glass",
+  "name": "雾面亚克力毛玻",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:57e857f53f0cd69a8acf3a23d674c85c20fef49133de464d3bba4f7d3dc2d531",
+  "archiveSizeBytes": 4307,
+  "archiveSha256": "67b138c7b6636b70beb877bf4d49f912d2b8a3b256a3e75f7ecf2f083106a91f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "frosted-acrylic-glass",
+      "kind": "material",
+      "name": "雾面亚克力毛玻",
+      "graph": "graphs/frosted-acrylic-glass.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "grainAmount",
+        "vibrancy",
+        "bevelHighlight"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "media",
+      "id": "backdropSource",
+      "label": "采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        },
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        }
+      ]
+    },
+    {
+      "default": 12.0,
+      "id": "blurPx",
+      "label": "磨砂半径",
+      "max": 24.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.12,
+      "id": "grainAmount",
+      "label": "喷砂颗粒",
+      "max": 0.35,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "vibrancy",
+      "label": "透光提亮",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "bevelHighlight",
+      "label": "倒角亮边",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 255,
+      "sha256": "71d8a06959f4981d877f02b755b969f5ffbb1f14cfe1d7473fd3606d86cd5def"
+    },
+    {
+      "path": "graphs/frosted-acrylic-glass.graph.json",
+      "role": "graph",
+      "sizeBytes": 2380,
+      "sha256": "f99cb6d256c57c4cc31d78d4a369c2ca5fc40875b32c7723a2d08a97a725a1ad"
+    },
+    {
+      "path": "shaders/frosted-acrylic-glass.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 394,
+      "sha256": "76e314ea4bbb7eee9e0575ddfea17fc8e91f64d44829ee3e194fc20f5cb5b35e"
+    },
+    {
+      "path": "shaders/frosted-acrylic-glass.sksl",
+      "role": "shader",
+      "sizeBytes": 3354,
+      "sha256": "b8d0272519fcb4d612d50d60ec1f3a7cb0d60f4c24ad8032368470311efe8c7a"
+    }
+  ],
+  "readme": "# 雾面亚克力毛玻\n\n对底层背景做平滑高斯磨砂后叠加双尺度喷砂微晶粒与透光增艳，并结合 SDK 2.6 字形 SDF 构建立体磨砂倒角亮边；透明导出自动触发 `materialFallback` 回退为柔和云雾白灰渐变。\n"
+}

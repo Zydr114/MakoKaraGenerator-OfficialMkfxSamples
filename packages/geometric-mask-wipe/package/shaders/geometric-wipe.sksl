@@ -1,0 +1,44 @@
+#include <mako/math>
+
+uniform shader image;
+uniform int shapeMode;
+uniform float angleRad;
+uniform float feather;
+uniform float progress;
+uniform float invert;
+
+half4 main(float2 p) {
+    half4 src = image.eval(p);
+    if (src.a <= 0.001) {
+        return half4(0.0);
+    }
+
+    float2 uv = mako.lineUV;
+    float f = max(feather, 0.01);
+    float dist = 0.0;
+
+    if (shapeMode == 1) {
+        // Horizontal split doors from center
+        dist = abs(uv.x - 0.5) * 2.0;
+    } else if (shapeMode == 2) {
+        // Diamond reveal from center
+        dist = abs(uv.x - 0.5) + abs(uv.y - 0.5);
+    } else if (shapeMode == 3) {
+        // Elliptical radial reveal from center
+        float2 d = (uv - 0.5) * 2.0;
+        dist = length(d) * 0.72;
+    } else {
+        // Linear directional wipe along angleRad
+        float2 dir = float2(cos(angleRad), sin(angleRad));
+        float proj = dot(uv - 0.5, dir);
+        float maxSpan = 0.5 * (abs(dir.x) + abs(dir.y));
+        dist = (proj + maxSpan) / max(2.0 * maxSpan, 0.001);
+    }
+
+    float edge = remap(clamp(progress, 0.0, 1.0), 0.0, 1.0, -f, 1.0 + f);
+    float mask = 1.0 - smoothstep(edge - f, edge + f, dist);
+    if (invert > 0.5) {
+        mask = 1.0 - mask;
+    }
+    return src * half(saturate01(mask));
+}

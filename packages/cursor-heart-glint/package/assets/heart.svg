@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="heartGlow" cx="50%" cy="46%" r="52%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="0.65" stop-color="#F6EFF5" stop-opacity="0.94"/>
+      <stop offset="1" stop-color="#E8D8E6" stop-opacity="0.88"/>
+    </radialGradient>
+  </defs>
+  <path d="M50 86 C47 83 14 61 14 36 C14 21 26 12 38 12 C45 12 49 16 50 20 C51 16 55 12 62 12 C74 12 86 21 86 36 C86 61 53 83 50 86 Z" fill="url(#heartGlow)" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.82"/>
+  <path d="M27 32 C28 24 34 20 40 21 C35 24 31 28 29 36 C28 36 27 34 27 32 Z" fill="#FFFFFF" fill-opacity="0.78"/>
+</svg>

@@ -10,6 +10,7 @@ public sealed record NeonCircuitTracesData(
     ColorRgba TraceColor,
     ColorRgba PulseColor,
     double ViaRadiusPx,
+    double PeakScale,
     Mesh2D DiamondMesh,
     ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
 
@@ -31,14 +32,21 @@ public sealed class NeonCircuitTraces : IPureKaraokeEffect<NeonCircuitTracesData
         ColorRgba traceColor = source.Parameters.GetColor("traceColor");
         ColorRgba pulseColor = source.Parameters.GetColor("pulseColor");
         double viaRadiusPx = Math.Clamp(source.Parameters.GetNumber("viaRadiusPx"), 1.5, 8.0);
+        double peakScale = Math.Clamp(source.Parameters.GetNumber("peakScale"), 1.0, 1.35);
+        double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
 
         Mesh2D diamondMesh = BuildPulseDiamondMesh(traceColor, pulseColor);
 
-        var glowBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-        for (int i = 0; i <= GlowSteps; i++)
+        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
+        if (glowOpacity > 0.001)
         {
-            double t = i / (double)GlowSteps;
-            glowBuilder.Add(new GlowValue(traceColor, Math.Clamp(0.75 * t, 0.0, 1.0), 10.0 * t + 2.0, spreadPx: 1.2 * t));
+            var glowBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
+            for (int i = 0; i <= GlowSteps; i++)
+            {
+                double t = i / (double)GlowSteps;
+                glowBuilder.Add(new GlowValue(traceColor, Math.Clamp(glowOpacity * t, 0.0, 1.0), 10.0 * t + 2.0, spreadPx: 1.2 * t));
+            }
+            glowTable = glowBuilder.MoveToImmutable();
         }
 
         return new NeonCircuitTracesData(
@@ -48,8 +56,9 @@ public sealed class NeonCircuitTraces : IPureKaraokeEffect<NeonCircuitTracesData
             traceColor,
             pulseColor,
             viaRadiusPx,
+            peakScale,
             diamondMesh,
-            glowBuilder.MoveToImmutable())
+            glowTable)
         {
             VisualOutputs =
             [
@@ -137,13 +146,20 @@ public sealed class NeonCircuitTraces : IPureKaraokeEffect<NeonCircuitTracesData
                 if (geometry.WithRuby != token.WithRuby || !geometry.BaseGeometry.CanTransformIndependently)
                     continue;
 
-                double scale = Math.Max(0.05, 1.0 + 0.06 * envelope);
-                Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
-                output.AppendTransform(token.WithRuby,
-                    Affine2.Translation(0.0, -4.0 * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
+                if (data.PeakScale > 1.001)
+                {
+                    double scale = Math.Max(0.05, 1.0 + (data.PeakScale - 1.0) * envelope);
+                    double liftFactor = Math.Clamp((data.PeakScale - 1.0) / 0.06, 0.0, 1.5);
+                    Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
+                    output.AppendTransform(token.WithRuby,
+                        Affine2.Translation(0.0, -3.0 * liftFactor * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
+                }
 
-                int bucket = Math.Clamp((int)Math.Round(envelope * GlowSteps), 1, GlowSteps);
-                output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
+                if (!data.GlowTable.IsEmpty)
+                {
+                    int bucket = Math.Clamp((int)Math.Round(envelope * GlowSteps), 1, GlowSteps);
+                    output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
+                }
                 break;
             }
         }

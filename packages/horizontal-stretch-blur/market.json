@@ -1,0 +1,36 @@
+{
+  "slug": "horizontal-stretch-blur",
+  "packageId": "mako.horizontal-stretch-blur",
+  "title": "横向拉丝",
+  "subtitle": "Horizontal Stretch Blur",
+  "summary": "经典日音速度感拉丝出入场：逐字横向拉伸压扁并叠加 1D 水平动感模糊快速定格，驻留期零模糊透传原字。",
+  "category": "hybrid",
+  "tags": [
+    "横向拉丝",
+    "动感模糊",
+    "速度感",
+    "MAD常用"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "stretch",
+    "blur",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 22,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "疾走摇滚",
+    "MAD剪辑",
+    "电子流行"
+  ],
+  "verifiedAt": "2026-12-30"
+}

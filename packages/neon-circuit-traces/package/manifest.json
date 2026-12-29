@@ -9,12 +9,12 @@
     {
       "path": "src/NeonCircuitTraces.cs",
       "role": "csharp",
-      "sha256": "8e7a3bf12f94172fbe5ec28328f127ccd990be0ba2d94b6c2bd4f89f7fadbb75"
+      "sha256": "364d6603fa61350bee2f225d4fcf659d9bdbb0358758e69d790e51ec8957ec3b"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "1f20322e01fd3a71985ec27d4da992ec19177b2ae9fa0b4e66a0c2cd43013b0f"
+      "sha256": "015101c7e86226d89285fcc6588de7a1e93c8a68ce1f18e750f3b2c3c26dd71c"
     }
   ],
   "parameters": [
@@ -74,6 +74,22 @@
       "min": 1.5,
       "max": 8.0,
       "unit": "px"
+    },
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "重音缩放",
+      "default": 1.04,
+      "min": 1.0,
+      "max": 1.35
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "唱字辉光强度",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
     }
   ],
   "exports": [
@@ -88,7 +104,9 @@
         "pulseSpeed",
         "traceColor",
         "pulseColor",
-        "viaRadiusPx"
+        "viaRadiusPx",
+        "peakScale",
+        "glowOpacity"
       ],
       "bindingKinds": [
         "project",

@@ -1,0 +1,37 @@
+{
+  "slug": "backdrop-soft-ribbon",
+  "packageId": "mako.backdrop-soft-ribbon",
+  "title": "柔光字幕衬带",
+  "subtitle": "Backdrop Soft Ribbon",
+  "summary": "贴合歌词行墨迹宽度在文字正后方绘制两端羽化渐隐的半透明柔光衬带，大幅提升复杂或亮色 MV 背景下的字幕辨识度。",
+  "category": "controller",
+  "tags": [
+    "衬带",
+    "背景板",
+    "可读性",
+    "日常",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "fade",
+    "ribbon"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 22,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "复杂MV画面",
+    "亮色背景",
+    "综艺访谈",
+    "抒情字幕"
+  ],
+  "verifiedAt": "2026-12-30"
+}

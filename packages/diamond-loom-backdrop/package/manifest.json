@@ -1,0 +1,211 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.diamond-loom-backdrop",
+  "name": "菱阵点纹衬底",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DiamondLoomBackdrop.cs",
+      "role": "csharp",
+      "sha256": "1396cb4faf9720756c68ace88195edc239c2569572660974a49841edb686782e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "193c3cd75025d5e903fe0829763fb03f6b2b7529dad6a9962204ece3ae3f5b67"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "loomDensity",
+      "type": "integer",
+      "label": "菱阵密度",
+      "default": 5,
+      "min": 2,
+      "max": 10
+    },
+    {
+      "id": "wireColor",
+      "type": "color",
+      "label": "线框颜色",
+      "default": {
+        "r": 0.42,
+        "g": 0.86,
+        "b": 1.0,
+        "a": 0.78
+      }
+    },
+    {
+      "id": "dotRadiusPx",
+      "type": "number",
+      "label": "点阵半径",
+      "default": 2.4,
+      "min": 0.8,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "backdropOpacity",
+      "type": "number",
+      "label": "衬底不透明度",
+      "default": 0.62,
+      "min": 0.05,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "diamond-loom-backdrop",
+      "kind": "controller",
+      "name": "菱阵点纹衬底",
+      "entryType": "DiamondLoomBackdrop",
+      "parameters": [
+        "loomDensity",
+        "wireColor",
+        "dotRadiusPx",
+        "backdropOpacity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "frame-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "frame-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "frame-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "frame-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "loom-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "loom-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "loom-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "loom-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dots-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dots-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dots-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dots-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.polyline",
+    "visuals.mesh2d",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

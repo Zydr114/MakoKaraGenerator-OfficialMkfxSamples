@@ -1,0 +1,38 @@
+{
+  "slug": "pine-soot-ink",
+  "packageId": "mako.pine-soot-ink",
+  "title": "松烟徽墨",
+  "subtitle": "Pine Soot Calligraphy Ink",
+  "summary": "五色松烟墨韵纯材质，兼备哑光墨心、枯笔飞白与内缘积墨环，严格限定字内且 100% 透明原生一致。",
+  "description": "面向国风与古风歌词的书法纯材质：以行局部噪波塑造焦浓重淡清五色墨韵，利用 glyphDistance 在笔画内缘聚出自然积墨环，并沿狼毫走向刻画飞白丝缕，不向外渗墨，普通与透明导出完全一致。",
+  "category": "material",
+  "tags": [
+    "水墨",
+    "松烟墨",
+    "书法",
+    "飞白",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "ink",
+    "cloud"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "国风古风慢歌与戏腔",
+    "东方禅意与山水意境 MV",
+    "书法标题与水墨叠层字幕"
+  ],
+  "previewNotes": "推荐在 mist-valley 上预览松烟墨心、飞白丝缕与内缘积墨层次。",
+  "verifiedAt": "2026-12-30"
+}

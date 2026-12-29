@@ -1,0 +1,174 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.firefly-meadow-glow",
+  "name": "萤火虫浮光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8fea3d9ed55cb2f908354424248ab80eb1b1f5e251d2c084d790c7018bb14db1",
+  "archiveSizeBytes": 5251,
+  "archiveSha256": "ef85db0723018c3a18d0ef14329215ed9af5c6458d3d19dd5a61eac5888eae9b",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.dots"
+  ],
+  "emitters": [
+    {
+      "id": "enter-fireflies",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-fireflies",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "firefly-meadow-glow",
+      "kind": "controller",
+      "name": "萤火虫浮光",
+      "entryType": "FireflyMeadowGlow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "fireflyCount",
+        "wanderRadiusPx",
+        "blinkSpeedHz",
+        "glowRadiusPx",
+        "fireflyColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "enter-fireflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-fireflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "fireflies-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "fireflies-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 22,
+      "id": "fireflyCount",
+      "label": "萤火数量",
+      "max": 48,
+      "min": 6,
+      "type": "integer",
+      "unit": "只"
+    },
+    {
+      "default": 56.0,
+      "id": "wanderRadiusPx",
+      "label": "游走幅度",
+      "max": 140.0,
+      "min": 16.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "blinkSpeedHz",
+      "label": "呼吸闪烁频",
+      "max": 3.0,
+      "min": 0.2,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": 12.0,
+      "id": "glowRadiusPx",
+      "label": "光晕半径",
+      "max": 32.0,
+      "min": 5.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.95,
+        "b": 0.36,
+        "g": 0.98,
+        "r": 0.72
+      },
+      "id": "fireflyColor",
+      "label": "萤光主色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 275,
+      "sha256": "b31354d49c40c1e4a4afcf85628c29530da7126b3fe525a4933234d7041f1499"
+    },
+    {
+      "path": "src/FireflyMeadowGlow.cs",
+      "role": "csharp",
+      "sizeBytes": 13189,
+      "sha256": "24493437b6bee316a8986108d712d9e6d2ff741742e544b90a5fd76bcb348591"
+    }
+  ],
+  "readme": "# 萤火虫浮光 (Firefly Meadow Glow)\n\nSDK 2.10 纯粒子氛围效果包：借助 `Motion.CurlNoise` 旋度噪声场与多层柔晕 `Dot` 渲染，使暖绿与金珀色萤火虫在歌词行上下柔和巡游与呼吸明灭，零 SVG 开销且完全不侵入文字样式。\n"
+}

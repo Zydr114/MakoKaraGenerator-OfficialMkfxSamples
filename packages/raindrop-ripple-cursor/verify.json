@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "rain-pond",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "raindrop-ripple-cursor",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "rain-pond" }
+    }
+  ]
+}

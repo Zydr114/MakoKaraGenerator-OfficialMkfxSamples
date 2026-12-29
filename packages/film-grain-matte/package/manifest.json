@@ -1,0 +1,105 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.film-grain-matte",
+  "name": "胶片颗粒噪点",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/film-grain-matte.graph.json",
+      "role": "graph",
+      "sha256": "d6e336f2261d64f6e20e578e9f9e4c7825019ce06d5a5303a509223a81b238b4"
+    },
+    {
+      "path": "shaders/film-grain-matte.program.json",
+      "role": "shaderProgram",
+      "sha256": "96ec6a0b21ecacf2f27ed393cde5dc6583ee0ae456f2fa5b6fdc9af7fb8a38e2"
+    },
+    {
+      "path": "shaders/film-grain-matte.sksl",
+      "role": "shader",
+      "sha256": "6b43d6ea9b57664a475d0a6ca19bc176e6e86eef2fccc8996fc0948b21421cdd"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4ffd18913f3930116c560400d8f0b4d080cee656618fd07b08e584f19547a8a8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "grainSize",
+      "type": "number",
+      "label": "颗粒粗细",
+      "default": 1.6,
+      "min": 0.8,
+      "max": 4.0,
+      "unit": "px"
+    },
+    {
+      "id": "grainStrength",
+      "type": "number",
+      "label": "颗粒强度",
+      "default": 0.26,
+      "min": 0.0,
+      "max": 0.75
+    },
+    {
+      "id": "highlightProtect",
+      "type": "number",
+      "label": "高光抑制度",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "stepFps",
+      "type": "number",
+      "label": "抖动步进帧率",
+      "default": 18.0,
+      "min": 4.0,
+      "max": 30.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "film-grain-matte",
+      "kind": "graph",
+      "name": "胶片颗粒噪点",
+      "graph": "graphs/film-grain-matte.graph.json",
+      "parameters": [
+        "grainSize",
+        "grainStrength",
+        "highlightProtect",
+        "stepFps"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

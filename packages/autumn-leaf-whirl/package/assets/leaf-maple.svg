@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="mapleGrad" gradientUnits="objectBoundingBox" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#FF7838"/>
+      <stop offset="52%" stop-color="#E64A19"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="mapleTip" gradientUnits="objectBoundingBox" x1="0.5" y1="0.0" x2="0.5" y2="1.0">
+      <stop offset="0%" stop-color="#FFCA4B"/>
+      <stop offset="100%" stop-color="#E64A19" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8 L72 34 L86 24 L82 42 L114 38 L94 56 L108 68 L78 72 L86 90 L66 84 L66 116 L62 116 L62 84 L42 90 L50 72 L20 68 L34 56 L14 38 L46 42 L42 24 L56 34 Z" fill="url(#mapleGrad)"/>
+  <path d="M64 10 L71 35 L85 26 L81 43 L111 39 L93 56 L64 62 L35 56 L17 39 L47 43 L43 26 L57 35 Z" fill="url(#mapleTip)" opacity="0.48"/>
+  <path d="M64 20 L64 84 M64 56 L32 46 M64 56 L96 46 M64 68 L42 82 M64 68 L86 82" fill="none" stroke="#FFE09C" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+</svg>

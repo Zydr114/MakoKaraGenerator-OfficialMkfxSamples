@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.random-char-fade",
+  "name": "错序随机显隐",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3ffb2fbf35f362a533017a702c28094caf2461fe86aad6028066fc6e76036899",
+  "archiveSizeBytes": 2978,
+  "archiveSha256": "789e3e47e6c13f56915f3468db46eae736db8ec8450d43109059aa408e747bd0",
+  "lineExitDurationUs": 650000,
+  "requires": [
+    "cluster.affine",
+    "cluster.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "random-char-fade",
+      "kind": "controller",
+      "name": "错序随机显隐",
+      "entryType": "RandomCharFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "staggerSpanMs",
+        "charDurationMs",
+        "startScale",
+        "randomExitOrder"
+      ],
+      "outputs": [
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        },
+        {
+          "id": "clusterOpacity",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 360.0,
+      "id": "staggerSpanMs",
+      "label": "错序跨度",
+      "max": 1200.0,
+      "min": 60.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 260.0,
+      "id": "charDurationMs",
+      "label": "单字显隐时长",
+      "max": 800.0,
+      "min": 80.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 0.86,
+      "id": "startScale",
+      "label": "微缩起始比",
+      "max": 1.2,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "randomExitOrder",
+      "label": "退场随机熄灭",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 476,
+      "sha256": "b9d19b075330fe19895ec8b8572459d53f3df8b2a744287a3d5cb936766a81fd"
+    },
+    {
+      "path": "src/RandomCharFade.cs",
+      "role": "csharp",
+      "sizeBytes": 4518,
+      "sha256": "37f873c2a155d0ed410d0d1601d619fda8134016936a20b0a09ef01b3bd0db3f"
+    }
+  ],
+  "readme": "# 错序随机显隐\n\n灵动轻盈的字簇级随机错序入退场过渡控制器：\n\n- **打破排队呆板**：通过 SDK 2.2 `Stagger.Random` + `Window.Fit` 让整行每个独立字簇按确定性随机次序轻盈微缩淡入与熄灭。\n- **超长行自适应**：自动按可用行显示时长与退场时长等比压缩窗口，绝不截断句尾字簇。\n- **纯透传驻留**：演唱驻留期零变换零样式写入，可自由叠加任意唱字强调与材质。\n"
+}

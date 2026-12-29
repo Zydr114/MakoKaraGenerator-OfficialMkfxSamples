@@ -1,0 +1,126 @@
+{
+  "graphVersion": 1,
+  "id": "tyndall-diagonal-rays",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "rayAngleDeg",
+    "rayLengthPx",
+    "rayTint",
+    "rayStrength"
+  ],
+  "nodes": [
+    {
+      "id": "bright",
+      "op": "ExtractBrightness",
+      "input": "input:original",
+      "threshold": 0.14,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "softSource",
+      "op": "Blur",
+      "input": "node:bright",
+      "sigmaPx": 2.4,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "dirStreak",
+      "op": "DirectionalBlur",
+      "input": "node:softSource",
+      "angleDeg": 55.0,
+      "radiusPx": 10.0,
+      "bounds": { "expandPx": 10, "maxExpandPx": 10, "maxSampleOffsetPx": 10 },
+      "edge": "transparent"
+    },
+    {
+      "id": "mistHalo",
+      "op": "Bloom",
+      "input": "node:bright",
+      "threshold": 0.12,
+      "intensity": 0.85,
+      "radiusPx": 14.0,
+      "bounds": { "expandPx": 42, "maxExpandPx": 42, "maxSampleOffsetPx": 42 },
+      "edge": "transparent"
+    },
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/tyndall-diagonal-rays.program.json",
+      "children": {
+        "original": "input:original",
+        "softSource": "node:dirStreak",
+        "mistHalo": "node:mistHalo",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "rayAngleDeg": "parameter:rayAngleDeg",
+        "rayLengthPx": "parameter:rayLengthPx",
+        "rayTint": "parameter:rayTint",
+        "rayStrength": "parameter:rayStrength"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 76, "maxExpandPx": 76, "maxSampleOffsetPx": 76 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 128 },
+  "composite": { "mode": "sourceOver" }
+}

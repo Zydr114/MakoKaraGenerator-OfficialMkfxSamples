@@ -1,0 +1,39 @@
+{
+  "slug": "floating-feather-butterfly",
+  "packageId": "mako.floating-feather-butterfly",
+  "title": "羽蝶浮光巡游",
+  "subtitle": "Feather & Butterfly Drift",
+  "summary": "蓝白幻蝶展翼巡游、纯白轻羽缓落与暖金微烛浮尘三元素协同，兼顾字高自适应与零侵入叠用。",
+  "description": "面向月夜幻想、ACG OP 与空灵抒情曲目重构的羽蝶粒子效果包。保留标志性的月影幻蝶展翼滑翔、双造型轻羽摇曳飘落与暖金微烛微粒，全量升级 SDK 2.10 字高自适应与纯粒子零侵入架构。",
+  "category": "controller",
+  "tags": [
+    "幻蝶",
+    "轻羽",
+    "微烛浮尘",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "butterfly",
+    "feather",
+    "spark"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 37,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "幻想系 ACG 主题曲",
+    "月夜抒情与空灵女声",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "月影波纹夜景展示蓝白幻蝶展翼、纯白轻羽与暖金微烛浮尘三元素协同。",
+  "verifiedAt": "2026-12-30"
+}

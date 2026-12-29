@@ -1,0 +1,16 @@
+{
+  "programVersion": 1,
+  "source": "shaders/soft-bloom-focus.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "threshold", "type": "float" },
+    { "name": "bloomIntensity", "type": "float" },
+    { "name": "softMix", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "tightBlur", "type": "color" },
+    { "name": "wideBloom", "type": "color" },
+    { "name": "glyph", "type": "coverage" }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.confetti-prism-cursor",
+  "name": "彩纸几何碎屑",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4778502503bb5b8c629db76f8cdff3cc4623e924570b4348b9573e346f5a9f9f",
+  "archiveSizeBytes": 5200,
+  "archiveSha256": "41a801e6d0258cd349b975275e2830b813a7531eb8b97c85d0a00a10bd4aaaa8",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "particles.burst",
+    "timeline.index",
+    "visuals.instances"
+  ],
+  "emitters": [
+    {
+      "id": "cursor-confetti",
+      "kind": "cursor",
+      "maxLifetimeUs": 2200000
+    },
+    {
+      "id": "token-confetti",
+      "kind": "burst",
+      "maxLifetimeUs": 2400000
+    }
+  ],
+  "exports": [
+    {
+      "id": "confetti-prism-cursor",
+      "kind": "controller",
+      "name": "彩纸几何碎屑",
+      "entryType": "ConfettiPrismCursor",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "burstCount",
+        "sizePx",
+        "spinSpeed",
+        "colorA",
+        "colorB",
+        "colorC",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-confetti",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "token-confetti",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "tri-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "tri-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "dia-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "dia-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "strip-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        },
+        {
+          "id": "strip-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 22.0,
+      "id": "rate",
+      "label": "彩屑密度",
+      "max": 80.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "片/秒"
+    },
+    {
+      "default": 4,
+      "id": "burstCount",
+      "label": "起唱飞屑",
+      "max": 16,
+      "min": 0,
+      "type": "integer",
+      "unit": "片"
+    },
+    {
+      "default": 12.0,
+      "id": "sizePx",
+      "label": "碎片大小",
+      "max": 32.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 3.2,
+      "id": "spinSpeed",
+      "label": "翻滚速度",
+      "max": 8.0,
+      "min": 0.5,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.68,
+        "g": 0.45,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "蜜桃粉",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.96,
+        "g": 0.86,
+        "r": 0.3
+      },
+      "id": "colorB",
+      "label": "晴空青",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.3,
+        "g": 0.84,
+        "r": 1.0
+      },
+      "id": "colorC",
+      "label": "柠檬金",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 241,
+      "sha256": "e4a277737a0ed3160de00ad3e476d50ca3bd8bbc10fb30bc10be72276036a9bb"
+    },
+    {
+      "path": "src/ConfettiPrismCursor.cs",
+      "role": "csharp",
+      "sizeBytes": 14270,
+      "sha256": "b90098ba5ff9a062dd14103c7aa176b51721cf3269376137ecd7f554d7c6a7ca"
+    }
+  ],
+  "readme": "# 彩纸几何碎屑（Confetti Prism Cursor）\n\n零 SVG 纹理依赖的现代流行几何彩纸扫字粒子：在 `Declare` 预建三角、菱形与彩带条三种矢量网格，随扫字线与起唱节点喷洒并做伪 3D 翻滚飘落。\n"
+}

@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "blue-platform",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,6 +14,7 @@
       "exportId": "kinetic-typewriter-pop",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "blue-platform" },
       "overrides": {}
     }
   ]

@@ -1,0 +1,149 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.warm-brushed-gold",
+  "name": "暖金拉丝烫金",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/warm-brushed-gold.graph.json",
+      "role": "graph",
+      "sha256": "7397246ad623b832054eadf89256de19fd609e2ca47ff6a8b70230bffedead85"
+    },
+    {
+      "path": "shaders/warm-brushed-gold.program.json",
+      "role": "shaderProgram",
+      "sha256": "694b8e8bc15908b30345e3f678372042671d6f809b1d301192a3905e77f89192"
+    },
+    {
+      "path": "shaders/warm-brushed-gold.sksl",
+      "role": "shader",
+      "sha256": "b5a3d0e152930eff495274df59c0d13a933caddc0cbe745751de37e9d8b27b04"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "dacb9f21ac3186477d0fc30efb373fbc3108d4b5aa2fdd375431ca98a827b325"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "unsungGold",
+      "type": "color",
+      "label": "未唱暗金",
+      "default": {
+        "r": 0.62,
+        "g": 0.47,
+        "b": 0.25,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sungGold",
+      "type": "color",
+      "label": "已唱亮金",
+      "default": {
+        "r": 0.99,
+        "g": 0.85,
+        "b": 0.49,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "brushDensity",
+      "type": "number",
+      "label": "拉丝密度",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 2.5
+    },
+    {
+      "id": "chamferSharpness",
+      "type": "number",
+      "label": "倒角锐度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sweepGlow",
+      "type": "number",
+      "label": "扫字金辉",
+      "default": 0.95,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "warm-brushed-gold",
+      "kind": "material",
+      "name": "暖金拉丝烫金",
+      "graph": "graphs/warm-brushed-gold.graph.json",
+      "parameters": [
+        "unsungGold",
+        "sungGold",
+        "brushDensity",
+        "chamferSharpness",
+        "sweepGlow"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#9E7840FF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#FCD97DFF"
+            },
+            {
+              "offset": 1,
+              "color": "#B88946FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

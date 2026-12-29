@@ -5,29 +5,31 @@ using MakoKaraGenerator.Scripting.V2;
 
 public sealed record RubberHoseSwingData(
     double BendStrength,
-    double TwistAngleRad,
+    double ShearStrength,
     double HopHeightPx,
     double TiltAngleRad,
     double FallbackBpm,
     double SingingBoost,
     ImmutableArray<long> BeatTimesUs) : PreparedEffect;
 
+/// <summary>
+/// 橡皮管摇摆节奏（SDK 2.10 优化版）：
+/// 优先响应 audio.rhythm 节拍相位，无音轨时平滑切换 fallbackBpm 节拍器；
+/// 通过 Deform.Bend + Deform.Shear 驱动唱响字簇左右弹性弯折摇摆，严格钳制 |k·x| < π 杜绝折叠，
+/// 入场前与 ExitReplica 阶段完全透传。
+/// </summary>
 public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
 {
-    private const long EnterCharUs = 320_000;
-    private const long EnterStaggerUs = 45_000;
-    private const long EnterMaxWindowUs = 680_000;
-    private const long ExitCharUs = 400_000;
-    private const long ExitStaggerUs = 40_000;
+    private const long RampInUs = 200_000;
 
     public RubberHoseSwingData Declare(DeclareContext source)
     {
-        double bendStrength = source.Parameters.GetNumber("bendStrength");
-        double twistAngleRad = source.Parameters.GetNumber("twistAngleDeg") * (Math.PI / 180.0);
-        double hopHeightPx = source.Parameters.GetNumber("hopHeightPx");
-        double tiltAngleRad = source.Parameters.GetNumber("tiltAngleDeg") * (Math.PI / 180.0);
-        double fallbackBpm = source.Parameters.GetNumber("fallbackBpm");
-        double singingBoost = source.Parameters.GetNumber("singingBoost");
+        double bendStrength = Math.Clamp(source.Parameters.GetNumber("bendStrength"), 0.0, 0.95);
+        double shearStrength = Math.Clamp(source.Parameters.GetNumber("twistAngleDeg") / 35.0, 0.0, 1.0) * 0.28;
+        double hopHeightPx = Math.Clamp(source.Parameters.GetNumber("hopHeightPx"), 0.0, 45.0);
+        double tiltAngleRad = Math.Clamp(source.Parameters.GetNumber("tiltAngleDeg"), 0.0, 25.0) * (Math.PI / 180.0);
+        double fallbackBpm = Math.Clamp(source.Parameters.GetNumber("fallbackBpm"), 60.0, 200.0);
+        double singingBoost = Math.Clamp(source.Parameters.GetNumber("singingBoost"), 1.0, 2.0);
 
         ImmutableArray<long> beatTimesUs = ImmutableArray<long>.Empty;
         if (source.Audio.Rhythm.Availability == AudioAvailability.Available)
@@ -48,7 +50,7 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
 
         return new RubberHoseSwingData(
             bendStrength,
-            twistAngleRad,
+            shearStrength,
             hopHeightPx,
             tiltAngleRad,
             fallbackBpm,
@@ -63,7 +65,6 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
         var loads = frame.LineLoads;
 
         double beatCount = ComputeContinuousBeatCount(frame.TimeUs, data.BeatTimesUs, data.FallbackBpm);
-        // Classic 1930s two-beat swing pendulum + double-bounce hop per beat
         double swingPhase = Math.PI * beatCount;
         double baseSway = Math.Sin(swingPhase);
         double beatHop = Math.Abs(Math.Sin(swingPhase));
@@ -71,18 +72,17 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
         for (int l = 0; l < loads.Length; l++)
         {
             var load = loads[l];
-            var bindingId = load.Line.BindingId;
-
-            int lineTokenCount = 0;
-            for (int i = 0; i < tokens.Length; i++)
-            {
-                if (tokens[i].BindingId == bindingId)
-                    lineTokenCount++;
-            }
-            if (lineTokenCount == 0)
+            if (load.Phase == TextLinePhase.ExitReplica)
                 continue;
 
-            bool isExit = load.Phase == TextLinePhase.ExitReplica;
+            if (frame.TimeUs < load.RevealTimeUs)
+                continue;
+
+            double lineRamp = SmoothStep(Math.Clamp((frame.TimeUs - load.RevealTimeUs) / (double)RampInUs, 0.0, 1.0));
+            if (lineRamp <= 1e-3)
+                continue;
+
+            var bindingId = load.Line.BindingId;
 
             for (int i = 0; i < tokens.Length; i++)
             {
@@ -91,7 +91,7 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
                     continue;
 
                 var geom = FindTokenGeometry(geometries, token.WithRuby);
-                if (geom is null || !geom.BaseGeometry.CanTransformIndependently)
+                if (geom is null || !geom.BaseGeometry.CanTransformIndependently || geom.BaseGeometry.InkBounds is null)
                     continue;
 
                 int visualIndex = ComputeVisualRank(tokens, geometries, i, bindingId);
@@ -101,7 +101,6 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
                 Point2 center = baseAdvance.Center;
                 Point2 bottomPivot = new Point2(center.X, Math.Max(center.Y, geom.BaseGeometry.Baseline.Y));
 
-                // Compute conservative local bounds relative to AdvanceBounds.Center (including ruby & stroke padding)
                 Rect2 familyBounds = geom.FamilyGeometry.InkBounds is { } ink
                     ? UnionRect(baseAdvance, ink)
                     : baseAdvance;
@@ -111,85 +110,32 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
                 // Strictly guarantee |k * x| < pi * 0.45 and 1 - k * y > 0.3 across entire bounds
                 double maxSafeK = Math.Min((Math.PI * 0.45) / maxAbsX, 0.70 / maxAbsY);
 
-                if (isExit)
-                {
-                    long hideTimeUs = load.HideTimeUs ?? frame.TimeUs;
-                    long exitDurUs = Math.Max(1L, load.ExitDurationUs);
-                    double exitU = ComputeStaggeredProgress(
-                        frame.TimeUs, hideTimeUs, exitDurUs, visualIndex, lineTokenCount, ExitCharUs, ExitStaggerUs);
-
-                    if (exitU >= 1.0)
-                    {
-                        output.MultiplyOpacity(token.WithRuby, 0.0);
-                        continue;
-                    }
-                    if (exitU > 0.0)
-                    {
-                        double fade = Math.Clamp(1.0 - Ease.OutCubic(exitU), 0.0, 1.0);
-                        output.MultiplyOpacity(token.WithRuby, fade);
-                        double exitK = Math.Clamp(parity * maxSafeK * 0.55 * Math.Sin(exitU * Math.PI), -maxSafeK, maxSafeK);
-                        output.AppendDeformer(token.WithRuby, Deform.Bend(exitK));
-                        double exitScale = Math.Max(0.05, 1.0 - 0.35 * Ease.InQuad(exitU));
-                        output.AppendTransform(
-                            token.WithRuby,
-                            Affine2.Translation(0.0, 28.0 * Ease.InQuad(exitU))
-                                .Compose(Affine2.ScaleAt(exitScale, bottomPivot)));
-                    }
-                    continue;
-                }
-
-                // Staggered cheerful rubber entrance
-                long lineRevealUs = load.RevealTimeUs;
-                long availEnterUs = EnterMaxWindowUs;
-                if (load.HideTimeUs is { } hideUs && hideUs > lineRevealUs)
-                    availEnterUs = Math.Min(EnterMaxWindowUs, Math.Max(200_000L, hideUs - lineRevealUs));
-
-                double enterU = ComputeStaggeredProgress(
-                    frame.TimeUs, lineRevealUs, availEnterUs, visualIndex, lineTokenCount, EnterCharUs, EnterStaggerUs);
-
-                if (enterU <= 0.0)
-                {
-                    output.MultiplyOpacity(token.WithRuby, 0.0);
-                    continue;
-                }
-                if (enterU < 1.0)
-                {
-                    output.MultiplyOpacity(token.WithRuby, Math.Clamp(Ease.OutCubic(enterU), 0.0, 1.0));
-                    double pop = Ease.OutBack(enterU);
-                    double enterScale = Math.Max(0.05, 0.62 + 0.38 * pop);
-                    output.AppendTransform(
-                        token.WithRuby,
-                        Affine2.Translation(0.0, 22.0 * (1.0 - pop)).Compose(Affine2.ScaleAt(enterScale, bottomPivot)));
-                }
-
-                // Singing emphasis: joyful lift + extra swing boost on current syllable
-                double singFactor = 1.0;
+                double singFactor = 0.75;
                 double singLift = 0.0;
                 if (token.Performance.IsCurrent && token.Performance.Progress is { } prog)
                 {
                     double arch = Math.Sin(Math.Clamp(prog, 0.0, 1.0) * Math.PI);
                     singFactor = 1.0 + (data.SingingBoost - 1.0) * arch;
-                    singLift = 12.0 * arch;
+                    singLift = 11.0 * arch;
                 }
                 else if (token.Performance.IsSung)
                 {
-                    singFactor = 1.08;
+                    singFactor = 0.92;
                 }
 
-                double swayVal = baseSway * parity;
+                double swayVal = baseSway * parity * lineRamp;
                 double rawK = swayVal * data.BendStrength * singFactor * maxSafeK;
                 double clampedK = Math.Clamp(rawK, -maxSafeK, maxSafeK);
                 if (Math.Abs(clampedK) > 1e-6)
                     output.AppendDeformer(token.WithRuby, Deform.Bend(clampedK));
 
-                double twistRad = swayVal * data.TwistAngleRad * Math.Min(1.25, singFactor);
-                if (Math.Abs(twistRad) > 1e-5)
-                    output.AppendDeformer(token.WithRuby, Deform.Twist(twistRad));
+                double shearX = Math.Clamp(swayVal * data.ShearStrength * Math.Min(1.25, singFactor), -0.35, 0.35);
+                if (Math.Abs(shearX) > 1e-4)
+                    output.AppendDeformer(token.WithRuby, Deform.Shear(shearX, 0.0));
 
-                // Joyful cartoon squash-hop + alternating tilt around bottom pivot
-                double hopY = data.HopHeightPx * beatHop * (token.Performance.IsCurrent ? 1.25 : 0.75) + singLift;
+                double hopY = (data.HopHeightPx * beatHop * (token.Performance.IsCurrent ? 1.22 : 0.65) + singLift) * lineRamp;
                 double tiltRad = swayVal * data.TiltAngleRad;
-                double squashSy = Math.Clamp(1.0 + 0.07 * (beatHop - 0.5) * singFactor, 0.75, 1.30);
+                double squashSy = Math.Clamp(1.0 + 0.07 * (beatHop - 0.5) * singFactor * lineRamp, 0.75, 1.30);
                 double squashSx = Math.Clamp(1.0 / squashSy, 0.05, 4.0);
 
                 Affine2 swingXf = Affine2.Translation(0.0, -hopY)
@@ -198,6 +144,12 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
                 output.AppendTransform(token.WithRuby, swingXf);
             }
         }
+    }
+
+    private static double SmoothStep(double u)
+    {
+        double c = Math.Clamp(u, 0.0, 1.0);
+        return c * c * (3.0 - 2.0 * c);
     }
 
     private static double ComputeContinuousBeatCount(long timeUs, ImmutableArray<long> beatTimesUs, double fallbackBpm)
@@ -271,23 +223,6 @@ public sealed class RubberHoseSwing : IPureKaraokeEffect<RubberHoseSwingData>
                 rank++;
         }
         return rank;
-    }
-
-    private static double ComputeStaggeredProgress(
-        long timeUs,
-        long startUs,
-        long windowUs,
-        int rank,
-        int count,
-        long nominalCharUs,
-        long nominalStaggerUs)
-    {
-        long totalNeeded = (long)Math.Max(0, count - 1) * nominalStaggerUs + nominalCharUs;
-        double scale = (windowUs > 0 && totalNeeded > windowUs) ? windowUs / (double)totalNeeded : 1.0;
-        long effCharUs = Math.Max(1L, (long)Math.Round(nominalCharUs * scale));
-        long effStaggerUs = (long)Math.Round(nominalStaggerUs * scale);
-        long itemStart = startUs + rank * effStaggerUs;
-        return Animation.Progress(timeUs, itemStart, itemStart + effCharUs);
     }
 
     private static Affine2 RotationAt(double angleRad, Point2 pivot)

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "wind-dunes",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "squash-stretch-perspective",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "wind-dunes" },
+      "overrides": {}
+    },
+    {
+      "name": "squash-rebound",
+      "exportId": "squash-stretch-perspective",
+      "mount": "instance",
+      "binding": "project",
+      "background": "wind-dunes",
+      "timesMs": [2040, 2140, 2240, 3040, 4540, 5480],
+      "overrides": {
+        "stretchTension": 0.42,
+        "squashAmount": 0.24
+      }
+    }
+  ]
+}

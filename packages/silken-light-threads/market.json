@@ -1,0 +1,38 @@
+{
+  "slug": "silken-light-threads",
+  "packageId": "mako.silken-light-threads",
+  "title": "流光织羽丝线",
+  "subtitle": "Silken Light Threads",
+  "summary": "纯后景数缕轻盈正弦光丝沿字行交织起伏并在行尾自然收拢，不侵入文字入退场，适合与任意字幕特效叠加。",
+  "category": "controller",
+  "tags": [
+    "流光",
+    "丝线",
+    "柔和",
+    "后景",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "silk",
+    "wave",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 12,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情流行",
+    "古风唯美",
+    "湖光梦境",
+    "百搭叠用"
+  ],
+  "verifiedAt": "2026-12-30"
+}

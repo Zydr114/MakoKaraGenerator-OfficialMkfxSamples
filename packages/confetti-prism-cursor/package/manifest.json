@@ -1,0 +1,233 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.confetti-prism-cursor",
+  "name": "彩纸几何碎屑",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ConfettiPrismCursor.cs",
+      "role": "csharp",
+      "sha256": "b90098ba5ff9a062dd14103c7aa176b51721cf3269376137ecd7f554d7c6a7ca"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e4a277737a0ed3160de00ad3e476d50ca3bd8bbc10fb30bc10be72276036a9bb"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "彩屑密度",
+      "default": 22.0,
+      "min": 4.0,
+      "max": 80.0,
+      "unit": "片/秒"
+    },
+    {
+      "id": "burstCount",
+      "type": "integer",
+      "label": "起唱飞屑",
+      "default": 4,
+      "min": 0,
+      "max": 16,
+      "unit": "片"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "碎片大小",
+      "default": 12.0,
+      "min": 4.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "spinSpeed",
+      "type": "number",
+      "label": "翻滚速度",
+      "default": 3.2,
+      "min": 0.5,
+      "max": 8.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "蜜桃粉",
+      "default": {
+        "r": 1.0,
+        "g": 0.45,
+        "b": 0.68,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "晴空青",
+      "default": {
+        "r": 0.30,
+        "g": 0.86,
+        "b": 0.96,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorC",
+      "type": "color",
+      "label": "柠檬金",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.30,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "confetti-prism-cursor",
+      "kind": "controller",
+      "name": "彩纸几何碎屑",
+      "entryType": "ConfettiPrismCursor",
+      "parameters": [
+        "rate",
+        "burstCount",
+        "sizePx",
+        "spinSpeed",
+        "colorA",
+        "colorB",
+        "colorC",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-confetti",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-confetti",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "tri-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "tri-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dia-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dia-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "strip-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "strip-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "particles.burst",
+    "timeline.index",
+    "visuals.instances"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "cursor-confetti",
+      "kind": "cursor",
+      "maxLifetimeUs": 2200000
+    },
+    {
+      "id": "token-confetti",
+      "kind": "burst",
+      "maxLifetimeUs": 2400000
+    }
+  ]
+}

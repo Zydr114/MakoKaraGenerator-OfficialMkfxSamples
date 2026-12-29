@@ -1,0 +1,37 @@
+{
+  "slug": "wave-scale-emphasis",
+  "packageId": "mako.wave-scale-emphasis",
+  "title": "逐字波浪放缩",
+  "subtitle": "Chorus Wave-Scale Emphasis",
+  "summary": "经典日音起唱渐大渐小波浪模型：提供「逐字钟形波浪」与「播放头空间高斯波浪」双模式，默认底心锚点稳固基线并叠加波峰微光。",
+  "category": "controller",
+  "tags": [
+    "逐字强调",
+    "波浪缩放",
+    "空间高斯",
+    "注音分离",
+    "基础神包"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale",
+    "wave",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 11,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系抒情 / ED",
+    "流行副歌跟唱",
+    "带注音歌词"
+  ],
+  "verifiedAt": "2026-12-30"
+}

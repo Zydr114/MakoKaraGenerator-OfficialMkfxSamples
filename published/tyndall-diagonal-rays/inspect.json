@@ -1,0 +1,116 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.tyndall-diagonal-rays",
+  "name": "丁达尔斜射微光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7c728c57a9ddea3e25a553f0357d97fc6914470510aa957b126855374d0b4181",
+  "archiveSizeBytes": 4319,
+  "archiveSha256": "fb0bca42819448341a4eab3b0ddb374a7f06b36a836c0551efa72a5120511a26",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "tyndall-diagonal-rays",
+      "kind": "graph",
+      "name": "丁达尔斜射微光",
+      "graph": "graphs/tyndall-diagonal-rays.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rayAngleDeg",
+        "rayLengthPx",
+        "rayTint",
+        "rayStrength"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": -35.0,
+      "id": "rayAngleDeg",
+      "label": "光束入射角",
+      "max": 65.0,
+      "min": -65.0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 44.0,
+      "id": "rayLengthPx",
+      "label": "光束拖尾长度",
+      "max": 72.0,
+      "min": 12.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.68,
+        "g": 0.9,
+        "r": 1.0
+      },
+      "id": "rayTint",
+      "label": "体积光暖色",
+      "type": "color"
+    },
+    {
+      "default": 0.85,
+      "id": "rayStrength",
+      "label": "透光混合强度",
+      "max": 1.8,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 637,
+      "sha256": "cfed65f76a23c59e5dedd69b19cc47c1852c7cfbd337db50c49d0e8ee0e3918b"
+    },
+    {
+      "path": "graphs/tyndall-diagonal-rays.graph.json",
+      "role": "graph",
+      "sizeBytes": 3382,
+      "sha256": "7d0168926204b9dd335a452b587a9683cc3c7cbce1bc334b184d0479d9e39a6e"
+    },
+    {
+      "path": "shaders/tyndall-diagonal-rays.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 569,
+      "sha256": "a7608a57a4649961e54a682705e3d4de504e8b885c69ac415b2c7692a08c151f"
+    },
+    {
+      "path": "shaders/tyndall-diagonal-rays.sksl",
+      "role": "shader",
+      "sizeBytes": 3171,
+      "sha256": "b20704ec2c85adb800fe2ba41f5527d1ed8c370ebad99fd273cc5649bb455637"
+    }
+  ],
+  "readme": "# 丁达尔斜射微光（`mako.tyndall-diagonal-rays`）\n\n基于 SDK 2.10 `RGBA16F` 浮点图（`graph.surface.float`、`graph.nodes.v2`、`graph.space.local`、`shader.stdlib.v1`）的体积光束后处理特效。\n\n- 使用 `ExtractBrightness`、`Blur`、`DirectionalBlur` 与 `Bloom` 构建柔化光源，再在 `RuntimeShader` 中沿着可调入射角反向步进采样并叠加垂直光柱条纹，形成从斜上方穿透歌词笔画间隙投下的丁达尔体积光束。\n- 严格保留字芯清晰度（`GlyphCoverage` 核心保护）与透明通道安全，不依赖背景媒体，可与任意入退场及材质自由叠用。\n"
+}

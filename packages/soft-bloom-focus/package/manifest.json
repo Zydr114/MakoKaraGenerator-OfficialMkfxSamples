@@ -1,0 +1,105 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.soft-bloom-focus",
+  "name": "柔焦光晕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/soft-bloom-focus.graph.json",
+      "role": "graph",
+      "sha256": "cdbebdf5bffe274f1210bc58bd63b5848d99bebe9a381b42e8cc37c4f440882f"
+    },
+    {
+      "path": "shaders/soft-bloom-focus.program.json",
+      "role": "shaderProgram",
+      "sha256": "c3d0ca57c2e919efeedd4de36019df36d2f7fdbec878430139dc99756e36a5b9"
+    },
+    {
+      "path": "shaders/soft-bloom-focus.sksl",
+      "role": "shader",
+      "sha256": "dcf63204242f3802414094008c36f6783d636cf7abed6a25c896ec0df50c42e6"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "57c530a041107dd07fdf22ed596814317e3e4bc5aa19cdd5bc70e103869c5c87"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "threshold",
+      "type": "number",
+      "label": "光晕阈值",
+      "default": 0.24,
+      "min": 0.0,
+      "max": 0.95
+    },
+    {
+      "id": "bloomRadius",
+      "type": "number",
+      "label": "扩散半径",
+      "default": 12.0,
+      "min": 2.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "bloomIntensity",
+      "type": "number",
+      "label": "光晕强度",
+      "default": 1.1,
+      "min": 0.0,
+      "max": 2.5
+    },
+    {
+      "id": "softMix",
+      "type": "number",
+      "label": "柔焦混合度",
+      "default": 0.36,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "soft-bloom-focus",
+      "kind": "graph",
+      "name": "柔焦光晕",
+      "graph": "graphs/soft-bloom-focus.graph.json",
+      "parameters": [
+        "threshold",
+        "bloomRadius",
+        "bloomIntensity",
+        "softMix"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

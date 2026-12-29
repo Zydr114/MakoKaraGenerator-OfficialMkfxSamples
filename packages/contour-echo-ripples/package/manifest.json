@@ -1,0 +1,174 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.contour-echo-ripples",
+  "name": "真轮廓等高线波纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ContourEchoRipples.cs",
+      "role": "csharp",
+      "sha256": "5b8abc35b0bfbb0453c111382bc872f09456e69d23e6d53b4cc7a5cc86fb0663"
+    },
+    {
+      "path": "graphs/contour-echo-ripples.graph.json",
+      "role": "graph",
+      "sha256": "d3a5dae2487ad61641db0382f7046b4cf58bb9f60b69b29fe3cc06b2089cefbc"
+    },
+    {
+      "path": "shaders/contour-echo-ripples.program.json",
+      "role": "shaderProgram",
+      "sha256": "bd1ea2707c62797a0f6cb6ed35ee6be294ffd752f578071c9b6b8b1498b3478f"
+    },
+    {
+      "path": "shaders/contour-echo-ripples.sksl",
+      "role": "shader",
+      "sha256": "3d967107d0c1e3c4716df4860239de9dfdd8762f635191e6afdb3a4a6f94bd4b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e0a5f1d8f489a1ae3e89d3f2ea8a533c61ed1469d20a4f963fdb71262fd2a55c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rippleRadiusPx",
+      "type": "number",
+      "label": "等高线扩散半径",
+      "default": 24.0,
+      "min": 8.0,
+      "max": 30.0,
+      "unit": "px"
+    },
+    {
+      "id": "ringDensity",
+      "type": "number",
+      "label": "波纹层数密度",
+      "default": 4.2,
+      "min": 2.0,
+      "max": 8.0
+    },
+    {
+      "id": "rippleColor",
+      "type": "color",
+      "label": "波纹主色调",
+      "default": {
+        "r": 0.22,
+        "g": 0.90,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "外环色散偏色",
+      "default": {
+        "r": 0.74,
+        "g": 0.44,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "sweepSensitivity",
+      "type": "number",
+      "label": "扫字触发敏度",
+      "default": 1.25,
+      "min": 0.2,
+      "max": 2.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "contour-echo-ripples",
+      "kind": "controller",
+      "name": "真轮廓等高线波纹",
+      "entryType": "ContourEchoRipples",
+      "parameters": [
+        "rippleRadiusPx",
+        "ringDensity",
+        "rippleColor",
+        "accentColor",
+        "sweepSensitivity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "echoGraph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "contour-echo-graph",
+      "kind": "graph",
+      "name": "真轮廓等高线波纹图",
+      "graph": "graphs/contour-echo-ripples.graph.json",
+      "parameters": [
+        "rippleRadiusPx",
+        "ringDensity",
+        "rippleColor",
+        "accentColor",
+        "sweepSensitivity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "style.glow.transient",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "material.glyphSdf",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

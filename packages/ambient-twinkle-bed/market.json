@@ -1,0 +1,37 @@
+{
+  "slug": "ambient-twinkle-bed",
+  "packageId": "mako.ambient-twinkle-bed",
+  "title": "背景微闪星光",
+  "subtitle": "Ambient Twinkle Bed",
+  "summary": "锚定在歌词行后景域的静谧微闪四角星芒点阵，原地正弦呼吸明灭，无发射器与漂移轨迹，与粒子星光完全无冲突叠加。",
+  "category": "controller",
+  "tags": [
+    "星光",
+    "闪烁",
+    "背景装饰",
+    "夜空",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "star",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 23,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "夜空星辰",
+    "抒情慢歌",
+    "古风幻想",
+    "治愈系MV"
+  ],
+  "verifiedAt": "2026-12-30"
+}

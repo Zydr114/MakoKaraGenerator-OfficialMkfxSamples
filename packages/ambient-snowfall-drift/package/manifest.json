@@ -1,0 +1,196 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.ambient-snowfall-drift",
+  "name": "漫天飘雪寒幕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AmbientSnowfallDrift.cs",
+      "role": "csharp",
+      "sha256": "229c07aefc84d785a3516931355596f4c8c9143a0b6036ecea2552c90ebf45ad"
+    },
+    {
+      "path": "assets/flake-crystal.svg",
+      "role": "svg",
+      "sha256": "469ec65e2fdd007013de62413203d889679d3c90d7c3b096e77397624df55178"
+    },
+    {
+      "path": "assets/flake-soft.svg",
+      "role": "svg",
+      "sha256": "a9196949ac9125b2dac5e6dff22883b20b28828ba1ce99e36dcb6214ab6887de"
+    },
+    {
+      "path": "resources/flake-crystal.json",
+      "role": "svgResource",
+      "sha256": "daf242a0bf01addc8b3a1ade5cac6dbd2037de9cfc481e482fad9113bdec6a5f"
+    },
+    {
+      "path": "resources/flake-soft.json",
+      "role": "svgResource",
+      "sha256": "b9feec5f67c0390d9f3b712212896219192fd333052f4bb0b84f9ca1efa257c5"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "675dd76623980d3b2e632e553c0e1e285967c85b8aa845ff8cd66ef794c6c109"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "snowDensity",
+      "type": "integer",
+      "label": "降雪密度",
+      "default": 28,
+      "min": 8,
+      "max": 64,
+      "unit": "片"
+    },
+    {
+      "id": "flakeSizePx",
+      "type": "number",
+      "label": "雪花尺寸",
+      "default": 18.0,
+      "min": 6.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "windAngleDeg",
+      "type": "number",
+      "label": "斜风角度",
+      "default": -24.0,
+      "min": -65.0,
+      "max": 65.0,
+      "unit": "°"
+    },
+    {
+      "id": "fallSpeedPx",
+      "type": "number",
+      "label": "下落速度",
+      "default": 52.0,
+      "min": 12.0,
+      "max": 160.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "snowColor",
+      "type": "color",
+      "label": "雪色透明度",
+      "default": {
+        "r": 0.94,
+        "g": 0.97,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "景深层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "三层穿插"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "ambient-snowfall-drift",
+      "kind": "controller",
+      "name": "漫天飘雪寒幕",
+      "entryType": "AmbientSnowfallDrift",
+      "parameters": [
+        "snowDensity",
+        "flakeSizePx",
+        "windAngleDeg",
+        "fallSpeedPx",
+        "snowColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "enter-snow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-snow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "snow-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "snow-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "enter-snow",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-snow",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ]
+}

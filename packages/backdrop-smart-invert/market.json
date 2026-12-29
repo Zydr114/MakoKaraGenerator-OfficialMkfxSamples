@@ -1,0 +1,38 @@
+{
+  "slug": "backdrop-smart-invert",
+  "packageId": "mako.backdrop-smart-invert",
+  "title": "阴阳智能反色",
+  "subtitle": "Smart Backdrop Invert",
+  "summary": "逐像素感知下层背景亮度执行高反差阴阳反色与护眼轮廓增强，强光暗景切换永远清晰锐利。",
+  "description": "极简先锋 MV 歌词材质：实时读取底层媒体或下层合成画面亮度，在暗部自动提亮反白、亮部自动压暗反黑或呈现互补反色，并通过字形 SDF 护眼边缘防止灰阶交界处糊字；透明导出自动回退高对比黑白灰渐变。",
+  "category": "material",
+  "tags": [
+    "阴阳反色",
+    "高反差",
+    "智能适应",
+    "纯材质",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "reflect",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "明暗反差强烈的生活实拍 MV",
+    "日系极简白底或拼接分屏",
+    "快节奏电子与摇滚"
+  ],
+  "previewNotes": "推荐在 coastal-morning 明亮窗景上预览深浅区自动反色。",
+  "verifiedAt": "2026-12-30"
+}

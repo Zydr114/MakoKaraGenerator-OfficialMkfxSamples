@@ -1,0 +1,76 @@
+#include <mako/math>
+#include <mako/noise>
+
+layout(color) uniform float4 sootColor;
+layout(color) uniform float4 ashColor;
+uniform float flyingWhite;
+uniform float poolRing;
+uniform float brushMoisture;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.075, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.94, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float fWhite = clamp(flyingWhite, 0.0, 1.0);
+    float pRing = clamp(poolRing, 0.0, 1.0);
+    float moist = clamp(brushMoisture, 0.0, 1.0);
+
+    float edgeDist = max(0.0, -mako.glyphDistance);
+
+    // 1. Five-tone pine-soot ink wash (焦 / 浓 / 重 / 淡 / 清) in linear RGB space
+    float slowDrift = sin(mako.time * 0.30) * 0.14;
+    float macroInk = fbm(lp * 0.015 + float2(slowDrift, 0.0));
+    float midWash = fbm(lp * 0.038 + float2(4.2, 9.8));
+    float rawTone = clamp(macroInk * 0.62 + midWash * 0.38, 0.0, 1.0);
+    float fiveTone = mix(rawTone, floor(rawTone * 5.0 + 0.5) / 5.0, 0.38);
+
+    // Unsung: misty pine-ash ink; Sung: deep velvety pine-soot black-charcoal
+    float3 unsungLow = sootColor.rgb * 1.6 + float3(0.016, 0.020, 0.026);
+    float3 unsungHigh = ashColor.rgb * 0.38;
+    float3 unsungInk = mix(unsungLow, unsungHigh, smoothstep(0.22, 0.90, fiveTone));
+
+    float3 sungLow = sootColor.rgb * 0.85;
+    float3 sungHigh = ashColor.rgb * mix(0.26, 0.15, moist);
+    float3 sungInk = mix(sungLow, sungHigh, smoothstep(0.32, 0.94, fiveTone));
+
+    float3 inkRgb = mix(unsungInk, sungInk, sungMask);
+
+    // Matte carbon soot powder granularity & Xuan paper tooth
+    float sootGrain = noise(lp * 0.66);
+    float xuanTooth = noise(lp * 0.28 + float2(8.1, 2.5));
+    inkRgb *= mix(0.86, 1.12, sootGrain * 0.55 + xuanTooth * 0.45);
+
+    // 2. Selective dry-brush Flying White (飞白) wolf-hair bristle streaks in localized dry pockets
+    float2 bp = rotate2D(lp, -0.18);
+    float bristleFine = noise(float2(bp.x * 0.018, bp.y * 0.92 + midWash * 2.4));
+    float bristleBold = noise(float2(bp.x * 0.009, bp.y * 0.38 + macroInk * 1.9));
+    float dryStreak = smoothstep(0.54, 0.84, bristleFine * 0.66 + bristleBold * 0.34);
+    float dryPocket = smoothstep(0.38, 0.70, macroInk);
+    float innerBody = smoothstep(1.5, 4.6, edgeDist);
+    float dryScale = mix(1.25, 0.48, moist);
+    float flyingMask = clamp(dryStreak * dryPocket * innerBody * fWhite * dryScale, 0.0, 0.85);
+    float3 xuanFiber = ashColor.rgb * 0.75;
+    inkRgb = mix(inkRgb, xuanFiber, flyingMask * mix(0.80, 0.74, sungMask));
+
+    // 3. Organic pooled ink accumulation (内缘积墨) along inner glyph border
+    float edgeBand = 1.0 - smoothstep(0.4, mix(3.2, 4.8, moist), edgeDist);
+    float poolIrreg = 0.55 + 0.45 * noise(lp * 0.048 + float2(3.7, 11.2));
+    float poolAmt = edgeBand * poolIrreg * pRing * (0.50 + 0.50 * sungMask);
+    float3 jimoCol = sootColor.rgb * 0.38;
+    inkRgb = mix(inkRgb, jimoCol, clamp(poolAmt * 0.72, 0.0, 0.82));
+
+    // 4. Subtle dark-slate hairline edge whisper on outermost 0.55px for dark-stage contrast
+    float outerEdge = 1.0 - smoothstep(0.0, 0.55, edgeDist);
+    float3 rimCol = ashColor.rgb * 0.28;
+    inkRgb = mix(inkRgb, rimCol, outerEdge * mix(0.32, 0.24, sungMask));
+
+    // Moist sweep frontier sheen
+    inkRgb += ashColor.rgb * 0.32 * frontier * (0.30 + 0.35 * moist);
+
+    inkRgb = clamp(inkRgb, 0.0, 1.0);
+    float outA = clamp(sootColor.a, 0.0, 1.0);
+    return half4(half3(inkRgb) * outA, half(outA));
+}

@@ -1,0 +1,126 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.faceted-fold-breathe",
+  "name": "折面呼吸切片变换",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ed16c4ef40ec6c586a6d1026f86ed16531d8f09f00c9bd9134b466375c70351f",
+  "archiveSizeBytes": 4040,
+  "archiveSha256": "1d979790876ded39f975e2da0b3488d06cd9ae7443b1880dcb43a5731d183e7e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "faceted-fold-breathe",
+      "kind": "controller",
+      "name": "折面呼吸切片变换",
+      "entryType": "FacetedFoldBreathe",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "gridLayout",
+        "foldAmplitudePx",
+        "breathRate",
+        "foldMode",
+        "paddingPx"
+      ],
+      "outputs": [
+        {
+          "id": "stage",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "4x2",
+      "id": "gridLayout",
+      "label": "折面行列规格",
+      "type": "enum",
+      "values": [
+        {
+          "label": "2×2 大折面",
+          "value": "2x2"
+        },
+        {
+          "label": "4×2 细折面",
+          "value": "4x2"
+        }
+      ]
+    },
+    {
+      "default": 15.0,
+      "id": "foldAmplitudePx",
+      "label": "折角起伏幅度",
+      "max": 24.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.6,
+      "id": "breathRate",
+      "label": "呼吸波速",
+      "max": 5.0,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": "valley",
+      "id": "foldMode",
+      "label": "折面模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "对称谷折",
+          "value": "valley"
+        },
+        {
+          "label": "阶梯折面",
+          "value": "stepped"
+        }
+      ]
+    },
+    {
+      "default": 48.0,
+      "id": "paddingPx",
+      "label": "安全留边",
+      "max": 96.0,
+      "min": 16.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 314,
+      "sha256": "8882f7b449404aa0bdd91228c4e98f00935686ecf0ecc45c2bd711c83b9ae08f"
+    },
+    {
+      "path": "src/FacetedFoldBreathe.cs",
+      "role": "csharp",
+      "sizeBytes": 9011,
+      "sha256": "04261470e89a0aa686afc94f778affd466c68cb72fa93fdff23842d170c7fdcc"
+    }
+  ],
+  "readme": "# 折面呼吸切片变换\n\n使用 SDK 2.10 `RequestReplacement` 与 `Mesh.FragmentsPadded` 构造 `2×2` / `4×2` 留边对称谷折或阶梯折面网格，随演唱节奏呼吸张合，外缘保留完整留边不裁切描边与阴影，唱毕平滑展平复位（入场前与 `ExitReplica` 零干扰透传）。\n"
+}

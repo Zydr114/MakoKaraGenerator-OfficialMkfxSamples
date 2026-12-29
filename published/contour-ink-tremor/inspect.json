@@ -1,0 +1,110 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.contour-ink-tremor",
+  "name": "轮廓扫字微震弹跳",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ee0d293517ff9264192c301a7b754debbbecc113e68be0cfb5063ff1bc0c8120",
+  "archiveSizeBytes": 2891,
+  "archiveSha256": "d9c96a42dba02dab732f0218f17be13af36d1e4d818da6a809ded8fbc593a7dd",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "cluster.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "contour-ink-tremor",
+      "kind": "controller",
+      "name": "轮廓扫字微震弹跳",
+      "entryType": "ContourInkTremor",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "tremorAmpPx",
+        "densityGain",
+        "tremorHz",
+        "liftPx",
+        "syncRuby"
+      ],
+      "outputs": [
+        {
+          "id": "tremor",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 4.2,
+      "id": "tremorAmpPx",
+      "label": "笔触微震幅度",
+      "max": 12.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.5,
+      "id": "densityGain",
+      "label": "多交点增益倍率",
+      "max": 3.0,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 28.0,
+      "id": "tremorHz",
+      "label": "微震频率",
+      "max": 60.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": 5.0,
+      "id": "liftPx",
+      "label": "随动上抬",
+      "max": 16.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": true,
+      "id": "syncRuby",
+      "label": "注音同步微震",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 331,
+      "sha256": "b9a76f62bc719e75e2e438e50befe6c288bf749a3ee1a8c1934b5abda76d8934"
+    },
+    {
+      "path": "src/ContourInkTremor.cs",
+      "role": "csharp",
+      "sizeBytes": 4461,
+      "sha256": "a9839745baca8d77564eff1ddfed11ec064daafdcd5394f6b386041afc24c57a"
+    }
+  ],
+  "readme": "# 轮廓扫字微震弹跳\n\n基于 SDK 2.3 `frame.Shapes.TryGetOutline` 与 `frame.Sweep.Get(...).GetInkSpans(unit)` 实时探测扫字前沿与真实字形笔画的交集，在多笔画密集交点按笔画密度触发细腻笔触微震与轻盈上抬，字孔空白处自动静默，入场前与 `ExitReplica` 零干扰透传。\n"
+}

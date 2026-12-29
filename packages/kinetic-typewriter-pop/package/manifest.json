@@ -9,12 +9,12 @@
     {
       "path": "src/KineticTypewriterPop.cs",
       "role": "csharp",
-      "sha256": "0e0b0eddd021d97167d1e641378c95161ad6ed42dcec73c9f249b2822487189b"
+      "sha256": "f198cf0eb8266e709b69be02e2c6159c8fa98de7c4c0b10c4750c617d1137321"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "57228734dd4043a58a36d23f76208ec2f98837e1156a21857a78fc850bd56c5a"
+      "sha256": "dc2468fa62cdeb7fec4bc3cef60c4fc8b9d1f861dcff1ae3ddb89e4467fe7a84"
     }
   ],
   "parameters": [
@@ -137,7 +137,7 @@
     "token.affine",
     "token.opacity",
     "material.layer.transient",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "lineExit": {

@@ -1,0 +1,37 @@
+{
+  "slug": "soft-progress-underline",
+  "packageId": "mako.soft-progress-underline",
+  "title": "柔光进度细光条",
+  "subtitle": "Soft Progress Underline",
+  "summary": "紧贴歌词基线下方绘制纤细柔光进度条，随演唱播放头实时从左向右流淌点亮并伴随端点光晕，极简清新零干扰。",
+  "category": "controller",
+  "tags": [
+    "进度条",
+    "下划线",
+    "极简",
+    "日系",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "ribbon",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 27,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系清新",
+    "教学歌词",
+    "极简MV",
+    "CityPop"
+  ],
+  "verifiedAt": "2026-12-30"
+}

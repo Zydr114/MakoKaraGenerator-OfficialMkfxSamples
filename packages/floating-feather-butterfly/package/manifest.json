@@ -1,0 +1,292 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.floating-feather-butterfly",
+  "name": "羽蝶浮光巡游",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FloatingFeatherButterfly.cs",
+      "role": "csharp",
+      "sha256": "c8150de75f2086a3b6d07c18ae9d816aedc1f3772018994f853f46b2277db7cf"
+    },
+    {
+      "path": "assets/butterfly.svg",
+      "role": "svg",
+      "sha256": "0709609c81191bb615ff0d6366b32f75b2e4e967768e8faa77fefa9240e77891"
+    },
+    {
+      "path": "assets/feather-a.svg",
+      "role": "svg",
+      "sha256": "ed8dcb5a47658ffc674a3e9a40dc47363b2872c68b93352c528930f0462dcb57"
+    },
+    {
+      "path": "assets/feather-b.svg",
+      "role": "svg",
+      "sha256": "4b309e4a9fbb0226a3825324dc7f91dd66cbd5bf43e3396ddaf805505feff45e"
+    },
+    {
+      "path": "resources/butterfly.json",
+      "role": "svgResource",
+      "sha256": "82716bbc640256156b327ec750286d2bc0b912a9fe7aae3feb97e29f1fa708b7"
+    },
+    {
+      "path": "resources/feather-a.json",
+      "role": "svgResource",
+      "sha256": "b5e2b1c5ec705ef189702e8d287ddad37a28bbb83c4758ea6a8516332d9ad31f"
+    },
+    {
+      "path": "resources/feather-b.json",
+      "role": "svgResource",
+      "sha256": "2ea0b504dc65b7bafebd875c1426c0509da5119466958d658c89f1911bf164f3"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f39cad0d0ca5c64c963969b40113a1be61f434774d17f5c9708f79be25f0c03e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "butterflyCount",
+      "type": "integer",
+      "label": "幻蝶数量",
+      "default": 2,
+      "min": 1,
+      "max": 5,
+      "unit": "只"
+    },
+    {
+      "id": "featherDensity",
+      "type": "number",
+      "label": "轻羽比例",
+      "default": 1.0,
+      "min": 0.3,
+      "max": 2.0
+    },
+    {
+      "id": "flapHz",
+      "type": "number",
+      "label": "振翅频率",
+      "default": 4.8,
+      "min": 1.5,
+      "max": 9.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "emberRatio",
+      "type": "number",
+      "label": "微烛光点",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "butterflyColor",
+      "type": "color",
+      "label": "蝶翼主色",
+      "default": {
+        "r": 0.46,
+        "g": 0.74,
+        "b": 1.0,
+        "a": 0.90
+      }
+    },
+    {
+      "id": "featherColor",
+      "type": "color",
+      "label": "轻羽主色",
+      "default": {
+        "r": 0.92,
+        "g": 0.96,
+        "b": 1.0,
+        "a": 0.90
+      }
+    },
+    {
+      "id": "emberColor",
+      "type": "color",
+      "label": "微烛暖金",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.48,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "floating-feather-butterfly",
+      "kind": "controller",
+      "name": "羽蝶浮光巡游",
+      "entryType": "FloatingFeatherButterfly",
+      "parameters": [
+        "butterflyCount",
+        "featherDensity",
+        "flapHz",
+        "emberRatio",
+        "butterflyColor",
+        "featherColor",
+        "emberColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-butterflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sing-butterflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-feathers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "line-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sing-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wings-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wings-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "embers-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "embers-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "visuals.dots",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "line-butterflies",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "sing-butterflies",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-feathers",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    },
+    {
+      "id": "line-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "sing-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    }
+  ]
+}

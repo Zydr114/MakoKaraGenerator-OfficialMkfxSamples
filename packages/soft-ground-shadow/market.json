@@ -1,0 +1,36 @@
+{
+  "slug": "soft-ground-shadow",
+  "packageId": "mako.soft-ground-shadow",
+  "title": "柔影地面投影",
+  "subtitle": "Soft Ground Cast Shadow",
+  "summary": "利用文字表面与多槽位斜切压扁网格在歌词斜下方投射带纵深渐隐的柔影地面投影，亮底 MV 立体悬浮搭档。",
+  "category": "controller",
+  "tags": [
+    "投影",
+    "地面阴影",
+    "立体",
+    "亮底",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 37,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风亮底",
+    "清新抒情",
+    "立体字幕",
+    "手账风MV"
+  ],
+  "verifiedAt": "2026-12-30"
+}

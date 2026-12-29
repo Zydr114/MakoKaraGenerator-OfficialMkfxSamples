@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/sheen-fountain-ink.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "inkColor", "type": "color" },
+    { "name": "sheenColor", "type": "color" },
+    { "name": "poolEdgeWidth", "type": "float" },
+    { "name": "sheenIntensity", "type": "float" },
+    { "name": "wetGloss", "type": "float" }
+  ],
+  "children": []
+}

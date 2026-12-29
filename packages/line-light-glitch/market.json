@@ -1,0 +1,37 @@
+{
+  "slug": "line-light-glitch",
+  "packageId": "mako.line-light-glitch",
+  "title": "整行轻量故障",
+  "subtitle": "Line Light Glitch",
+  "summary": "平时保持歌词清晰可读，间歇触发轻巧的水平条带错位与克制 RGB 分离，开箱即用电子与都市故障风。",
+  "category": "graph",
+  "tags": [
+    "故障",
+    "Glitch",
+    "电音",
+    "赛博",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "glitch",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 24,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子音乐",
+    "说唱Rap",
+    "CityPop",
+    "赛博舞台"
+  ],
+  "verifiedAt": "2026-12-30"
+}

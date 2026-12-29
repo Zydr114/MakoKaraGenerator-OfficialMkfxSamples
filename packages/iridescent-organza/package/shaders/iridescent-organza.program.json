@@ -1,0 +1,14 @@
+{
+  "programVersion": 1,
+  "source": "shaders/iridescent-organza.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "pearlColor", "type": "color" },
+    { "name": "iridescence", "type": "float" },
+    { "name": "gauzeDetail", "type": "float" },
+    { "name": "foldIntensity", "type": "float" }
+  ],
+  "children": [
+    { "name": "regionCov", "type": "coverage" }
+  ]
+}

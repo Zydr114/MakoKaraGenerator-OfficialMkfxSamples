@@ -1,0 +1,205 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.rising-ember-ash",
+  "name": "余烬灰羽升腾",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bceb13be32f17edec83c1b1ac8fb62c6171e1553921d095f9140a91c6e1d7464",
+  "archiveSizeBytes": 6108,
+  "archiveSha256": "5ded44d38313b5cb37611834c78fc28480b35a7befadf553ad31ab1f0d483ce1",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.mesh2d"
+  ],
+  "emitters": [
+    {
+      "id": "line-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 4800000
+    },
+    {
+      "id": "token-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 2600000
+    }
+  ],
+  "exports": [
+    {
+      "id": "rising-ember-ash",
+      "kind": "controller",
+      "name": "余烬灰羽升腾",
+      "entryType": "RisingEmberAsh",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "burstCount",
+        "riseSpeedPx",
+        "ashRatio",
+        "turbulencePx",
+        "emberColor",
+        "ashColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "line-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "embers-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "embers-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "ash-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ]
+        },
+        {
+          "id": "ash-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 24,
+      "id": "burstCount",
+      "label": "余烬密度",
+      "max": 48,
+      "min": 6,
+      "type": "integer",
+      "unit": "颗"
+    },
+    {
+      "default": 66.0,
+      "id": "riseSpeedPx",
+      "label": "升腾风速",
+      "max": 180.0,
+      "min": 20.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 0.36,
+      "id": "ashRatio",
+      "label": "灰羽比例",
+      "max": 0.85,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 28.0,
+      "id": "turbulencePx",
+      "label": "热流扰动",
+      "max": 72.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.12,
+        "g": 0.46,
+        "r": 1.0
+      },
+      "id": "emberColor",
+      "label": "余烬焰色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.86,
+        "b": 0.3,
+        "g": 0.36,
+        "r": 0.46
+      },
+      "id": "ashColor",
+      "label": "灰羽炭色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 298,
+      "sha256": "f6cfeeffb8a5ba59ef8ab1259d1221d349ce6652ad19c132d48f02fb5b0a515c"
+    },
+    {
+      "path": "src/RisingEmberAsh.cs",
+      "role": "csharp",
+      "sizeBytes": 17088,
+      "sha256": "c9bee99988a1f0b7f155f6782b2defe4448b8f12b1615b9796d7d0544e283ab2"
+    }
+  ],
+  "readme": "# 余烬灰羽升腾 (Rising Ember & Ash)\n\n纯粒子余烬灰羽环绕氛围包。炽热火星与炭化灰羽片自歌词行下方受热对流 `Motion.CurlNoise` 螺旋升腾，随寿命降温褪色；完全不修改文字本体变换、样式或透明度，可安全叠用各类转场与材质。\n"
+}

@@ -1,0 +1,105 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.elastic-kerning-breathe",
+  "name": "字距弹性舒展",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ElasticKerningBreathe.cs",
+      "role": "csharp",
+      "sha256": "ff6fb06b82007dd43fd2fb0d8f33f824098936964f6db9cc60f79f3b1bb42b3e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6cb8c0ee94f8cb170264f72c90787ea1da1867633950cb53b330edd88ffdaa9d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "spreadPx",
+      "type": "number",
+      "label": "邻字舒展距",
+      "default": 10.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "radiusChars",
+      "type": "number",
+      "label": "影响半径",
+      "default": 1.8,
+      "min": 0.6,
+      "max": 4.5,
+      "unit": "字"
+    },
+    {
+      "id": "centerScale",
+      "type": "number",
+      "label": "当前字放大倍率",
+      "default": 1.16,
+      "min": 1.0,
+      "max": 1.6
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "顺带微抬",
+      "default": 4.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "releaseMs",
+      "type": "number",
+      "label": "回弹平滑时长",
+      "default": 240.0,
+      "min": 40.0,
+      "max": 900.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "elastic-kerning-breathe",
+      "kind": "controller",
+      "name": "字距弹性舒展",
+      "entryType": "ElasticKerningBreathe",
+      "parameters": [
+        "spreadPx",
+        "radiusChars",
+        "centerScale",
+        "liftPx",
+        "releaseMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

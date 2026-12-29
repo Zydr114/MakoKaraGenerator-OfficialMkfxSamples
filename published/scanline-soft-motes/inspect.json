@@ -1,0 +1,179 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.scanline-soft-motes",
+  "name": "扫字素雪微球",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:70647ac4fe6ad1138785398924b3a27c1661470da645e68dc76dd0ff5dc3a7c6",
+  "archiveSizeBytes": 4383,
+  "archiveSha256": "8b885fbf497cd2ef1e6692d181617f0151c4a11ce4ea4593a5f9127264bc6def",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.dots"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-soft-motes",
+      "kind": "controller",
+      "name": "扫字素雪微球",
+      "entryType": "ScanlineSoftMotes",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "softness",
+        "driftY",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "motes-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "motes-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 20.0,
+      "id": "rate",
+      "label": "粒子密度",
+      "max": 100.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 720000,
+      "id": "lifeUs",
+      "label": "飘散寿命",
+      "max": 3000000,
+      "min": 200000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 4.8,
+      "id": "sizePx",
+      "label": "微球半径",
+      "max": 28.0,
+      "min": 1.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.65,
+      "id": "softness",
+      "label": "散景柔晕",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 24.0,
+      "id": "driftY",
+      "label": "垂直漂速",
+      "max": 120.0,
+      "min": -120.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.94,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "主微球色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 1.0,
+        "g": 0.94,
+        "r": 0.88
+      },
+      "id": "colorB",
+      "label": "副柔光色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "图层位置",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 261,
+      "sha256": "d914ab4b5f0fe1f097ce43db33886c7fbaad34d9e373aea3a0eae1b82bfed997"
+    },
+    {
+      "path": "src/ScanlineSoftMotes.cs",
+      "role": "csharp",
+      "sizeBytes": 9312,
+      "sha256": "e64a2c6e3bfca7d10bb8392b1c98a961ea4993e75f7aab544f42a1f0e6667580"
+    }
+  ],
+  "readme": "# 扫字素雪微球（Scanline Soft Motes）\n\n零 SVG 开销的纯 `Dot` 柔光圆球扫字粒子包：默认呈现轻柔散景素雪圆点，将颜色调为暖金或浅粉即可化身日常万用柔光球粒子，轻松叠加任何重材质与复杂转场。\n"
+}

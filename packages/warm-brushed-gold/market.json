@@ -1,0 +1,39 @@
+{
+  "slug": "warm-brushed-gold",
+  "packageId": "mako.warm-brushed-gold",
+  "title": "暖金拉丝烫金",
+  "subtitle": "Warm Brushed Gold",
+  "summary": "细密横向拉丝纹理与暖香槟烫金反光结合精密 SDF 倒角亮边，100% 透明安全且大气百搭。",
+  "description": "高频刚需的日常金属烫金材质：在未唱古铜暗金与已唱暖香槟金间平滑过渡，采用各向异性金属拉丝纹与钻石切割感 SDF 倒角高光，适合古风、节日庆典、抒情大歌与字幕标题。",
+  "category": "material",
+  "tags": [
+    "烫金",
+    "拉丝金属",
+    "暖金",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "reflect",
+    "stretch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "古风国风与影视主题曲",
+    "颁奖晚会与节日金曲",
+    "大气流行抒情歌"
+  ],
+  "previewNotes": "推荐在 firefly-meadow 暗底微光上预览烫金拉丝与倒角高光。",
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,154 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.ambient-metallic-foil",
+  "name": "环境光感烫金箔",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/ambient-metallic-foil.graph.json",
+      "role": "graph",
+      "sha256": "25c483fcac1ca492c51aabcbcf7f15de205a47942a47ca2ea52328176293cb06"
+    },
+    {
+      "path": "shaders/ambient-metallic-foil.program.json",
+      "role": "shaderProgram",
+      "sha256": "6cd00b5ba6464ed75f4f5de8ea1bb4edb6d84f227db0fe7def2ef96f70a2bac8"
+    },
+    {
+      "path": "shaders/ambient-metallic-foil.sksl",
+      "role": "shader",
+      "sha256": "e4c641f61c22b15d4fc0fed8f3722593de485a814f02c4118b4e358e175adc59"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3ccdd713173677e9ebe38a694a0907173bf07b094934350ee0d1697f490e927f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "采样来源",
+      "default": "media",
+      "values": [
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        },
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        }
+      ]
+    },
+    {
+      "id": "ambientBlend",
+      "type": "number",
+      "label": "环境融合度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "metalTint",
+      "type": "color",
+      "label": "金属底色",
+      "default": {
+        "r": 0.95,
+        "g": 0.79,
+        "b": 0.43,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "foilWarp",
+      "type": "number",
+      "label": "箔面褶皱",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 2.0
+    },
+    {
+      "id": "metallicContrast",
+      "type": "number",
+      "label": "浮雕高光",
+      "default": 1.2,
+      "min": 0.5,
+      "max": 2.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "ambient-metallic-foil",
+      "kind": "material",
+      "name": "环境光感烫金箔",
+      "graph": "graphs/ambient-metallic-foil.graph.json",
+      "parameters": [
+        "backdropSource",
+        "ambientBlend",
+        "metalTint",
+        "foilWarp",
+        "metallicContrast"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#8C662CFF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#FFE099FF"
+            },
+            {
+              "offset": 1,
+              "color": "#C49346FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

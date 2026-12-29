@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.float-up-stack",
+  "name": "双行交替上浮",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FloatUpStack.cs",
+      "role": "csharp",
+      "sha256": "4476154d9d3abe42b49ac42c6a71e4e2eff7b87fce94296c79cb6177e71ed960"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9d184cf331f43464fe7c709c27d873f96dcf82fc967d8e41af7ba2f24798e484"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterFloatPx",
+      "type": "number",
+      "label": "入场上浮高度",
+      "default": 34.0,
+      "min": 0.0,
+      "max": 120.0,
+      "unit": "px"
+    },
+    {
+      "id": "exitPushPx",
+      "type": "number",
+      "label": "退场上推高度",
+      "default": 42.0,
+      "min": 0.0,
+      "max": 140.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 380.0,
+      "min": 80.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 520.0,
+      "min": 80.0,
+      "max": 1500.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "float-up-stack",
+      "kind": "controller",
+      "name": "双行交替上浮",
+      "entryType": "FloatUpStack",
+      "parameters": [
+        "enterFloatPx",
+        "exitPushPx",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "lineTransform",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "lineOpacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.affine",
+    "line.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 600000
+  },
+  "emitters": []
+}

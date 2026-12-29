@@ -1,0 +1,46 @@
+{
+  "graphVersion": 1,
+  "id": "silk-satin-drape",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["moonlightMode", "baseColor", "sheenColor", "drapeContrast", "flowSpeed"],
+  "nodes": [
+    {
+      "id": "satin",
+      "op": "RuntimeShader",
+      "program": "shaders/silk-satin-drape.program.json",
+      "children": {},
+      "uniforms": {
+        "moonlightMode": "parameter:moonlightMode",
+        "baseColor": "parameter:baseColor",
+        "sheenColor": "parameter:sheenColor",
+        "drapeContrast": "parameter:drapeContrast",
+        "flowSpeed": "parameter:flowSpeed"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:satin",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

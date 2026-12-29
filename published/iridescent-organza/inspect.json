@@ -1,0 +1,111 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.iridescent-organza",
+  "name": "虹彩欧根纱",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a60b82a92b23d9bf5285fd6192aaeebd77f6d9f6660905446ab64efa929674c1",
+  "archiveSizeBytes": 4235,
+  "archiveSha256": "9f20cfccdd686a0e3c6aa63756503510654bfca322350dbda0cd519c87c81ff3",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "iridescent-organza",
+      "kind": "material",
+      "name": "虹彩欧根纱",
+      "graph": "graphs/iridescent-organza.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "pearlColor",
+        "iridescence",
+        "gauzeDetail",
+        "foldIntensity"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 0.95,
+        "b": 0.99,
+        "g": 0.92,
+        "r": 0.94
+      },
+      "id": "pearlColor",
+      "label": "纱底柔色",
+      "type": "color"
+    },
+    {
+      "default": 0.85,
+      "id": "iridescence",
+      "label": "薄膜虹彩强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "gauzeDetail",
+      "label": "纱网细度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "foldIntensity",
+      "label": "流动褶皱",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 220,
+      "sha256": "e26e6e6ac7b8c372f7ab8f76b54257ae15629bb422da484b0bc033dccb6d1c92"
+    },
+    {
+      "path": "graphs/iridescent-organza.graph.json",
+      "role": "graph",
+      "sizeBytes": 1817,
+      "sha256": "df632ed949f12443dd8fc8701e5abb5e55644a5ca11a99c9c9714187fb75c536"
+    },
+    {
+      "path": "shaders/iridescent-organza.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 394,
+      "sha256": "b3fc18e87455d8dd61c7cd007a1cf8d1de3d09c9786ce82bc0374afaee5d20fa"
+    },
+    {
+      "path": "shaders/iridescent-organza.sksl",
+      "role": "shader",
+      "sizeBytes": 4447,
+      "sha256": "c7ae38a2273f55d011d1b8d46a9f79cc55866f45cabb8327e1e7b6f5474f877d"
+    }
+  ],
+  "readme": "# 虹彩欧根纱（Iridescent Organza）\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf` 与 `sweep.ink` 打造的零 C# 半透珠光纱质材质，支持填充与描边多槽位，透明导出原生一致。\n"
+}

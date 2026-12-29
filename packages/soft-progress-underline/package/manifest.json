@@ -1,0 +1,213 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.soft-progress-underline",
+  "name": "柔光进度细光条",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SoftProgressUnderline.cs",
+      "role": "csharp",
+      "sha256": "a72e810519da5314e16cc0ffc957bdd84437933d45d4ed5ebaf4e6f707803717"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "766cae502c0bd42c4ca52e24170db400e165679ac4e572c0ec9bb1dc2775772f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "barWidthPx",
+      "type": "number",
+      "label": "光条粗细",
+      "default": 3.4,
+      "min": 1.0,
+      "max": 10.0,
+      "unit": "px"
+    },
+    {
+      "id": "offsetYPx",
+      "type": "number",
+      "label": "基线垂直间距",
+      "default": 12.0,
+      "min": 2.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "trackColor",
+      "type": "color",
+      "label": "未唱底轨色",
+      "default": {
+        "r": 0.48,
+        "g": 0.62,
+        "b": 0.78,
+        "a": 0.36
+      }
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "已唱流光色",
+      "default": {
+        "r": 0.36,
+        "g": 0.90,
+        "b": 1.0,
+        "a": 0.92
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "soft-progress-underline",
+      "kind": "controller",
+      "name": "柔光进度细光条",
+      "entryType": "SoftProgressUnderline",
+      "parameters": [
+        "barWidthPx",
+        "offsetYPx",
+        "trackColor",
+        "glowColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "track-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "track-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "track-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "track-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fill-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fill-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fill-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fill-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "head-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "head-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "head-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "head-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

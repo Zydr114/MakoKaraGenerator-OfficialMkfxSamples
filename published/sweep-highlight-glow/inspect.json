@@ -1,0 +1,135 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.sweep-highlight-glow",
+  "name": "逐字扫光高亮辉光",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:9013da86c8fb775f106dac869c5ec56607a9b08a2f3616e2fb15b49d1cfd218c",
+  "archiveSizeBytes": 3059,
+  "archiveSha256": "4e21396e3021df4a214ce8066209489a80760725abe870b3e63d96c66884e20e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "style.wipe",
+    "style.glow.transient"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "sweep-highlight-glow",
+      "kind": "controller",
+      "name": "逐字扫光高亮辉光",
+      "entryType": "SweepHighlightGlow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "highlightColor",
+        "highlightWidthRatio",
+        "wipeFeatherRatio",
+        "glowOpacity",
+        "glowBlurPx",
+        "glowColor",
+        "preCueMs"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.wipe",
+            "style.glow.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.98,
+        "r": 0.9
+      },
+      "id": "highlightColor",
+      "label": "扫字高光色",
+      "type": "color"
+    },
+    {
+      "default": 0.42,
+      "id": "highlightWidthRatio",
+      "label": "高光带宽度比",
+      "max": 1.6,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 0.22,
+      "id": "wipeFeatherRatio",
+      "label": "扫字羽化度",
+      "max": 1.2,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "glowOpacity",
+      "label": "起唱辉光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 14.0,
+      "id": "glowBlurPx",
+      "label": "起唱辉光半径",
+      "max": 42.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.85,
+        "r": 0.45
+      },
+      "id": "glowColor",
+      "label": "起唱辉光颜色",
+      "type": "color"
+    },
+    {
+      "default": 80.0,
+      "id": "preCueMs",
+      "label": "起唱预亮提前量",
+      "max": 300.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 457,
+      "sha256": "2634408fd77ddda8cb46eb1e7e3938c0719a3aae727587734b688d5a59c6b9dc"
+    },
+    {
+      "path": "src/SweepHighlightGlow.cs",
+      "role": "csharp",
+      "sizeBytes": 4109,
+      "sha256": "6cdf1ac8549bed3f382e705d101f941a367b3d1d8097c579c43d9db37be02a9d"
+    }
+  ],
+  "readme": "# 逐字扫光高亮辉光\n\n零位移、零形变的纯视觉跟唱高亮强调控制器：\n\n- **绝对排版保真**：不施加任何几何位移或缩放，可与紧排长句及任意复杂入退场无痛叠加。\n- **扫字流光前沿**：通过 `WipeValue` + `WipeHighlightValue` 在扫字边缘叠加羽化亮带。\n- **预亮提示 + 非覆盖辉光**：起唱前 `80ms` 温和预亮提示跟唱，演唱中以 `AddGlow` 柔和脉冲点亮轮廓。\n"
+}

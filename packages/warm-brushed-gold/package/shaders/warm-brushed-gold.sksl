@@ -1,0 +1,75 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+
+layout(color) uniform float4 unsungGold;
+layout(color) uniform float4 sungGold;
+uniform float brushDensity;
+uniform float chamferSharpness;
+uniform float sweepGlow;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.4, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float bDens = clamp(brushDensity, 0.3, 2.5);
+    float chamferAmt = clamp(chamferSharpness, 0.0, 1.0);
+
+    // CNC SDF chamfered bevel normal
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float slope = 1.0 - smoothstep(0.0, 7.5, edgeDist);
+    float2 nXY = mako.glyphNormal.xy * (0.90 * slope);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.92) {
+        nXY *= inversesqrt(nLenSq / 0.92);
+        nLenSq = 0.92;
+    }
+    float3 N = float3(nXY, sqrt(max(0.08, 1.0 - nLenSq)));
+
+    // Fine anisotropic horizontal brushed gold streaks
+    float brushFine = noise(float2(lp.x * 0.042 * bDens, lp.y * 1.18 * bDens)) - 0.5;
+    float brushMid = noise(float2(lp.x * 0.018 * bDens + 7.2, lp.y * 0.44 * bDens)) - 0.5;
+    float brushed = brushFine * 0.65 + brushMid * 0.35;
+
+    // Micro gold leaf grain
+    float microGrain = (noise(lp * 1.45) - 0.5) * 0.14;
+
+    // Sweeping studio anisotropic gold highlight lobe
+    float sweepPhase = mako.lineUV.x * 1.45 - mako.lineUV.y * 0.35 - mako.time * 0.30;
+    float primaryLobe = pow(0.5 + 0.5 * cos(sweepPhase * 6.2831853), 2.4);
+    float crispBand = pow(0.5 + 0.5 * cos((sweepPhase + 0.06) * 6.2831853), 7.5);
+    float steelDip = pow(0.5 + 0.5 * cos((sweepPhase + 0.46) * 6.2831853), 2.8);
+
+    float3 darkBronze = unsungGold.rgb * float3(0.45, 0.36, 0.24);
+    float3 warmBase = mix(unsungGold.rgb, sungGold.rgb, sungMask);
+    float3 champagneRim = mix(sungGold.rgb, float3(1.0, 0.97, 0.86), 0.52);
+
+    float3 metalRgb = mix(warmBase, champagneRim, primaryLobe * (0.35 + 0.42 * sungMask));
+    metalRgb = mix(metalRgb, darkBronze, steelDip * 0.26);
+    metalRgb += float3(brushed * 0.20 + microGrain * 0.08);
+
+    // Diamond-cut chamfer bevel lighting
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 keyDir = normalize(float3(-0.55, -0.70, 0.46));
+    float keySpec = pow(saturate01(dot(N, normalize(keyDir + V))), 18.0);
+    float fres = fresnel(N, V, 2.4);
+
+    float outerCut = 1.0 - smoothstep(0.0, 2.2, edgeDist);
+    float chamferBand = smoothstep(1.2, 3.0, edgeDist) * (1.0 - smoothstep(4.2, 7.0, edgeDist));
+    float topLeftMask = smoothstep(-0.1, 0.85, -N.y * 0.68 - N.x * 0.58);
+    float bottomEdgeWeight = smoothstep(-0.15, 0.75, N.y * 0.7 + N.x * 0.45);
+
+    metalRgb = mix(metalRgb, darkBronze, outerCut * (0.38 + 0.16 * chamferAmt));
+    metalRgb = mix(metalRgb, darkBronze * 0.85, slope * 0.26 * chamferAmt * bottomEdgeWeight);
+    metalRgb = mix(metalRgb, champagneRim, clamp((keySpec * 0.72 + chamferBand * topLeftMask * 0.52) * chamferAmt, 0.0, 0.86));
+
+    // Sweeping gold frontier flash
+    metalRgb += champagneRim * (crispBand * 0.22 + fres * 0.28 + frontier * 0.68 * clamp(sweepGlow, 0.0, 1.5));
+    metalRgb = clamp(metalRgb, 0.0, 1.0);
+
+    float outA = clamp(sungGold.a, 0.0, 1.0);
+    return half4(half3(metalRgb) * outA, half(outA));
+}

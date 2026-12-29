@@ -1,0 +1,38 @@
+{
+  "slug": "pearlescent-nacre",
+  "packageId": "mako.pearlescent-nacre",
+  "title": "柔和珍珠母贝",
+  "subtitle": "Soft Pearlescent Nacre",
+  "summary": "天然贝母般温润的乳白基底泛起克制粉青薄膜珠光，伴随 SDF 掠角柔光，亮暗背景皆温和耐看。",
+  "description": "日常向柔和珠光材质：结合 OKLCH 薄膜干涉色调与字形 SDF 弧面法线，在乳白母贝纹路上呈现柔和的粉青淡紫虹彩，唱字经过时轻柔唤醒珠光；普通与透明导出完全一致。",
+  "category": "material",
+  "tags": [
+    "珍珠母贝",
+    "珠光",
+    "柔和虹彩",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "prism",
+    "silk"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系温柔抒情曲",
+    "海风云海与治愈主题",
+    "偶像团体柔美主打歌"
+  ],
+  "previewNotes": "推荐在 cloud-sea 暖柔云海上预览贝母珠光虹彩。",
+  "verifiedAt": "2026-12-30"
+}

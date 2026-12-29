@@ -1,0 +1,125 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.spacing-gather",
+  "name": "逐字聚散淡入",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2ab4f1f746766b6c8d2c0aa7cbb5ac8fc1a801eba5b9e3d5b66989bc6e9963d2",
+  "archiveSizeBytes": 3376,
+  "archiveSha256": "98216dcc8d50746737a61f368548f0ed6ed71422cfbf31ec9306afa5afd63c1c",
+  "lineExitDurationUs": 1000000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "spacing-gather",
+      "kind": "controller",
+      "name": "逐字聚散淡入",
+      "entryType": "SpacingGather",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glidePx",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs",
+        "exitMode"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 64.0,
+      "id": "glidePx",
+      "label": "聚散滑距",
+      "max": 260.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 36.0,
+      "id": "staggerMs",
+      "label": "逐字错峰",
+      "max": 120.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 460.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1500.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 600.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1500.0,
+      "min": 120.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": "continue",
+      "id": "exitMode",
+      "label": "退场聚散模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "顺势前飘",
+          "value": "continue"
+        },
+        {
+          "label": "对称散开",
+          "value": "symmetrical"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 193,
+      "sha256": "60a276f19def752148679c3dd22b3e1d9680fb4a3f42e34a640354a70e026a13"
+    },
+    {
+      "path": "src/SpacingGather.cs",
+      "role": "csharp",
+      "sizeBytes": 9256,
+      "sha256": "96bf23cdad205fa98110431bf6aa027218c089e9cc6d92df6e99edef223fed66"
+    }
+  ],
+  "readme": "# 逐字聚散淡入 (Spacing Gather)\n\n流水式字距聚散出入场控制器：入场逐字轻柔水平聚拢落位，注音同步对齐，退场可切换顺势前飘或中轴对称散开。\n"
+}

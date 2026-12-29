@@ -1,0 +1,121 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.warm-washi-paper",
+  "name": "温润和纸肌理",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b579f71f8a3ba88df6a44746d48886c43b0649ef8d5b1fac77adfd502c7ecb4c",
+  "archiveSizeBytes": 3521,
+  "archiveSha256": "3aeaaf69da77d588a16c1ef0badc582a268f5fbdb173542c4c4c59874bc18b68",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "warm-washi-paper",
+      "kind": "material",
+      "name": "温润和纸肌理",
+      "graph": "graphs/warm-washi-paper.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "darkInkMode",
+        "unsungColor",
+        "sungColor",
+        "fiberDensity",
+        "edgeSoftness"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "darkInkMode",
+      "label": "亮底深墨模式",
+      "type": "boolean"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.87,
+        "g": 0.93,
+        "r": 0.96
+      },
+      "id": "unsungColor",
+      "label": "未唱纸色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.72,
+        "g": 0.9,
+        "r": 1.0
+      },
+      "id": "sungColor",
+      "label": "已唱染暖",
+      "type": "color"
+    },
+    {
+      "default": 0.75,
+      "id": "fiberDensity",
+      "label": "纤维密度",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "edgeSoftness",
+      "label": "纸边柔和度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 169,
+      "sha256": "2f83348109a4b6d3fb7a6c16a4a3e434f55668563ce7a65cd47c92e034e85307"
+    },
+    {
+      "path": "graphs/warm-washi-paper.graph.json",
+      "role": "graph",
+      "sizeBytes": 1357,
+      "sha256": "23ed240b0152dfb49f72ccdae98959b4644dfb0f460cd44d76a67d23192b1fa3"
+    },
+    {
+      "path": "shaders/warm-washi-paper.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 386,
+      "sha256": "06f505322e2434ccda7536eb398bcf0d4c37f38425c4328ce288fa77b418257c"
+    },
+    {
+      "path": "shaders/warm-washi-paper.sksl",
+      "role": "shader",
+      "sizeBytes": 2454,
+      "sha256": "a9f8e237ddf3e4853c92e0a32b3356d549df7c13cdf04ed81bfc475297d5a09d"
+    }
+  ],
+  "readme": "# 温润和纸肌理\n\n天然和纸长纤维交织质感与手工抄纸微暗纹，支持亮底深墨预设与浅色和纸预设一键切换，100% 透明原生一致。\n"
+}

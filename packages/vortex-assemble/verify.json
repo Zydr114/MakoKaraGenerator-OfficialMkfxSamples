@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "polar-lights",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,6 +14,7 @@
       "exportId": "vortex-assemble",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "polar-lights" },
       "overrides": {}
     }
   ]

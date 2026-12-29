@@ -1,7 +1,3 @@
-# 笔画弧光游走电击 (`mako.stroke-lightning-crawl`)
+# 笔画弧光游走电击 (Stroke Lightning Crawl)
 
-基于 SDK 2.10 `geometry.outline` 字形轮廓、`sweep.ink` 扫字探针与 `particles.sources.v2` / `particles.attachment` 打造的雷电游走特效：
-
-- **沿笔画精准放电**：从当前扫字墨迹位置沿真实字形轮廓发射分叉折线电弧，并在笔画边缘附着闪烁电火花粒子。
-- **高频电离闪烁**：支持自定义电弧跳跃跨度、折线抖动幅度与闪烁频率，并叠加冷冽电离外晕与炽白电核。
-- **核心参数**：可调电弧跳跃跨度、折线抖动幅度、电弧闪烁频率、电离辉光半径、电弧外晕颜色与电核炽白颜色。
+SDK 2.10 真实轮廓与扫字交点电弧粒子包。依托 `EmitterSource.GlyphOutline()` 与 `EmitterSource.SweepInk()` 驱动高频分叉电弧折线沿真实笔画轮廓游走跳跃，并在后景/前景同时绘制电离晕光与炽白电核等离子节点；完全不修改文字本体变换与样式。

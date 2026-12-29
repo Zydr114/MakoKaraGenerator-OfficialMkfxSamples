@@ -1,0 +1,109 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.float-up-stack",
+  "name": "双行交替上浮",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:70f26ed7fa760f134f6ce07048193a29e52e043cc2520327a70640e5fc86d6ec",
+  "archiveSizeBytes": 2527,
+  "archiveSha256": "68a4eed628982d8aa4852723e83098b138bbb94d150bc5723658a5f476540a36",
+  "lineExitDurationUs": 600000,
+  "requires": [
+    "line.affine",
+    "line.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "float-up-stack",
+      "kind": "controller",
+      "name": "双行交替上浮",
+      "entryType": "FloatUpStack",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterFloatPx",
+        "exitPushPx",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "lineTransform",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": []
+        },
+        {
+          "id": "lineOpacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 34.0,
+      "id": "enterFloatPx",
+      "label": "入场上浮高度",
+      "max": 120.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 42.0,
+      "id": "exitPushPx",
+      "label": "退场上推高度",
+      "max": 140.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 380.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1200.0,
+      "min": 80.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 520.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1500.0,
+      "min": 80.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 469,
+      "sha256": "9d184cf331f43464fe7c709c27d873f96dcf82fc967d8e41af7ba2f24798e484"
+    },
+    {
+      "path": "src/FloatUpStack.cs",
+      "role": "csharp",
+      "sizeBytes": 3046,
+      "sha256": "4476154d9d3abe42b49ac42c6a71e4e2eff7b87fce94296c79cb6177e71ed960"
+    }
+  ],
+  "readme": "# 双行交替上浮\n\n专为双行交错与连续接力歌词打磨的“零撞车”基础出入场控制器：\n\n- **顺滑垂直交接**：新句自下方轻柔上浮淡入，旧句隐藏进入 `ExitReplica` 后顺势向上推离淡出，呼吸般自然让位。\n- **整行零干扰**：演唱期完全透传，可完美叠加逐字强调、材质或粒子。\n- **透明通道安全**：纯整行仿射与 `line.opacity` 合成，字孔与描边透明边缘纯净。\n"
+}

@@ -1,0 +1,177 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.geometric-mask-wipe",
+  "name": "几何遮罩擦除",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GeometricMaskWipe.cs",
+      "role": "csharp",
+      "sha256": "9af24fe038c02d8ce59f827c498905fbe58e3d8e58eeeb6bcf2854829a2f02b8"
+    },
+    {
+      "path": "graphs/geometric-wipe.graph.json",
+      "role": "graph",
+      "sha256": "69d6b30782c5f7bea39ad75b6bcec6768e1f616b9f1a4da4a46c7a7e821167fa"
+    },
+    {
+      "path": "shaders/geometric-wipe.program.json",
+      "role": "shaderProgram",
+      "sha256": "af6d96ad9820b2cd92b96cdef11def2a31b2636a5eb0bfec2329a88753220739"
+    },
+    {
+      "path": "shaders/geometric-wipe.sksl",
+      "role": "shader",
+      "sha256": "0aabef91de4bbf3c7258a2be5ccde10098c7cd2bf418adb5b3eb9200b021ea09"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6eb2aab86b1e54792190c43e6e35ea53379a543c5f882dabcf5967f85135f5e6"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "maskShape",
+      "type": "enum",
+      "label": "遮罩形态",
+      "default": "linear",
+      "values": [
+        {
+          "value": "linear",
+          "label": "线性擦除"
+        },
+        {
+          "value": "split",
+          "label": "水平对开门"
+        },
+        {
+          "value": "diamond",
+          "label": "菱形绽开"
+        },
+        {
+          "value": "ellipse",
+          "label": "椭圆扩散"
+        }
+      ]
+    },
+    {
+      "id": "angleDeg",
+      "type": "number",
+      "label": "线性角度",
+      "default": 15.0,
+      "min": 0.0,
+      "max": 360.0,
+      "unit": "deg"
+    },
+    {
+      "id": "feather",
+      "type": "number",
+      "label": "边缘羽化度",
+      "default": 0.12,
+      "min": 0.01,
+      "max": 0.45
+    },
+    {
+      "id": "reverseExit",
+      "type": "boolean",
+      "label": "退场反向收回",
+      "default": true
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 520.0,
+      "min": 120.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 520.0,
+      "min": 120.0,
+      "max": 1500.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "geometric-mask-wipe",
+      "kind": "controller",
+      "name": "几何遮罩擦除",
+      "entryType": "GeometricMaskWipe",
+      "parameters": [
+        "maskShape",
+        "angleDeg",
+        "feather",
+        "reverseExit",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "wipe",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "geometric-wipe",
+      "kind": "graph",
+      "name": "几何遮罩图",
+      "graph": "graphs/geometric-wipe.graph.json",
+      "parameters": [],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "wipe",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "image.graph",
+    "graph.space.local",
+    "shader.stdlib.v1",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

@@ -1,0 +1,213 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.gilded-ink-splatter",
+  "name": "金粉墨点飞溅",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GildedInkSplatter.cs",
+      "role": "csharp",
+      "sha256": "76bb143af4a72a45fe573fc862f526ec5c58f2a27f5b95b650ae63d3e25527db"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "efcabcf4c30475eea00d5f4b58f77d9b19e54e30e556b702408aaf340a3a88d8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "飞溅密度",
+      "default": 36.0,
+      "min": 6.0,
+      "max": 120.0,
+      "unit": "粒/秒"
+    },
+    {
+      "id": "goldRatio",
+      "type": "number",
+      "label": "金箔比例",
+      "default": 0.48,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "墨点粒径",
+      "default": 5.2,
+      "min": 1.5,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "scatterSpeed",
+      "type": "number",
+      "label": "散射力度",
+      "default": 95.0,
+      "min": 20.0,
+      "max": 260.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "inkColor",
+      "type": "color",
+      "label": "墨点主色",
+      "default": {
+        "r": 0.14,
+        "g": 0.12,
+        "b": 0.13,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "goldColor",
+      "type": "color",
+      "label": "碎金箔色",
+      "default": {
+        "r": 0.88,
+        "g": 0.66,
+        "b": 0.20,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "gilded-ink-splatter",
+      "kind": "controller",
+      "name": "金粉墨点飞溅",
+      "entryType": "GildedInkSplatter",
+      "parameters": [
+        "rate",
+        "goldRatio",
+        "sizePx",
+        "scatterSpeed",
+        "inkColor",
+        "goldColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "sweep-ink-splatter",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "sweep.ink"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "gold-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "gold-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ink-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ink-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "streaks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "streaks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "geometry.outline",
+    "sweep.ink",
+    "visuals.instances",
+    "visuals.dots",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "sweep-ink-splatter",
+      "kind": "cursor",
+      "maxLifetimeUs": 2200000
+    }
+  ]
+}

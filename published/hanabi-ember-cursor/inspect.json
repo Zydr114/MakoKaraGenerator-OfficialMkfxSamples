@@ -1,0 +1,253 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.hanabi-ember-cursor",
+  "name": "花火余烬",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ff0d8d3d357211a0a05601191e03933fc4c3f1d6fbdaaa1fbaab7127b963dba9",
+  "archiveSizeBytes": 7646,
+  "archiveSha256": "37c9a49a4849bce85c8364de3086f535d83c75804f8f876f43d7dca6eecaa7db",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "particles.burst",
+    "particles.sources.v2",
+    "particles.attachment",
+    "geometry.outline",
+    "sweep.ink",
+    "timeline.index",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "cursor-embers",
+      "kind": "cursor",
+      "maxLifetimeUs": 2800000
+    },
+    {
+      "id": "token-hanabi",
+      "kind": "burst",
+      "maxLifetimeUs": 3200000
+    }
+  ],
+  "exports": [
+    {
+      "id": "hanabi-ember-cursor",
+      "kind": "controller",
+      "name": "花火余烬",
+      "entryType": "HanabiEmberCursor",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "burstCount",
+        "lifeUs",
+        "sparkSizePx",
+        "gravityPx",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "sweep.ink"
+          ]
+        },
+        {
+          "id": "token-hanabi",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "trails-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "trails-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "sparks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "sparks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "flares-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "flares-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 28.0,
+      "id": "rate",
+      "label": "余烬密度",
+      "max": 90.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 8,
+      "id": "burstCount",
+      "label": "起唱微爆量",
+      "max": 24,
+      "min": 0,
+      "type": "integer",
+      "unit": "颗"
+    },
+    {
+      "default": 920000,
+      "id": "lifeUs",
+      "label": "余烬寿命",
+      "max": 2800000,
+      "min": 300000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 10.0,
+      "id": "sparkSizePx",
+      "label": "火花尺寸",
+      "max": 28.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 115.0,
+      "id": "gravityPx",
+      "label": "垂坠重力",
+      "max": 320.0,
+      "min": 20.0,
+      "type": "number",
+      "unit": "px/s²"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.32,
+        "g": 0.78,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "暮金主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.94,
+        "b": 0.24,
+        "g": 0.42,
+        "r": 1.0
+      },
+      "id": "colorB",
+      "label": "赤橙余霞",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 276,
+      "sha256": "632133685da116749681b3ba2fedb9d3133eb11eb6d21bda5e3416bc5a40d71c"
+    },
+    {
+      "path": "assets/hanabi-spark.svg",
+      "role": "svg",
+      "sizeBytes": 817,
+      "sha256": "b8ffdb488cb2180ab640212acc508e77c888f0e7d9014b41f5e12d8b7a53c0b9"
+    },
+    {
+      "path": "resources/hanabi-spark.json",
+      "role": "svgResource",
+      "sizeBytes": 412,
+      "sha256": "e8642bfd4d551ce60520ef5af512c0e8d700514cf4f9d111ed8e3d9c5c72f2c5"
+    },
+    {
+      "path": "src/HanabiEmberCursor.cs",
+      "role": "csharp",
+      "sizeBytes": 18534,
+      "sha256": "bec80d637fc5760219893976e77ebe172f25c6c8ecf87aefaedb70ab017d973e"
+    }
+  ],
+  "readme": "# 花火余烬（Hanabi Ember Cursor）\n\n依托真实字形轮廓与扫字墨迹探针（`EmitterSource.SweepInk`），仅在扫字前沿切割真实笔画时洒出带垂柳光丝的暖金赤橙花火余烬，并在起唱瞬间绽放微型花火，停顿与字孔零误触。\n"
+}

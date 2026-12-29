@@ -1,0 +1,38 @@
+{
+  "slug": "raindrop-ripple-cursor",
+  "packageId": "mako.raindrop-ripple-cursor",
+  "title": "细雨涟漪",
+  "subtitle": "Raindrop Ripple Cursor",
+  "summary": "随扫字线在基线斜落雨滴与雨丝，触及基线后绽放双层透视椭圆涟漪与微溅水珠。",
+  "description": "雨夜与伤感抒情曲目经典扫字粒子效果包。随着扫字推进，晶莹水滴与细长雨丝在文字基线处斜落溅开双层椭圆水面涟漪与水花微粒，默认水滴前景、涟漪后景优雅交织。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "细雨涟漪",
+    "雨滴水波",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "rain",
+    "water",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 26,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "雨夜伤感抒情歌",
+    "和风与古风微雨段落",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "荷塘雨涟漪背景展示雨滴沿扫字基线斜落绽开双层椭圆涟漪效果。",
+  "verifiedAt": "2026-12-30"
+}

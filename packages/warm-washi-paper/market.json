@@ -1,0 +1,38 @@
+{
+  "slug": "warm-washi-paper",
+  "packageId": "mako.warm-washi-paper",
+  "title": "温润和纸肌理",
+  "subtitle": "Warm Washi Paper",
+  "summary": "细腻楮皮长纤维交织与手工抄纸质感，支持亮底深墨与浅色和纸双模式，100% 透明一致。",
+  "description": "日系治愈与国风亮底专属日常材质：程序化构造多向和纸长纤维与微暗纹，默认亮底深墨朱砂过渡完美适配浅色纸面背景，亦可切换浅色米白纸字模式；普通与透明导出一致。",
+  "category": "material",
+  "tags": [
+    "和纸",
+    "纤维纹理",
+    "亮底专用",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "ink",
+    "silk"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "亮底和纸及日系民谣 MV",
+    "国风古韵抒情歌",
+    "治愈系日记风字幕"
+  ],
+  "previewNotes": "推荐在 washi 亮底和纸背景上预览深墨朱砂纤维质感。",
+  "verifiedAt": "2026-12-30"
+}

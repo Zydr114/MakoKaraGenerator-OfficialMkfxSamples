@@ -1,0 +1,36 @@
+{
+  "slug": "elastic-kerning-breathe",
+  "packageId": "mako.elastic-kerning-breathe",
+  "title": "字距弹性舒展",
+  "subtitle": "Elastic Kerning Breathe",
+  "summary": "极具排版美感的唱字强调：以播放头为中心令两侧邻字对称弹性让位舒展，当前字柔和放大微抬而不互相碰撞。",
+  "category": "controller",
+  "tags": [
+    "字距舒展",
+    "呼吸排版",
+    "逐字强调",
+    "都市流行"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale",
+    "slide",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 16,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "都市流行 / City Pop",
+    "抒情 MV 排版",
+    "中长句歌词"
+  ],
+  "verifiedAt": "2026-12-30"
+}

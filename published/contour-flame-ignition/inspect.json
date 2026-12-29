@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:b995ad94961dbc2307df8c1e87deca8eb62f478c678614b013d7a62c8ff6f7f0",
-  "archiveSizeBytes": 8218,
-  "archiveSha256": "ef454c294e33876f18ac173283a63ccbe03136c26ac5fac3a7954f81babdbcc3",
+  "revision": "sha256:52cac4fb246a7e0d9ffb2276d4b3e7961ded99a10a760ef57f1e7e4b158c066e",
+  "archiveSizeBytes": 7966,
+  "archiveSha256": "6fb3135abe5cdea59e0aab8bb77bd9e4904f90551123311237ed23f58d7f1d40",
   "lineExitDurationUs": 900000,
   "requires": [
     "geometry.outline",
@@ -174,11 +174,11 @@
   ],
   "parameters": [
     {
-      "default": 44,
+      "default": 44.0,
       "id": "flameHeightPx",
       "label": "烈焰升腾高度",
-      "max": 110,
-      "min": 14,
+      "max": 110.0,
+      "min": 14.0,
       "type": "number",
       "unit": "px"
     },
@@ -194,16 +194,16 @@
       "default": 1.15,
       "id": "sparkDensity",
       "label": "火焰与火星密度",
-      "max": 2,
+      "max": 2.0,
       "min": 0.4,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.68,
         "g": 0.94,
-        "r": 1
+        "r": 1.0
       },
       "id": "coreColor",
       "label": "焰心白金颜色",
@@ -211,10 +211,10 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.04,
         "g": 0.22,
-        "r": 1
+        "r": 1.0
       },
       "id": "tipColor",
       "label": "焰尖赤红颜色",
@@ -225,8 +225,8 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 742,
-      "sha256": "bd32d36b7622d572f44e26b1352cddf9af67a2251357db037def18f8963f4f32"
+      "sizeBytes": 339,
+      "sha256": "440254d0611593d18d0be2013f6d6a8d5b9131b20dc837d4237a85c011827485"
     },
     {
       "path": "graphs/ember.json",
@@ -253,5 +253,5 @@
       "sha256": "eed4995e598b73a664fb4d266b00805211e96d048731990b40a81e92b47229a5"
     }
   ],
-  "readme": "# 轮廓烈焰蔓延燃烧 (`mako.contour-flame-ignition`)\n\n综合运用 SDK 2.10 `geometry.outline` 字形轮廓、`sweep.ink` 扫字墨迹探针、`material.layer.transient` 临时余烬材质层以及 `particles.sources.v2` / `particles.attachment` 粒子附着能力的燃系混合特效：\n\n- **沿笔画精准起火**：根据真实字形外轮廓与扫字前缘位置点燃火舌与升腾火星，避免传统包围盒发射脱离笔画的漂浮感。\n- **瞬态灼烧材质**：内置 `ember-tint` 熔岩余烬材质层，随演唱进度向字形内部渗透白金至赤红的灼热余烬渐变。\n- **核心参数**：可调烈焰升腾高度、余烬灼烧强度、火焰与火星密度、焰心白金颜色与焰尖赤红颜色。\n"
+  "readme": "# 轮廓烈焰蔓延燃烧 (Contour Flame Ignition)\n\nSDK 2.10 混合轮廓粒子与临时余烬材质层标杆包。结合 `EmitterSource.GlyphOutline()` / `SweepInk()` 与 `AddMaterialLayer`（`ember-tint` SkSL 余烬材质）及临时辉光，让烈焰沿真实笔画轮廓蔓延引燃并升腾火星；支持 `lineExit` 平滑退场。\n"
 }

@@ -1,0 +1,201 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.scanline-note",
+  "name": "扫字音符",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ScanlineNote.cs",
+      "role": "csharp",
+      "sha256": "e3e7935df9917bd308bb7766145bb12666052022c97459cd10bfbcfe103d7887"
+    },
+    {
+      "path": "assets/note-single.svg",
+      "role": "svg",
+      "sha256": "3b80bb92dd4429673b7586aa7bc8e3f8d6ff8eeb2b97e1aa079d78de57890983"
+    },
+    {
+      "path": "assets/note-beamed.svg",
+      "role": "svg",
+      "sha256": "6b4a6b6a434f87189df0cd623c2a2c18d83eacbf430d8cf8dc656f09d57cc240"
+    },
+    {
+      "path": "resources/note-single.json",
+      "role": "svgResource",
+      "sha256": "d97c8b632e0d661025111de3520e183706d0f8b6c96f2d8b5d9702ae77ffe043"
+    },
+    {
+      "path": "resources/note-beamed.json",
+      "role": "svgResource",
+      "sha256": "39d38aebcfea905746911fe7bd47cf6d55306e6e0faf3f0fa2d97a5eb1ee3ba5"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "21a5c077cd6b981afe37eba030871994eb0d9a8016a3fe9c39b06a274452b8c1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "音符密度",
+      "default": 14.0,
+      "min": 2.0,
+      "max": 70.0,
+      "unit": "个/秒"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "飘升寿命",
+      "default": 880000,
+      "min": 250000,
+      "max": 3000000,
+      "unit": "us"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "音符大小",
+      "default": 24.0,
+      "min": 8.0,
+      "max": 68.0,
+      "unit": "px"
+    },
+    {
+      "id": "riseSpeed",
+      "type": "number",
+      "label": "上浮速度",
+      "default": 54.0,
+      "min": 5.0,
+      "max": 200.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "swayAmp",
+      "type": "number",
+      "label": "摆动幅度",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "主音符色",
+      "default": {
+        "r": 0.61,
+        "g": 0.92,
+        "b": 1.0,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "次音符色",
+      "default": {
+        "r": 1.0,
+        "g": 0.62,
+        "b": 0.91,
+        "a": 0.94
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-note",
+      "kind": "controller",
+      "name": "扫字音符",
+      "entryType": "ScanlineNote",
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "riseSpeed",
+        "swayAmp",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

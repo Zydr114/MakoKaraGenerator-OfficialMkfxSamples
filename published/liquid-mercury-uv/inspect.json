@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:61f12ee237f0fecd97657c1cd7e959f273200007ec8cb726d73e8601fb7fa7d5",
-  "archiveSizeBytes": 4484,
-  "archiveSha256": "1e595433d2fd0502520f34a0fa493d2f0f3a15e611358c2f65b0913449ef7c1e",
+  "revision": "sha256:df2777d7fee62a571fa4752126b7d5a76aa3754cfe4f5638a44bc8217d93bb63",
+  "archiveSizeBytes": 4205,
+  "archiveSha256": "7c00e74d3c8b19a27d229151041636867becff7bc3b2a1a5e25b61c9055e47b5",
   "lineExitDurationUs": 0,
   "requires": [
     "material.localUV",
@@ -51,15 +51,15 @@
       "default": 1.2,
       "id": "flowSpeed",
       "label": "流速",
-      "max": 4,
+      "max": 4.0,
       "min": 0.1,
       "type": "number"
     },
     {
-      "default": 1,
+      "default": 1.0,
       "id": "rippleScale",
       "label": "波纹密度",
-      "max": 3,
+      "max": 3.0,
       "min": 0.3,
       "type": "number"
     },
@@ -67,7 +67,7 @@
       "default": 1.1,
       "id": "chromeContrast",
       "label": "金属反差",
-      "max": 2,
+      "max": 2.0,
       "min": 0.3,
       "type": "number"
     },
@@ -76,12 +76,12 @@
       "id": "sweepGlow",
       "label": "扫字高光",
       "max": 1.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.6,
         "g": 0.51,
         "r": 0.46
@@ -92,8 +92,8 @@
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.97,
         "r": 0.94
       },
@@ -106,8 +106,8 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 579,
-      "sha256": "e7871ed6839b5992e44996169770c2441bb72e2bc743162ad0eaecc3fb0b7e33"
+      "sizeBytes": 171,
+      "sha256": "b93391abfe35818db125e23b8bf14371e4d1a0b467288348fbababd33e4634bb"
     },
     {
       "path": "graphs/liquid-mercury-uv.graph.json",
@@ -125,8 +125,8 @@
       "path": "shaders/liquid-mercury-uv.sksl",
       "role": "shader",
       "sizeBytes": 4247,
-      "sha256": "8e95f952cd87244e2888f0e606b164893a68f2866c69ea036184b75d612cb866"
+      "sha256": "4e7fd32953d29c178787c6c8cb0b6aa6fa95074cee708f90ae4560924eb7b798"
     }
   ],
-  "readme": "# 液态水银流光 (`mako.liquid-mercury-uv`)\n\n基于 SDK 2.10 `material.localUV`、`material.glyphSdf` 与 `sweep.ink` 实现的液态金属镀铬文字材质：\n\n- **动态水银波纹**：在字形局部空间模拟高对比度液态水银起伏反射，移动或变换字形时金属纹路自然附着。\n- **银调至铂金扫字**：结合字形 SDF 边缘曲面光照与扫字高光带，在未唱银调与已唱铂金间平滑流转，自带透明回退。\n- **核心参数**：可调流速、波纹密度、金属反差、扫字高光、未唱银调与已唱铂金。\n"
+  "readme": "# 液态水银流光\n\n无需背景采样的棚拍级液态镀铬水银纯材质，融汇流体法线、天际线反射与 SDF 弯月面高光，100% 透明原生一致。\n"
 }

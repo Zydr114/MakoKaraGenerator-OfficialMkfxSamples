@@ -1,0 +1,38 @@
+{
+  "slug": "rainlight-watercolor",
+  "packageId": "mako.rainlight-watercolor",
+  "title": "雨霁水彩水光",
+  "subtitle": "Rainlight Watercolor Wash",
+  "summary": "晴空雨后般清透的水彩晕染叠加柔和微光漪纹与水润 SDF 边光，清爽不糊字且 100% 透明一致。",
+  "description": "日常清新向水彩材质：利用 OKLCH 平滑混色与有机 FBM 颜料边界在未唱天青与已唱晴暖间流转，叠加微细水光涟漪与笔画内缘润泽高光；普通与透明导出完全一致。",
+  "category": "material",
+  "tags": [
+    "水彩",
+    "雨霁",
+    "水光",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "water",
+    "rain"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系清新与校园抒情",
+    "治愈系雨后主题 MV",
+    "轻快独立流行"
+  ],
+  "previewNotes": "推荐在 rain-pond 上预览水彩晕染与水润边光。",
+  "verifiedAt": "2026-12-30"
+}

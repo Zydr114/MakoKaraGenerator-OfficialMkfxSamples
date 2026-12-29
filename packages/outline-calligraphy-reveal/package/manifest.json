@@ -9,12 +9,12 @@
     {
       "path": "src/OutlineCalligraphyReveal.cs",
       "role": "csharp",
-      "sha256": "1078cb8bfd727e661d2ce73764acfeea599d90a278c5f9046676924d04a5b1da"
+      "sha256": "9eadd8178b79d5050bbe7e4037f31bd4091cf1fe2511f455730650afab39f058"
     },
     {
       "path": "graphs/calligraphy-reveal.json",
       "role": "graph",
-      "sha256": "7bd5f19c7673864621a4381fe5c085a21558d9f487edb56c903fd0ff44eab5b0"
+      "sha256": "f36d58d68efe61afe4440b31a13bc89754994b69ab5f234c9a9d9078333028a9"
     },
     {
       "path": "shaders/calligraphy-reveal.program.json",
@@ -29,7 +29,7 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "6a0a5d40889d35b0fa359a8791eaf0539390e081f31060e516935d9f000ddac7"
+      "sha256": "b8d1c33ad10beca4ff608272a8b767037ff7d0e9b3b96171a9821dc60d5fd871"
     }
   ],
   "parameters": [
@@ -136,9 +136,7 @@
           "kind": "ImageGraph",
           "target": "tokenFamily",
           "requires": [
-            "image.graph",
-            "image.graph.weight",
-            "graph.params.dynamic"
+            "image.graph"
           ],
           "dependsOn": []
         },
@@ -222,11 +220,9 @@
     "sweep.ink",
     "cluster.opacity",
     "token.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit",
     "image.graph",
-    "image.graph.weight",
-    "graph.params.dynamic",
     "graph.space.local",
     "material.glyphSdf",
     "shader.stdlib.v1",

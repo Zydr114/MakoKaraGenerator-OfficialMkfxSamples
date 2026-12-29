@@ -2,20 +2,20 @@
   "sourceKind": "archive",
   "packageVersion": 3,
   "packageId": "mako.ruby-orbital-dance",
-  "name": "注音星轨伴舞",
-  "version": "1.0.0",
+  "name": "注音随动伴舞",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:dac513db033d5335d170ee9dfe04f2b459f9dd3192c9e8e2b03728fc98b4f180",
-  "archiveSizeBytes": 5445,
-  "archiveSha256": "0fef9fef1629f1c09a171e64b4471138e450b4cf4ca6995bd6e855a8531abd3a",
+  "revision": "sha256:78d4e98caddc86c5f7b2fc169ae5f9b67a2f48aad1711bb5d5d35bdd43949ccf",
+  "archiveSizeBytes": 5045,
+  "archiveSha256": "a1dae80856712f11dec12f6b9fb4eff3d8d1be06e37d838b13445706a7043a57",
   "lineExitDurationUs": 750000,
   "requires": [
     "token.affine",
     "token.opacity",
     "cluster.affine",
     "cluster.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "emitters": [],
@@ -23,7 +23,7 @@
     {
       "id": "ruby-orbital-dance",
       "kind": "controller",
-      "name": "注音星轨伴舞",
+      "name": "注音随动伴舞",
       "entryType": "RubyOrbitalDance",
       "bindingKinds": [
         "project",
@@ -34,6 +34,7 @@
         "node"
       ],
       "parameters": [
+        "danceStyle",
         "rubyArcHeightPx",
         "rubyTiltDeg",
         "baseScale",
@@ -53,7 +54,9 @@
           "id": "baseStyle",
           "kind": "StyleModulation",
           "target": "baseToken",
-          "requires": []
+          "requires": [
+            "style.glow.transient"
+          ]
         },
         {
           "id": "clusterTransform",
@@ -72,20 +75,36 @@
   ],
   "parameters": [
     {
-      "default": 18,
+      "default": "orbital",
+      "id": "danceStyle",
+      "label": "伴舞风格",
+      "type": "enum",
+      "values": [
+        {
+          "label": "星轨弧摆",
+          "value": "orbital"
+        },
+        {
+          "label": "轻盈微抬",
+          "value": "gentleLift"
+        }
+      ]
+    },
+    {
+      "default": 18.0,
       "id": "rubyArcHeightPx",
       "label": "星轨跃起高度",
-      "max": 48,
-      "min": 4,
+      "max": 48.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 14,
+      "default": 14.0,
       "id": "rubyTiltDeg",
       "label": "注音摆动倾角",
-      "max": 35,
-      "min": -35,
+      "max": 35.0,
+      "min": -35.0,
       "type": "number",
       "unit": "deg"
     },
@@ -94,41 +113,41 @@
       "id": "baseScale",
       "label": "主字呼吸缩放",
       "max": 1.5,
-      "min": 1,
+      "min": 1.0,
       "type": "number"
     },
     {
-      "default": 6,
+      "default": 6.0,
       "id": "baseLiftPx",
       "label": "主字上浮高度",
-      "max": 24,
-      "min": 0,
+      "max": 24.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 16,
+      "default": 16.0,
       "id": "glowBlurPx",
       "label": "星晕模糊半径",
-      "max": 42,
-      "min": 0,
+      "max": 42.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 0.85,
+      "default": 0.65,
       "id": "glowOpacity",
       "label": "星晕不透明度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.42,
         "g": 0.78,
-        "r": 1
+        "r": 1.0
       },
       "id": "glowColor",
       "label": "星晕颜色",
@@ -139,15 +158,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 605,
-      "sha256": "050d46ac9f1be5b08e6c92c1adb83c37c18cc40469ba5be2866ad57c201cd893"
+      "sizeBytes": 99,
+      "sha256": "785c8a5d0223eaa2346af4f4612e80afc7105836147d0aa726c35a06df14eb3b"
     },
     {
       "path": "src/RubyOrbitalDance.cs",
       "role": "csharp",
-      "sizeBytes": 15638,
-      "sha256": "449fefb5236ed9ece2b6b7329705a51c5f68092a2d003d44e56f3cb43af1e529"
+      "sizeBytes": 15284,
+      "sha256": "10cce82d9647f5e8749442c5c824fc06720ee2053f51da31288f5c5c51c29640"
     }
   ],
-  "readme": "# 注音星轨伴舞 (`mako.ruby-orbital-dance`)\n\n基于 SDK 2.10 `cluster.affine`、`cluster.opacity` 与逐段 Ruby 时间切片打造的日文注音专属灵动特效：\n\n- **注音独立星轨**：注音字簇在唱响瞬间沿柔和弧线跃起并微微摆动倾角，主字则保持沉稳克制的呼吸缩放与微浮。\n- **星晕微光烘托**：随演唱进度叠加可调模糊半径与颜色的柔光星晕，兼顾美观与清晰易读。\n- **核心参数**：可调星轨跃起高度、注音摆动倾角、主字呼吸缩放、主字上浮高度及星晕模糊半径/不透明度/颜色。\n"
+  "readme": "# 注音星轨伴舞\n\nSDK v2 控制器效果包模板（逐字柔和缩放、上浮与辉光）。\n"
 }

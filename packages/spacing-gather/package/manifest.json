@@ -1,0 +1,122 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.spacing-gather",
+  "name": "逐字聚散淡入",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SpacingGather.cs",
+      "role": "csharp",
+      "sha256": "96bf23cdad205fa98110431bf6aa027218c089e9cc6d92df6e99edef223fed66"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "60a276f19def752148679c3dd22b3e1d9680fb4a3f42e34a640354a70e026a13"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "glidePx",
+      "type": "number",
+      "label": "聚散滑距",
+      "default": 64.0,
+      "min": 8.0,
+      "max": 260.0,
+      "unit": "px"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错峰",
+      "default": 36.0,
+      "min": 0.0,
+      "max": 120.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 460.0,
+      "min": 100.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 600.0,
+      "min": 120.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMode",
+      "type": "enum",
+      "label": "退场聚散模式",
+      "default": "continue",
+      "values": [
+        {
+          "value": "continue",
+          "label": "顺势前飘"
+        },
+        {
+          "value": "symmetrical",
+          "label": "对称散开"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "spacing-gather",
+      "kind": "controller",
+      "name": "逐字聚散淡入",
+      "entryType": "SpacingGather",
+      "parameters": [
+        "glidePx",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs",
+        "exitMode"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1000000
+  },
+  "emitters": []
+}

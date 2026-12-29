@@ -1,0 +1,39 @@
+{
+  "slug": "aurora-frost-motes",
+  "packageId": "mako.aurora-frost-motes",
+  "title": "极光雪晶轻尘",
+  "subtitle": "Aurora Frost Motes",
+  "summary": "依托真实字形轮廓与扫字交点，青紫极光冰晶星屑从笔画边缘剥离升浮。",
+  "description": "采用 SDK 2.10 `EmitterSource.GlyphOutline` 与 `SweepInk` 真实轮廓探针，在已唱字符笔画轮廓边缘剥离青紫极光微尘与菱角冰晶碎屑，伴随旋度微风轻盈升浮。",
+  "category": "controller",
+  "tags": [
+    "极光",
+    "雪晶",
+    "字形轮廓",
+    "轮廓粒子",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "snow",
+    "star",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 41,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬夜电音与空灵抒情曲",
+    "极光星空视觉 MV",
+    "透明通道叠加后期"
+  ],
+  "previewNotes": "极光夜空背景展示青紫冰晶微尘从真实笔画轮廓边缘剥离升浮效果。",
+  "verifiedAt": "2026-12-30"
+}

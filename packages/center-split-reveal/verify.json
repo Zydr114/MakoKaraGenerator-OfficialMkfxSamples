@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "moon-ripples",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "center-split-reveal",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "moon-ripples" },
+      "overrides": {}
+    }
+  ]
+}

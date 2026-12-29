@@ -1,0 +1,196 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.dandelion-fluff-breeze",
+  "name": "蒲公英柔绒",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DandelionFluffBreeze.cs",
+      "role": "csharp",
+      "sha256": "3b559c10a7b037ac262b3ca6832719576c5a28f565fbac39564ff5d4ac31b7ab"
+    },
+    {
+      "path": "assets/dandelion-fluff.svg",
+      "role": "svg",
+      "sha256": "fedfe0d87e43200034e0da618001093665f2bdb315df391953b83c3fe143883b"
+    },
+    {
+      "path": "assets/dandelion-seed.svg",
+      "role": "svg",
+      "sha256": "4d770f042bde96875cb10ee3a6deccd75266b7e9fbe0b5078cce84fc76ce1fdc"
+    },
+    {
+      "path": "resources/dandelion-fluff.json",
+      "role": "svgResource",
+      "sha256": "c3788b3ab3ae69de285bfa745e06065e4e5a3f4cb3d9edfa1a124f52833ca489"
+    },
+    {
+      "path": "resources/dandelion-seed.json",
+      "role": "svgResource",
+      "sha256": "d0f8d2e5e4783515b104795e785404191db52a8b8d6625b26c8900d303184feb"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "dd95a9f91c29e4e3d9bff064e9f4568124145d1fe2ee2bdf33eb01694445556b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "fluffCount",
+      "type": "integer",
+      "label": "柔绒密度",
+      "default": 22,
+      "min": 6,
+      "max": 48,
+      "unit": "朵"
+    },
+    {
+      "id": "breezeSpeedPx",
+      "type": "number",
+      "label": "微风方向",
+      "default": 68.0,
+      "min": -180.0,
+      "max": 180.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "liftSpeedPx",
+      "type": "number",
+      "label": "飘飞速度",
+      "default": 38.0,
+      "min": 8.0,
+      "max": 120.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "fluffSizePx",
+      "type": "number",
+      "label": "种子大小",
+      "default": 24.0,
+      "min": 10.0,
+      "max": 56.0,
+      "unit": "px"
+    },
+    {
+      "id": "fluffColor",
+      "type": "color",
+      "label": "绒毛透明度",
+      "default": {
+        "r": 1.0,
+        "g": 0.99,
+        "b": 0.94,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "dandelion-fluff-breeze",
+      "kind": "controller",
+      "name": "蒲公英柔绒",
+      "entryType": "DandelionFluffBreeze",
+      "parameters": [
+        "fluffCount",
+        "breezeSpeedPx",
+        "liftSpeedPx",
+        "fluffSizePx",
+        "fluffColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "enter-fluff",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-fluff",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fluff-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "fluff-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "enter-fluff",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-fluff",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ]
+}

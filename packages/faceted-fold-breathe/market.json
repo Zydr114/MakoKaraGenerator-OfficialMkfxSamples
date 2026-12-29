@@ -1,0 +1,36 @@
+{
+  "slug": "faceted-fold-breathe",
+  "packageId": "mako.faceted-fold-breathe",
+  "title": "折面呼吸切片变换",
+  "subtitle": "Faceted Fold Breathe",
+  "summary": "基于 RequestReplacement 与 Mesh.FragmentsPadded 构建 2×2/4×2 留边对称谷折与阶梯折面网格，随演唱呼吸张合、唱毕展平复位。",
+  "category": "controller",
+  "tags": [
+    "折面切片",
+    "留边网格",
+    "呼吸变换",
+    "本体接管"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "flip",
+    "wave",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 218,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "大气抒情曲",
+    "交响电音",
+    "3D 折纸舞台视觉"
+  ],
+  "verifiedAt": "2026-12-30"
+}

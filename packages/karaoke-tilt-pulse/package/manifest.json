@@ -1,0 +1,184 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.karaoke-tilt-pulse",
+  "name": "轻快弹跳微倾",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/KaraokeTiltPulse.cs",
+      "role": "csharp",
+      "sha256": "4a1e41c83ff5bea5252fafeb3c1023d6b613f15ab5ed45dde4656881509f03eb"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "54ce4974a7bd3f717345ea95adea8227d1ee193953f9bad9e57a3454c0497651"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "peakScale",
+      "type": "number",
+      "label": "瞬态放大倍率",
+      "default": 1.20,
+      "min": 0.9,
+      "max": 2.0
+    },
+    {
+      "id": "maxTiltDeg",
+      "type": "number",
+      "label": "最大微倾角度",
+      "default": 7.5,
+      "min": 0.0,
+      "max": 25.0,
+      "unit": "deg"
+    },
+    {
+      "id": "liftPx",
+      "type": "number",
+      "label": "上浮像素",
+      "default": 6.0,
+      "min": -40.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "attackDuration",
+      "type": "duration",
+      "label": "脉冲起弹时长",
+      "default": 85000,
+      "min": 10000,
+      "max": 600000
+    },
+    {
+      "id": "tailDecayDuration",
+      "type": "duration",
+      "label": "唱后回落时长",
+      "default": 180000,
+      "min": 0,
+      "max": 1000000
+    },
+    {
+      "id": "enableRandomTilt",
+      "type": "boolean",
+      "label": "双向随机微倾",
+      "default": true
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "脉冲辉光强度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "脉冲辉光半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "脉冲辉光颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.65,
+        "b": 0.85,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "auraOpacity",
+      "type": "number",
+      "label": "底光柔影强度",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "auraBlurPx",
+      "type": "number",
+      "label": "底光柔影半径",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "auraColor",
+      "type": "color",
+      "label": "底光柔影颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.48,
+        "b": 0.78,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "karaoke-tilt-pulse",
+      "kind": "controller",
+      "name": "轻快弹跳微倾",
+      "entryType": "KaraokeTiltPulse",
+      "parameters": [
+        "peakScale",
+        "maxTiltDeg",
+        "liftPx",
+        "attackDuration",
+        "tailDecayDuration",
+        "enableRandomTilt",
+        "glowOpacity",
+        "glowBlurPx",
+        "glowColor",
+        "auraOpacity",
+        "auraBlurPx",
+        "auraColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient",
+            "style.shadow.transient"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "style.glow.transient",
+    "style.shadow.transient"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

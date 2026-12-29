@@ -19,12 +19,12 @@
     {
       "path": "shaders/liquid-mercury-uv.sksl",
       "role": "shader",
-      "sha256": "8e95f952cd87244e2888f0e606b164893a68f2866c69ea036184b75d612cb866"
+      "sha256": "4e7fd32953d29c178787c6c8cb0b6aa6fa95074cee708f90ae4560924eb7b798"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "e7871ed6839b5992e44996169770c2441bb72e2bc743162ad0eaecc3fb0b7e33"
+      "sha256": "b93391abfe35818db125e23b8bf14371e4d1a0b467288348fbababd33e4634bb"
     }
   ],
   "parameters": [

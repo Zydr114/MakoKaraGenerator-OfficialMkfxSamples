@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "firefly-meadow",
+    "font": "embedded",
+    "audioAnalysis": "synthetic-120bpm"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "beat-pulse-backglow",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "firefly-meadow" }
+    }
+  ]
+}

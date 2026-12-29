@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:19dbdbc86b4e64c1867e665eb5c5150330308fa7acea458db3b46feb195ab707",
-  "archiveSizeBytes": 6254,
-  "archiveSha256": "8b4a60e274a45e807dd310dff6616ee89e51a12287ce2b234df5937527bf724b",
+  "revision": "sha256:f1c66ed44e9febda3369bdafc5163d606ab4cc59d54f3eba7871a044f73f18c0",
+  "archiveSizeBytes": 5956,
+  "archiveSha256": "bab89a4a9c52e9caf9ae06575417e183c6958d67861265121e125bb0081b9c4f",
   "lineExitDurationUs": 1100000,
   "requires": [
     "token.affine",
@@ -97,11 +97,11 @@
   ],
   "parameters": [
     {
-      "default": 18,
+      "default": 18.0,
       "id": "starRadiusPx",
       "label": "星芒半径",
-      "max": 48,
-      "min": 6,
+      "max": 48.0,
+      "min": 6.0,
       "type": "number",
       "unit": "px"
     },
@@ -109,17 +109,17 @@
       "default": 1.8,
       "id": "webWidthPx",
       "label": "星轨连线宽度",
-      "max": 6,
+      "max": 6.0,
       "min": 0.5,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 14,
+      "default": 14.0,
       "id": "orbitSpreadPx",
       "label": "星点偏移幅度",
-      "max": 40,
-      "min": 0,
+      "max": 40.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -127,24 +127,24 @@
       "default": 1.8,
       "id": "spinSpeed",
       "label": "星芒自转速度",
-      "max": 6,
-      "min": 0,
+      "max": 6.0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 1.12,
+      "default": 1.05,
       "id": "peakScale",
       "label": "重音缩放",
       "max": 1.6,
-      "min": 1,
+      "min": 1.0,
       "type": "number"
     },
     {
-      "default": 12,
+      "default": 8.0,
       "id": "glowBlurPx",
       "label": "星光辉光半径",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -153,7 +153,7 @@
         "a": 0.95,
         "b": 0.42,
         "g": 0.84,
-        "r": 1
+        "r": 1.0
       },
       "id": "goldColor",
       "label": "星辉金色",
@@ -175,15 +175,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 651,
-      "sha256": "d46b5ddd0e4f02df4395f1a4dc0c9694ba5be9d1df82fad8c27d342621a29a1f"
+      "sizeBytes": 147,
+      "sha256": "f4816105df6e60a063d8aaf8ef1b8042ae093eec9a30523345c298d136f071ee"
     },
     {
       "path": "src/ConstellationStarweb.cs",
       "role": "csharp",
-      "sizeBytes": 19089,
-      "sha256": "de21277df92fe09a1194e9860be0e0b0e7030e55e15bc116d6034abf63f8d87b"
+      "sizeBytes": 19291,
+      "sha256": "1d865a7367176ddb9c6475d7e99a5bd7797c8d1ba022dd7f9142ee2b7fadd62d"
     }
   ],
-  "readme": "# 星座连线星图 (`mako.constellation-starweb`)\n\n基于 SDK 2.10 `visuals.segments`、`visuals.dots`、`visuals.instances` 与 `visuals.layers.extended` 扩展分层实现的星空连线装饰效果：\n\n- **动态星网**：在字符锚点周边排布自转四角星芒并自动连接邻近星点，构筑错落有致的星座连线网。\n- **重音呼吸与行退场**：起唱与重音时星芒轻微放大并点亮星辉，行尾提供 1.1 秒柔顺星散退场。\n- **核心参数**：支持调节星芒半径、星轨连线宽度、星点偏移幅度、星芒自转速度、重音缩放、星光辉光半径以及星辉金/星云青双色。\n"
+  "readme": "# 星座连线星图\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

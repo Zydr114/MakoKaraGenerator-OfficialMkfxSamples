@@ -1,0 +1,108 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.chromatic-slice-pulse",
+  "name": "唱字切片错位脉冲",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ChromaticSlicePulse.cs",
+      "role": "csharp",
+      "sha256": "9e348f060fca006e5ca643dfdcf08f1a45f5202e7936f77c6acf45de374986cc"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4e708bdaf403b317020d91cef52181db804ad0c18d050d95498a9bc54f259605"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "sliceCount",
+      "type": "number",
+      "label": "水平切片层数",
+      "default": 6,
+      "min": 4,
+      "max": 8
+    },
+    {
+      "id": "maxOffsetPx",
+      "type": "number",
+      "label": "最大错位幅度",
+      "default": 16.0,
+      "min": 2.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "pulseDurationMs",
+      "type": "number",
+      "label": "冲击持续时间",
+      "default": 170.0,
+      "min": 120.0,
+      "max": 200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "sliceRandomness",
+      "type": "number",
+      "label": "切片密度随机度",
+      "default": 0.75,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "safePaddingPx",
+      "type": "number",
+      "label": "安全留边像素",
+      "default": 36.0,
+      "min": 16.0,
+      "max": 80.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "chromatic-slice-pulse",
+      "kind": "controller",
+      "name": "唱字切片错位脉冲",
+      "entryType": "ChromaticSlicePulse",
+      "parameters": [
+        "sliceCount",
+        "maxOffsetPx",
+        "pulseDurationMs",
+        "sliceRandomness",
+        "safePaddingPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "slice",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

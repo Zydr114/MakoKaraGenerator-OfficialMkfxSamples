@@ -1,0 +1,71 @@
+{
+  "graphVersion": 1,
+  "id": "rgb-micro-dispersion",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "offsetPx",
+    "angleDeg",
+    "pulseGain",
+    "chromaSat"
+  ],
+  "nodes": [
+    {
+      "id": "dispersion",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/rgb-micro-dispersion.program.json",
+      "children": {
+        "original": "input:original",
+        "glyph": "input:glyph"
+      },
+      "uniforms": {
+        "offsetPx": "parameter:offsetPx",
+        "angleDeg": "parameter:angleDeg",
+        "pulseGain": "parameter:pulseGain",
+        "chromaSat": "parameter:chromaSat"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 22, "maxExpandPx": 22, "maxSampleOffsetPx": 22 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:dispersion",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 22 },
+  "composite": { "mode": "sourceOver" }
+}

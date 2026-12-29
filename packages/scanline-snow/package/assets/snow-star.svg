@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="snowSoft" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="18" fill="url(#snowSoft)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.95">
+    <path d="M50 14 V86"/>
+    <path d="M18.8 32 L81.2 68"/>
+    <path d="M81.2 32 L18.8 68"/>
+    <path d="M50 32 L43 26 M50 32 L57 26"/>
+    <path d="M50 68 L43 74 M50 68 L57 74"/>
+    <path d="M34.4 41 L26 43 M34.4 41 L32 33"/>
+    <path d="M65.6 59 L74 57 M65.6 59 L68 67"/>
+    <path d="M65.6 41 L74 43 M65.6 41 L68 33"/>
+    <path d="M34.4 59 L26 57 M34.4 59 L32 67"/>
+  </g>
+</svg>

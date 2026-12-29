@@ -1,0 +1,181 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.spectrum-minimal-line",
+  "name": "极简音画波形线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SpectrumMinimalLine.cs",
+      "role": "csharp",
+      "sha256": "af0adbe7464e3c190ab826422242414b63d825af6900116993f8a78d653ab3ce"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "72e1c27d881dc16f21f46a9e1703599abb7c9d508681bbb7dc160256ac7b71db"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lineColor",
+      "type": "color",
+      "label": "波形线颜色",
+      "default": {
+        "r": 0.56,
+        "g": 0.90,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "maxAmplitudePx",
+      "type": "number",
+      "label": "最大波幅",
+      "default": 24.0,
+      "min": 6.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "lineWidthPx",
+      "type": "number",
+      "label": "线条粗细",
+      "default": 2.0,
+      "min": 0.8,
+      "max": 5.0,
+      "unit": "px"
+    },
+    {
+      "id": "baselineOffsetPx",
+      "type": "number",
+      "label": "基线垂直偏移",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "缺省BPM",
+      "default": 120.0,
+      "min": 60.0,
+      "max": 180.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "spectrum-minimal-line",
+      "kind": "controller",
+      "name": "极简音画波形线",
+      "entryType": "SpectrumMinimalLine",
+      "parameters": [
+        "lineColor",
+        "maxAmplitudePx",
+        "lineWidthPx",
+        "baselineOffsetPx",
+        "fallbackBpm"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "glow-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glow-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glow-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glow-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wave-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wave-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wave-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "wave-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "audio.spectrum",
+    "visuals.polyline",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

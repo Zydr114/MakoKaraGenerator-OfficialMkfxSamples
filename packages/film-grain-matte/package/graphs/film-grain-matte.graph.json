@@ -1,0 +1,54 @@
+{
+  "graphVersion": 1,
+  "id": "film-grain-matte",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "grainSize",
+    "grainStrength",
+    "highlightProtect",
+    "stepFps"
+  ],
+  "nodes": [
+    {
+      "id": "grain",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/film-grain-matte.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "grainSize": "parameter:grainSize",
+        "grainStrength": "parameter:grainStrength",
+        "highlightProtect": "parameter:highlightProtect",
+        "stepFps": "parameter:stepFps",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:grain",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -1,0 +1,120 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.arch-lens-warp",
+  "name": "唱字凸镜网格形变",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ArchLensWarp.cs",
+      "role": "csharp",
+      "sha256": "3abfd33e1b6b9e2b3c84b31dd1249a74d9c2aed87f5242a0bebaa53cb5359438"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3b386d6c6231b329cba042a64f66811c821e1e2a2093bb1c7ba9f863dedab4e1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lensScale",
+      "type": "number",
+      "label": "凸镜放大倍率",
+      "default": 1.26,
+      "min": 1.0,
+      "max": 1.85,
+      "unit": "倍"
+    },
+    {
+      "id": "domeLiftPx",
+      "type": "number",
+      "label": "球面凸起高度",
+      "default": 8.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "lensRadiusChars",
+      "type": "number",
+      "label": "透镜影响半径",
+      "default": 1.15,
+      "min": 0.5,
+      "max": 2.5,
+      "unit": "字"
+    },
+    {
+      "id": "gridDensity",
+      "type": "enum",
+      "label": "网格密度",
+      "default": "8x4",
+      "values": [
+        {
+          "value": "8x4",
+          "label": "8×4（经典凸镜）"
+        },
+        {
+          "value": "12x6",
+          "label": "12×6（精细球面）"
+        },
+        {
+          "value": "6x3",
+          "label": "6×3（轻量网格）"
+        }
+      ]
+    },
+    {
+      "id": "smoothness",
+      "type": "number",
+      "label": "回弹平滑度",
+      "default": 0.55,
+      "min": 0.1,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "arch-lens-warp",
+      "kind": "controller",
+      "name": "唱字凸镜网格形变",
+      "entryType": "ArchLensWarp",
+      "parameters": [
+        "lensScale",
+        "domeLiftPx",
+        "lensRadiusChars",
+        "gridDensity",
+        "smoothness"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "warp",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.warp",
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.warp",
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

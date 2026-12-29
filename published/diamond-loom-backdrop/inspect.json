@@ -1,0 +1,204 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.diamond-loom-backdrop",
+  "name": "菱阵点纹衬底",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8541051d4fd838de676b283804ca7b94b6dd676b695593da88b8dcdcf9cad673",
+  "archiveSizeBytes": 5171,
+  "archiveSha256": "169689700fc8173e251b908f97072d4e9f5a628e8156376a888f9f9eccaec571",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.polyline",
+    "visuals.mesh2d",
+    "visuals.instances",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "diamond-loom-backdrop",
+      "kind": "controller",
+      "name": "菱阵点纹衬底",
+      "entryType": "DiamondLoomBackdrop",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "loomDensity",
+        "wireColor",
+        "dotRadiusPx",
+        "backdropOpacity"
+      ],
+      "outputs": [
+        {
+          "id": "frame-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "frame-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "frame-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "frame-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "loom-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "loom-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "loom-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "loom-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "dots-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "dots-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "dots-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "dots-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 5,
+      "id": "loomDensity",
+      "label": "菱阵密度",
+      "max": 10,
+      "min": 2,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 0.78,
+        "b": 1.0,
+        "g": 0.86,
+        "r": 0.42
+      },
+      "id": "wireColor",
+      "label": "线框颜色",
+      "type": "color"
+    },
+    {
+      "default": 2.4,
+      "id": "dotRadiusPx",
+      "label": "点阵半径",
+      "max": 6.0,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.62,
+      "id": "backdropOpacity",
+      "label": "衬底不透明度",
+      "max": 1.0,
+      "min": 0.05,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 581,
+      "sha256": "193c3cd75025d5e903fe0829763fb03f6b2b7529dad6a9962204ece3ae3f5b67"
+    },
+    {
+      "path": "src/DiamondLoomBackdrop.cs",
+      "role": "csharp",
+      "sizeBytes": 15977,
+      "sha256": "1396cb4faf9720756c68ace88195edc239c2569572660974a49841edb686782e"
+    }
+  ],
+  "readme": "# 菱阵点纹衬底（`mako.diamond-loom-backdrop`）\n\n基于 SDK 2.10 `VisualLayer.BehindLine`（`visuals.polyline`、`visuals.instances`、`visuals.mesh2d`、`visuals.layers.extended`）的纯后景几何衬底效果。\n\n- 使用 `DrawPolyline` 绘制菱形外框、`DrawMesh2D` 绘制半透明连锁菱阵与延伸导引线，并采用预建 `Mesh.Circle` + `DrawInstances` 在 `BehindLine` 层绘制两侧渐隐点阵。\n- 100% 透明安全、不依赖背景媒体、不接管文字入退场或缩放，适合作为都市电子、流行或舞台字幕的静谧几何背景。\n"
+}

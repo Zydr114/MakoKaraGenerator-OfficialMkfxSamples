@@ -1,0 +1,35 @@
+{
+  "slug": "soft-float-breath",
+  "packageId": "mako.soft-float-breath",
+  "title": "柔和起唱微浮呼吸",
+  "subtitle": "Soft Float & Breath",
+  "summary": "抒情慢歌首选的克制唱字强调：演唱时轻盈上浮、微幅呼吸放大并叠加柔和边光，支持落回基线或保留微浮余韵。",
+  "category": "controller",
+  "tags": [
+    "抒情慢歌",
+    "柔和微浮",
+    "呼吸发光",
+    "高可读性"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 14,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情慢歌 / ED",
+    "民谣木吉他",
+    "极简高端 MV"
+  ],
+  "verifiedAt": "2026-12-30"
+}

@@ -8,7 +8,7 @@
       "type": "color",
       "availability": "required",
       "backgroundRequirement": "none",
-      "space": "line",
+      "space": "canvas",
       "capture": {
         "includeRuby": true,
         "includeStroke": true,
@@ -45,16 +45,25 @@
       "uniforms": {
         "glossIntensity": "parameter:glossIntensity",
         "focusU": 0.5,
-        "focusWidth": 0.22,
+        "focusWidth": 1.5,
         "sheenColor": "parameter:sheenColor"
       },
       "outputType": "color",
       "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
       "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:gloss",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
     }
   ],
-  "output": "node:gloss",
+  "output": "node:fit",
   "anchorMode": "ColorOnly",
-  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 30 },
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 30 },
   "composite": { "mode": "sourceOver" }
 }

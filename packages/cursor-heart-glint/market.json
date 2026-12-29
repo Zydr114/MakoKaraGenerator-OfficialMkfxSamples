@@ -1,0 +1,39 @@
+{
+  "slug": "cursor-heart-glint",
+  "packageId": "mako.cursor-heart-glint",
+  "title": "扫字恋心微光",
+  "subtitle": "Cursor Heart Glint",
+  "summary": "沿扫字前沿浮出透亮渐变小爱心与碎钻微闪，克制点缀不遮挡歌词。",
+  "description": "甜歌、情歌与偶像应援向高频实用扫字粒子包。随播放头推进轻盈浮出透亮小爱心与碎钻光点，支持文字前后景穿插及甜心/冰白双色调节。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "爱心微光",
+    "甜歌向",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "star",
+    "spark",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 29,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "甜歌告白与情歌对唱",
+    "偶像应援与萌系歌曲",
+    "任意效果无冲突叠用"
+  ],
+  "previewNotes": "雨后站台蓝调背景展示渐变小爱心与碎钻微闪沿扫字线浮升效果。",
+  "verifiedAt": "2026-12-30"
+}

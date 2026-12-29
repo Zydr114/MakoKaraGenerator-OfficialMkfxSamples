@@ -1,0 +1,115 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.ambient-twinkle-bed",
+  "name": "背景微闪星光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2d710b2fb44b44241927f3d387d3499aa4abcae10425331ed90f241df4ff5ae3",
+  "archiveSizeBytes": 4202,
+  "archiveSha256": "3b27263bb92b3691ad326dbf5b0984eec11921741258c677750c29c736cf711c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "ambient-twinkle-bed",
+      "kind": "controller",
+      "name": "背景微闪星光",
+      "entryType": "AmbientTwinkleBed",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "starCount",
+        "twinkleSpeed",
+        "starColor",
+        "spreadPx"
+      ],
+      "outputs": [
+        {
+          "id": "stars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 18,
+      "id": "starCount",
+      "label": "星点数量",
+      "max": 48,
+      "min": 4,
+      "type": "integer"
+    },
+    {
+      "default": 2.4,
+      "id": "twinkleSpeed",
+      "label": "闪烁速率",
+      "max": 6.0,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.72,
+        "g": 0.92,
+        "r": 0.96
+      },
+      "id": "starColor",
+      "label": "星光色调",
+      "type": "color"
+    },
+    {
+      "default": 44.0,
+      "id": "spreadPx",
+      "label": "分布外扩范围",
+      "max": 120.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 239,
+      "sha256": "2e802ec37cc123356b7e8dd256a87d89de4f739b5899c5537ca4867149635aa1"
+    },
+    {
+      "path": "assets/star-twinkle.svg",
+      "role": "svg",
+      "sizeBytes": 952,
+      "sha256": "e555c93edf4441cb96dd461b7a6a07a782383bf19b6ba0012a7cb72e3de5aa4e"
+    },
+    {
+      "path": "resources/star-twinkle.json",
+      "role": "svgResource",
+      "sizeBytes": 359,
+      "sha256": "bba62788ff179fe48af3d9623c0ee862ec27f0ace00297945371f2290aaeb0a6"
+    },
+    {
+      "path": "src/AmbientTwinkleBed.cs",
+      "role": "csharp",
+      "sizeBytes": 6160,
+      "sha256": "abdf878448b7e440f27e719e4cf398dcfa6430b710767455ee617cb73f892aff"
+    }
+  ],
+  "readme": "# 背景微闪星光（Ambient Twinkle Bed）\n\n通过 SVG 图集在歌词后景铺设原地呼吸闪烁的静态星芒点阵，随歌词行平滑显隐，不含任何发射或飘散粒子，可与扫字星光或飘落粒子自由叠用。\n"
+}

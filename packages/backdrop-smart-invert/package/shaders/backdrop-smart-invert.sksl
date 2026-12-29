@@ -1,0 +1,55 @@
+#include <mako/math>
+#include <mako/color>
+
+uniform shader background;
+uniform shader coverage;
+uniform int isComplementary;
+uniform float contrast;
+uniform float colorKeep;
+uniform float rimGuard;
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    half4 bg = background.eval(coord);
+    float3 bgRgb = bg.a > 0.001 ? clamp(float3(bg.rgb) / float(bg.a), 0.0, 1.0) : float3(0.06, 0.08, 0.12);
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.6, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    // Perceptual luminance via OKLCH L & Rec.709
+    float3 bgLch = rgbToOklch(bgRgb);
+    float luma = dot(bgRgb, float3(0.2126, 0.7152, 0.0722));
+    float halfBand = 0.5 / max(contrast, 1.0);
+    float threshold = 0.48;
+    float tLight = smoothstep(threshold - halfBand, threshold + halfBand, luma);
+
+    // High-contrast monochrome anchor (white on dark, deep ink on light)
+    float3 onDarkCol = float3(0.97, 0.98, 1.0);
+    float3 onLightCol = float3(0.06, 0.07, 0.10);
+    float3 stepMono = mix(onDarkCol, onLightCol, tLight);
+
+    // Complementary chromatic inverse in OKLCH + RGB difference blend
+    float3 compRgb = clamp(float3(1.0) - bgRgb, 0.0, 1.0);
+    float3 compBoost = mix(stepMono, compRgb, clamp(colorKeep, 0.0, 1.0));
+
+    float3 baseOut = (isComplementary != 0) ? compBoost : stepMono;
+
+    // Sung state subtly increases contrast punch & adds crisp anti-halo rim guard
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float edgeBand = 1.0 - smoothstep(0.0, 3.2, edgeDist);
+    float3 guardCol = mix(onDarkCol, onLightCol, step(0.5, luma));
+    float3 outRgb = mix(baseOut, guardCol, edgeBand * clamp(rimGuard, 0.0, 1.0) * (0.28 + 0.25 * sungMask));
+
+    // Crisp sweep frontier invert-pulse
+    outRgb = mix(outRgb, float3(1.0) - outRgb * 0.4, frontier * 0.45);
+    outRgb = clamp(outRgb, 0.0, 1.0);
+
+    half alpha = clamp(cov, 0.0, 1.0);
+    return half4(half3(outRgb) * alpha, alpha);
+}

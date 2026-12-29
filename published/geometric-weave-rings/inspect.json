@@ -1,0 +1,197 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.geometric-weave-rings",
+  "name": "几何织线微环",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3dbd19c2890e9cbae0e76ccfbf66ca57476e3005d6d0cea2410019368688f889",
+  "archiveSizeBytes": 6580,
+  "archiveSha256": "5af8e00aef68aa9ef7c65e06b0edad28273fb9bc1db3310b99252eade0615d51",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "audio.rhythm",
+    "visuals.polyline",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "geometric-weave-rings",
+      "kind": "controller",
+      "name": "几何织线微环",
+      "entryType": "GeometricWeaveRings",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "weaveStyle",
+        "ringCount",
+        "lineColor",
+        "beatExpand",
+        "fallbackBpm"
+      ],
+      "outputs": [
+        {
+          "id": "ring-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ring-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ring-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ring-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "auto",
+      "id": "weaveStyle",
+      "label": "织线构型",
+      "type": "enum",
+      "values": [
+        {
+          "label": "五态轮转",
+          "value": "auto"
+        },
+        {
+          "label": "同心轨环",
+          "value": "orbital"
+        },
+        {
+          "label": "对分织线",
+          "value": "lattice"
+        },
+        {
+          "label": "框角呼应",
+          "value": "bracket"
+        },
+        {
+          "label": "十字游标",
+          "value": "crosshair"
+        }
+      ]
+    },
+    {
+      "default": 3,
+      "id": "ringCount",
+      "label": "几何环数",
+      "max": 5,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": {
+        "a": 0.84,
+        "b": 1.0,
+        "g": 0.94,
+        "r": 0.72
+      },
+      "id": "lineColor",
+      "label": "主线条色",
+      "type": "color"
+    },
+    {
+      "default": 0.28,
+      "id": "beatExpand",
+      "label": "节拍展开幅度",
+      "max": 0.8,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 120.0,
+      "id": "fallbackBpm",
+      "label": "缺省 BPM",
+      "max": 200.0,
+      "min": 60.0,
+      "type": "number",
+      "unit": "BPM"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 565,
+      "sha256": "848e8a66450270ef1a876c573f5938646cbb18182fc98e56519053f41bbc02dd"
+    },
+    {
+      "path": "src/GeometricWeaveRings.cs",
+      "role": "csharp",
+      "sizeBytes": 19836,
+      "sha256": "8602fefa18e0791d6641c8122042a1a064f577e2d74263312320bd37a3eb9c06"
+    }
+  ],
+  "readme": "# 几何织线微环（`mako.geometric-weave-rings`）\n\n基于 SDK 2.10 `VisualLayer.BehindLine`（`audio.rhythm`、`visuals.polyline`、`visuals.mesh2d`、`visuals.layers.extended`）的纯后景节拍几何织线特效。\n\n- 彻底不接管文字本体入退场或字形变换，仅在文字正后方绘制同心几何细线环与五态织线构型（轨环、对分织线、框角、十字游标、双弧轮转）。\n- 优先读取主音轨 `Audio.Rhythm.Beats()` 节拍事件，无音轨或静音片段自动回退至可调 `fallbackBpm`，100% 透明安全。\n"
+}

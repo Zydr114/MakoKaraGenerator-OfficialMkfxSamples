@@ -1,0 +1,147 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.warm-washi-paper",
+  "name": "温润和纸肌理",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/warm-washi-paper.graph.json",
+      "role": "graph",
+      "sha256": "23ed240b0152dfb49f72ccdae98959b4644dfb0f460cd44d76a67d23192b1fa3"
+    },
+    {
+      "path": "shaders/warm-washi-paper.program.json",
+      "role": "shaderProgram",
+      "sha256": "06f505322e2434ccda7536eb398bcf0d4c37f38425c4328ce288fa77b418257c"
+    },
+    {
+      "path": "shaders/warm-washi-paper.sksl",
+      "role": "shader",
+      "sha256": "a9f8e237ddf3e4853c92e0a32b3356d549df7c13cdf04ed81bfc475297d5a09d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2f83348109a4b6d3fb7a6c16a4a3e434f55668563ce7a65cd47c92e034e85307"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "darkInkMode",
+      "type": "boolean",
+      "label": "亮底深墨模式",
+      "default": true
+    },
+    {
+      "id": "unsungColor",
+      "type": "color",
+      "label": "未唱纸色",
+      "default": {
+        "r": 0.96,
+        "g": 0.93,
+        "b": 0.87,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sungColor",
+      "type": "color",
+      "label": "已唱染暖",
+      "default": {
+        "r": 1.0,
+        "g": 0.90,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "fiberDensity",
+      "type": "number",
+      "label": "纤维密度",
+      "default": 0.75,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "edgeSoftness",
+      "type": "number",
+      "label": "纸边柔和度",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "warm-washi-paper",
+      "kind": "material",
+      "name": "温润和纸肌理",
+      "graph": "graphs/warm-washi-paper.graph.json",
+      "parameters": [
+        "darkInkMode",
+        "unsungColor",
+        "sungColor",
+        "fiberDensity",
+        "edgeSoftness"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#453B35FF"
+            },
+            {
+              "offset": 0.5,
+              "color": "#8C3D2EFF"
+            },
+            {
+              "offset": 1,
+              "color": "#F5EDE0FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

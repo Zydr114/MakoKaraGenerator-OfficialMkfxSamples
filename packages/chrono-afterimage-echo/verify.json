@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "polar-lights",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -12,6 +12,16 @@
     {
       "name": "default",
       "exportId": "chrono-afterimage-echo",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "polar-lights" },
+      "overrides": {}
+    },
+    {
+      "name": "shutter-synergy",
+      "exportId": "chrono-afterimage-echo",
+      "layout": "single",
+      "background": "polar-lights",
       "mount": "instance",
       "binding": "project",
       "overrides": {}

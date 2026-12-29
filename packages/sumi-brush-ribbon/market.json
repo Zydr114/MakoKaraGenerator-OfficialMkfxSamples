@@ -3,34 +3,35 @@
   "packageId": "mako.sumi-brush-ribbon",
   "title": "狂草飞白笔触带",
   "subtitle": "Sumi Brush Ribbon",
-  "summary": "利用 SDK 2.5 笔触缎带图元沿演唱轨迹挥洒豪迈狂草主带、枯笔飞白丝缕与朱砂飞墨溅射。",
+  "summary": "沿演唱轨迹挥洒狂草墨带、枯笔飞白丝缕与朱砂飞墨溅射，优化弱侵入微缩参数，轻松叠用国风入退场。",
   "category": "controller",
   "tags": [
-    "狂草笔触",
-    "飞白缎带",
-    "水墨国风",
-    "飞墨溅射"
+    "水墨",
+    "狂草",
+    "飞白",
+    "国风",
+    "透明安全"
   ],
   "uses": [
     "composite"
   ],
   "looks": [
     "ink",
-    "ribbon",
-    "crimson"
+    "ribbon"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 14,
+  "featuredOrder": 41,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "国风豪迈",
-    "戏腔古风",
-    "和风摇滚"
-  ]
+    "国风古韵",
+    "和风抒情",
+    "书法舞台",
+    "水墨MV"
+  ],
+  "verifiedAt": "2026-12-30"
 }

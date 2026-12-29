@@ -1,0 +1,191 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.slant-rain-threads",
+  "name": "斜雨细丝风幕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:18536ff1f4a02e0a1383dd1ff24a3aa1f6ea4fc11f3a27dccea46656f0681017",
+  "archiveSizeBytes": 5390,
+  "archiveSha256": "941db7d8d25ea282dcb067c68ae6f964eef3e2304393ce7b9d839a6a9d4a400b",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [
+    {
+      "id": "enter-rain",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-rain",
+      "kind": "burst",
+      "maxLifetimeUs": 4500000
+    }
+  ],
+  "exports": [
+    {
+      "id": "slant-rain-threads",
+      "kind": "controller",
+      "name": "斜雨细丝风幕",
+      "entryType": "SlantRainThreads",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rainDensity",
+        "slantDeg",
+        "threadLengthPx",
+        "fallSpeedPx",
+        "rainColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "enter-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "threads-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "threads-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "mist-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "mist-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 30,
+      "id": "rainDensity",
+      "label": "雨幕密度",
+      "max": 72,
+      "min": 8,
+      "type": "integer",
+      "unit": "丝"
+    },
+    {
+      "default": 18.0,
+      "id": "slantDeg",
+      "label": "斜风倾角",
+      "max": 45.0,
+      "min": -45.0,
+      "type": "number",
+      "unit": "°"
+    },
+    {
+      "default": 54.0,
+      "id": "threadLengthPx",
+      "label": "雨丝长度",
+      "max": 130.0,
+      "min": 18.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 520.0,
+      "id": "fallSpeedPx",
+      "label": "下落速度",
+      "max": 1100.0,
+      "min": 180.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": {
+        "a": 0.65,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.78
+      },
+      "id": "rainColor",
+      "label": "雨丝色调",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景占比",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后双层",
+          "value": "mixed"
+        },
+        {
+          "label": "仅文字后",
+          "value": "behind"
+        },
+        {
+          "label": "仅文字前",
+          "value": "above"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 246,
+      "sha256": "893cb7e99c9d3bbb4776fc3141c6ceb7086df57aba0e4b9644fc8fe08b48575e"
+    },
+    {
+      "path": "src/SlantRainThreads.cs",
+      "role": "csharp",
+      "sizeBytes": 14879,
+      "sha256": "37bbbe673dc2f72fe49a898c5a5ddfbb46d461116e8e96c65dcddb67b3f683d2"
+    }
+  ],
+  "readme": "# 斜雨细丝风幕 (Slant Rain Threads)\n\nSDK 2.10 纯粒子氛围效果包：由 `BindingEntered` 与 `TokenStarted` 驱动覆盖整行空域的双层斜雨细丝与微雾微粒，半透明冷峻雨幕支持字高自适应与零侵入叠用。\n"
+}

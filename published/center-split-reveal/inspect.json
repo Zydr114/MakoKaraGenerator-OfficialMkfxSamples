@@ -1,0 +1,125 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.center-split-reveal",
+  "name": "中轴对开显隐",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a86b927f5b3b2af870aebb0698aba35dc1ff77ce5d78f9cfa43603642c65f450",
+  "archiveSizeBytes": 3273,
+  "archiveSha256": "bc19d0f68c9f60e16bd608ad3e99aedb5d673bbd1d392f72284469187c37bfdc",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "center-split-reveal",
+      "kind": "controller",
+      "name": "中轴对开显隐",
+      "entryType": "CenterSplitReveal",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "spreadPx",
+        "enterDirection",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 54.0,
+      "id": "spreadPx",
+      "label": "对称滑距",
+      "max": 240.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": "centerOut",
+      "id": "enterDirection",
+      "label": "入场展开方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "自中线向外展开",
+          "value": "centerOut"
+        },
+        {
+          "label": "自两侧向中线合拢",
+          "value": "edgesIn"
+        }
+      ]
+    },
+    {
+      "default": 32.0,
+      "id": "staggerMs",
+      "label": "对称错峰",
+      "max": 100.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 460.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1400.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 520.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1400.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 213,
+      "sha256": "8e92debf67aea931295fd616e1081de9dd885c444d1877b489513cfb7e944f6c"
+    },
+    {
+      "path": "src/CenterSplitReveal.cs",
+      "role": "csharp",
+      "sizeBytes": 8423,
+      "sha256": "2cd7eba690becc0a160f92cf4e18e07f5e32fadff57c9a724879b5a5897175db"
+    }
+  ],
+  "readme": "# 中轴对开显隐 (Center Split Reveal)\n\n以整行水平中点为轴对称展开与收敛的基础出入场控制器，支持由内向外或由外向内两种入场方向，退场对称向中线合拢消隐。\n"
+}

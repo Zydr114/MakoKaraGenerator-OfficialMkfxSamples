@@ -1,0 +1,125 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.pop-halftone-dots",
+  "name": "波普半调网点",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3c149eb30f2569f463c4d16e492e1b6bfefdccdff9e06308feb34a9dfcae5c05",
+  "archiveSizeBytes": 4205,
+  "archiveSha256": "651d26d18ab604afdcde5614a7bfcb2d3ff07c670857031939432b9110a346a2",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pop-halftone-dots",
+      "kind": "material",
+      "name": "波普半调网点",
+      "graph": "graphs/pop-halftone-dots.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "dotShape",
+        "dotPitchPx",
+        "unsungColor",
+        "sungColor",
+        "misregisterPx"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0,
+      "id": "dotShape",
+      "label": "网点形状(0圆/1菱/2星)",
+      "max": 2,
+      "min": 0,
+      "type": "integer"
+    },
+    {
+      "default": 6.0,
+      "id": "dotPitchPx",
+      "label": "网点间距",
+      "max": 14.0,
+      "min": 3.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.48,
+        "g": 0.16,
+        "r": 0.96
+      },
+      "id": "unsungColor",
+      "label": "未唱主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.16,
+        "g": 0.84,
+        "r": 1.0
+      },
+      "id": "sungColor",
+      "label": "已唱高亮色",
+      "type": "color"
+    },
+    {
+      "default": 1.6,
+      "id": "misregisterPx",
+      "label": "错版色偏",
+      "max": 6.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 186,
+      "sha256": "ba852eb71fdc1a577144296fb73ca2e0b2ddb56ed4cddea647eed6182db244f0"
+    },
+    {
+      "path": "graphs/pop-halftone-dots.graph.json",
+      "role": "graph",
+      "sizeBytes": 1865,
+      "sha256": "c022b38d9ef86daa486578d077d77e976f4d5885473754d1b6f4b78d31249e56"
+    },
+    {
+      "path": "shaders/pop-halftone-dots.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 434,
+      "sha256": "710ea6209086cedd0433651b867f43e3dcc35d3be7d9a60f707ae76f8c8298c8"
+    },
+    {
+      "path": "shaders/pop-halftone-dots.sksl",
+      "role": "shader",
+      "sizeBytes": 4128,
+      "sha256": "60e57cc3bc8dc72468cef8b6762871fa5d07ff017c8196bb46bb7c5e37db4b83"
+    }
+  ],
+  "readme": "# 波普半调网点\n\n解析抗锯齿的波普漫画与孔版印刷网点材质，支持圆点/菱形/星芒切换、纵向疏密渐变与 CMYK 错版色偏，100% 透明原生一致。\n"
+}

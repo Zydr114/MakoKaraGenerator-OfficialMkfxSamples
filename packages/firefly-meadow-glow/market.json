@@ -1,0 +1,39 @@
+{
+  "slug": "firefly-meadow-glow",
+  "packageId": "mako.firefly-meadow-glow",
+  "title": "萤火虫浮光",
+  "subtitle": "Firefly Meadow Glow",
+  "summary": "暖绿与金珀色萤火虫沿旋度噪声曲线在歌词周遭巡游，呈现多层柔晕与呼吸明灭。",
+  "description": "面向仲夏夜、森林民谣与治愈抒情曲目打造的氛围萤火粒子包。结合 `Motion.CurlNoise` 旋度漂移与核心亮斑加外围柔晕的多层 `Dot` 渲染，在歌词前后景缓慢游走呼吸，零侵入文字样式。",
+  "category": "controller",
+  "tags": [
+    "萤火虫",
+    "旋度噪声",
+    "呼吸闪烁",
+    "光晕微粒",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "spark",
+    "star",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 33,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "仲夏夜与森林意境",
+    "民谣吉他与抒情慢歌",
+    "多效果无冲突叠加"
+  ],
+  "previewNotes": "萤火草甸夜景展示暖绿金珀萤火虫沿歌词周遭旋度游走并呼吸明灭。",
+  "verifiedAt": "2026-12-30"
+}

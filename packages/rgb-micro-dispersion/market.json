@@ -1,0 +1,36 @@
+{
+  "slug": "rgb-micro-dispersion",
+  "packageId": "mako.rgb-micro-dispersion",
+  "title": "RGB 微色散",
+  "subtitle": "RGB Micro Dispersion",
+  "summary": "克制的光学微距棱镜色散，字芯保持稳定锐利不重影，笔画外缘流露精致红青色边并随扫字脉冲呼吸。",
+  "category": "graph",
+  "tags": [
+    "色散",
+    "棱镜",
+    "光学",
+    "百搭",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 34,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子流行",
+    "都市抒情",
+    "光学质感",
+    "现代MV"
+  ],
+  "verifiedAt": "2026-12-30"
+}

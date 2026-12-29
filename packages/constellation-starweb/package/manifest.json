@@ -9,12 +9,12 @@
     {
       "path": "src/ConstellationStarweb.cs",
       "role": "csharp",
-      "sha256": "de21277df92fe09a1194e9860be0e0b0e7030e55e15bc116d6034abf63f8d87b"
+      "sha256": "1d865a7367176ddb9c6475d7e99a5bd7797c8d1ba022dd7f9142ee2b7fadd62d"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "d46b5ddd0e4f02df4395f1a4dc0c9694ba5be9d1df82fad8c27d342621a29a1f"
+      "sha256": "f4816105df6e60a063d8aaf8ef1b8042ae093eec9a30523345c298d136f071ee"
     }
   ],
   "parameters": [
@@ -57,7 +57,7 @@
       "id": "peakScale",
       "type": "number",
       "label": "重音缩放",
-      "default": 1.12,
+      "default": 1.05,
       "min": 1.0,
       "max": 1.6
     },
@@ -65,7 +65,7 @@
       "id": "glowBlurPx",
       "type": "number",
       "label": "星光辉光半径",
-      "default": 12.0,
+      "default": 8.0,
       "min": 0.0,
       "max": 36.0,
       "unit": "px"

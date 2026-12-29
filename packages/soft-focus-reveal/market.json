@@ -1,0 +1,35 @@
+{
+  "slug": "soft-focus-reveal",
+  "packageId": "mako.soft-focus-reveal",
+  "title": "柔焦显影",
+  "subtitle": "Soft Focus Reveal",
+  "summary": "电影感失焦渐清显影出入场：仅在入退场窗口施加高斯柔焦并附全画布 fit 防裁切，演唱驻留期零模糊透传原字。",
+  "category": "hybrid",
+  "tags": [
+    "柔焦显影",
+    "高斯模糊",
+    "电影感",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "blur",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 18,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电影抒情",
+    "都市夜景",
+    "情感叙事"
+  ],
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,183 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.directional-fade",
+  "name": "方向淡入淡出",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DirectionalFade.cs",
+      "role": "csharp",
+      "sha256": "8fa81613f578b59c8ef2c7d4190b2a0c8b99e05f01394968b3588f2e030dc83a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c3396d4017563b20d025e7a4a491148087e4263f428b745fcd759e6c52e06423"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterDirection",
+      "type": "enum",
+      "label": "入场方向",
+      "default": "fromBottom",
+      "values": [
+        {
+          "value": "none",
+          "label": "原地柔淡"
+        },
+        {
+          "value": "fromLeft",
+          "label": "自左滑入"
+        },
+        {
+          "value": "fromRight",
+          "label": "自右滑入"
+        },
+        {
+          "value": "fromTop",
+          "label": "自上落入"
+        },
+        {
+          "value": "fromBottom",
+          "label": "自下上浮"
+        }
+      ]
+    },
+    {
+      "id": "exitDirection",
+      "type": "enum",
+      "label": "退场方向",
+      "default": "toTop",
+      "values": [
+        {
+          "value": "none",
+          "label": "原地柔淡"
+        },
+        {
+          "value": "toLeft",
+          "label": "向左滑出"
+        },
+        {
+          "value": "toRight",
+          "label": "向右滑出"
+        },
+        {
+          "value": "toTop",
+          "label": "向上浮出"
+        },
+        {
+          "value": "toBottom",
+          "label": "向下落出"
+        }
+      ]
+    },
+    {
+      "id": "enterDistancePx",
+      "type": "number",
+      "label": "入场滑距",
+      "default": 28.0,
+      "min": 0.0,
+      "max": 240.0,
+      "unit": "px"
+    },
+    {
+      "id": "exitDistancePx",
+      "type": "number",
+      "label": "退场滑距",
+      "default": 24.0,
+      "min": 0.0,
+      "max": 240.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 450.0,
+      "min": 0.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 450.0,
+      "min": 0.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterCurve",
+      "type": "curve",
+      "label": "入场曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeOut"
+      }
+    },
+    {
+      "id": "exitCurve",
+      "type": "curve",
+      "label": "退场曲线",
+      "default": {
+        "kind": "easing",
+        "easing": "easeInOut"
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "directional-fade",
+      "kind": "controller",
+      "name": "方向淡入淡出",
+      "entryType": "DirectionalFade",
+      "parameters": [
+        "enterDirection",
+        "exitDirection",
+        "enterDistancePx",
+        "exitDistancePx",
+        "enterDurationMs",
+        "exitDurationMs",
+        "enterCurve",
+        "exitCurve"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1500000
+  },
+  "emitters": []
+}

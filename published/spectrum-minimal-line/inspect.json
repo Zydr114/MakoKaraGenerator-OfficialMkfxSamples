@@ -1,0 +1,178 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.spectrum-minimal-line",
+  "name": "极简音画波形线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f952e5b096e284bc733116ab2855cf40baa064c92e3816ebff930b1cf15c6384",
+  "archiveSizeBytes": 4085,
+  "archiveSha256": "890e7477b46ed92200d1054e58967556b726da1aa03c9b918df264d6015b46c6",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "audio.spectrum",
+    "visuals.polyline",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "spectrum-minimal-line",
+      "kind": "controller",
+      "name": "极简音画波形线",
+      "entryType": "SpectrumMinimalLine",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "lineColor",
+        "maxAmplitudePx",
+        "lineWidthPx",
+        "baselineOffsetPx",
+        "fallbackBpm"
+      ],
+      "outputs": [
+        {
+          "id": "glow-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glow-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glow-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glow-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "wave-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "wave-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "wave-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "wave-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.56
+      },
+      "id": "lineColor",
+      "label": "波形线颜色",
+      "type": "color"
+    },
+    {
+      "default": 24.0,
+      "id": "maxAmplitudePx",
+      "label": "最大波幅",
+      "max": 64.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 2.0,
+      "id": "lineWidthPx",
+      "label": "线条粗细",
+      "max": 5.0,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14.0,
+      "id": "baselineOffsetPx",
+      "label": "基线垂直偏移",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 120.0,
+      "id": "fallbackBpm",
+      "label": "缺省BPM",
+      "max": 180.0,
+      "min": 60.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 239,
+      "sha256": "72e1c27d881dc16f21f46a9e1703599abb7c9d508681bbb7dc160256ac7b71db"
+    },
+    {
+      "path": "src/SpectrumMinimalLine.cs",
+      "role": "csharp",
+      "sizeBytes": 10206,
+      "sha256": "af0adbe7464e3c190ab826422242414b63d825af6900116993f8a78d653ab3ce"
+    }
+  ],
+  "readme": "# 极简音画波形线 (Spectrum Minimal Line)\n\n在歌词基线下方绘制一条极细平滑的实时对数频谱折线，采用双层轻辉折线构型，零侵入文字本体且自带无音轨时的 `fallbackBpm` 缺省波形回退。\n"
+}

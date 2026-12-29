@@ -2,19 +2,19 @@
   "packageVersion": 3,
   "packageId": "mako.rubber-hose-swing",
   "name": "橡皮管摇摆节奏",
-  "version": "1.0.0",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/RubberHoseSwing.cs",
       "role": "csharp",
-      "sha256": "25e0850d0879793014108c9908672a628906c49c54ba3bafbb6f69f0d9cd443f"
+      "sha256": "a28011060a8be4a6d1ae32a828c51329037f190b36d9f08039e2a438167a8395"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "80f91323553b898075ae5c010ff52196aeaffb080762dd8df65dbe1acd7b865d"
+      "sha256": "d1c875117fa6cc5da16439e9107f39c0458fd622cbada9dcc35b9e16af000fb5"
     }
   ],
   "parameters": [
@@ -29,8 +29,8 @@
     {
       "id": "twistAngleDeg",
       "type": "number",
-      "label": "弹性扭转角度",
-      "default": 14.0,
+      "label": "摇摆剪力幅度",
+      "default": 16.0,
       "min": 0.0,
       "max": 35.0
     },
@@ -99,13 +99,6 @@
             "geometry.deformer"
           ],
           "dependsOn": []
-        },
-        {
-          "id": "style",
-          "kind": "StyleModulation",
-          "target": "tokenFamily",
-          "requires": [],
-          "dependsOn": []
         }
       ]
     }
@@ -113,12 +106,10 @@
   "requires": [
     "geometry.deformer",
     "token.affine",
-    "token.opacity",
-    "audio.rhythm",
-    "line.exit"
+    "audio.rhythm"
   ],
   "lineExit": {
-    "durationUs": 850000
+    "durationUs": 0
   },
   "emitters": []
 }

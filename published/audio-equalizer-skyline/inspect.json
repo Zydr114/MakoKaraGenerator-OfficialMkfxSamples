@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:8c1a02ffc0320a19a317e79b85c3e75feabe26823b4548f2923ae9c1827fce33",
-  "archiveSizeBytes": 6882,
-  "archiveSha256": "bc84869c66e6661c5bc33481d4746232b5e3932e92f4e72469f371f6aa569308",
+  "revision": "sha256:d30d4b3244538a1401f96bac08ff1dc79e1df9b15b89fccf974a6f831d12a2f0",
+  "archiveSizeBytes": 6602,
+  "archiveSha256": "809704d12a122c3e3dcfd8a57996a90254b8d15a5bcbf3f1aff508582959d65a",
   "lineExitDurationUs": 1000000,
   "requires": [
     "token.affine",
@@ -42,7 +42,8 @@
         "sensitivity",
         "barColor",
         "peakColor",
-        "glowOpacity"
+        "glowOpacity",
+        "peakScale"
       ],
       "outputs": [
         {
@@ -95,20 +96,20 @@
       "type": "integer"
     },
     {
-      "default": 68,
+      "default": 52.0,
       "id": "maxBarHeightPx",
       "label": "柱阵最大高度",
-      "max": 180,
-      "min": 16,
+      "max": 180.0,
+      "min": 16.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 8,
+      "default": 8.0,
       "id": "barWidthPx",
       "label": "单柱宽度",
-      "max": 24,
-      "min": 2,
+      "max": 24.0,
+      "min": 2.0,
       "type": "number",
       "unit": "px"
     },
@@ -116,7 +117,7 @@
       "default": 1.35,
       "id": "sensitivity",
       "label": "音频灵敏度",
-      "max": 3,
+      "max": 3.0,
       "min": 0.2,
       "type": "number"
     },
@@ -136,18 +137,26 @@
         "a": 0.96,
         "b": 0.56,
         "g": 0.92,
-        "r": 1
+        "r": 1.0
       },
       "id": "peakColor",
       "label": "峰值帽颜色",
       "type": "color"
     },
     {
-      "default": 0.65,
+      "default": 0.4,
       "id": "glowOpacity",
       "label": "唱字辉光强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 1.05,
+      "id": "peakScale",
+      "label": "唱字微缩",
+      "max": 1.35,
+      "min": 1.0,
       "type": "number"
     }
   ],
@@ -155,15 +164,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 706,
-      "sha256": "575d02ad4347b74bf04223b83f8befdc6f2ad5d088f04bd9429262b087478269"
+      "sizeBytes": 150,
+      "sha256": "3a7affa981439b5e676c53b382d0d58a19ece043b23cb9dda8d9de0dc39a2c1c"
     },
     {
       "path": "src/AudioEqualizerSkyline.cs",
       "role": "csharp",
-      "sizeBytes": 20951,
-      "sha256": "77ee42ae3bf7cc1308ed6819ead461c01b500d0b311b3a32e25ba47f0f7734b7"
+      "sizeBytes": 21308,
+      "sha256": "35219176b3b56235541eb1393f8691c3dfe80c925782ecba19a024cd1b446e95"
     }
   ],
-  "readme": "# 声波天际线柱阵 (`mako.audio-equalizer-skyline`)\n\n基于 SDK 2.10 `audio.spectrum` 频谱分析、`visuals.instances` 批量实例绘制与 `visuals.layers.extended` 扩展层级打造的音乐频谱柱阵复合效果：\n\n- **频谱实时驱动**：沿歌词行底部生成可调数量的频谱柱与顶部峰值帽，实时响应主音轨各频段能量变化（无音频时自动回退柔和律动）。\n- **唱字联动**：演唱推进时逐字叠加微幅缩放与唱字辉光，并支持 1 秒平滑行退场续播（`line.exit`）。\n- **核心参数**：可调频谱柱数量、柱阵最大高度、单柱宽度、音频灵敏度、频谱柱颜色、峰值帽颜色与唱字辉光强度。\n"
+  "readme": "# 声波天际线柱阵\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

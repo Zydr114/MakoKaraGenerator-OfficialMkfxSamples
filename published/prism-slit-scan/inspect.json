@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:5ef6f4c365bf389a0056e0969852de690574503ed135308a7ee330b24489c7e0",
-  "archiveSizeBytes": 4681,
-  "archiveSha256": "188775e99ba07426d3b20ecabac1587cac38a811d9b95d4fea83caaf310e1611",
+  "revision": "sha256:ab06c131f08b501d1e375c1e33e88d4057a3fba1d952c199c51104d9955aad3c",
+  "archiveSizeBytes": 4852,
+  "archiveSha256": "3c0577138313704885f07230bb1b8acfbf6190d3c60f1ca5ab51a729a9380b29",
   "lineExitDurationUs": 0,
   "requires": [
     "visuals.textSurface",
@@ -81,11 +81,11 @@
       "type": "integer"
     },
     {
-      "default": 15,
+      "default": 15.0,
       "id": "waveAmplitudePx",
       "label": "卷帘波幅",
-      "max": 60,
-      "min": 0,
+      "max": 60.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -98,11 +98,11 @@
       "type": "number"
     },
     {
-      "default": 12,
+      "default": 12.0,
       "id": "prismOffsetPx",
       "label": "棱镜色散偏移",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -110,16 +110,16 @@
       "default": 0.52,
       "id": "prismOpacity",
       "label": "色散残影透明度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 48,
+      "default": 48.0,
       "id": "paddingPx",
       "label": "留边扩展像素",
-      "max": 96,
-      "min": 16,
+      "max": 96.0,
+      "min": 16.0,
       "type": "number",
       "unit": "px"
     }
@@ -134,8 +134,8 @@
     {
       "path": "src/PrismSlitScan.cs",
       "role": "csharp",
-      "sizeBytes": 11484,
-      "sha256": "bdf6ad16bd53c8bc49810008016f4213c1b09ebeaf102329db1da4ea10ab9d26"
+      "sizeBytes": 12502,
+      "sha256": "5f21176f6cda0586883b69580e1613fbe4a58256c7ebc1de9dc03a22ed85d245"
     }
   ],
   "readme": "# 棱镜狭缝摄影 (`mako.prism-slit-scan`)\n\n基于 SDK 2.10 `RequestReplacement` 与 `Mesh.FragmentsPadded` 的狭缝扫描 / 卷帘棱镜摄影效果：\n- 将每行文字沿水平方向切分为高密度纵向光学狭缝（默认 28 × 1，带 `paddingPx` 留边保留外发光与粗描边）；\n- 与真实演唱播放头同步的局部卷帘波峰扫过狭缝，对波峰处狭缝施加纵向正弦起伏与横向呼吸压缩（保持安全非零缩放下限），未唱与已唱文字依然清晰锐利；\n- 同步通过 `DrawMesh2D` + `TextSurface` 在 `VisualLayer.BehindText` 绘制青色与品红色棱镜色散侧影条纹。\n"

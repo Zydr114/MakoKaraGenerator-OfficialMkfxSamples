@@ -1,0 +1,12 @@
+{
+  "programVersion": 1,
+  "source": "shaders/baseline-clip.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "clipCanvasY", "type": "float" },
+    { "name": "featherPx", "type": "float" }
+  ],
+  "children": [
+    { "name": "image", "type": "color" }
+  ]
+}

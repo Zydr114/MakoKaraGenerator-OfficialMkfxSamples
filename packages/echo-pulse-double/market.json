@@ -1,0 +1,37 @@
+{
+  "slug": "echo-pulse-double",
+  "packageId": "mako.echo-pulse-double",
+  "title": "字心缩放虚影脉冲",
+  "subtitle": "Echo Pulse Double",
+  "summary": "对唱响词元施加 2.5D 微仰与轻弹，并在 BehindText 层通过多槽位 DrawTextSurface 绘制多层沿字心扩散渐隐的真实文字虚影。",
+  "category": "controller",
+  "tags": [
+    "2.5D微仰",
+    "TextSurface",
+    "字心虚影",
+    "起唱脉冲",
+    "2.10新变换"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale",
+    "burst",
+    "flip"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 42,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电音 / 摇滚副歌爆发",
+    "ACG 燃曲重点词强调",
+    "保留字孔与原色渐变"
+  ],
+  "verifiedAt": "2026-12-30"
+}

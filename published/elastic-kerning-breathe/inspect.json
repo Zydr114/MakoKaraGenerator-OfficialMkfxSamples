@@ -1,0 +1,109 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.elastic-kerning-breathe",
+  "name": "字距弹性舒展",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8327a476a72d69ee2bcbda8534cca0ddabbff66e3a8684c553b253e398a7e4c6",
+  "archiveSizeBytes": 4157,
+  "archiveSha256": "75a29e55450d0802c5e2311b5eb94f77626ebeca355897e1c89a86ca4fc15d25",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "elastic-kerning-breathe",
+      "kind": "controller",
+      "name": "字距弹性舒展",
+      "entryType": "ElasticKerningBreathe",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "spreadPx",
+        "radiusChars",
+        "centerScale",
+        "liftPx",
+        "releaseMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 10.0,
+      "id": "spreadPx",
+      "label": "邻字舒展距",
+      "max": 36.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.8,
+      "id": "radiusChars",
+      "label": "影响半径",
+      "max": 4.5,
+      "min": 0.6,
+      "type": "number",
+      "unit": "字"
+    },
+    {
+      "default": 1.16,
+      "id": "centerScale",
+      "label": "当前字放大倍率",
+      "max": 1.6,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 4.0,
+      "id": "liftPx",
+      "label": "顺带微抬",
+      "max": 24.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 240.0,
+      "id": "releaseMs",
+      "label": "回弹平滑时长",
+      "max": 900.0,
+      "min": 40.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 502,
+      "sha256": "6cb8c0ee94f8cb170264f72c90787ea1da1867633950cb53b330edd88ffdaa9d"
+    },
+    {
+      "path": "src/ElasticKerningBreathe.cs",
+      "role": "csharp",
+      "sizeBytes": 8597,
+      "sha256": "ff6fb06b82007dd43fd2fb0d8f33f824098936964f6db9cc60f79f3b1bb42b3e"
+    }
+  ],
+  "readme": "# 字距弹性舒展\n\n兼具日系流行 MV 排版美感的日常唱字强调控制器：\n\n- **呼吸让位字距**：播放头掠过某字时，左右邻字以唱字焦点为中心向两侧平滑弹性推开，给当前字留出舒适呼吸空间，彻底避免放大后字边拥挤重叠。\n- **焦点微放微抬**：当前演唱词元同步轻幅放大与微抬，退场期（`ExitReplica`）自动透传归零。\n- **零样式破坏**：100% 保留原字填充、描边、阴影与扫字效果。\n"
+}

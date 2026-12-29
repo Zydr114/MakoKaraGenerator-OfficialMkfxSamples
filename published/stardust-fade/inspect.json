@@ -1,0 +1,121 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.stardust-fade",
+  "name": "星尘淡显",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:124587f82cb4f8a0933c273ed19c443d7c50bbd930860d2bd14c6d063891e4c8",
+  "archiveSizeBytes": 3418,
+  "archiveSha256": "8fddfaddac1812fc4b52260136ea56725ee3f0d316bdb74b54af8329152a19ce",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "stardust-fade",
+      "kind": "controller",
+      "name": "星尘淡显",
+      "entryType": "StardustFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "dotsPerChar",
+        "dotRadiusPx",
+        "dotColor",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "dots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 5,
+      "id": "dotsPerChar",
+      "label": "每字星点数",
+      "max": 12,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 2.4,
+      "id": "dotRadiusPx",
+      "label": "星点基准半径",
+      "max": 6.0,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.94,
+        "r": 0.88
+      },
+      "id": "dotColor",
+      "label": "星尘主色",
+      "type": "color"
+    },
+    {
+      "default": 450.0,
+      "id": "enterDurationMs",
+      "label": "淡入时长",
+      "max": 1200.0,
+      "min": 120.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 550.0,
+      "id": "exitDurationMs",
+      "label": "淡出时长",
+      "max": 1200.0,
+      "min": 120.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 196,
+      "sha256": "90430d72ae39374d90e2e0fae7c7fdde61261b893cbb90ede418ded9ab261612"
+    },
+    {
+      "path": "src/StardustFade.cs",
+      "role": "csharp",
+      "sizeBytes": 8319,
+      "sha256": "e08d8377e5dd8bed65c96be2d7b2e0988beb67325a2763f2140c5b60c468c532"
+    }
+  ],
+  "readme": "# 星尘淡显 (Stardust Fade)\n\n克制百搭的柔淡出入场：仅在入退场短暂窗口于字框内部点缀闪烁微粒 `Dot` 星点，演唱驻留期零绘制且 100% 保留原字样式。\n"
+}

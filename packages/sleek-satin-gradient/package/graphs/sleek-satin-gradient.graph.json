@@ -1,0 +1,46 @@
+{
+  "graphVersion": 1,
+  "id": "sleek-satin-gradient",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["unsungColor", "sungColor", "gradientAngle", "sweepHighlight", "bevelLift"],
+  "nodes": [
+    {
+      "id": "sleek",
+      "op": "RuntimeShader",
+      "program": "shaders/sleek-satin-gradient.program.json",
+      "children": {},
+      "uniforms": {
+        "unsungColor": "parameter:unsungColor",
+        "sungColor": "parameter:sungColor",
+        "gradientAngle": "parameter:gradientAngle",
+        "sweepHighlight": "parameter:sweepHighlight",
+        "bevelLift": "parameter:bevelLift"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:sleek",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

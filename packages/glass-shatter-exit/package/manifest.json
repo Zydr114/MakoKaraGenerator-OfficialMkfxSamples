@@ -9,12 +9,12 @@
     {
       "path": "src/GlassShatterExit.cs",
       "role": "csharp",
-      "sha256": "c0d78eb27296f381cb555ce0b2eb366032d50856960c64fd1404da196746a8f2"
+      "sha256": "77f5b6206e140a901897d5238ad0be2d10ff5f3a44013be32a742fc043bf1ac8"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "a715ba25f344cdbe289b3f4f5b232378ffb3a812497541bc429dd80b01bd137e"
+      "sha256": "fafb08d8a616e8177641e8ef591972bbf2c5a790187b99fd9a07b5efff5a52ab"
     }
   ],
   "parameters": [

@@ -1,0 +1,38 @@
+{
+  "slug": "pop-halftone-dots",
+  "packageId": "mako.pop-halftone-dots",
+  "title": "波普半调网点",
+  "subtitle": "Pop Halftone Dots",
+  "summary": "解析抗锯齿波普漫画半调网点纯材质，支持圆/菱/星三形态、纵向疏密渐变与 CMYK 错版色偏。",
+  "description": "面向二次元电波与活力流行曲的孔版印刷波普材质：基于行局部坐标构建高锐度抗锯齿圆点/菱形/星芒网屏，融合纵向网点疏密梯度与轻度 CMYK 错版双色叠印，自带漫画黑边保护纤细描边且 100% 透明原生一致。",
+  "category": "material",
+  "tags": [
+    "波普",
+    "半调网点",
+    "漫画",
+    "印刷错色",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "halftone",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "二次元电波与动画 OP",
+    "活力偶像与 Funk Pop",
+    "漫画风高能段落"
+  ],
+  "previewNotes": "推荐在 halftone 上预览圆/菱/星网点疏密渐变与 CMYK 错版叠墨。",
+  "verifiedAt": "2026-12-30"
+}

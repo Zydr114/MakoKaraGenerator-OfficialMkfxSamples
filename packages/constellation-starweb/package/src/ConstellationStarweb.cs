@@ -129,10 +129,14 @@ public sealed class ConstellationStarweb : IPureKaraokeEffect<ConstellationStarw
                 if (geometry.WithRuby != token.WithRuby || !geometry.BaseGeometry.CanTransformIndependently)
                     continue;
 
-                double scale = Math.Max(0.05, 1.0 + (data.PeakScale - 1.0) * envelope);
-                Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
-                output.AppendTransform(token.WithRuby,
-                    Affine2.Translation(0.0, -5.0 * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
+                if (data.PeakScale > 1.001)
+                {
+                    double scale = Math.Max(0.05, 1.0 + (data.PeakScale - 1.0) * envelope);
+                    double liftFactor = Math.Clamp((data.PeakScale - 1.0) / 0.08, 0.0, 1.5);
+                    Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
+                    output.AppendTransform(token.WithRuby,
+                        Affine2.Translation(0.0, -3.5 * liftFactor * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
+                }
 
                 if (!data.GlowTable.IsEmpty)
                 {

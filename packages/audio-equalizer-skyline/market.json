@@ -3,34 +3,34 @@
   "packageId": "mako.audio-equalizer-skyline",
   "title": "声波天际线柱阵",
   "subtitle": "Audio Equalizer Skyline",
-  "summary": "读取主音轨实时频谱（audio.spectrum）在歌词后方绘制双色频谱柱阵与峰值帽，同步驱动唱字辉光律动。",
+  "summary": "读取主音轨实时多频段频谱在歌词后方绘制双色频谱柱阵与缓降峰值帽，优化温和微缩更易与外部变换叠用。",
   "category": "controller",
   "tags": [
-    "音频频谱",
-    "柱状均衡器",
-    "节拍律动",
-    "背景衬底"
+    "频谱柱阵",
+    "音画联动",
+    "峰值帽",
+    "舞台",
+    "透明安全"
   ],
   "uses": [
     "composite"
   ],
   "looks": [
-    "rhythm",
-    "neon",
-    "geometry"
+    "rhythm"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 10,
+  "featuredOrder": 40,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "电音舞曲",
-    "流行快歌",
-    "Live 演出"
-  ]
+    "电音舞台",
+    "节奏流行",
+    "说唱MV",
+    "Live现场"
+  ],
+  "verifiedAt": "2026-12-30"
 }

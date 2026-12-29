@@ -1,0 +1,208 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.horizontal-stretch-blur",
+  "name": "横向拉丝",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/HorizontalStretchBlur.cs",
+      "role": "csharp",
+      "sha256": "60ba430f1ff7041bdfdc7c55c80727e09c5bfb19bf437bc03cb14526a3b9701f"
+    },
+    {
+      "path": "graphs/horizontal-blur.graph.json",
+      "role": "graph",
+      "sha256": "15dd70b4d99f3bfe87c691c983f7b9a623eaf3ac206ba68aef8455fd7e28f732"
+    },
+    {
+      "path": "shaders/horizontal-blur.program.json",
+      "role": "shaderProgram",
+      "sha256": "d07c52c4a831f2b15e09b40592af72c638d8108918833b080d6540f1ab72792b"
+    },
+    {
+      "path": "shaders/horizontal-blur.sksl",
+      "role": "shader",
+      "sha256": "93f1e209e5f15baa32f7d47c5dc464970c2a4d1e7ba55b30d4f51d64e7de6cab"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "66103d7929901b12ee8bd46031334a7bd97ea737d3ecf1625defd3be68f00f87"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "stretchScaleX",
+      "type": "number",
+      "label": "横向拉伸倍率",
+      "default": 2.6,
+      "min": 1.0,
+      "max": 5.5
+    },
+    {
+      "id": "squashScaleY",
+      "type": "number",
+      "label": "纵向压扁倍率",
+      "default": 0.56,
+      "min": 0.15,
+      "max": 1.0
+    },
+    {
+      "id": "glidePx",
+      "type": "number",
+      "label": "拉丝位移",
+      "default": 46.0,
+      "min": 0.0,
+      "max": 160.0,
+      "unit": "px"
+    },
+    {
+      "id": "maxBlurPx",
+      "type": "number",
+      "label": "水平动感模糊",
+      "default": 22.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "blurRadiusPx",
+      "type": "number",
+      "label": "图节点模糊半径",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错峰",
+      "default": 28.0,
+      "min": 0.0,
+      "max": 100.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 360.0,
+      "min": 100.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 400.0,
+      "min": 100.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDirection",
+      "type": "enum",
+      "label": "退场方向",
+      "default": "leftward",
+      "values": [
+        {
+          "value": "leftward",
+          "label": "向左拉出"
+        },
+        {
+          "value": "rightward",
+          "label": "向右拉出"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "horizontal-stretch-blur",
+      "kind": "controller",
+      "name": "横向拉丝",
+      "entryType": "HorizontalStretchBlur",
+      "parameters": [
+        "stretchScaleX",
+        "squashScaleY",
+        "glidePx",
+        "maxBlurPx",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs",
+        "exitDirection"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "hblur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "horizontal-blur",
+      "kind": "graph",
+      "name": "水平动感模糊图",
+      "graph": "graphs/horizontal-blur.graph.json",
+      "parameters": [
+        "blurRadiusPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "hblur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

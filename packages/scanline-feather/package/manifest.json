@@ -1,0 +1,190 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.scanline-feather",
+  "name": "扫字轻羽",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ScanlineFeather.cs",
+      "role": "csharp",
+      "sha256": "f8d647f85d5ee8f780fa7168fd5f5976e49175ba8c28bfd3f35fd76a99005542"
+    },
+    {
+      "path": "assets/feather.svg",
+      "role": "svg",
+      "sha256": "0daab82b8a7c6f0b997a8ec19f996be46d3f36be4999cadd47d80c6103244222"
+    },
+    {
+      "path": "resources/feather.json",
+      "role": "svgResource",
+      "sha256": "ed1539fcf1fac9e9c4ab538d9fbb89d274694e94a8fe7da6e3e559e169df1456"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7ff2a2abee7b08e5b601370b882f79e61c27ed791c13fcd28093a15abe3f143b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "轻羽密度",
+      "default": 13.0,
+      "min": 2.0,
+      "max": 60.0,
+      "unit": "羽/秒"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "飘落寿命",
+      "default": 1150000,
+      "min": 300000,
+      "max": 3200000,
+      "unit": "us"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "羽毛尺寸",
+      "default": 26.0,
+      "min": 10.0,
+      "max": 72.0,
+      "unit": "px"
+    },
+    {
+      "id": "drag",
+      "type": "number",
+      "label": "空气阻力",
+      "default": 1.6,
+      "min": 0.2,
+      "max": 5.0
+    },
+    {
+      "id": "fallSpeed",
+      "type": "number",
+      "label": "缓降速度",
+      "default": 42.0,
+      "min": 8.0,
+      "max": 160.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "素白羽色",
+      "default": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "晴空辅色",
+      "default": {
+        "r": 0.85,
+        "g": 0.92,
+        "b": 1.0,
+        "a": 0.90
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "图层层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-feather",
+      "kind": "controller",
+      "name": "扫字轻羽",
+      "entryType": "ScanlineFeather",
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "drag",
+        "fallSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3200000
+    }
+  ]
+}

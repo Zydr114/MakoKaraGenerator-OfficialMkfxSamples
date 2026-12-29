@@ -1,0 +1,130 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.backdrop-soft-ribbon",
+  "name": "柔光字幕衬带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/BackdropSoftRibbon.cs",
+      "role": "csharp",
+      "sha256": "376a04e84f8c7efaf31cd1a18b90b95df518bf318b67d8dacb843ca85faa4e01"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "a806a56d49edbac3b386ab6cc0b8f4a140ebf6f955c46d0d65d90acf18f38d75"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ribbonColor",
+      "type": "color",
+      "label": "衬带主色",
+      "default": {
+        "r": 0.05,
+        "g": 0.08,
+        "b": 0.15,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "ribbonOpacity",
+      "type": "number",
+      "label": "衬带不透明度",
+      "default": 0.62,
+      "min": 0.1,
+      "max": 0.95
+    },
+    {
+      "id": "padY",
+      "type": "number",
+      "label": "纵向留白边距",
+      "default": 16.0,
+      "min": 2.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "featherX",
+      "type": "number",
+      "label": "左右羽化宽度",
+      "default": 64.0,
+      "min": 12.0,
+      "max": 160.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "backdrop-soft-ribbon",
+      "kind": "controller",
+      "name": "柔光字幕衬带",
+      "entryType": "BackdropSoftRibbon",
+      "parameters": [
+        "ribbonColor",
+        "ribbonOpacity",
+        "padY",
+        "featherX"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ribbon-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ribbon-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ribbon-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ribbon-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

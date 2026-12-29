@@ -24,12 +24,12 @@
     {
       "path": "shaders/ink-curtain.sksl",
       "role": "shader",
-      "sha256": "556491457cc6c721805cb737a676d1cadba64312c97e4aec89a872b37d9c9f39"
+      "sha256": "009851c7dbb1656859f0c273869e1f7ddf65e683f58223dbd9655aed9950fb9a"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "dc6a6ad31d4d83dba1afb8220d0a9569815684d1bc7ba143202875657e5f40f4"
+      "sha256": "5ff56e45cd6a6c809008ae6ffd53dde93244de8cb53a1cd0439f43a5eeea6d35"
     }
   ],
   "parameters": [

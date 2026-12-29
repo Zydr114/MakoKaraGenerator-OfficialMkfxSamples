@@ -7,15 +7,15 @@ public sealed record StrokeLightningCrawlData(
     double ArcReachPx,
     double JitterAmplitudePx,
     double TickHz,
+    double GlowIntensity,
     ColorRgba CoronaColor,
-    ColorRgba CoreColor,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    ColorRgba CoreColor) : PreparedEffect;
 
 public sealed class StrokeLightningCrawl
     : IPureKaraokeEffect<StrokeLightningCrawlData>,
       IPureVisualEffect<StrokeLightningCrawlData>
 {
-    private const int GlowSteps = 32;
+    private static readonly OutputId ArcAuraOut = new("arcAura");
     private static readonly OutputId ArcCoronaOut = new("arcCorona");
     private static readonly OutputId ArcCoreOut = new("arcCore");
     private static readonly OutputId PlasmaNodesOut = new("plasmaNodes");
@@ -24,27 +24,16 @@ public sealed class StrokeLightningCrawl
 
     public StrokeLightningCrawlData Declare(DeclareContext source)
     {
-        double arcReachPx = source.Parameters.GetNumber("arcReachPx");
-        double jitterAmplitudePx = source.Parameters.GetNumber("jitterAmplitudePx");
-        double tickHz = source.Parameters.GetNumber("tickHz");
-        double glowBlurPx = source.Parameters.GetNumber("glowBlurPx");
+        double arcReachPx = Math.Clamp(source.Parameters.GetNumber("arcReachPx"), 20.0, 160.0);
+        double jitterAmplitudePx = Math.Clamp(source.Parameters.GetNumber("jitterAmplitudePx"), 2.0, 24.0);
+        double tickHz = Math.Clamp(source.Parameters.GetNumber("tickHz"), 10.0, 30.0);
+        double glowBlurPx = Math.Clamp(source.Parameters.GetNumber("glowBlurPx"), 0.0, 40.0);
         ColorRgba coronaColor = source.Parameters.GetColor("coronaColor");
         ColorRgba coreColor = source.Parameters.GetColor("coreColor");
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0)
-        {
-            double clampedBlur = Math.Min(glowBlurPx, 9.0);
-            var builder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                builder.Add(new GlowValue(coronaColor, Math.Clamp(0.55 * t, 0.0, 1.0), clampedBlur, spreadPx: 0.0));
-            }
-            glowTable = builder.MoveToImmutable();
-        }
+        double glowIntensity = Math.Clamp(glowBlurPx / 14.0, 0.0, 2.2);
 
-        TimeRange fullRange = new(0, source.ProjectDurationUs ?? 60_000_000L);
+        TimeRange fullRange = new(0, ResolveEndUs(source));
         RateTrack outlineRate = new([new RateSegment(fullRange, 165.0, 165.0)], [fullRange]);
         RateTrack sweepRate = new([new RateSegment(fullRange, 125.0, 125.0)], [fullRange]);
 
@@ -86,11 +75,12 @@ public sealed class StrokeLightningCrawl
             HoldLastAnchor = true,
         };
 
-        return new StrokeLightningCrawlData(arcReachPx, jitterAmplitudePx, tickHz, coronaColor, coreColor, glowTable)
+        return new StrokeLightningCrawlData(arcReachPx, jitterAmplitudePx, tickHz, glowIntensity, coronaColor, coreColor)
         {
             Particles = new ParticleSchedule([outlinePlan, sweepPlan], []),
             VisualOutputs =
             [
+                new VisualOutputDeclaration(ArcAuraOut, VisualPrimitiveKind.Segments, OverlayLayer.BehindText),
                 new VisualOutputDeclaration(ArcCoronaOut, VisualPrimitiveKind.Segments, OverlayLayer.AboveText),
                 new VisualOutputDeclaration(ArcCoreOut, VisualPrimitiveKind.Segments, OverlayLayer.AboveText),
                 new VisualOutputDeclaration(PlasmaNodesOut, VisualPrimitiveKind.Dots, OverlayLayer.AboveText),
@@ -98,106 +88,18 @@ public sealed class StrokeLightningCrawl
         };
     }
 
-    public void Evaluate(in TextFrame frame, StrokeLightningCrawlData data, TextOutput output)
-    {
-        var tokens = frame.Presentations.TokensInBinding;
-        var loads = frame.LineLoads;
-        long tickUs = Math.Max(16_667L, (long)(1_000_000.0 / Math.Max(10.0, data.TickHz)));
-        long tick = frame.TimeUs / tickUs;
-
-        for (int l = 0; l < loads.Length; l++)
-        {
-            var load = loads[l];
-            BindingId bindingId = load.Line.BindingId;
-
-            if (load.Phase == TextLinePhase.ExitReplica)
-            {
-                double exitU = Math.Clamp(load.ExitProgress, 0.0, 1.0);
-                double fade = Math.Clamp(1.0 - Curves.EaseOut(exitU), 0.0, 1.0);
-                for (int i = 0; i < tokens.Length; i++)
-                {
-                    if (tokens[i].BindingId != bindingId)
-                        continue;
-                    output.MultiplyOpacity(tokens[i].WithRuby, fade);
-                }
-                continue;
-            }
-
-            var units = frame.Text.Select().InLoad(bindingId).BaseOnly().WithInk().IndependentOnly().InVisualOrder();
-
-            for (int i = 0; i < tokens.Length; i++)
-            {
-                var token = tokens[i];
-                if (token.BindingId != bindingId)
-                    continue;
-
-                int maxSpanCount = 0;
-                int activeFrontierNodes = 0;
-
-                for (int uIdx = 0; uIdx < units.Length; uIdx++)
-                {
-                    var unit = units[uIdx];
-                    if (!BelongsToToken(unit, token.TokenId))
-                        continue;
-
-                    if (!frame.Shapes.TryGetOutline(unit, out var outline) || outline is null || outline.TotalLength <= 0.0)
-                        continue;
-
-                    var sweep = frame.Sweep.Get(unit.Target);
-                    if (!sweep.IsAvailable)
-                        continue;
-
-                    var spans = sweep.GetInkSpans(unit);
-                    if (spans.Length > maxSpanCount)
-                        maxSpanCount = spans.Length;
-
-                    var contours = outline.Contours;
-                    for (int c = 0; c < contours.Length; c++)
-                    {
-                        var contour = contours[c];
-                        if (contour.Length <= 0.0)
-                            continue;
-                        const int samples = 6;
-                        for (int s = 0; s < samples; s++)
-                        {
-                            Point2 pt = contour.Sample(s / (double)samples).Position;
-                            if (sweep.TryAge(pt, out long ageUs) && Math.Abs(ageUs) <= 130_000L)
-                                activeFrontierNodes++;
-                        }
-                    }
-                }
-
-                if (!token.Performance.IsCurrent && maxSpanCount == 0 && activeFrontierNodes == 0)
-                    continue;
-
-                double baseSurge = Math.Clamp(0.30 + 0.22 * maxSpanCount + 0.08 * activeFrontierNodes, 0.0, 1.0);
-                double flicker = 0.55 + 0.45 * frame.Random.GetUnitDouble("electricSurge", (ulong)tick ^ (ulong)(i * 131 + 17));
-                double intensity = Math.Clamp(baseSurge * flicker, 0.0, 1.0);
-
-                if (!data.GlowTable.IsEmpty && intensity > 0.05)
-                {
-                    int bucket = Math.Clamp((int)Math.Round(intensity * GlowSteps), 1, GlowSteps);
-                    output.SetGlow(token.WithRuby, TextState.Both, data.GlowTable[bucket]);
-                }
-
-                if (maxSpanCount >= 2)
-                {
-                    double jx = (frame.Random.GetUnitDouble("shockX", (ulong)tick ^ (ulong)(i * 37 + 1)) - 0.5) * 2.4;
-                    double jy = (frame.Random.GetUnitDouble("shockY", (ulong)tick ^ (ulong)(i * 53 + 3)) - 0.5) * 2.0;
-                    output.AppendTransform(token.WithRuby, Affine2.Translation(jx, jy));
-                }
-            }
-        }
-    }
+    public void Evaluate(in TextFrame frame, StrokeLightningCrawlData data, TextOutput output) { }
 
     public void EvaluateVisuals(in VisualFrame frame, StrokeLightningCrawlData data, VisualOutput output)
     {
+        var auraSegs = ImmutableArray.CreateBuilder<Segment>();
         var coronaSegs = ImmutableArray.CreateBuilder<Segment>();
         var coreSegs = ImmutableArray.CreateBuilder<Segment>();
         var nodes = ImmutableArray.CreateBuilder<Dot>();
 
+        long now = frame.TimeUs;
         long tickUs = Math.Max(16_667L, (long)(1_000_000.0 / Math.Max(10.0, data.TickHz)));
-        long tick = frame.TimeUs / tickUs;
+        long tick = now / tickUs;
 
         var alive = frame.Particles.Alive;
         var sweepPts = ImmutableArray.CreateBuilder<ParticleView>();
@@ -220,16 +122,15 @@ public sealed class StrokeLightningCrawl
         for (int s = 0; s < sweepPts.Count; s++)
         {
             var sp = sweepPts[s];
-            double sAge = sp.DeathUs > sp.BirthUs ? Math.Clamp((frame.TimeUs - sp.BirthUs) / (double)(sp.DeathUs - sp.BirthUs), 0.0, 1.0) : 0.0;
-            double sFade = Math.Sin(sAge * Math.PI);
+            double sAge = sp.DeathUs > sp.BirthUs ? Math.Clamp((now - sp.BirthUs) / (double)(sp.DeathUs - sp.BirthUs), 0.0, 1.0) : 0.0;
+            double sFade = Math.Sin(sAge * Math.PI) * ComputeExitFade(frame, sp.Source.BindingId, now);
             if (sFade <= 0.05)
                 continue;
 
             // Plasma contact node at sweep intersection
-            nodes.Add(new Dot(sp.Position, 4.2 * (0.65 + 0.35 * sFade), new ColorRgba(data.CoronaColor.Red, data.CoronaColor.Green, data.CoronaColor.Blue, Math.Clamp(0.65 * sFade, 0.0, 1.0))));
-            nodes.Add(new Dot(sp.Position, 1.7 * (0.7 + 0.3 * sFade), new ColorRgba(data.CoreColor.Red, data.CoreColor.Green, data.CoreColor.Blue, Math.Clamp(0.98 * sFade, 0.0, 1.0))));
+            nodes.Add(new Dot(sp.Position, 4.4 * (0.65 + 0.35 * sFade), data.CoronaColor.WithAlpha(Math.Clamp(0.68 * sFade, 0.0, 1.0))));
+            nodes.Add(new Dot(sp.Position, 1.8 * (0.7 + 0.3 * sFade), data.CoreColor.WithAlpha(Math.Clamp(0.98 * sFade, 0.0, 1.0))));
 
-            // Connect to up to 2 nearest outline points within arcReachPx
             int best1 = -1;
             int best2 = -1;
             double d1 = maxReachSq;
@@ -256,9 +157,9 @@ public sealed class StrokeLightningCrawl
             }
 
             if (best1 >= 0)
-                EmitJaggedBolt(frame.Random, sp.Position, outlinePts[best1].Position, tick, (ulong)(s * 97 + best1), data, sFade, coronaSegs, coreSegs, nodes, allowFork: true);
+                EmitJaggedBolt(frame.Random, sp.Position, outlinePts[best1].Position, tick, (ulong)(s * 97 + best1), data, sFade, auraSegs, coronaSegs, coreSegs, nodes, allowFork: true);
             if (best2 >= 0)
-                EmitJaggedBolt(frame.Random, sp.Position, outlinePts[best2].Position, tick, (ulong)(s * 193 + best2), data, sFade * 0.85, coronaSegs, coreSegs, nodes, allowFork: false);
+                EmitJaggedBolt(frame.Random, sp.Position, outlinePts[best2].Position, tick, (ulong)(s * 193 + best2), data, sFade * 0.85, auraSegs, coronaSegs, coreSegs, nodes, allowFork: false);
         }
 
         // 2. Contour-crawling arcs linking nearby GlyphOutline nodes
@@ -266,8 +167,8 @@ public sealed class StrokeLightningCrawl
         for (int i = 0; i < outlinePts.Count; i += step)
         {
             var op = outlinePts[i];
-            double oAge = op.DeathUs > op.BirthUs ? Math.Clamp((frame.TimeUs - op.BirthUs) / (double)(op.DeathUs - op.BirthUs), 0.0, 1.0) : 0.0;
-            double oFade = Math.Sin(oAge * Math.PI);
+            double oAge = op.DeathUs > op.BirthUs ? Math.Clamp((now - op.BirthUs) / (double)(op.DeathUs - op.BirthUs), 0.0, 1.0) : 0.0;
+            double oFade = Math.Sin(oAge * Math.PI) * ComputeExitFade(frame, op.Source.BindingId, now);
             if (oFade <= 0.06)
                 continue;
 
@@ -289,13 +190,24 @@ public sealed class StrokeLightningCrawl
 
             if (neighbor >= 0)
             {
-                EmitJaggedBolt(frame.Random, op.Position, outlinePts[neighbor].Position, tick, (ulong)(i * 313 + neighbor + 7), data, oFade * 0.9, coronaSegs, coreSegs, nodes, allowFork: (i % 3 == 0));
+                EmitJaggedBolt(frame.Random, op.Position, outlinePts[neighbor].Position, tick, (ulong)(i * 313 + neighbor + 7), data, oFade * 0.9, auraSegs, coronaSegs, coreSegs, nodes, allowFork: (i % 3 == 0));
             }
         }
 
+        output.DrawSegments(ArcAuraOut, auraSegs.Count == 0 ? ImmutableArray<Segment>.Empty : auraSegs.ToImmutable(), OverlayLayer.BehindText);
         output.DrawSegments(ArcCoronaOut, coronaSegs.Count == 0 ? ImmutableArray<Segment>.Empty : coronaSegs.ToImmutable(), OverlayLayer.AboveText);
         output.DrawSegments(ArcCoreOut, coreSegs.Count == 0 ? ImmutableArray<Segment>.Empty : coreSegs.ToImmutable(), OverlayLayer.AboveText);
         output.DrawDots(PlasmaNodesOut, nodes.Count == 0 ? ImmutableArray<Dot>.Empty : nodes.ToImmutable(), OverlayLayer.AboveText);
+    }
+
+    private static double ComputeExitFade(in VisualFrame frame, BindingId bindingId, long now)
+    {
+        if (bindingId == default)
+            return 1.0;
+        SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(bindingId);
+        if (pres?.HideTimeUs is { } hideUs && now >= hideUs)
+            return 0.0;
+        return 1.0;
     }
 
     private static void EmitJaggedBolt(
@@ -306,6 +218,7 @@ public sealed class StrokeLightningCrawl
         ulong boltSeed,
         StrokeLightningCrawlData data,
         double alphaScale,
+        ImmutableArray<Segment>.Builder auraSegs,
         ImmutableArray<Segment>.Builder coronaSegs,
         ImmutableArray<Segment>.Builder coreSegs,
         ImmutableArray<Dot>.Builder nodes,
@@ -322,8 +235,9 @@ public sealed class StrokeLightningCrawl
 
         const int subSegs = 4;
         double jitterAmp = Math.Min(data.JitterAmplitudePx, len * 0.24);
-        ColorRgba coronaCol = new(data.CoronaColor.Red, data.CoronaColor.Green, data.CoronaColor.Blue, Math.Clamp(0.55 * alphaScale, 0.0, 1.0));
-        ColorRgba coreCol = new(data.CoreColor.Red, data.CoreColor.Green, data.CoreColor.Blue, Math.Clamp(0.95 * alphaScale, 0.0, 1.0));
+        ColorRgba auraCol = data.CoronaColor.WithAlpha(Math.Clamp(0.22 * data.GlowIntensity * alphaScale, 0.0, 1.0));
+        ColorRgba coronaCol = data.CoronaColor.WithAlpha(Math.Clamp(0.58 * alphaScale, 0.0, 1.0));
+        ColorRgba coreCol = data.CoreColor.WithAlpha(Math.Clamp(0.96 * alphaScale, 0.0, 1.0));
 
         Point2 prev = a;
         Point2 midForkOrigin = a;
@@ -338,8 +252,10 @@ public sealed class StrokeLightningCrawl
                 offset = r * 2.0 * jitterAmp * env;
             }
             Point2 next = new(a.X + dx * t + nx * offset, a.Y + dy * t + ny * offset);
+            if (data.GlowIntensity > 0.05)
+                auraSegs.Add(new Segment(prev, next, (7.5 + 3.0 * data.GlowIntensity) * (0.65 + 0.35 * alphaScale), auraCol));
             coronaSegs.Add(new Segment(prev, next, 3.6 * (0.65 + 0.35 * alphaScale), coronaCol));
-            coreSegs.Add(new Segment(prev, next, 1.25 * (0.75 + 0.25 * alphaScale), coreCol));
+            coreSegs.Add(new Segment(prev, next, 1.30 * (0.75 + 0.25 * alphaScale), coreCol));
 
             if (k == 2)
                 midForkOrigin = next;
@@ -349,7 +265,7 @@ public sealed class StrokeLightningCrawl
         if (allowFork && len > 16.0)
         {
             double ang = Math.Atan2(dy, dx) + (random.GetUnitDouble("forkSide", ((ulong)tick << 16) ^ boltSeed) > 0.5 ? 0.65 : -0.65);
-            double forkLen = len * (0.28 + 0.22 * random.GetUnitDouble("forkLen", boltSeed ^ (ulong)tick));
+            double forkLen = len * (0.28 + 0.24 * random.GetUnitDouble("forkLen", boltSeed ^ (ulong)tick));
             Point2 fMid = new(
                 midForkOrigin.X + Math.Cos(ang) * forkLen * 0.5 + nx * jitterAmp * 0.35,
                 midForkOrigin.Y + Math.Sin(ang) * forkLen * 0.5 + ny * jitterAmp * 0.35);
@@ -357,24 +273,25 @@ public sealed class StrokeLightningCrawl
                 midForkOrigin.X + Math.Cos(ang + 0.2) * forkLen,
                 midForkOrigin.Y + Math.Sin(ang + 0.2) * forkLen);
 
-            ColorRgba fCorona = new(data.CoronaColor.Red, data.CoronaColor.Green, data.CoronaColor.Blue, Math.Clamp(0.38 * alphaScale, 0.0, 1.0));
-            ColorRgba fCore = new(data.CoreColor.Red, data.CoreColor.Green, data.CoreColor.Blue, Math.Clamp(0.75 * alphaScale, 0.0, 1.0));
-            coronaSegs.Add(new Segment(midForkOrigin, fMid, 2.2, fCorona));
+            ColorRgba fCorona = data.CoronaColor.WithAlpha(Math.Clamp(0.42 * alphaScale, 0.0, 1.0));
+            ColorRgba fCore = data.CoreColor.WithAlpha(Math.Clamp(0.78 * alphaScale, 0.0, 1.0));
+            coronaSegs.Add(new Segment(midForkOrigin, fMid, 2.3, fCorona));
             coronaSegs.Add(new Segment(fMid, fEnd, 1.5, fCorona));
-            coreSegs.Add(new Segment(midForkOrigin, fMid, 0.85, fCore));
-            coreSegs.Add(new Segment(fMid, fEnd, 0.6, fCore));
-            nodes.Add(new Dot(fEnd, 1.4, fCore));
+            coreSegs.Add(new Segment(midForkOrigin, fMid, 0.9, fCore));
+            coreSegs.Add(new Segment(fMid, fEnd, 0.65, fCore));
+            nodes.Add(new Dot(fEnd, 1.6, fCore));
         }
     }
 
-    private static bool BelongsToToken(TextClusterGeometrySample unit, TokenId tokenId)
+    private static long ResolveEndUs(DeclareContext source)
     {
-        var owners = unit.OwnerTokens;
-        for (int i = 0; i < owners.Length; i++)
-        {
-            if (owners[i] == tokenId)
-                return true;
-        }
-        return false;
+        long endUs = Math.Max(1L, source.ProjectDurationUs ?? 1L);
+        var lines = source.Content.Lines;
+        for (int i = 0; i < lines.Length; i++)
+            if (lines[i].TimeRange is { IsValid: true } r) endUs = Math.Max(endUs, r.EndUs);
+        var tokens = source.Content.Tokens;
+        for (int i = 0; i < tokens.Length; i++)
+            if (tokens[i].TimeRange is { IsValid: true } r) endUs = Math.Max(endUs, r.EndUs);
+        return endUs;
     }
 }

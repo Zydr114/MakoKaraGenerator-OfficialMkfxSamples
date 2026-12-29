@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="sakuraGradB" cx="44%" cy="36%" r="60%" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.62" stop-color="#F2ECF0"/>
+      <stop offset="1" stop-color="#DCD0D6"/>
+    </radialGradient>
+  </defs>
+  <path d="M52 10 C68 26 78 48 70 68 C64 82 54 88 48 92 C40 84 30 72 28 54 C26 36 38 20 52 10 Z" fill="url(#sakuraGradB)" opacity="0.96"/>
+  <path d="M50 20 C52 38 50 56 48 78" fill="none" stroke="#D2BCC6" stroke-width="2.0" stroke-linecap="round" opacity="0.48"/>
+</svg>

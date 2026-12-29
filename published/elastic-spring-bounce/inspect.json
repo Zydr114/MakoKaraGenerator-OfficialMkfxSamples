@@ -3,18 +3,18 @@
   "packageVersion": 3,
   "packageId": "mako.elastic-spring-bounce",
   "name": "弹簧物理弹跳",
-  "version": "1.0.0",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:3d9ab040bbe076454232ecbf6de2aa4eba87a7b658e34d139a255d3b1efb373a",
-  "archiveSizeBytes": 5895,
-  "archiveSha256": "1926b8ecf719d1444da4f7bd19d87525ab5161a5431c8b573bd994a266c39523",
+  "revision": "sha256:df3af8db9fe26d21e0ce9d01c481e7910f9c59c9c477dea3d57bc52d92481585",
+  "archiveSizeBytes": 5303,
+  "archiveSha256": "ba165df648216fb20391cda3c7640219d6e86d24b3fb325c8f05a5e47493c0d9",
   "lineExitDurationUs": 900000,
   "requires": [
     "token.affine",
     "token.opacity",
     "cluster.affine",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "emitters": [],
@@ -67,7 +67,9 @@
           "id": "style",
           "kind": "StyleModulation",
           "target": "tokenFamily",
-          "requires": []
+          "requires": [
+            "style.glow.transient"
+          ]
         }
       ]
     }
@@ -82,11 +84,11 @@
       "type": "number"
     },
     {
-      "default": 20,
+      "default": 20.0,
       "id": "bounceLiftPx",
       "label": "弹起高度",
-      "max": 60,
-      "min": 0,
+      "max": 60.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -94,34 +96,34 @@
       "default": 3.6,
       "id": "naturalFreqHz",
       "label": "弹簧频率",
-      "max": 10,
-      "min": 1,
+      "max": 10.0,
+      "min": 1.0,
       "type": "number",
       "unit": "Hz"
     },
     {
-      "default": 5,
+      "default": 5.0,
       "id": "dampingRatio",
       "label": "阻尼衰减",
-      "max": 14,
-      "min": 1,
+      "max": 14.0,
+      "min": 1.0,
       "type": "number"
     },
     {
-      "default": 45,
+      "default": 45.0,
       "id": "rubyDelayMs",
       "label": "注音共振延迟",
-      "max": 200,
-      "min": 0,
+      "max": 200.0,
+      "min": 0.0,
       "type": "number",
       "unit": "ms"
     },
     {
-      "default": 12,
+      "default": 12.0,
       "id": "glowBlurPx",
       "label": "辉光半径",
-      "max": 48,
-      "min": 0,
+      "max": 48.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -129,16 +131,16 @@
       "default": 0.85,
       "id": "glowOpacity",
       "label": "辉光强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.85,
         "g": 0.62,
-        "r": 1
+        "r": 1.0
       },
       "id": "glowColor",
       "label": "辉光颜色",
@@ -149,15 +151,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 580,
-      "sha256": "27ab7051adaf539e88be28754681fe39d2a06cd0435a5e91a8aaafaf08b42d66"
+      "sizeBytes": 99,
+      "sha256": "e9f1a9ebb2dd835619c8621961cde2ce00b738a8c877b6e014ff001836d33942"
     },
     {
       "path": "src/ElasticSpringBounce.cs",
       "role": "csharp",
-      "sizeBytes": 16937,
-      "sha256": "3e8119283600a67b91f889e694b60a4e1a3015380ac6d01c077f05d4bdba025e"
+      "sizeBytes": 16116,
+      "sha256": "c1c5cd78240368304ade0dba9a2a0c511524a0d73c40413c299632eeb6cc121d"
     }
   ],
-  "readme": "# 弹簧物理弹跳 (`mako.elastic-spring-bounce`)\n\n基于 SDK 2.10 `cluster.affine`、`token.affine` 与阻尼谐振公式实现的物理弹性逐字动效：\n\n- **真实阻尼弹跳**：起唱与入场瞬间触发挤压拉伸与上跃回弹，频率与阻尼衰减均可精细调节。\n- **注音共振跟随**：针对日文分段/未分段注音（Ruby）提供独立的共振相位延迟，呈现生动自然的跟弹节奏。\n- **核心参数**：可调弹跳形变幅度、弹起高度、弹簧频率、阻尼衰减、注音共振延迟以及辉光半径/强度/颜色。\n"
+  "readme": "# 弹簧物理弹跳\n\nSDK v2 控制器效果包模板（逐字柔和缩放、上浮与辉光）。\n"
 }

@@ -1,0 +1,38 @@
+{
+  "slug": "scanline-note",
+  "packageId": "mako.scanline-note",
+  "title": "扫字音符",
+  "subtitle": "Scanline Music Notes",
+  "summary": "随扫字光标轻盈升起的单/双连音符双色粒子，带节奏微摆与字高自适应缩放。",
+  "description": "偶像演出与流行快歌高频刚需的扫字音符粒子包。内置八分单音符与十六分双连音符两种精致 SVG 图集造型，随播放头推进向斜上方摇摆浮升并柔和消散。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "音符粒子",
+    "节奏演出",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "note",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 24,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "偶像打歌舞台与电音流行",
+    "欢快日系节奏曲目",
+    "卡拉 OK 唱字伴随装饰"
+  ],
+  "previewNotes": "莓紫双色网点背景展示单音符与双连音符沿扫字前沿摇摆浮升效果。",
+  "verifiedAt": "2026-12-30"
+}

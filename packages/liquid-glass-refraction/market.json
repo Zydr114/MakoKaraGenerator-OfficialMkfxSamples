@@ -1,0 +1,40 @@
+{
+  "slug": "liquid-glass-refraction",
+  "packageId": "mako.liquid-glass-refraction",
+  "title": "液态玻璃",
+  "subtitle": "Liquid Glass",
+  "summary": "基于 SDK 2.10 字形 SDF 弯月面凸透镜法线的液态玻璃材质，呈现圆润边缘折射、棱镜微色散与菲涅尔流光。",
+  "description": "零 C# 纯材质实现：利用字形有符号距离场构建 3D 弯月面法线，对底层背景或下层合成画面进行柔焦透镜折射与轻度 RGB 色散，叠加菲涅尔高光边缘与扫字波纹；支持填充与描边多槽位，透明导出自动回退冰蓝玻璃渐变。",
+  "category": "material",
+  "tags": [
+    "液态玻璃",
+    "折射色散",
+    "背景交互",
+    "纯材质",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "prism",
+    "water",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 10,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "现代流行与都市夜景 MV",
+    "清新通透抒情曲",
+    "高色彩背景歌词"
+  ],
+  "previewNotes": "推荐在 optics 或高色彩视频背景上预览凸透镜折射与棱镜高光。",
+  "verifiedAt": "2026-12-30"
+}

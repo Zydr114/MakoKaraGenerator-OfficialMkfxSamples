@@ -1,0 +1,213 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.aurora-frost-motes",
+  "name": "极光雪晶轻尘",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:10d81ac450dd4b868aefed14221d991274823e32fecba1ca63075472409d52f8",
+  "archiveSizeBytes": 5508,
+  "archiveSha256": "893dde3b502fd2eca8adc081cc5d888822996e88f8ae5a457996b6679c8dcc5d",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "geometry.outline",
+    "sweep.ink",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.mesh2d"
+  ],
+  "emitters": [
+    {
+      "id": "outline-frost",
+      "kind": "cursor",
+      "maxLifetimeUs": 1450000
+    },
+    {
+      "id": "sweep-frost",
+      "kind": "cursor",
+      "maxLifetimeUs": 1150000
+    }
+  ],
+  "exports": [
+    {
+      "id": "aurora-frost-motes",
+      "kind": "controller",
+      "name": "极光雪晶轻尘",
+      "entryType": "AuroraFrostMotes",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "liftSpeedPx",
+        "crystalSizePx",
+        "spreadPx",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "outline-frost",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline"
+          ]
+        },
+        {
+          "id": "sweep-frost",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink"
+          ]
+        },
+        {
+          "id": "dust-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "dust-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "shards-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ]
+        },
+        {
+          "id": "shards-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 105.0,
+      "id": "rate",
+      "label": "晶尘密度",
+      "max": 220.0,
+      "min": 20.0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 38.0,
+      "id": "liftSpeedPx",
+      "label": "浮升速度",
+      "max": 110.0,
+      "min": 10.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 7.0,
+      "id": "crystalSizePx",
+      "label": "晶体大小",
+      "max": 16.0,
+      "min": 2.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 22.0,
+      "id": "spreadPx",
+      "label": "散射扩散",
+      "max": 64.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.88,
+        "g": 0.96,
+        "r": 0.36
+      },
+      "id": "colorA",
+      "label": "极光青蓝",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 1.0,
+        "g": 0.56,
+        "r": 0.68
+      },
+      "id": "colorB",
+      "label": "霜紫星尘",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 354,
+      "sha256": "ff90e8788898d52e8dd4e00efa5a0db67375be0493f6b21b10ddcb59ce198fe2"
+    },
+    {
+      "path": "src/AuroraFrostMotes.cs",
+      "role": "csharp",
+      "sizeBytes": 14295,
+      "sha256": "1bf613cb8e7ed1ab729e9eb68c40fefd9aee53c3dcd95856caa32e5660bf5f2e"
+    }
+  ],
+  "readme": "# 极光雪晶轻尘 (Aurora Frost Motes)\n\n基于 SDK 2.10 真实字形轮廓与扫字交点 API 的极光冰晶星尘包。利用 `EmitterSource.GlyphOutline()` 与 `EmitterSource.SweepInk()` 配合 `Attachment.DetachAtBirth`，让青紫极光微尘与菱形/六角晶屑从已唱字符的真实笔画轮廓边缘剥离升浮，不侵入文字本体。\n"
+}

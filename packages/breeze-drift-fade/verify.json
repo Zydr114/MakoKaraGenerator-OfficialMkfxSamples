@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "coastal-morning",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "breeze-drift-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "coastal-morning" },
+      "overrides": {}
+    }
+  ]
+}

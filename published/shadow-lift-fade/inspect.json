@@ -1,0 +1,111 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.shadow-lift-fade",
+  "name": "浮影轻起",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:09c12fd418984d4ac83fa3417a0a3dc59d503b3c67256a47dc86a5cf149f200d",
+  "archiveSizeBytes": 3465,
+  "archiveSha256": "88636bde9f6c2b67a78e00878b1d7fbd46febbedee772fd62b22315999a64c02",
+  "lineExitDurationUs": 600000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.shadow.transient",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "shadow-lift-fade",
+      "kind": "controller",
+      "name": "浮影轻起",
+      "entryType": "ShadowLiftFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "liftDistancePx",
+        "shadowBlurPx",
+        "shadowOpacity",
+        "enterDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity",
+            "style.shadow.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 16.0,
+      "id": "liftDistancePx",
+      "label": "浮起距离",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 14.0,
+      "id": "shadowBlurPx",
+      "label": "临时阴影模糊",
+      "max": 40.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.55,
+      "id": "shadowOpacity",
+      "label": "阴影透明度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 420.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1200.0,
+      "min": 120.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 434,
+      "sha256": "62bcebc1f442799be24a6e570cef07fd1f867a1281ee0fd95939bb02f1fb3e5b"
+    },
+    {
+      "path": "src/ShadowLiftFade.cs",
+      "role": "csharp",
+      "sizeBytes": 6493,
+      "sha256": "4466ce845acfece3aea69927a710febcc37d71908a09955187e5d87bb19f6a86"
+    }
+  ],
+  "readme": "# 浮影轻起\n\n兼具质感卡片仪式感的日常出入场控制器：\n\n- **贴地轻起**：入场时文字从微缩态伴随柔和投影缓缓浮起归位，退场时轻落回沉淡出。\n- **非覆盖瞬态投影**：采用 SDK 2.1 `AddShadow`（`style.shadow.transient`），入场结束自动归零权重，绝不覆盖用户原字阴影设置。\n- **透明安全**：线性高斯柔影在透明输出下边缘清澈通透。\n"
+}

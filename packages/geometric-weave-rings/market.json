@@ -1,0 +1,37 @@
+{
+  "slug": "geometric-weave-rings",
+  "packageId": "mako.geometric-weave-rings",
+  "title": "几何织线微环",
+  "subtitle": "Geometric Weave Rings",
+  "summary": "在歌词背后随音频节拍或缺省 BPM 轻柔展开同心几何细线环与五态织线构型，克制现代、零文字侵入。",
+  "category": "controller",
+  "tags": [
+    "几何",
+    "圆环",
+    "音频节拍",
+    "织线",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "rhythm"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 14,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子流行",
+    "极光梦境",
+    "现代舞台",
+    "音画衬底"
+  ],
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,212 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.horizontal-stretch-blur",
+  "name": "横向拉丝",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:fd823812b64addf9846c00d4d529f78f1b467cbcc601915156bef538cf6f3b07",
+  "archiveSizeBytes": 5629,
+  "archiveSha256": "f27596cbb7ad4755780a1638191212d1db9f4efa3813b4af4f65be1cd5f545fd",
+  "lineExitDurationUs": 900000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "horizontal-stretch-blur",
+      "kind": "controller",
+      "name": "横向拉丝",
+      "entryType": "HorizontalStretchBlur",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "stretchScaleX",
+        "squashScaleY",
+        "glidePx",
+        "maxBlurPx",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs",
+        "exitDirection"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "hblur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "horizontal-blur",
+      "kind": "graph",
+      "name": "水平动感模糊图",
+      "graph": "graphs/horizontal-blur.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "blurRadiusPx"
+      ],
+      "outputs": [
+        {
+          "id": "hblur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 2.6,
+      "id": "stretchScaleX",
+      "label": "横向拉伸倍率",
+      "max": 5.5,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 0.56,
+      "id": "squashScaleY",
+      "label": "纵向压扁倍率",
+      "max": 1.0,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 46.0,
+      "id": "glidePx",
+      "label": "拉丝位移",
+      "max": 160.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 22.0,
+      "id": "maxBlurPx",
+      "label": "水平动感模糊",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.0,
+      "id": "blurRadiusPx",
+      "label": "图节点模糊半径",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 28.0,
+      "id": "staggerMs",
+      "label": "逐字错峰",
+      "max": 100.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 360.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1200.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 400.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1200.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": "leftward",
+      "id": "exitDirection",
+      "label": "退场方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "向左拉出",
+          "value": "leftward"
+        },
+        {
+          "label": "向右拉出",
+          "value": "rightward"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 207,
+      "sha256": "66103d7929901b12ee8bd46031334a7bd97ea737d3ecf1625defd3be68f00f87"
+    },
+    {
+      "path": "graphs/horizontal-blur.graph.json",
+      "role": "graph",
+      "sizeBytes": 1439,
+      "sha256": "15dd70b4d99f3bfe87c691c983f7b9a623eaf3ac206ba68aef8455fd7e28f732"
+    },
+    {
+      "path": "shaders/horizontal-blur.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 240,
+      "sha256": "d07c52c4a831f2b15e09b40592af72c638d8108918833b080d6540f1ab72792b"
+    },
+    {
+      "path": "shaders/horizontal-blur.sksl",
+      "role": "shader",
+      "sizeBytes": 481,
+      "sha256": "93f1e209e5f15baa32f7d47c5dc464970c2a4d1e7ba55b30d4f51d64e7de6cab"
+    },
+    {
+      "path": "src/HorizontalStretchBlur.cs",
+      "role": "csharp",
+      "sizeBytes": 10986,
+      "sha256": "60ba430f1ff7041bdfdc7c55c80727e09c5bfb19bf437bc03cb14526a3b9701f"
+    }
+  ],
+  "readme": "# 横向拉丝 (Horizontal Stretch Blur)\n\n经典高速横向拉丝混合效果包：入退场期逐字横向拉伸并叠加全画布 `fit` 保护的 1D 水平动感模糊，演唱期严格跳过图绑定。\n"
+}

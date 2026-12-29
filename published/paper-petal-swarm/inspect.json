@@ -6,20 +6,29 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:bf6357dcf5f8b89e00ca663035c821fab487038d9d17be442c8b83a77a29c67d",
-  "archiveSizeBytes": 5396,
-  "archiveSha256": "54111fa99dd5109d3cdc7a94696452f54b742e18585916928efa0c92797ae9c9",
-  "lineExitDurationUs": 1150000,
+  "revision": "sha256:7b39db622f0069fa076407ec9b7fa0dd6d27305fab753d99885c14f37be815dd",
+  "archiveSizeBytes": 5611,
+  "archiveSha256": "afe211c46e6df82bcc61560c291fd5eaa03811c8a20e6446b99ad3562845bed0",
+  "lineExitDurationUs": 0,
   "requires": [
-    "token.affine",
-    "token.opacity",
-    "style.glow",
-    "line.exit",
+    "particles.burst",
+    "timeline.index",
     "visuals.instances",
     "visuals.dots",
     "visuals.layers.extended"
   ],
-  "emitters": [],
+  "emitters": [
+    {
+      "id": "enter-petals",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-petals",
+      "kind": "burst",
+      "maxLifetimeUs": 3500000
+    }
+  ],
   "exports": [
     {
       "id": "paper-petal-swarm",
@@ -44,16 +53,22 @@
       ],
       "outputs": [
         {
-          "id": "transform",
-          "kind": "VisualTransform",
-          "target": "tokenFamily",
-          "requires": []
+          "id": "enter-petals",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
         },
         {
-          "id": "style",
-          "kind": "StyleModulation",
-          "target": "tokenFamily",
-          "requires": []
+          "id": "token-petals",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
         },
         {
           "id": "petalsDeep",
@@ -96,26 +111,26 @@
       "default": 14.5,
       "id": "petalSizePx",
       "label": "花瓣基础尺寸",
-      "max": 36,
-      "min": 4,
+      "max": 36.0,
+      "min": 4.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 88,
+      "default": 88.0,
       "id": "windSpeedPx",
       "label": "横风漂移速度",
-      "max": 220,
-      "min": -220,
+      "max": 220.0,
+      "min": -220.0,
       "type": "number",
       "unit": "px/s"
     },
     {
-      "default": 44,
+      "default": 44.0,
       "id": "fallSpeedPx",
       "label": "飘落沉降速度",
-      "max": 180,
-      "min": -80,
+      "max": 180.0,
+      "min": -80.0,
       "type": "number",
       "unit": "px/s"
     },
@@ -124,7 +139,7 @@
         "a": 0.9,
         "b": 0.84,
         "g": 0.72,
-        "r": 1
+        "r": 1.0
       },
       "id": "petalColor",
       "label": "樱瓣主色",
@@ -134,8 +149,8 @@
       "default": 0.32,
       "id": "foregroundRatio",
       "label": "前景近景比例",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     }
   ],
@@ -143,15 +158,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 585,
-      "sha256": "cd0bb742542dfe5af24ebcfe2b1c80db344b4ba71817deeda81027ce6c435759"
+      "sizeBytes": 266,
+      "sha256": "528e70cdfef4674111fc6b0d9689c87afd5bd1365bb53cf6372a284556baadf7"
     },
     {
       "path": "src/PaperPetalSwarm.cs",
       "role": "csharp",
-      "sizeBytes": 13549,
-      "sha256": "211c696c77ba2bccd048f38c26e9ec12654b1f90b4d761b9657c747e791f9e6e"
+      "sizeBytes": 15291,
+      "sha256": "d341dec8cbc69c5e49e5c1fbb10f8e0f0e720ba06f282e242e25d268894e6e2a"
     }
   ],
-  "readme": "# 落樱折翼群舞 (`mako.paper-petal-swarm`)\n\n基于 SDK 2.10 `visuals.instances` 批量实例渲染与 `visuals.layers.extended` 前后景分层打造的折纸樱花瓣漫舞效果：\n\n- **景深双层飘落**：按可调前景比例在文字后方与前方同时撒落旋舞樱瓣，横风漂移与沉降速度自然流畅。\n- **零干扰伴唱**：保留文字清晰可读性，仅叠加柔和微光并在行退场时优雅散去。\n- **核心参数**：可调单字花瓣数、花瓣基础尺寸、横风漂移速度、飘落沉降速度、樱瓣主色与前景近景比例。\n"
+  "readme": "# 落樱折翼群舞 (Paper Petal Swarm)\n\nSDK 2.10 纯粒子效果包：整行入场与逐字起唱通过 `EventBurstPlan` 释放 3D 翻折樱瓣实例与花蕊微尘，兼顾前景近景与后景远瓣景深层次，支持字高自适应与零文字侵入叠用。\n"
 }

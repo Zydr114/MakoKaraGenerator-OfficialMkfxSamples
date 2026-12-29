@@ -1,0 +1,225 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.pop-scale-emphasis",
+  "name": "起唱瞬弹（Utopia 经典）",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PopScaleEmphasis.cs",
+      "role": "csharp",
+      "sha256": "aeff3b1dfde5e37111da4c687d8385235b6888f581652e69c8b719dff16ae738"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "25e8ae7aa316f489a2969bb6226d8e2f312ad4c76c1d7f675e5c8f2f28486071"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "envelope",
+      "type": "enum",
+      "label": "包络模式",
+      "default": "utopiaPulse",
+      "values": [
+        {
+          "value": "utopiaPulse",
+          "label": "Utopia 瞬弹（前25%上限100ms放大→剩余字长线性缩回）"
+        },
+        {
+          "value": "zoomPulse",
+          "label": "整字放大（唱字期缓出放大→唱完缓入缩回）"
+        }
+      ]
+    },
+    {
+      "id": "granularity",
+      "type": "enum",
+      "label": "主字作用粒度",
+      "default": "cluster",
+      "values": [
+        {
+          "value": "cluster",
+          "label": "逐字簇"
+        },
+        {
+          "value": "token",
+          "label": "逐词元"
+        }
+      ]
+    },
+    {
+      "id": "basePeakScale",
+      "type": "number",
+      "label": "主字峰值缩放",
+      "default": 1.24,
+      "min": 1.0,
+      "max": 2.5,
+      "unit": "倍"
+    },
+    {
+      "id": "rubyPeakScale",
+      "type": "number",
+      "label": "注音峰值缩放",
+      "default": 1.18,
+      "min": 1.0,
+      "max": 2.5,
+      "unit": "倍"
+    },
+    {
+      "id": "growFraction",
+      "type": "number",
+      "label": "上升段占字长比例",
+      "default": 0.25,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "growMaxUs",
+      "type": "duration",
+      "label": "上升段最大时长",
+      "default": 100000,
+      "min": 0,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "curveLevel",
+      "type": "number",
+      "label": "整字放大速度等级",
+      "default": 1,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "shrinkUs",
+      "type": "duration",
+      "label": "唱完后缩回时长",
+      "default": 300000,
+      "min": 0,
+      "max": 2000000,
+      "unit": "us"
+    },
+    {
+      "id": "baseAnchor",
+      "type": "enum",
+      "label": "主字缩放支点",
+      "default": "leftBaseline",
+      "values": [
+        {
+          "value": "leftBaseline",
+          "label": "字迹左基线（Utopia）"
+        },
+        {
+          "value": "leftCenter",
+          "label": "字迹左中"
+        },
+        {
+          "value": "leftBottom",
+          "label": "字迹左下"
+        },
+        {
+          "value": "baseline",
+          "label": "基线中心"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部中心"
+        },
+        {
+          "value": "center",
+          "label": "字框中心"
+        }
+      ]
+    },
+    {
+      "id": "rubyAnchor",
+      "type": "enum",
+      "label": "注音缩放支点",
+      "default": "leftBaseline",
+      "values": [
+        {
+          "value": "leftBaseline",
+          "label": "字迹左基线"
+        },
+        {
+          "value": "leftCenter",
+          "label": "字迹左中"
+        },
+        {
+          "value": "leftBottom",
+          "label": "字迹左下"
+        },
+        {
+          "value": "bottom",
+          "label": "字框底部中心"
+        },
+        {
+          "value": "center",
+          "label": "字框中心"
+        }
+      ]
+    },
+    {
+      "id": "sliceRubyClusters",
+      "type": "boolean",
+      "label": "注音按字簇逐个切片",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "pop-scale-emphasis",
+      "kind": "controller",
+      "name": "起唱瞬弹（Utopia 经典）",
+      "entryType": "PopScaleEmphasis",
+      "parameters": [
+        "envelope",
+        "granularity",
+        "basePeakScale",
+        "rubyPeakScale",
+        "growFraction",
+        "growMaxUs",
+        "curveLevel",
+        "shrinkUs",
+        "baseAnchor",
+        "rubyAnchor",
+        "sliceRubyClusters"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "base-scale",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "cluster-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "cluster.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

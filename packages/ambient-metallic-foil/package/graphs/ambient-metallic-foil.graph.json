@@ -1,0 +1,86 @@
+{
+  "graphVersion": 1,
+  "id": "ambient-metallic-foil",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "background",
+      "source": "parameter:backdropSource",
+      "choices": { "media": "BackgroundMedia", "below": "BackdropBelow" },
+      "type": "color",
+      "availability": "optional",
+      "backgroundRequirement": "media",
+      "space": "canvas"
+    }
+  ],
+  "parameters": ["backdropSource", "ambientBlend", "metalTint", "foilWarp", "metallicContrast"],
+  "nodes": [
+    {
+      "id": "ambientBlur",
+      "op": "Blur",
+      "input": "input:background",
+      "sigmaPx": 36.0,
+      "bounds": {
+        "expandPx": 108,
+        "maxExpandPx": 108,
+        "maxSampleOffsetPx": 108
+      },
+      "edge": "clamp"
+    },
+    {
+      "id": "foil",
+      "op": "RuntimeShader",
+      "program": "shaders/ambient-metallic-foil.program.json",
+      "children": {
+        "ambientBg": "node:ambientBlur",
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "ambientBlend": "parameter:ambientBlend",
+        "metalTint": "parameter:metalTint",
+        "foilWarp": "parameter:foilWarp",
+        "metallicContrast": "parameter:metallicContrast"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 36 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:foil",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 144 },
+  "composite": { "mode": "sourceOver" }
+}

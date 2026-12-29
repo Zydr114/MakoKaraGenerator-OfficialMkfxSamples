@@ -9,18 +9,15 @@ public sealed record OutlineCalligraphyRevealData(
     double NibSparkSizePx,
     ColorRgba InkColor,
     ColorRgba NibColor,
-    GraphResource RevealGraph,
-    FloatSlot RevealUSlot,
-    FloatSlot EraseUSlot,
-    FloatSlot IsExitSlot,
-    FloatSlot GlintBoostSlot,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    GlowValue? NibGlow,
+    ImmutableArray<GraphBindingValue> EnterTable,
+    ImmutableArray<GraphBindingValue> ExitTable) : PreparedEffect;
 
 public sealed class OutlineCalligraphyReveal
     : IPureKaraokeEffect<OutlineCalligraphyRevealData>,
       IPureVisualEffect<OutlineCalligraphyRevealData>
 {
-    private const int GlowSteps = 32;
+    private const int GraphSteps = 48;
     private static readonly OutputId NibSegmentsOut = new("nibSegments");
     private static readonly OutputId NibDotsOut = new("nibDots");
     private static readonly EmitterId OutlineEmitter = new("outlineMotes");
@@ -40,31 +37,44 @@ public sealed class OutlineCalligraphyReveal
             new("nibColor", new ParameterValue.Color(nibColor)),
             new("strokeWidthPx", new ParameterValue.Number(strokeWidthPx)),
         ]);
-        GraphResource revealGraph = source.Resources.Graph("calligraphy-reveal-graph", graphParams);
-        FloatSlot revealUSlot = revealGraph.Float("trace", "revealU");
-        FloatSlot eraseUSlot = revealGraph.Float("trace", "eraseU");
-        FloatSlot isExitSlot = revealGraph.Float("trace", "isExit");
-        FloatSlot glintBoostSlot = revealGraph.Float("trace", "glintBoost");
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0)
+        GraphHandle graph = source.Resources.GetGraph("calligraphy-reveal-graph");
+        Rect2 canvasBounds = new(0.0, 0.0, Math.Max(1.0, source.CanvasSize.X), Math.Max(1.0, source.CanvasSize.Y));
+        var fitTransform = new GraphTransformValues([
+            new("fit", new GraphTransformValue(Affine2.Identity, canvasBounds))
+        ]);
+
+        var enterBuilder = ImmutableArray.CreateBuilder<GraphBindingValue>(GraphSteps + 1);
+        var exitBuilder = ImmutableArray.CreateBuilder<GraphBindingValue>(GraphSteps + 1);
+        for (int s = 0; s <= GraphSteps; s++)
         {
-            var builder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                builder.Add(new GlowValue(inkColor, Math.Clamp(0.85 * t, 0.0, 1.0), glowBlurPx, spreadPx: 1.2 * t));
-            }
-            glowTable = builder.MoveToImmutable();
+            double u = s / (double)GraphSteps;
+            double enterGlint = Math.Sin(u * Math.PI);
+            var enterUniforms = new GraphUniformValues([
+                new(("trace", "revealU"), UniformValue.Float(u)),
+                new(("trace", "eraseU"), UniformValue.Float(0.0)),
+                new(("trace", "isExit"), UniformValue.Float(0.0)),
+                new(("trace", "glintBoost"), UniformValue.Float(enterGlint)),
+            ]);
+            enterBuilder.Add(new GraphBindingValue(graph, graphParams, enterUniforms, fitTransform));
+
+            double exitGlint = Math.Sin(u * Math.PI);
+            var exitUniforms = new GraphUniformValues([
+                new(("trace", "revealU"), UniformValue.Float(1.0)),
+                new(("trace", "eraseU"), UniformValue.Float(u)),
+                new(("trace", "isExit"), UniformValue.Float(1.0)),
+                new(("trace", "glintBoost"), UniformValue.Float(exitGlint)),
+            ]);
+            exitBuilder.Add(new GraphBindingValue(graph, graphParams, exitUniforms, fitTransform));
         }
 
+        GlowValue? nibGlow = glowBlurPx > 0.0
+            ? new GlowValue(inkColor, 0.80, glowBlurPx, spreadPx: 1.1)
+            : null;
+
         TimeRange fullRange = new(0, source.ProjectDurationUs ?? 60_000_000L);
-        RateTrack outlineRate = new(
-            [new RateSegment(fullRange, 36.0, 36.0)],
-            [fullRange]);
-        RateTrack sweepRate = new(
-            [new RateSegment(fullRange, 52.0, 52.0)],
-            [fullRange]);
+        RateTrack outlineRate = new([new RateSegment(fullRange, 36.0, 36.0)], [fullRange]);
+        RateTrack sweepRate = new([new RateSegment(fullRange, 44.0, 44.0)], [fullRange]);
 
         ParticleSpec outlineSpec = new()
         {
@@ -121,12 +131,9 @@ public sealed class OutlineCalligraphyReveal
             nibSparkSizePx,
             inkColor,
             nibColor,
-            revealGraph,
-            revealUSlot,
-            eraseUSlot,
-            isExitSlot,
-            glintBoostSlot,
-            glowTable)
+            nibGlow,
+            enterBuilder.MoveToImmutable(),
+            exitBuilder.MoveToImmutable())
         {
             Particles = particles,
             VisualOutputs =
@@ -151,8 +158,19 @@ public sealed class OutlineCalligraphyReveal
             if (load.Phase == TextLinePhase.ExitReplica)
             {
                 double exitU = Math.Clamp(load.ExitProgress, 0.0, 1.0);
+                if (exitU >= 1.0)
+                {
+                    for (int i = 0; i < tokens.Length; i++)
+                    {
+                        if (tokens[i].BindingId == bindingId)
+                            output.MultiplyOpacity(tokens[i].WithRuby, 0.0);
+                    }
+                    continue;
+                }
+
                 double fillAlpha = exitU < 0.45 ? Math.Clamp(1.0 - Curves.EaseOut(exitU / 0.45), 0.0, 1.0) : 0.0;
                 double eraseU = Math.Clamp((exitU - 0.10) / 0.90, 0.0, 1.0);
+                int exitStep = Math.Clamp((int)Math.Round(eraseU * GraphSteps), 0, GraphSteps);
 
                 for (int uIdx = 0; uIdx < units.Length; uIdx++)
                 {
@@ -165,11 +183,11 @@ public sealed class OutlineCalligraphyReveal
                     if (token.BindingId != bindingId)
                         continue;
 
-                    var exitGraph = output.AppendGraph(token.WithRuby, data.RevealGraph, 1.0);
-                    exitGraph.Set(data.RevealUSlot, 1.0);
-                    exitGraph.Set(data.EraseUSlot, eraseU);
-                    exitGraph.Set(data.IsExitSlot, 1.0);
-                    exitGraph.Set(data.GlintBoostSlot, 0.0);
+                    output.BindGraph(token.WithRuby, data.ExitTable[exitStep]);
+                    if (data.NibGlow is not null && eraseU > 0.02 && eraseU < 0.95)
+                    {
+                        output.AddGlow(token.WithRuby, TextState.Both, data.NibGlow, Math.Sin(eraseU * Math.PI));
+                    }
                 }
                 continue;
             }
@@ -208,7 +226,34 @@ public sealed class OutlineCalligraphyReveal
                 long tokenStartUs = revealUs + (long)(effectiveEnterUs * staggerFrac);
                 long tokenDurUs = Math.Max(100_000L, (long)(effectiveEnterUs * 0.65));
 
-                double tokenGlint = 0.0;
+                double tokenRevealU = frame.TimeUs <= tokenStartUs
+                    ? 0.0
+                    : Math.Clamp((frame.TimeUs - tokenStartUs) / (double)tokenDurUs, 0.0, 1.0);
+
+                // During singing dwell, skip BindGraph & glow so original text style is 100% pass-through!
+                if (tokenRevealU >= 1.0)
+                {
+                    for (int uIdx = 0; uIdx < units.Length; uIdx++)
+                    {
+                        var unit = units[uIdx];
+                        if (!BelongsToToken(unit, token.TokenId))
+                            continue;
+                        var sweep = frame.Sweep.Get(unit.Target);
+                        if (sweep.IsAvailable)
+                        {
+                            _ = sweep.GetInkSpans(unit);
+                        }
+                    }
+                    continue;
+                }
+
+                if (tokenRevealU <= 0.0)
+                {
+                    output.MultiplyOpacity(token.WithRuby, 0.0);
+                    continue;
+                }
+
+                double maxUnitLenScale = 1.0;
                 for (int uIdx = 0; uIdx < units.Length; uIdx++)
                 {
                     var unit = units[uIdx];
@@ -218,26 +263,12 @@ public sealed class OutlineCalligraphyReveal
                     double unitLenFactor = 1.0;
                     if (frame.Shapes.TryGetOutline(unit, out var outline) && outline is not null && outline.TotalLength > 0.0)
                     {
-                        unitLenFactor = Math.Clamp(0.85 + outline.TotalLength / 1400.0, 0.85, 1.15);
+                        unitLenFactor = Math.Clamp(0.84 + outline.TotalLength / 2600.0, 0.84, 1.0);
                     }
+                    if (unitLenFactor < maxUnitLenScale)
+                        maxUnitLenScale = unitLenFactor;
 
-                    var sweep = frame.Sweep.Get(unit.Target);
-                    if (sweep.IsAvailable)
-                    {
-                        var spans = sweep.GetInkSpans(unit);
-                        if (spans.Length > 0)
-                        {
-                            double spanBoost = Math.Min(1.0, 0.45 + 0.25 * spans.Length);
-                            if (spanBoost > tokenGlint)
-                                tokenGlint = spanBoost;
-                        }
-                    }
-
-                    long unitDurUs = (long)(tokenDurUs * unitLenFactor);
-                    double unitRevealU = frame.TimeUs <= tokenStartUs
-                        ? 0.0
-                        : Math.Clamp((frame.TimeUs - tokenStartUs) / (double)unitDurUs, 0.0, 1.0);
-
+                    double unitRevealU = Math.Clamp(tokenRevealU / unitLenFactor, 0.0, 1.0);
                     double fillAlpha = unitRevealU < 0.45
                         ? 0.0
                         : Math.Clamp(Curves.EaseOut((unitRevealU - 0.45) / 0.55), 0.0, 1.0);
@@ -245,26 +276,13 @@ public sealed class OutlineCalligraphyReveal
                     output.MultiplyOpacity(unit.Target, fillAlpha);
                 }
 
-                double tokenRevealU = frame.TimeUs <= tokenStartUs
-                    ? 0.0
-                    : Math.Clamp((frame.TimeUs - tokenStartUs) / (double)tokenDurUs, 0.0, 1.0);
+                int enterStep = Math.Clamp((int)Math.Round(tokenRevealU * GraphSteps), 0, GraphSteps);
+                output.BindGraph(token.WithRuby, data.EnterTable[enterStep]);
 
-                if (token.Performance.IsCurrent && token.Performance.Progress is { } prog)
+                if (data.NibGlow is not null && tokenRevealU > 0.05)
                 {
-                    double env = Math.Sin(Math.Clamp(prog, 0.0, 1.0) * Math.PI);
-                    tokenGlint = Math.Max(tokenGlint, env * 0.75);
-                    if (!data.GlowTable.IsEmpty && tokenGlint > 0.02)
-                    {
-                        int bucket = Math.Clamp((int)Math.Round(tokenGlint * GlowSteps), 1, GlowSteps);
-                        output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
-                    }
+                    output.AddGlow(token.WithRuby, TextState.Both, data.NibGlow, Math.Sin(tokenRevealU * Math.PI) * 0.85);
                 }
-
-                var graph = output.AppendGraph(token.WithRuby, data.RevealGraph, 1.0);
-                graph.Set(data.RevealUSlot, tokenRevealU);
-                graph.Set(data.EraseUSlot, 0.0);
-                graph.Set(data.IsExitSlot, 0.0);
-                graph.Set(data.GlintBoostSlot, tokenGlint);
             }
         }
     }
@@ -274,13 +292,22 @@ public sealed class OutlineCalligraphyReveal
         var segs = ImmutableArray.CreateBuilder<Segment>();
         var dots = ImmutableArray.CreateBuilder<Dot>();
 
-        // 1. Render real GlyphOutline & SweepInk contour particles spawned by host
+        // 1. Render real GlyphOutline & SweepInk contour particles spawned during entrance/exit
         var alive = frame.Particles.Alive;
         for (int i = 0; i < alive.Length; i++)
         {
             var p = alive[i];
             if (p.Rendering != ParticleRenderMode.Custom)
                 continue;
+
+            SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(p.Source.BindingId);
+            if (pres is not null)
+            {
+                bool inEnter = p.BirthUs >= pres.RevealTimeUs && p.BirthUs <= pres.RevealTimeUs + data.EnterDurationUs;
+                bool inExit = pres.HideTimeUs is { } hUs && p.BirthUs >= hUs;
+                if (!inEnter && !inExit)
+                    continue;
+            }
 
             double age = p.DeathUs > p.BirthUs
                 ? Math.Clamp((frame.TimeUs - p.BirthUs) / (double)(p.DeathUs - p.BirthUs), 0.0, 1.0)

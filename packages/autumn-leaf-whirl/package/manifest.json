@@ -1,0 +1,213 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.autumn-leaf-whirl",
+  "name": "落叶旋舞",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AutumnLeafWhirl.cs",
+      "role": "csharp",
+      "sha256": "c007a6931656bc62c60ba1cb1c714686c03ac9c7aba2f087839bb9379c2966d0"
+    },
+    {
+      "path": "assets/leaf-maple.svg",
+      "role": "svg",
+      "sha256": "5b70a3c7ecc72dbff03d19136bab7b5f58201fd4f59849a2b8cb9011b9e0ccc8"
+    },
+    {
+      "path": "assets/leaf-fresh.svg",
+      "role": "svg",
+      "sha256": "ff015483240907ae54cead70af0ab73cbc6027f1173c9d0864412160e68c3c17"
+    },
+    {
+      "path": "assets/leaf-clover.svg",
+      "role": "svg",
+      "sha256": "4874112d6c9991185de3adeadc673fc4141215252f16378045af1b54edd25e2a"
+    },
+    {
+      "path": "resources/leaf-maple.json",
+      "role": "svgResource",
+      "sha256": "49cff6f57002c22ce984ac762eb721670ba2e3537968d21471f1ffcd873b71c2"
+    },
+    {
+      "path": "resources/leaf-fresh.json",
+      "role": "svgResource",
+      "sha256": "74367938d2d759314a831a92afd7d0f8b966560d3e81a7a1c4d31dec4594e7b2"
+    },
+    {
+      "path": "resources/leaf-clover.json",
+      "role": "svgResource",
+      "sha256": "6bd1e4681937c0c0b8455ee0a9a1af1e4ca490811666992fe8e18f7f31f8605b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f157d5f722f7c28b69a5b943aa039fc5ebb3e75f9f21e20d361ac09274832229"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "leafStyle",
+      "type": "enum",
+      "label": "叶片形态",
+      "default": "maple",
+      "values": [
+        {
+          "value": "maple",
+          "label": "秋日枫叶"
+        },
+        {
+          "value": "fresh",
+          "label": "新绿嫩叶"
+        },
+        {
+          "value": "clover",
+          "label": "幸运四叶草"
+        }
+      ]
+    },
+    {
+      "id": "leafCount",
+      "type": "integer",
+      "label": "落叶数量",
+      "default": 22,
+      "min": 6,
+      "max": 48,
+      "unit": "片"
+    },
+    {
+      "id": "whirlStrength",
+      "type": "number",
+      "label": "旋风强度",
+      "default": 1.0,
+      "min": 0.2,
+      "max": 2.5
+    },
+    {
+      "id": "tumbleSpeed",
+      "type": "number",
+      "label": "翻滚速度",
+      "default": 2.4,
+      "min": 0.4,
+      "max": 6.0
+    },
+    {
+      "id": "hueShiftDeg",
+      "type": "number",
+      "label": "色调偏移",
+      "default": 0.0,
+      "min": -180.0,
+      "max": 180.0,
+      "unit": "°"
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "autumn-leaf-whirl",
+      "kind": "controller",
+      "name": "落叶旋舞",
+      "entryType": "AutumnLeafWhirl",
+      "parameters": [
+        "leafStyle",
+        "leafCount",
+        "whirlStrength",
+        "tumbleSpeed",
+        "hueShiftDeg",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-leaves",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-leaves",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "leaves-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "leaves-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "line-leaves",
+      "kind": "burst",
+      "maxLifetimeUs": 4800000
+    },
+    {
+      "id": "token-leaves",
+      "kind": "burst",
+      "maxLifetimeUs": 2800000
+    }
+  ]
+}

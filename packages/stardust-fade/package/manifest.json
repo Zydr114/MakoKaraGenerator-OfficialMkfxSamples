@@ -1,0 +1,118 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.stardust-fade",
+  "name": "星尘淡显",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/StardustFade.cs",
+      "role": "csharp",
+      "sha256": "e08d8377e5dd8bed65c96be2d7b2e0988beb67325a2763f2140c5b60c468c532"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "90430d72ae39374d90e2e0fae7c7fdde61261b893cbb90ede418ded9ab261612"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "dotsPerChar",
+      "type": "integer",
+      "label": "每字星点数",
+      "default": 5,
+      "min": 1,
+      "max": 12
+    },
+    {
+      "id": "dotRadiusPx",
+      "type": "number",
+      "label": "星点基准半径",
+      "default": 2.4,
+      "min": 0.8,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "dotColor",
+      "type": "color",
+      "label": "星尘主色",
+      "default": {
+        "r": 0.88,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "淡入时长",
+      "default": 450.0,
+      "min": 120.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "淡出时长",
+      "default": 550.0,
+      "min": 120.0,
+      "max": 1200.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "stardust-fade",
+      "kind": "controller",
+      "name": "星尘淡显",
+      "entryType": "StardustFade",
+      "parameters": [
+        "dotsPerChar",
+        "dotRadiusPx",
+        "dotColor",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "dots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.opacity",
+    "line.exit",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

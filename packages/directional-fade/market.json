@@ -1,0 +1,35 @@
+{
+  "slug": "directional-fade",
+  "packageId": "mako.directional-fade",
+  "title": "方向淡入淡出",
+  "subtitle": "Directional Fade",
+  "summary": "最纯净的基础出入场控制器，支持原地柔淡与上下左右四向滑入滑出，驻留期零干扰且 100% 透明安全。",
+  "category": "controller",
+  "tags": [
+    "淡入淡出",
+    "四向滑动",
+    "日常基础",
+    "高兼容叠加"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 10,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情流行",
+    "通用字幕",
+    "叠加基底"
+  ],
+  "verifiedAt": "2026-12-30"
+}

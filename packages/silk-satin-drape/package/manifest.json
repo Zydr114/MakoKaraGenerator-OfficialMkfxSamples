@@ -1,0 +1,147 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.silk-satin-drape",
+  "name": "柔光丝缎",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/silk-satin-drape.graph.json",
+      "role": "graph",
+      "sha256": "16a1c6363e1fc9f8c528e52bf55432a2ae61a65ec152656e61d841cf6494acff"
+    },
+    {
+      "path": "shaders/silk-satin-drape.program.json",
+      "role": "shaderProgram",
+      "sha256": "4f63482ed379341e5859b1ff63121e049d6860225a663bc4f1f9c78b876c4f57"
+    },
+    {
+      "path": "shaders/silk-satin-drape.sksl",
+      "role": "shader",
+      "sha256": "7fa2d8e65596357eabc944123cf0148041be3e5e563d0c410d9617f40f96d70c"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "aba4955d305fd6e294a11099f88bbb8e2c7e7461724e7e17ac8f83e2a5faa9d8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "moonlightMode",
+      "type": "boolean",
+      "label": "月白冷缎模式",
+      "default": false
+    },
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "丝绸底色",
+      "default": {
+        "r": 0.91,
+        "g": 0.77,
+        "b": 0.54,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sheenColor",
+      "type": "color",
+      "label": "丝光高光色",
+      "default": {
+        "r": 1.0,
+        "g": 0.96,
+        "b": 0.86,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "drapeContrast",
+      "type": "number",
+      "label": "垂褶起伏",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流光流速",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 2.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "silk-satin-drape",
+      "kind": "material",
+      "name": "柔光丝缎",
+      "graph": "graphs/silk-satin-drape.graph.json",
+      "parameters": [
+        "moonlightMode",
+        "baseColor",
+        "sheenColor",
+        "drapeContrast",
+        "flowSpeed"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "unmasked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#C49C62FF"
+            },
+            {
+              "offset": 0.52,
+              "color": "#F5DEB3FF"
+            },
+            {
+              "offset": 1,
+              "color": "#E6EEF8FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -9,12 +9,12 @@
     {
       "path": "src/StrokeLightningCrawl.cs",
       "role": "csharp",
-      "sha256": "1758e50f69a39c02659efb06eba2b2140e6d1acebe11192fb41b7b061bf03787"
+      "sha256": "8beabe26bdcdcaed7bcb55a59800123def48af401722c53ae19848d9b5b094c6"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "c1b33f13031c1941cde315d713e8f4dfb1368fa325c45b7fe724536cc60fc79f"
+      "sha256": "0ce2d930c7187f654163f958739e76aecafc1533bd7754585a34516458be6b51"
     }
   ],
   "parameters": [
@@ -101,17 +101,12 @@
       ],
       "outputs": [
         {
-          "id": "transform",
-          "kind": "VisualTransform",
-          "target": "tokenFamily",
-          "requires": [],
-          "dependsOn": []
-        },
-        {
-          "id": "style",
-          "kind": "StyleModulation",
-          "target": "tokenFamily",
-          "requires": [],
+          "id": "arcAura",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
           "dependsOn": []
         },
         {
@@ -173,10 +168,6 @@
   "requires": [
     "geometry.outline",
     "sweep.ink",
-    "token.affine",
-    "token.opacity",
-    "style.glow",
-    "line.exit",
     "visuals.segments",
     "visuals.dots",
     "particles.continuous",
@@ -184,7 +175,7 @@
     "particles.attachment"
   ],
   "lineExit": {
-    "durationUs": 900000
+    "durationUs": 0
   },
   "emitters": [
     {

@@ -1,0 +1,38 @@
+{
+  "slug": "silk-satin-drape",
+  "packageId": "mako.silk-satin-drape",
+  "title": "柔光丝缎",
+  "subtitle": "Silk Satin Drape",
+  "summary": "融合香槟金丝缎与月白素绢双预设的丝绸垂褶材质，各向异性丝光流转优雅且 100% 透明一致。",
+  "description": "日常高复用丝绸材质：支持暖香槟金与月白冷缎一键切换，结合斜向垂褶法线、斜纹微丝与 SDF 立体滚边倒角，适配华语抒情、浪漫流行与古风舞台，普通与透明导出完全一致。",
+  "category": "material",
+  "tags": [
+    "丝绸",
+    "香槟缎",
+    "月白素绢",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "silk",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "华语抒情与婚礼浪漫 MV",
+    "古风清冷与剧场 OST",
+    "慢歌主歌日常质感"
+  ],
+  "previewNotes": "推荐在 midnight-silk 上预览香槟丝缎垂褶与各向异性丝光。",
+  "verifiedAt": "2026-12-30"
+}

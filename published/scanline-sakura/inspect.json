@@ -1,0 +1,207 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.scanline-sakura",
+  "name": "扫字樱瓣",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8a9df1315d273ece59f3c29cb2b754d06537ec8efae60cc9d2d1a3dec191c40c",
+  "archiveSizeBytes": 6511,
+  "archiveSha256": "a5984e9ef3c7408d0b96415ce047a88e84cf9ef7e1a011976e64dcc0f4a06f64",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-sakura",
+      "kind": "controller",
+      "name": "扫字樱瓣",
+      "entryType": "ScanlineSakura",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "windX",
+        "flipSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 16.0,
+      "id": "rate",
+      "label": "花瓣密度",
+      "max": 75.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "瓣/秒"
+    },
+    {
+      "default": 900000,
+      "id": "lifeUs",
+      "label": "飘飞寿命",
+      "max": 3000000,
+      "min": 250000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 22.0,
+      "id": "sizePx",
+      "label": "花瓣尺寸",
+      "max": 64.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": -48.0,
+      "id": "windX",
+      "label": "横风飘移",
+      "max": 200.0,
+      "min": -200.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 1.25,
+      "id": "flipSpeed",
+      "label": "翻转频率",
+      "max": 4.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.89,
+        "g": 0.82,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "浅樱主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.77,
+        "g": 0.64,
+        "r": 1.0
+      },
+      "id": "colorB",
+      "label": "绯樱辅色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 225,
+      "sha256": "09918e5d3174fa74a10ec0b40880b042bc74972681b2e771f2332320e2146d40"
+    },
+    {
+      "path": "assets/petal-a.svg",
+      "role": "svg",
+      "sizeBytes": 627,
+      "sha256": "7a9d7831c370734450b2114cff04018de56d33c988f7739f90486e6915f1da5a"
+    },
+    {
+      "path": "assets/petal-b.svg",
+      "role": "svg",
+      "sizeBytes": 615,
+      "sha256": "112b6af9671f16f16157e6676f397471d62ac986341ff87cd28c7be01f97219a"
+    },
+    {
+      "path": "resources/petal-a.json",
+      "role": "svgResource",
+      "sizeBytes": 402,
+      "sha256": "c59a925dd5c50b594a848d933365016bb32e6695654fef3b583f28142ccde929"
+    },
+    {
+      "path": "resources/petal-b.json",
+      "role": "svgResource",
+      "sizeBytes": 402,
+      "sha256": "03a7b5c7f3f5ea18863db44891bbd0e7fb330b46662f8cda0dc5cbd28b403af9"
+    },
+    {
+      "path": "src/ScanlineSakura.cs",
+      "role": "csharp",
+      "sizeBytes": 10505,
+      "sha256": "6efbb9cd7399a6893502cd73927293aa0be41dcc2339bf2c5bbc7f5a4eee771c"
+    }
+  ],
+  "readme": "# 扫字樱瓣（Scanline Sakura Petals）\n\n随扫字线连续旋舞飘散的双态樱花花瓣粒子，内置经典缺口正瓣与侧颜细瓣两种 SVG 图集，支持伪 3D 翻面缩放、横风吹拂与字高自适应。\n"
+}

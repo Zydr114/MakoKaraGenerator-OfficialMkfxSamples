@@ -1,0 +1,17 @@
+{
+  "svgResourceVersion": 1,
+  "id": "star-twinkle",
+  "source": "assets/star-twinkle.svg",
+  "profile": "mako-svg-static-1",
+  "mode": "atlas",
+  "viewport": { "width": 128, "height": 128 },
+  "fonts": [],
+  "images": [],
+  "atlas": {
+    "variants": [
+      { "id": "base", "width": 128, "height": 128 }
+    ],
+    "paddingPx": 4,
+    "mipmaps": true
+  }
+}

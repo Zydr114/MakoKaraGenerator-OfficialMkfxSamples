@@ -1,0 +1,80 @@
+#include <mako/math>
+
+uniform shader background;
+uniform shader coverage;
+uniform float grainAmount;
+uniform float vibrancy;
+uniform float bevelHighlight;
+
+float igNoise(float2 p) {
+    return fract(52.9829189 * fract(dot(p, float2(0.06711056, 0.00583715))));
+}
+
+float3 sampleStraight(half4 c) {
+    return c.a > 0.001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.10, 0.12, 0.16);
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.4, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    // Interleaved blue-noise-like micro scatter within <= 2px
+    float2 cell = floor(coord);
+    float a1 = igNoise(cell) * 6.2831853;
+    float r1 = sqrt(igNoise(cell + float2(17.3, 31.7))) * 1.6;
+    float2 j1 = float2(cos(a1), sin(a1)) * r1;
+    float2 j2 = float2(-j1.y, j1.x) * 0.72;
+
+    half4 s1 = background.eval(coord + j1);
+    half4 s2 = background.eval(coord + j2);
+    float3 bgRgb = 0.5 * (sampleStraight(s1) + sampleStraight(s2));
+    float bgAlpha = 0.5 * (float(s1.a) + float(s2.a));
+
+    // Acrylic vibrancy lift so dark or desaturated backdrops stay luminous
+    float luma = dot(bgRgb, float3(0.2126, 0.7152, 0.0722));
+    float vib = clamp(vibrancy, 0.0, 1.0);
+    float3 vibrantBg = clamp(mix(float3(luma), bgRgb, 1.0 + 0.55 * vib) + float3(0.045 * vib), 0.0, 1.0);
+
+    // Milky frosted tint (restrained so underlying bokeh colors shine through)
+    float3 tintCol = mix(float3(0.90, 0.94, 0.98), float3(0.98, 0.99, 1.0), sungMask);
+    float tintWeight = 0.16 + 0.08 * sungMask;
+    float3 frosted = mix(vibrantBg, tintCol, tintWeight);
+
+    // Dual-scale micro sandblasted acrylic grain
+    float gFine = igNoise(cell + float2(5.1, 13.7)) - 0.5;
+    float gCoarse = igNoise(floor(coord * 0.5) + float2(29.3, 11.9)) - 0.5;
+    float grain = (gFine * 0.65 + gCoarse * 0.35) * clamp(grainAmount, 0.0, 0.35) * 1.4;
+    frosted = clamp(frosted + float3(grain), 0.0, 1.0);
+
+    // SDF crisp frosted bevel & rim (abs distance handles both fill and stroke cleanly)
+    float edgeDist = abs(mako.glyphDistance);
+    float rimMask = 1.0 - smoothstep(0.0, 5.0, edgeDist);
+    float2 normal = mako.glyphNormal.xy;
+    float2 lightDir = normalize(float2(-0.62, -0.78));
+    float ndl = dot(normal, lightDir);
+    float bevelLight = smoothstep(-0.15, 1.0, ndl) * rimMask;
+    float bevelShade = smoothstep(0.10, 1.0, -ndl) * rimMask;
+
+    // Soft diagonal satin sheen & sweep highlight
+    float2 lp = mako.lineLocal;
+    float satinPhase = 0.012 * lp.x + 0.016 * lp.y - 0.4 * mako.time;
+    float satin = pow(0.5 + 0.5 * sin(satinPhase), 3.6) * (0.08 + 0.08 * sungMask);
+    float microSpark = smoothstep(0.42, 0.50, gFine) * (0.35 + 0.65 * bevelLight) * clamp(grainAmount, 0.0, 0.35) * 1.5;
+
+    float hl = clamp(bevelHighlight, 0.0, 1.5);
+    float3 shaded = frosted * (1.0 - 0.16 * bevelShade * min(hl, 1.0));
+    float3 rgb = clamp(
+        shaded + float3(hl * (bevelLight * 0.34 + satin + rimMask * 0.08) + microSpark + frontier * 0.22),
+        0.0, 1.0
+    );
+
+    half alpha = clamp(cov * half(max(bgAlpha, 0.30)), 0.0, 1.0);
+    return half4(half3(rgb) * alpha, alpha);
+}

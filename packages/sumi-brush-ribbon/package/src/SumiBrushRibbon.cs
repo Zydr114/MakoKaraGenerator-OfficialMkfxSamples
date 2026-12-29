@@ -123,13 +123,17 @@ public sealed class SumiBrushRibbon : IPureKaraokeEffect<SumiBrushRibbonData>, I
                 if (geometry.WithRuby != token.WithRuby || !geometry.BaseGeometry.CanTransformIndependently)
                     continue;
 
-                double scale = Math.Max(0.05, 1.0 + (data.PeakScale - 1.0) * envelope);
-                double tilt = 0.045 * Math.Sin(clampedP * Math.PI * 2.0);
-                Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
-                Affine2 scaleMat = Affine2.ScaleAt(scale, pivot);
-                Affine2 liftMat = Affine2.Translation(0.0, -6.0 * envelope);
-                Affine2 shearMat = new(1.0, 0.0, tilt, 1.0, -tilt * pivot.Y, 0.0);
-                output.AppendTransform(token.WithRuby, liftMat.Compose(shearMat.Compose(scaleMat)));
+                if (data.PeakScale > 1.001)
+                {
+                    double scale = Math.Max(0.05, 1.0 + (data.PeakScale - 1.0) * envelope);
+                    double motionScale = Math.Clamp((data.PeakScale - 1.0) / 0.08, 0.0, 1.5);
+                    double tilt = 0.03 * motionScale * Math.Sin(clampedP * Math.PI * 2.0);
+                    Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
+                    Affine2 scaleMat = Affine2.ScaleAt(scale, pivot);
+                    Affine2 liftMat = Affine2.Translation(0.0, -4.0 * motionScale * envelope);
+                    Affine2 shearMat = new(1.0, 0.0, tilt, 1.0, -tilt * pivot.Y, 0.0);
+                    output.AppendTransform(token.WithRuby, liftMat.Compose(shearMat.Compose(scaleMat)));
+                }
 
                 if (!data.GlowTable.IsEmpty)
                 {

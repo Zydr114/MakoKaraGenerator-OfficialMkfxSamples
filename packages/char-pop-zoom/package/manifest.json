@@ -1,0 +1,113 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.char-pop-zoom",
+  "name": "逐字微缩弹入",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CharPopZoom.cs",
+      "role": "csharp",
+      "sha256": "3d1024288012e4b51ef48dec5af817f0d78f4f704747e42d8bd9157d7df7f466"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "80f647312848880fdfc00b4c8e09a0297a673b06b10a1758ffa85935385fc56b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "startScale",
+      "type": "number",
+      "label": "起始缩放比",
+      "default": 0.48,
+      "min": 0.1,
+      "max": 0.95
+    },
+    {
+      "id": "overshoot",
+      "type": "number",
+      "label": "弹性过冲强度",
+      "default": 0.14,
+      "min": 0.0,
+      "max": 0.35
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字间隔",
+      "default": 34.0,
+      "min": 0.0,
+      "max": 120.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 400.0,
+      "min": 100.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 420.0,
+      "min": 100.0,
+      "max": 1200.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "char-pop-zoom",
+      "kind": "controller",
+      "name": "逐字微缩弹入",
+      "entryType": "CharPopZoom",
+      "parameters": [
+        "startScale",
+        "overshoot",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "cluster.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 800000
+  },
+  "emitters": []
+}

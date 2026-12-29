@@ -87,6 +87,10 @@ public sealed class MirrorWaterReflection : IPureKaraokeEffect<MirrorWaterReflec
                 continue;
 
             double baselineY = line.BaseGeometry.MapPoint(line.BaseGeometry.Baseline).Y;
+            double lineAlpha = ComputeLineVisualAlpha(in frame, line.Target.BindingId);
+            if (lineAlpha <= 0.01)
+                continue;
+
             double waterlineY = Math.Max(baselineY + data.WaterlineGapPx, sb.Bottom + data.WaterlineGapPx * 0.5);
             double reflectHeight = Math.Max(4.0, sb.Height * data.VerticalCompression);
             double centerX = (sb.Left + sb.Right) * 0.5;
@@ -160,7 +164,7 @@ public sealed class MirrorWaterReflection : IPureKaraokeEffect<MirrorWaterReflec
             {
                 double u0 = (g + 0.15) / glintCount;
                 double shimmer = 0.5 + 0.5 * Math.Sin(timeSec * (data.RippleSpeed * 1.2 + 0.9) + g * 1.9 + phaseOffset);
-                double alpha = Math.Clamp(0.32 * data.ReflectionOpacity * (0.35 + 0.65 * shimmer), 0.0, 1.0);
+                double alpha = Math.Clamp(0.32 * data.ReflectionOpacity * lineAlpha * (0.35 + 0.65 * shimmer), 0.0, 1.0);
                 if (alpha <= 0.02)
                     continue;
 
@@ -182,6 +186,27 @@ public sealed class MirrorWaterReflection : IPureKaraokeEffect<MirrorWaterReflec
         }
 
         output.DrawSegments(GlintsOutput, glints.Count == 0 ? ImmutableArray<Segment>.Empty : glints.ToImmutable(), OverlayLayer.BehindText);
+    }
+
+    private static double ComputeLineVisualAlpha(in VisualFrame frame, BindingId bindingId)
+    {
+        SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(bindingId);
+        if (pres is null)
+            return 1.0;
+
+        double enterAlpha = 1.0;
+        long enterElapsed = frame.TimeUs - pres.RevealTimeUs;
+        if (enterElapsed < 220_000L)
+            enterAlpha = Math.Clamp(enterElapsed / 220_000.0, 0.0, 1.0);
+
+        double exitAlpha = 1.0;
+        if (pres.HideTimeUs is { } hideUs && frame.TimeUs >= hideUs)
+        {
+            double u = Math.Clamp((frame.TimeUs - hideUs) / 280_000.0, 0.0, 1.0);
+            exitAlpha = 1.0 - u * u;
+        }
+
+        return Math.Clamp(enterAlpha * exitAlpha, 0.0, 1.0);
     }
 
     private static double SmoothStep(double edge0, double edge1, double x)

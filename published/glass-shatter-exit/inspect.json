@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:b963dac0233642c39534c2a9b1eae30fcfca7da490f7d8ea30a75977a3cba23f",
-  "archiveSizeBytes": 4932,
-  "archiveSha256": "cb849e3fa2f483fc3079328414316e23738d8834890110f7e690ab938a62d7a5",
+  "revision": "sha256:bbb7aade38e6c5e0427e1f849ee21a19d520827dbe47d10026d172db43d930f0",
+  "archiveSizeBytes": 4590,
+  "archiveSha256": "e5c0dda2c1a35a9cf06817f02eda6123dfd59598b3ed4610e0374029f5361ab5",
   "lineExitDurationUs": 1400000,
   "requires": [
     "visuals.textSurface",
@@ -91,20 +91,20 @@
       "type": "number"
     },
     {
-      "default": 620,
+      "default": 620.0,
       "id": "gravity",
       "label": "重力加速度",
-      "max": 1800,
-      "min": 0,
+      "max": 1800.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px/s²"
     },
     {
-      "default": 220,
+      "default": 220.0,
       "id": "scatterSpeed",
       "label": "飞散初速",
-      "max": 600,
-      "min": 20,
+      "max": 600.0,
+      "min": 20.0,
       "type": "number",
       "unit": "px/s"
     },
@@ -112,14 +112,14 @@
       "default": 0.9,
       "id": "glintIntensity",
       "label": "晶面闪光强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.96,
         "r": 0.78
       },
@@ -128,20 +128,20 @@
       "type": "color"
     },
     {
-      "default": 48,
+      "default": 48.0,
       "id": "paddingPx",
       "label": "描边留边",
-      "max": 120,
-      "min": 12,
+      "max": 120.0,
+      "min": 12.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 460,
+      "default": 460.0,
       "id": "enterDurationMs",
       "label": "弹性入场时长",
-      "max": 1200,
-      "min": 150,
+      "max": 1200.0,
+      "min": 150.0,
       "type": "number",
       "unit": "ms"
     }
@@ -150,15 +150,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 680,
-      "sha256": "a715ba25f344cdbe289b3f4f5b232378ffb3a812497541bc429dd80b01bd137e"
+      "sizeBytes": 147,
+      "sha256": "fafb08d8a616e8177641e8ef591972bbf2c5a790187b99fd9a07b5efff5a52ab"
     },
     {
       "path": "src/GlassShatterExit.cs",
       "role": "csharp",
-      "sizeBytes": 11273,
-      "sha256": "c0d78eb27296f381cb555ce0b2eb366032d50856960c64fd1404da196746a8f2"
+      "sizeBytes": 11413,
+      "sha256": "77f5b6206e140a901897d5238ad0be2d10ff5f3a44013be32a742fc043bf1ac8"
     }
   ],
-  "readme": "# 琉璃碎散退场 (`mako.glass-shatter-exit`)\n\n基于 SDK 2.10 `visuals.textSurface`、`visuals.replacement` 本体接管与留边切片（`Mesh.FragmentsPadded`）打造的碎裂退场效果：\n\n- **真字形无裁切碎散**：退场时接管整行文字表面并按行列切分为带描边留边的琉璃碎片，在初速度与重力加速度驱动下旋转飞散，同时完整保留描边与辉光。\n- **晶面闪光点缀**：碎片翻飞过程中叠加高光闪烁微粒，入场支持轻快弹性浮现。\n- **核心参数**：可调横向/纵向碎片数、重力加速度、飞散初速、晶面闪光强度、琉璃高光色、描边留边与弹性入场时长。\n"
+  "readme": "# 琉璃碎散退场\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

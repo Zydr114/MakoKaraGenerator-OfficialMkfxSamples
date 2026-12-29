@@ -3,19 +3,17 @@
   "packageVersion": 3,
   "packageId": "mako.rubber-hose-swing",
   "name": "橡皮管摇摆节奏",
-  "version": "1.0.0",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:54f0d8391c4d5e8bfe2b16ba6b15060066f67d727713847fa933aef33c7a448b",
-  "archiveSizeBytes": 5136,
-  "archiveSha256": "7b915b7a0ffefd5afbaca1201faa1678e661558c3d72ce995d9209f038b16b57",
-  "lineExitDurationUs": 850000,
+  "revision": "sha256:7439f526d8c5259b00c3b7c5792a88772804f229d6f2e454ec0363d5c427007c",
+  "archiveSizeBytes": 4323,
+  "archiveSha256": "cbad7bf415429287b98b092b422288c49c098575a997ae6c3a3c7e929034a1b9",
+  "lineExitDurationUs": 0,
   "requires": [
     "geometry.deformer",
     "token.affine",
-    "token.opacity",
-    "audio.rhythm",
-    "line.exit"
+    "audio.rhythm"
   ],
   "emitters": [],
   "exports": [
@@ -48,12 +46,6 @@
           "requires": [
             "geometry.deformer"
           ]
-        },
-        {
-          "id": "style",
-          "kind": "StyleModulation",
-          "target": "tokenFamily",
-          "requires": []
         }
       ]
     }
@@ -64,48 +56,48 @@
       "id": "bendStrength",
       "label": "橡皮管弯折强度",
       "max": 0.95,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 14,
+      "default": 16.0,
       "id": "twistAngleDeg",
-      "label": "弹性扭转角度",
-      "max": 35,
-      "min": 0,
+      "label": "摇摆剪力幅度",
+      "max": 35.0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 14,
+      "default": 14.0,
       "id": "hopHeightPx",
       "label": "节拍弹跳高度",
-      "max": 45,
-      "min": 0,
+      "max": 45.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 7,
+      "default": 7.0,
       "id": "tiltAngleDeg",
       "label": "摇摆倾角",
-      "max": 25,
-      "min": 0,
+      "max": 25.0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 120,
+      "default": 120.0,
       "id": "fallbackBpm",
       "label": "回退节拍 BPM",
-      "max": 200,
-      "min": 60,
+      "max": 200.0,
+      "min": 60.0,
       "type": "number"
     },
     {
       "default": 1.35,
       "id": "singingBoost",
       "label": "演唱振幅增强",
-      "max": 2,
-      "min": 1,
+      "max": 2.0,
+      "min": 1.0,
       "type": "number"
     }
   ],
@@ -113,15 +105,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 628,
-      "sha256": "80f91323553b898075ae5c010ff52196aeaffb080762dd8df65dbe1acd7b865d"
+      "sizeBytes": 102,
+      "sha256": "d1c875117fa6cc5da16439e9107f39c0458fd622cbada9dcc35b9e16af000fb5"
     },
     {
       "path": "src/RubberHoseSwing.cs",
       "role": "csharp",
-      "sizeBytes": 13328,
-      "sha256": "25e0850d0879793014108c9908672a628906c49c54ba3bafbb6f69f0d9cd443f"
+      "sizeBytes": 10181,
+      "sha256": "a28011060a8be4a6d1ae32a828c51329037f190b36d9f08039e2a438167a8395"
     }
   ],
-  "readme": "# 橡皮管摇摆节奏 (`mako.rubber-hose-swing`)\n\n基于 SDK 2.10 `geometry.deformer` 弹性变形链与 `audio.rhythm` 节拍检测实现的复古橡皮管（Rubber Hose）风格摇摆律动效果：\n\n- **节拍驱动弯折扭转**：随主音轨强拍周期产生夸张有趣的橡皮管弯折、扭转倾角与弹性弹跳，并在演唱中进一步放大振幅。\n- **无音轨自动回退**：未加载音频分析时自动按可调回退 BPM 保持精准节拍摆动。\n- **核心参数**：可调橡皮管弯折强度、弹性扭转角度、节拍弹跳高度、摇摆倾角、回退节拍 BPM 与演唱振幅增强。\n"
+  "readme": "# 橡皮管摇摆节奏\n\nSDK v2 控制器效果包模板（逐字柔和缩放、上浮与辉光）。\n"
 }

@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.line-light-glitch",
+  "name": "整行轻量故障",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e471b550e3e5d6955f05ddbec919c7ec4d9260c7c2c3d4e8e672b9a8dc788789",
+  "archiveSizeBytes": 3372,
+  "archiveSha256": "0da7f85fc94288dfdedd72cc817d0a74d499993b6764c4056baf422958078b8a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "line-light-glitch",
+      "kind": "graph",
+      "name": "整行轻量故障",
+      "graph": "graphs/line-light-glitch.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glitchFreq",
+        "shiftPx",
+        "sliceDensity",
+        "chromaSplit"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.6,
+      "id": "glitchFreq",
+      "label": "故障触发频率",
+      "max": 4.0,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 9.0,
+      "id": "shiftPx",
+      "label": "条带错位幅度",
+      "max": 20.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 12.0,
+      "id": "sliceDensity",
+      "label": "条带密度",
+      "max": 32.0,
+      "min": 4.0,
+      "type": "number"
+    },
+    {
+      "default": 3.5,
+      "id": "chromaSplit",
+      "label": "RGB分离强度",
+      "max": 8.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 221,
+      "sha256": "18a91d54e86da328f9ba2e3a28bd69ad6ff9f6f6127f35e24fe55373afe1315d"
+    },
+    {
+      "path": "graphs/line-light-glitch.graph.json",
+      "role": "graph",
+      "sizeBytes": 1413,
+      "sha256": "b2f21086480f64d4652cdb174a4a9b6050d9eaee947969e8457cf39b97268a83"
+    },
+    {
+      "path": "shaders/line-light-glitch.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 432,
+      "sha256": "a64c16f0d4297924fb609617738c9b9889279a814eedaf88e9664ae42c65270d"
+    },
+    {
+      "path": "shaders/line-light-glitch.sksl",
+      "role": "shader",
+      "sizeBytes": 2439,
+      "sha256": "be8e1ecbcc919f819a04d7fdda2460048820dcf81585bb8d200bd5d50d48e746"
+    }
+  ],
+  "readme": "# 整行轻量故障（Line Light Glitch）\n\n在整行图层级别执行轻量水平条带错位与红蓝边缘色散，兼顾歌词高可读性与故障视觉节奏，支持透明导出与任意出入场/材质叠用。\n"
+}

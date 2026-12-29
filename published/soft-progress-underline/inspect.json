@@ -1,0 +1,206 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.soft-progress-underline",
+  "name": "柔光进度细光条",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2a84263bece655ed73166a23ba215c2a99aa864d706abd590c783eb54c8e3751",
+  "archiveSizeBytes": 3723,
+  "archiveSha256": "7a377e07695c9f74cbc6b465a4cd898d0f8142af7a90543a5acf8df579c645e9",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "soft-progress-underline",
+      "kind": "controller",
+      "name": "柔光进度细光条",
+      "entryType": "SoftProgressUnderline",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "barWidthPx",
+        "offsetYPx",
+        "trackColor",
+        "glowColor"
+      ],
+      "outputs": [
+        {
+          "id": "track-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "track-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "track-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "track-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "fill-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "fill-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "fill-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "fill-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "head-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "head-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "head-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "head-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 3.4,
+      "id": "barWidthPx",
+      "label": "光条粗细",
+      "max": 10.0,
+      "min": 1.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 12.0,
+      "id": "offsetYPx",
+      "label": "基线垂直间距",
+      "max": 36.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.36,
+        "b": 0.78,
+        "g": 0.62,
+        "r": 0.48
+      },
+      "id": "trackColor",
+      "label": "未唱底轨色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.36
+      },
+      "id": "glowColor",
+      "label": "已唱流光色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 232,
+      "sha256": "766cae502c0bd42c4ca52e24170db400e165679ac4e572c0ec9bb1dc2775772f"
+    },
+    {
+      "path": "src/SoftProgressUnderline.cs",
+      "role": "csharp",
+      "sizeBytes": 10614,
+      "sha256": "a72e810519da5314e16cc0ffc957bdd84437933d45d4ed5ebaf4e6f707803717"
+    }
+  ],
+  "readme": "# 柔光进度细光条（Soft Progress Underline）\n\n在每行歌词底部实时跟随逐字演唱进度绘制极简底轨与流光细条，两端随歌词显隐柔和淡入淡出，完全不干扰原字材质与出入场动画。\n"
+}

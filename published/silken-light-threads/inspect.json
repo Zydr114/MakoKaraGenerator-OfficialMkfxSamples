@@ -1,0 +1,179 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.silken-light-threads",
+  "name": "流光织羽丝线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:31aa4323dfd1b1e15ec5e89090e39d306358cf91ee797f6aeb4d1def7f5564fa",
+  "archiveSizeBytes": 4699,
+  "archiveSha256": "b452e4ca8f735498a9273761bfd73471fb7521c6619cb4c9b73b7e1845a062c2",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.ribbon",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "silken-light-threads",
+      "kind": "controller",
+      "name": "流光织羽丝线",
+      "entryType": "SilkenLightThreads",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "strandCount",
+        "waveAmpPx",
+        "flowSpeed",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "outputs": [
+        {
+          "id": "ribbon-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ribbon-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ribbon-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ribbon-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "weave-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 4,
+      "id": "strandCount",
+      "label": "光丝数量",
+      "max": 7,
+      "min": 1,
+      "type": "integer"
+    },
+    {
+      "default": 16.0,
+      "id": "waveAmpPx",
+      "label": "波形振幅",
+      "max": 40.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.0,
+      "id": "flowSpeed",
+      "label": "流动速率",
+      "max": 3.0,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.78,
+        "b": 1.0,
+        "g": 0.88,
+        "r": 0.4
+      },
+      "id": "primaryColor",
+      "label": "丝线主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.72,
+        "b": 0.54,
+        "g": 0.85,
+        "r": 1.0
+      },
+      "id": "secondaryColor",
+      "label": "丝线辅色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 503,
+      "sha256": "15cdcfc7b0d3c71386572994bc1650f3daa701f699d1c3742f8742e36dccc42a"
+    },
+    {
+      "path": "src/SilkenLightThreads.cs",
+      "role": "csharp",
+      "sizeBytes": 12123,
+      "sha256": "dade890911db52f75a4bfc70569f8a1d6611e94e40b32fe9d8299c05646cf2a0"
+    }
+  ],
+  "readme": "# 流光织羽丝线（`mako.silken-light-threads`）\n\n基于 SDK 2.10 `VisualLayer.BehindLine`（`visuals.ribbon`、`visuals.mesh2d`、`visuals.layers.extended`）的纯后景丝线氛围效果。\n\n- 彻底剥离侵入式入退场与文字缩放接管，仅在每行文字正后方绘制多缕柔羽化正弦光丝并随行尾收拢。\n- 通过 `DrawRibbon` 与羽化三角丝带网格实现主辅双色柔和流动感，100% 透明安全且可与任意入退场、唱字强调特效无冲突叠用。\n"
+}

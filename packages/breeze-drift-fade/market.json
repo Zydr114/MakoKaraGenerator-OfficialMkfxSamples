@@ -1,0 +1,36 @@
+{
+  "slug": "breeze-drift-fade",
+  "packageId": "mako.breeze-drift-fade",
+  "title": "微风飘落轻浮",
+  "subtitle": "Breeze Drift",
+  "summary": "轻盈的日系微风出入场动画：逐字簇伴随风向倾角自斜上方轻落归位，退场顺风轻浮飘散，100% 保留原字配色。",
+  "category": "controller",
+  "tags": [
+    "微风飘落",
+    "日系OP",
+    "逐字错峰",
+    "轻盈退场"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "slide",
+    "wind"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 11,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日系清唱",
+    "OP/ED",
+    "轻快民谣"
+  ],
+  "verifiedAt": "2026-12-30"
+}

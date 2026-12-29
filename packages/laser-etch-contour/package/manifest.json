@@ -9,7 +9,7 @@
     {
       "path": "src/LaserEtchContour.cs",
       "role": "csharp",
-      "sha256": "38c2781b23452f459a0575493e8ecafa5bec36b354f57f17c39d1f72e2a34d95"
+      "sha256": "6c6e10a4ab41b429688c2ec2045efb31d88b22226225660b07ecbcfba2591133"
     },
     {
       "path": "README.md",
@@ -179,7 +179,7 @@
     "cluster.opacity",
     "token.opacity",
     "token.affine",
-    "style.glow",
+    "style.glow.transient",
     "line.exit",
     "visuals.segments",
     "visuals.dots",

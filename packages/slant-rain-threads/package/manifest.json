@@ -1,0 +1,192 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.slant-rain-threads",
+  "name": "斜雨细丝风幕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SlantRainThreads.cs",
+      "role": "csharp",
+      "sha256": "37bbbe673dc2f72fe49a898c5a5ddfbb46d461116e8e96c65dcddb67b3f683d2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "893cb7e99c9d3bbb4776fc3141c6ceb7086df57aba0e4b9644fc8fe08b48575e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rainDensity",
+      "type": "integer",
+      "label": "雨幕密度",
+      "default": 30,
+      "min": 8,
+      "max": 72,
+      "unit": "丝"
+    },
+    {
+      "id": "slantDeg",
+      "type": "number",
+      "label": "斜风倾角",
+      "default": 18.0,
+      "min": -45.0,
+      "max": 45.0,
+      "unit": "°"
+    },
+    {
+      "id": "threadLengthPx",
+      "type": "number",
+      "label": "雨丝长度",
+      "default": 54.0,
+      "min": 18.0,
+      "max": 130.0,
+      "unit": "px"
+    },
+    {
+      "id": "fallSpeedPx",
+      "type": "number",
+      "label": "下落速度",
+      "default": 520.0,
+      "min": 180.0,
+      "max": 1100.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "rainColor",
+      "type": "color",
+      "label": "雨丝色调",
+      "default": {
+        "r": 0.78,
+        "g": 0.90,
+        "b": 1.0,
+        "a": 0.65
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景占比",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后双层"
+        },
+        {
+          "value": "behind",
+          "label": "仅文字后"
+        },
+        {
+          "value": "above",
+          "label": "仅文字前"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "slant-rain-threads",
+      "kind": "controller",
+      "name": "斜雨细丝风幕",
+      "entryType": "SlantRainThreads",
+      "parameters": [
+        "rainDensity",
+        "slantDeg",
+        "threadLengthPx",
+        "fallSpeedPx",
+        "rainColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "enter-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-rain",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "threads-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "threads-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "mist-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "mist-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "enter-rain",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-rain",
+      "kind": "burst",
+      "maxLifetimeUs": 4500000
+    }
+  ]
+}

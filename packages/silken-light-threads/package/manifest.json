@@ -1,0 +1,182 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.silken-light-threads",
+  "name": "流光织羽丝线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SilkenLightThreads.cs",
+      "role": "csharp",
+      "sha256": "dade890911db52f75a4bfc70569f8a1d6611e94e40b32fe9d8299c05646cf2a0"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "15cdcfc7b0d3c71386572994bc1650f3daa701f699d1c3742f8742e36dccc42a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "strandCount",
+      "type": "integer",
+      "label": "光丝数量",
+      "default": 4,
+      "min": 1,
+      "max": 7
+    },
+    {
+      "id": "waveAmpPx",
+      "type": "number",
+      "label": "波形振幅",
+      "default": 16.0,
+      "min": 2.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "flowSpeed",
+      "type": "number",
+      "label": "流动速率",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 3.0
+    },
+    {
+      "id": "primaryColor",
+      "type": "color",
+      "label": "丝线主色",
+      "default": {
+        "r": 0.40,
+        "g": 0.88,
+        "b": 1.0,
+        "a": 0.78
+      }
+    },
+    {
+      "id": "secondaryColor",
+      "type": "color",
+      "label": "丝线辅色",
+      "default": {
+        "r": 1.0,
+        "g": 0.85,
+        "b": 0.54,
+        "a": 0.72
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "silken-light-threads",
+      "kind": "controller",
+      "name": "流光织羽丝线",
+      "entryType": "SilkenLightThreads",
+      "parameters": [
+        "strandCount",
+        "waveAmpPx",
+        "flowSpeed",
+        "primaryColor",
+        "secondaryColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ribbon-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ribbon-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ribbon-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ribbon-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.ribbon",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.ribbon",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

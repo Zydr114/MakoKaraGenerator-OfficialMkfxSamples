@@ -298,11 +298,11 @@ public sealed class KineticTypewriterPop : IPureKaraokeEffect<KineticTypewriterP
                     Math.Clamp(flashAlpha, 0.0, 1.0));
             }
 
-            // Apply glow from prebuilt table
+            // Apply additive transient glow from prebuilt table (never overwrites user glow)
             if (!data.GlowTable.IsEmpty && glowWeight > 0.02)
             {
                 int bucket = Math.Clamp((int)Math.Round(glowWeight * GlowSteps), 1, GlowSteps);
-                output.SetGlow(family.WithRuby, TextState.Both, data.GlowTable[bucket]);
+                output.AddGlow(family.WithRuby, TextState.Both, data.GlowTable[bucket], weight: 1.0);
             }
         }
     }

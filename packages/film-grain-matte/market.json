@@ -1,0 +1,37 @@
+{
+  "slug": "film-grain-matte",
+  "packageId": "mako.film-grain-matte",
+  "title": "胶片颗粒噪点",
+  "subtitle": "Film Grain Matte",
+  "summary": "在歌词本体与阴影边缘叠加细腻 35mm 动态胶片颗粒与胶片柔度，严格按 Alpha 裁切不污染背景。",
+  "category": "graph",
+  "tags": [
+    "胶片",
+    "噪点",
+    "复古",
+    "文艺",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "fade",
+    "pixel"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 32,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "文艺复古",
+    "独立民谣",
+    "胶片MV",
+    "日系抒情"
+  ],
+  "verifiedAt": "2026-12-30"
+}

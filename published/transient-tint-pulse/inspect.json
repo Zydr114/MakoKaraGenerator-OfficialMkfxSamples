@@ -1,0 +1,132 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.transient-tint-pulse",
+  "name": "瞬态叠色高亮脉冲",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3c4723db2e9a72324db51f20ca6f7948178330c3985b1d047648f2e9c5490d85",
+  "archiveSizeBytes": 2969,
+  "archiveSha256": "df3afacefdddc94967232107d1be60d629c8537dbe9d2086ef7cae633fa485e9",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.layer.transient",
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "transient-tint-pulse",
+      "kind": "controller",
+      "name": "瞬态叠色高亮脉冲",
+      "entryType": "TransientTintPulse",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "tintColor",
+        "blendMode",
+        "peakOpacity",
+        "pulseMs",
+        "popScale"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "tint",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "material.layer.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.86,
+        "g": 0.94,
+        "r": 0.45
+      },
+      "id": "tintColor",
+      "label": "叠色高亮颜色",
+      "type": "color"
+    },
+    {
+      "default": "screen",
+      "id": "blendMode",
+      "label": "混合模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "滤色 (Screen)",
+          "value": "screen"
+        },
+        {
+          "label": "叠加 (Add)",
+          "value": "add"
+        },
+        {
+          "label": "柔光 (SoftLight)",
+          "value": "softLight"
+        }
+      ]
+    },
+    {
+      "default": 0.85,
+      "id": "peakOpacity",
+      "label": "叠色峰值透明度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 340.0,
+      "id": "pulseMs",
+      "label": "脉冲时长",
+      "max": 1000.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 1.08,
+      "id": "popScale",
+      "label": "联动微弹比例",
+      "max": 1.3,
+      "min": 1.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 374,
+      "sha256": "8a292096816f7c6350206a3bda66845ebedb9285a9a91eb6dc1d0bc2627b86ab"
+    },
+    {
+      "path": "src/TransientTintPulse.cs",
+      "role": "csharp",
+      "sizeBytes": 4484,
+      "sha256": "33dea48fca7def18dd1b0be3b917598db4dbb88dda69133887fbb8be85f363c7"
+    }
+  ],
+  "readme": "# 瞬态叠色高亮脉冲\n\n基于 SDK 2.6 `AddMaterialLayer` + `SetLayerBlendMode`（`Screen` / `Add` / `SoftLight`）+ `SetLayerOpacity` 实现零冲突瞬态叠色强调：保留用户原本挂载的任意填充与渐变材质，仅在起唱瞬间叠加一层高亮流光染色并随演唱柔和衰减，联动克制微弹，入场前与 `ExitReplica` 零干扰透传。\n"
+}

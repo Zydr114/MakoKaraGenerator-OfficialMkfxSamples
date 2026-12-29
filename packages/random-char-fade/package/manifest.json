@@ -1,0 +1,103 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.random-char-fade",
+  "name": "错序随机显隐",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/RandomCharFade.cs",
+      "role": "csharp",
+      "sha256": "37f873c2a155d0ed410d0d1601d619fda8134016936a20b0a09ef01b3bd0db3f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b9d19b075330fe19895ec8b8572459d53f3df8b2a744287a3d5cb936766a81fd"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "staggerSpanMs",
+      "type": "number",
+      "label": "错序跨度",
+      "default": 360.0,
+      "min": 60.0,
+      "max": 1200.0,
+      "unit": "ms"
+    },
+    {
+      "id": "charDurationMs",
+      "type": "number",
+      "label": "单字显隐时长",
+      "default": 260.0,
+      "min": 80.0,
+      "max": 800.0,
+      "unit": "ms"
+    },
+    {
+      "id": "startScale",
+      "type": "number",
+      "label": "微缩起始比",
+      "default": 0.86,
+      "min": 0.4,
+      "max": 1.2
+    },
+    {
+      "id": "randomExitOrder",
+      "type": "boolean",
+      "label": "退场随机熄灭",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "random-char-fade",
+      "kind": "controller",
+      "name": "错序随机显隐",
+      "entryType": "RandomCharFade",
+      "parameters": [
+        "staggerSpanMs",
+        "charDurationMs",
+        "startScale",
+        "randomExitOrder"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "clusterOpacity",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "cluster.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 650000
+  },
+  "emitters": []
+}

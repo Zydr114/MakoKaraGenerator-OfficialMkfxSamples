@@ -1,0 +1,111 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.soft-bloom-focus",
+  "name": "柔焦光晕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a426f5a0084ba2f5324bf505f23a68753bfa8bac78d0599b2541e80f6ec16897",
+  "archiveSizeBytes": 3117,
+  "archiveSha256": "26e2abf97db072af1916aa4967f4871b291e7d6b533caf5cb2ec132f02a50119",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "soft-bloom-focus",
+      "kind": "graph",
+      "name": "柔焦光晕",
+      "graph": "graphs/soft-bloom-focus.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "threshold",
+        "bloomRadius",
+        "bloomIntensity",
+        "softMix"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.24,
+      "id": "threshold",
+      "label": "光晕阈值",
+      "max": 0.95,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 12.0,
+      "id": "bloomRadius",
+      "label": "扩散半径",
+      "max": 32.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.1,
+      "id": "bloomIntensity",
+      "label": "光晕强度",
+      "max": 2.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.36,
+      "id": "softMix",
+      "label": "柔焦混合度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 226,
+      "sha256": "57c530a041107dd07fdf22ed596814317e3e4bc5aa19cdd5bc70e103869c5c87"
+    },
+    {
+      "path": "graphs/soft-bloom-focus.graph.json",
+      "role": "graph",
+      "sizeBytes": 2677,
+      "sha256": "cdbebdf5bffe274f1210bc58bd63b5848d99bebe9a381b42e8cc37c4f440882f"
+    },
+    {
+      "path": "shaders/soft-bloom-focus.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 473,
+      "sha256": "c3d0ca57c2e919efeedd4de36019df36d2f7fdbec878430139dc99756e36a5b9"
+    },
+    {
+      "path": "shaders/soft-bloom-focus.sksl",
+      "role": "shader",
+      "sizeBytes": 1334,
+      "sha256": "dcf63204242f3802414094008c36f6783d636cf7abed6a25c896ec0df50c42e6"
+    }
+  ],
+  "readme": "# 柔焦光晕（Soft Bloom Focus）\n\n提取整行歌词高光亮部并经双层浮点模糊合成柔美溢光，通过字形覆盖率保护文字内芯锐利度，适合作为日系与抒情 MV 的日常打底柔光叠加。\n"
+}

@@ -1,0 +1,254 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.hanabi-ember-cursor",
+  "name": "花火余烬",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/HanabiEmberCursor.cs",
+      "role": "csharp",
+      "sha256": "bec80d637fc5760219893976e77ebe172f25c6c8ecf87aefaedb70ab017d973e"
+    },
+    {
+      "path": "assets/hanabi-spark.svg",
+      "role": "svg",
+      "sha256": "b8ffdb488cb2180ab640212acc508e77c888f0e7d9014b41f5e12d8b7a53c0b9"
+    },
+    {
+      "path": "resources/hanabi-spark.json",
+      "role": "svgResource",
+      "sha256": "e8642bfd4d551ce60520ef5af512c0e8d700514cf4f9d111ed8e3d9c5c72f2c5"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "632133685da116749681b3ba2fedb9d3133eb11eb6d21bda5e3416bc5a40d71c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "余烬密度",
+      "default": 28.0,
+      "min": 4.0,
+      "max": 90.0,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "burstCount",
+      "type": "integer",
+      "label": "起唱微爆量",
+      "default": 8,
+      "min": 0,
+      "max": 24,
+      "unit": "颗"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "余烬寿命",
+      "default": 920000,
+      "min": 300000,
+      "max": 2800000,
+      "unit": "us"
+    },
+    {
+      "id": "sparkSizePx",
+      "type": "number",
+      "label": "火花尺寸",
+      "default": 10.0,
+      "min": 4.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "gravityPx",
+      "type": "number",
+      "label": "垂坠重力",
+      "default": 115.0,
+      "min": 20.0,
+      "max": 320.0,
+      "unit": "px/s²"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "暮金主色",
+      "default": {
+        "r": 1.0,
+        "g": 0.78,
+        "b": 0.32,
+        "a": 0.98
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "赤橙余霞",
+      "default": {
+        "r": 1.0,
+        "g": 0.42,
+        "b": 0.24,
+        "a": 0.94
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "hanabi-ember-cursor",
+      "kind": "controller",
+      "name": "花火余烬",
+      "entryType": "HanabiEmberCursor",
+      "parameters": [
+        "rate",
+        "burstCount",
+        "lifeUs",
+        "sparkSizePx",
+        "gravityPx",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "cursor-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "sweep.ink"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-hanabi",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trails-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trails-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sparks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sparks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flares-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flares-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "particles.burst",
+    "particles.sources.v2",
+    "particles.attachment",
+    "geometry.outline",
+    "sweep.ink",
+    "timeline.index",
+    "visuals.segments",
+    "visuals.dots",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "cursor-embers",
+      "kind": "cursor",
+      "maxLifetimeUs": 2800000
+    },
+    {
+      "id": "token-hanabi",
+      "kind": "burst",
+      "maxLifetimeUs": 3200000
+    }
+  ]
+}

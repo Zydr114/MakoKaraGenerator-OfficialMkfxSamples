@@ -1,0 +1,140 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.soft-ground-shadow",
+  "name": "柔影地面投影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4f71ebc8b6ae677e8604590787ed61f356bd65d7845b353d2bdc70e09d7d9eff",
+  "archiveSizeBytes": 3112,
+  "archiveSha256": "3fea546c5f4a4c5add1392ccd631cba160406436b09ff8c77df71f96ef9819ba",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.textSurface",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "soft-ground-shadow",
+      "kind": "controller",
+      "name": "柔影地面投影",
+      "entryType": "SoftGroundShadow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "skewAngleDeg",
+        "offsetDistancePx",
+        "shadowOpacity",
+        "verticalScale",
+        "shadowColor"
+      ],
+      "outputs": [
+        {
+          "id": "shadow-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "shadow-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "shadow-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "shadow-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 26.0,
+      "id": "skewAngleDeg",
+      "label": "投影倾角",
+      "max": 55.0,
+      "min": -55.0,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 10.0,
+      "id": "offsetDistancePx",
+      "label": "投影偏移距离",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.45,
+      "id": "shadowOpacity",
+      "label": "投影不透明度",
+      "max": 0.9,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 0.36,
+      "id": "verticalScale",
+      "label": "纵向压缩比",
+      "max": 0.85,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.14,
+        "g": 0.09,
+        "r": 0.07
+      },
+      "id": "shadowColor",
+      "label": "投影色调",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 236,
+      "sha256": "2e587cd2424b48e6f789234aba278943675720e543f07c19bc16100015703a11"
+    },
+    {
+      "path": "src/SoftGroundShadow.cs",
+      "role": "csharp",
+      "sizeBytes": 6075,
+      "sha256": "89e2ae40be2f40672e52dd233ce93e5573a549156c465512f8d45ffe40a6038d"
+    }
+  ],
+  "readme": "# 柔影地面投影 (Soft Ground Cast Shadow)\n\n基于 SDK 2.8 `TextSurface` 与多槽位 `BehindText` 网格，在歌词斜下方投射随纵深渐隐与柔化的地面投影，提升亮色或纸纹背景上的文字立体悬浮感。\n"
+}

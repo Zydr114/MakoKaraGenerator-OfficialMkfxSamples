@@ -1,0 +1,108 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.shadow-lift-fade",
+  "name": "浮影轻起",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ShadowLiftFade.cs",
+      "role": "csharp",
+      "sha256": "4466ce845acfece3aea69927a710febcc37d71908a09955187e5d87bb19f6a86"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "62bcebc1f442799be24a6e570cef07fd1f867a1281ee0fd95939bb02f1fb3e5b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "liftDistancePx",
+      "type": "number",
+      "label": "浮起距离",
+      "default": 16.0,
+      "min": 0.0,
+      "max": 48.0,
+      "unit": "px"
+    },
+    {
+      "id": "shadowBlurPx",
+      "type": "number",
+      "label": "临时阴影模糊",
+      "default": 14.0,
+      "min": 2.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "shadowOpacity",
+      "type": "number",
+      "label": "阴影透明度",
+      "default": 0.55,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 420.0,
+      "min": 120.0,
+      "max": 1200.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "shadow-lift-fade",
+      "kind": "controller",
+      "name": "浮影轻起",
+      "entryType": "ShadowLiftFade",
+      "parameters": [
+        "liftDistancePx",
+        "shadowBlurPx",
+        "shadowOpacity",
+        "enterDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity",
+            "style.shadow.transient"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "style.shadow.transient",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 600000
+  },
+  "emitters": []
+}

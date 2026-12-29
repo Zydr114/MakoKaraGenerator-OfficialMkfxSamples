@@ -1,0 +1,114 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.matte-pastel-ceramic",
+  "name": "雾面素瓷磨砂",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:93c16cf2cca1698bc59e8b936201350ef297b84d6909996caa5fe378ae30330e",
+  "archiveSizeBytes": 4192,
+  "archiveSha256": "aa0f5d692cb49782ff234419d06b8016e527eadc4def7309044cf40edb529327",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "matte-pastel-ceramic",
+      "kind": "material",
+      "name": "雾面素瓷磨砂",
+      "graph": "graphs/matte-pastel-ceramic.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "baseColor",
+        "sungTint",
+        "speckleDensity",
+        "rimSheen"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.91,
+        "g": 0.94,
+        "r": 0.96
+      },
+      "id": "baseColor",
+      "label": "素瓷釉色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.82,
+        "g": 0.87,
+        "r": 0.94
+      },
+      "id": "sungTint",
+      "label": "已唱暖调",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "speckleDensity",
+      "label": "矿物微粒",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "rimSheen",
+      "label": "柔光倒角",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 178,
+      "sha256": "4ec4a8f4ff924c2d034d6a8a04850145062c9d11617f5eb8f7b8dd3f16b18c5e"
+    },
+    {
+      "path": "graphs/matte-pastel-ceramic.graph.json",
+      "role": "graph",
+      "sizeBytes": 1291,
+      "sha256": "4ced967b13fcbba2f80f937559d5eadf743add3a5705146b8b04b3e387581fed"
+    },
+    {
+      "path": "shaders/matte-pastel-ceramic.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 339,
+      "sha256": "4cc1eb46990be5150863fb17309e2bd0b2948ca351739bc639dda0ad8be7797a"
+    },
+    {
+      "path": "shaders/matte-pastel-ceramic.sksl",
+      "role": "shader",
+      "sizeBytes": 4322,
+      "sha256": "84f107dfd988e27c164011d1e6d59111293bb79625b560fb28c687c39cf10279"
+    }
+  ],
+  "readme": "# 雾面素瓷磨砂\n\n温润米白与粉彩素烧陶土质感，融汇窑变矿物斑点与 Oren-Nayar 柔光哑面漫反射倒角，零刺眼高光，100% 透明原生一致。\n"
+}

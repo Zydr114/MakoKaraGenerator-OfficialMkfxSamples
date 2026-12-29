@@ -1,0 +1,90 @@
+#include <mako/math>
+#include <mako/noise>
+
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 weftColor;
+uniform float weaveScale;
+uniform float sheenStrength;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 coord) {
+    float2 lp = mako.lineLocal;
+    float scale = clamp(weaveScale, 0.5, 2.2);
+    float sheen = clamp(sheenStrength, 0.0, 1.0);
+
+    // Subtle hand-loom organic bow anchored in lineLocal space
+    float2 bow = float2(
+        sin(lp.y * 0.025 + fbm(lp * 0.015) * 1.6) * 1.1,
+        cos(lp.x * 0.020 + fbm(lp * 0.017 + 5.4) * 1.5) * 0.9
+    );
+    float2 q = (lp + bow) / (4.6 * scale);
+    float2 cell = floor(q);
+    float2 f = fract(q);
+    float checker = mod(cell.x + cell.y, 2.0);
+
+    // Slub thickness variation along warp & weft yarns
+    float warpSlub = noise(float2(cell.x * 1.73, q.y * 0.36 + hash21(float2(cell.x, 3.1)) * 10.0));
+    float weftSlub = noise(float2(q.x * 0.36 + hash21(float2(5.7, cell.y)) * 10.0, cell.y * 1.91));
+    float warpWidth = mix(0.34, 0.46, smoothstep(0.2, 0.85, warpSlub));
+    float weftWidth = mix(0.34, 0.46, smoothstep(0.2, 0.85, weftSlub));
+
+    float dx = abs(f.x - 0.5) / warpWidth;
+    float dy = abs(f.y - 0.5) / weftWidth;
+    float warpProf = sqrt(max(0.0, 1.0 - min(dx * dx, 1.0)));
+    float weftProf = sqrt(max(0.0, 1.0 - min(dy * dy, 1.0)));
+
+    float warpArch = 0.5 + 0.5 * cos((q.y - 0.5) * 3.14159265 + checker * 3.14159265);
+    float weftArch = 1.0 - warpArch;
+    float warpH = warpProf * (0.45 + 0.55 * warpArch);
+    float weftH = weftProf * (0.45 + 0.55 * weftArch);
+
+    float warpVisible = step(weftH, warpH);
+    float threadH = max(warpH, weftH);
+    float gapMask = smoothstep(0.04, 0.34, threadH);
+
+    float3 warpCol = mix(baseColor.rgb, weftColor.rgb, hash21(float2(cell.x * 1.17, 11.3)) * 0.34)
+        * mix(0.88, 1.08, warpSlub);
+    float3 weftCol = mix(weftColor.rgb, baseColor.rgb, hash21(float2(17.9, cell.y * 1.29)) * 0.36)
+        * mix(0.89, 1.07, weftSlub);
+    float3 yarnRgb = mix(weftCol, warpCol, warpVisible);
+
+    // Crevice shadow & flax shive flecks
+    float3 shadowBase = baseColor.rgb * float3(0.56, 0.49, 0.40);
+    yarnRgb = mix(shadowBase * 0.84, yarnRgb, 0.58 + 0.42 * gapMask);
+    yarnRgb *= mix(0.93, 1.07, fbm(lp * 0.016));
+    float shive = smoothstep(0.93, 0.99, noise(lp * 0.42 + float2(3.7, 9.1)));
+    yarnRgb = mix(yarnRgb, shadowBase * 0.62, shive * 0.42);
+
+    // Combine analytic yarn micro-normal with SDK 2.6 SDF bevel normal
+    float3 sdfN = mako.glyphNormal;
+    float bevelMask = 1.0 - smoothstep(0.0, 5.0, abs(mako.glyphDistance));
+    float dWx = -(f.x - 0.5) / max(warpWidth * warpWidth, 0.05) * (0.45 + 0.55 * warpArch);
+    float dWy = -(f.y - 0.5) / max(weftWidth * weftWidth, 0.05) * (0.45 + 0.55 * weftArch);
+    float2 yarnN = mix(float2(0.0, dWy * 0.30), float2(dWx * 0.30, 0.0), warpVisible);
+    float2 nXY = sdfN.xy * bevelMask * 0.55 + yarnN;
+    float nZ = sqrt(max(0.12, 1.0 - min(dot(nXY, nXY), 0.88)));
+    float3 N = normalize(float3(nXY, nZ));
+
+    float3 L = normalize(float3(-0.44 + sin(mako.time * 0.28) * 0.12, -0.68, 0.58));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float diff = clamp((dot(N, L) + 0.46) / 1.46, 0.0, 1.0);
+    float3 litRgb = mix(shadowBase * 0.86, yarnRgb, 0.54 + 0.46 * diff);
+
+    // Gentle matte linen fiber sheen + warm sung sweep highlight
+    float spec = pow(max(dot(N, normalize(L + V)), 0.0), 10.0) * (0.35 + 0.65 * threadH);
+    float sungBoost = smoothstep(-0.04, 0.08, mako.sweepAge);
+    float3 sheenCol = mix(weftColor.rgb, float3(1.0, 0.98, 0.93), 0.65);
+    litRgb = mix(litRgb, sheenCol, clamp(spec * 0.35 * sheen + sungBoost * 0.10, 0.0, 0.52));
+
+    // Subtle hem brightening along outer glyph contour
+    float edgeHem = 1.0 - smoothstep(0.0, 2.6, abs(mako.glyphDistance));
+    litRgb = mix(litRgb, weftColor.rgb * 0.95, edgeHem * 0.22);
+
+    litRgb = clamp(litRgb, 0.0, 1.0);
+    return half4(litRgb, 1.0);
+}

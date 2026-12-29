@@ -1,0 +1,38 @@
+{
+  "slug": "scanline-snow",
+  "packageId": "mako.scanline-snow",
+  "title": "扫字雪花",
+  "subtitle": "Scanline Snowflakes",
+  "summary": "随扫字线飘散的双形态六角冰晶雪花粒子，支持四档景深旋转降落与字高自适应。",
+  "description": "冬季抒情慢歌专属的扫字雪花粒子效果包。随着扫字进度推进，两种精雕六角冰晶雪花从歌词周遭轻柔旋落，支持飘雪密度、横风斜向飘移与前后景穿插深度控制。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "雪花粒子",
+    "冬季抒情",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "snow",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 21,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬季抒情慢歌",
+    "纯净白雪意境歌词",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "暮雪松林背景展示双形态六角雪花沿扫字线旋落飘散效果。",
+  "verifiedAt": "2026-12-30"
+}

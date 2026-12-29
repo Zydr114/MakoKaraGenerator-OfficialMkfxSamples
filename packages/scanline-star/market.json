@@ -1,0 +1,38 @@
+{
+  "slug": "scanline-star",
+  "packageId": "mako.scanline-star",
+  "title": "扫字星光",
+  "subtitle": "Scanline Starlight",
+  "summary": "随扫字前沿高频闪烁飘散的双色四角星芒粒子，支持四档景深脉冲与字高自适应缩放。",
+  "description": "面向闪耀流行与偶像舞台打造的基础扫字星光效果包。随卡拉 OK 扫字推进，暖白与璀璨金四角星芒伴随闪烁脉冲与字高自适应比例轻盈洒出，支持文字前后景穿插与双色自定义。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "星光粒子",
+    "闪烁脉冲",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "star",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 20,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "流行与偶像舞台曲目",
+    "动画 OP/ED 副歌点缀",
+    "任意效果无冲突叠用"
+  ],
+  "previewNotes": "夏夜银河背景展示双色四角星芒沿扫字前沿高频闪烁飘散效果。",
+  "verifiedAt": "2026-12-30"
+}

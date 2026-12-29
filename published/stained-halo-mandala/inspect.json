@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:7227e52c2c5c5aba8afef6124d19d2c111934c2a5160370c449dcff5e5114b8b",
-  "archiveSizeBytes": 6042,
-  "archiveSha256": "4f899152d669b4b09182682a7cd1210fb4fd9f1c16f419bd11ba6a55a1b6af91",
+  "revision": "sha256:a380e3633d236c1dbb060fa1a20b25bf4e0fbb8114537a605f3a68983bbbf849",
+  "archiveSizeBytes": 5766,
+  "archiveSha256": "3e0ca2c3ea885806ab6adf085d0ef78be67cb99475ac281e95b0eeac8f16d639",
   "lineExitDurationUs": 1100000,
   "requires": [
     "token.affine",
@@ -100,11 +100,11 @@
   ],
   "parameters": [
     {
-      "default": 56,
+      "default": 56.0,
       "id": "haloRadiusPx",
       "label": "圣环最大半径",
-      "max": 110,
-      "min": 24,
+      "max": 110.0,
+      "min": 24.0,
       "type": "number",
       "unit": "px"
     },
@@ -112,16 +112,16 @@
       "default": 4.5,
       "id": "ringThicknessPx",
       "label": "法阵环带宽度",
-      "max": 14,
+      "max": 14.0,
       "min": 1.5,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 2,
+      "default": 2.0,
       "id": "sealLineWidthPx",
       "label": "星阵线宽",
-      "max": 5,
+      "max": 5.0,
       "min": 0.8,
       "type": "number",
       "unit": "px"
@@ -130,32 +130,32 @@
       "default": 1.1,
       "id": "rotationSpeed",
       "label": "旋转角速度",
-      "max": 4,
-      "min": -4,
+      "max": 4.0,
+      "min": -4.0,
       "type": "number"
     },
     {
-      "default": 8,
+      "default": 8.0,
       "id": "runeCount",
       "label": "环绕符文数",
-      "max": 12,
-      "min": 4,
+      "max": 12.0,
+      "min": 4.0,
       "type": "number"
     },
     {
-      "default": 1.12,
+      "default": 1.05,
       "id": "peakScale",
       "label": "重音缩放",
       "max": 1.5,
-      "min": 1,
+      "min": 1.0,
       "type": "number"
     },
     {
-      "default": 14,
+      "default": 9.0,
       "id": "glowBlurPx",
       "label": "圣环辉光半径",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -186,15 +186,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 668,
-      "sha256": "02866c1e7ce827d820572ed82c67332a555d4a074213a336e250f46068902973"
+      "sizeBytes": 147,
+      "sha256": "2819789a1cf62a0b966b25d800bdaa2758f1bc7dc777a3692fd0668bf98bfd0f"
     },
     {
       "path": "src/StainedHaloMandala.cs",
       "role": "csharp",
-      "sizeBytes": 17079,
-      "sha256": "110ff12c5e2ea9bec3f5673f4fc6159d48202e01ba1a8affb88eeb8abe419448"
+      "sizeBytes": 17281,
+      "sha256": "03de747a0e2390c0e9c83fc69e21259f4bd718662b0204f7420ed7f6f9aac552"
     }
   ],
-  "readme": "# 几何圣环法阵 (`mako.stained-halo-mandala`)\n\n基于 SDK 2.10 `visuals.mesh2d`、`visuals.polyline`、`visuals.instances` 与 `visuals.layers.extended` 打造的奇幻几何圣环演出：\n\n- **多层旋转法阵**：在歌词后方绘制同心圣环环带、多边形星阵折线以及可调数量的环绕几何符文，以稳定角速度相向旋转。\n- **重音圣光脉冲**：随演唱重音轻微放大并绽放圣金与琉璃双色辉光，退场时法阵优雅收敛。\n- **核心参数**：可调圣环最大半径、法阵环带宽度、星阵线宽、旋转角速度、环绕符文数、重音缩放、圣环辉光半径以及圣金/琉璃双色。\n"
+  "readme": "# 几何圣环法阵\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

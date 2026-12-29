@@ -1,0 +1,200 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.geometric-weave-rings",
+  "name": "几何织线微环",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/GeometricWeaveRings.cs",
+      "role": "csharp",
+      "sha256": "8602fefa18e0791d6641c8122042a1a064f577e2d74263312320bd37a3eb9c06"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "848e8a66450270ef1a876c573f5938646cbb18182fc98e56519053f41bbc02dd"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "weaveStyle",
+      "type": "enum",
+      "label": "织线构型",
+      "default": "auto",
+      "values": [
+        {
+          "value": "auto",
+          "label": "五态轮转"
+        },
+        {
+          "value": "orbital",
+          "label": "同心轨环"
+        },
+        {
+          "value": "lattice",
+          "label": "对分织线"
+        },
+        {
+          "value": "bracket",
+          "label": "框角呼应"
+        },
+        {
+          "value": "crosshair",
+          "label": "十字游标"
+        }
+      ]
+    },
+    {
+      "id": "ringCount",
+      "type": "integer",
+      "label": "几何环数",
+      "default": 3,
+      "min": 1,
+      "max": 5
+    },
+    {
+      "id": "lineColor",
+      "type": "color",
+      "label": "主线条色",
+      "default": {
+        "r": 0.72,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 0.84
+      }
+    },
+    {
+      "id": "beatExpand",
+      "type": "number",
+      "label": "节拍展开幅度",
+      "default": 0.28,
+      "min": 0.0,
+      "max": 0.8
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "缺省 BPM",
+      "default": 120.0,
+      "min": 60.0,
+      "max": 200.0,
+      "unit": "BPM"
+    }
+  ],
+  "exports": [
+    {
+      "id": "geometric-weave-rings",
+      "kind": "controller",
+      "name": "几何织线微环",
+      "entryType": "GeometricWeaveRings",
+      "parameters": [
+        "weaveStyle",
+        "ringCount",
+        "lineColor",
+        "beatExpand",
+        "fallbackBpm"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ring-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ring-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ring-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ring-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.polyline",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "weave-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "audio.rhythm",
+    "visuals.polyline",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

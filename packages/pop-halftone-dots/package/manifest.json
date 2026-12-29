@@ -1,0 +1,151 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.pop-halftone-dots",
+  "name": "波普半调网点",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/pop-halftone-dots.graph.json",
+      "role": "graph",
+      "sha256": "c022b38d9ef86daa486578d077d77e976f4d5885473754d1b6f4b78d31249e56"
+    },
+    {
+      "path": "shaders/pop-halftone-dots.program.json",
+      "role": "shaderProgram",
+      "sha256": "710ea6209086cedd0433651b867f43e3dcc35d3be7d9a60f707ae76f8c8298c8"
+    },
+    {
+      "path": "shaders/pop-halftone-dots.sksl",
+      "role": "shader",
+      "sha256": "60e57cc3bc8dc72468cef8b6762871fa5d07ff017c8196bb46bb7c5e37db4b83"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ba852eb71fdc1a577144296fb73ca2e0b2ddb56ed4cddea647eed6182db244f0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "dotShape",
+      "type": "integer",
+      "label": "网点形状(0圆/1菱/2星)",
+      "default": 0,
+      "min": 0,
+      "max": 2
+    },
+    {
+      "id": "dotPitchPx",
+      "type": "number",
+      "label": "网点间距",
+      "default": 6.0,
+      "min": 3.0,
+      "max": 14.0,
+      "unit": "px"
+    },
+    {
+      "id": "unsungColor",
+      "type": "color",
+      "label": "未唱主色",
+      "default": {
+        "r": 0.96,
+        "g": 0.16,
+        "b": 0.48,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "sungColor",
+      "type": "color",
+      "label": "已唱高亮色",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.16,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "misregisterPx",
+      "type": "number",
+      "label": "错版色偏",
+      "default": 1.6,
+      "min": 0.0,
+      "max": 6.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "pop-halftone-dots",
+      "kind": "material",
+      "name": "波普半调网点",
+      "graph": "graphs/pop-halftone-dots.graph.json",
+      "parameters": [
+        "dotShape",
+        "dotPitchPx",
+        "unsungColor",
+        "sungColor",
+        "misregisterPx"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 120,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F5297AFF"
+            },
+            {
+              "offset": 0.55,
+              "color": "#FFF6E0FF"
+            },
+            {
+              "offset": 1,
+              "color": "#FFD629FF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -8,6 +8,7 @@ public sealed record AudioEqualizerSkylineData(
     double MaxBarHeightPx,
     double BarWidthPx,
     double Sensitivity,
+    double PeakScale,
     ColorRgba BarColor,
     ColorRgba PeakColor,
     Mesh2D BarMesh,
@@ -36,6 +37,7 @@ public sealed class AudioEqualizerSkyline : IPureKaraokeEffect<AudioEqualizerSky
         ColorRgba barColor = source.Parameters.GetColor("barColor");
         ColorRgba peakColor = source.Parameters.GetColor("peakColor");
         double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
+        double peakScale = Math.Clamp(source.Parameters.GetNumber("peakScale"), 1.0, 1.35);
 
         Mesh2D barMesh = BuildGradientBarMesh(barColor, peakColor, activeHighlight: false);
         Mesh2D activeBarMesh = BuildGradientBarMesh(barColor, peakColor, activeHighlight: true);
@@ -75,6 +77,7 @@ public sealed class AudioEqualizerSkyline : IPureKaraokeEffect<AudioEqualizerSky
             maxBarHeightPx,
             barWidthPx,
             sensitivity,
+            peakScale,
             barColor,
             peakColor,
             barMesh,
@@ -174,10 +177,14 @@ public sealed class AudioEqualizerSkyline : IPureKaraokeEffect<AudioEqualizerSky
                 if (geometry.WithRuby != token.WithRuby || !geometry.BaseGeometry.CanTransformIndependently)
                     continue;
 
-                double scale = Math.Max(0.05, 1.0 + 0.07 * envelope);
-                Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
-                output.AppendTransform(token.WithRuby,
-                    Affine2.Translation(0.0, -5.5 * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
+                if (data.PeakScale > 1.001)
+                {
+                    double scale = Math.Max(0.05, 1.0 + (data.PeakScale - 1.0) * envelope);
+                    double liftFactor = Math.Clamp((data.PeakScale - 1.0) / 0.07, 0.0, 1.5);
+                    Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
+                    output.AppendTransform(token.WithRuby,
+                        Affine2.Translation(0.0, -3.5 * liftFactor * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
+                }
 
                 if (!data.GlowTable.IsEmpty)
                 {

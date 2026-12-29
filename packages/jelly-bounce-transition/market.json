@@ -1,0 +1,36 @@
+{
+  "slug": "jelly-bounce-transition",
+  "packageId": "mako.jelly-bounce-transition",
+  "title": "果冻网格弹落",
+  "subtitle": "Jelly Bounce Transition",
+  "summary": "基于预建 GridWarp 网格的 Q 弹出入场：坠落触底产生腹部鼓胀与顶部滞后余震，唱字驻留期严格跳过网格写入以无冲突叠加。",
+  "category": "controller",
+  "tags": [
+    "GridWarp",
+    "果冻弹性",
+    "弹落弹射",
+    "高兼容叠加"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "bounce",
+    "wave",
+    "scale"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 17,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "元气动漫",
+    "流行舞曲",
+    "甜美电波"
+  ],
+  "verifiedAt": "2026-12-30"
+}

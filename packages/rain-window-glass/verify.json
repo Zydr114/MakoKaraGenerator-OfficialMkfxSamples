@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "rain-window",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "rain-window-glass",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke", "sungStroke"],
+      "preview": { "background": "rain-window" },
+      "overrides": {}
+    }
+  ]
+}

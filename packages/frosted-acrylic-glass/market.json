@@ -1,0 +1,38 @@
+{
+  "slug": "frosted-acrylic-glass",
+  "packageId": "mako.frosted-acrylic-glass",
+  "title": "雾面亚克力毛玻",
+  "subtitle": "Frosted Acrylic Glass",
+  "summary": "丝滑亚克力柔焦磨砂与微米级喷砂晶粒结合的毛玻璃材质，自带透光增艳与立体 SDF 倒角亮边。",
+  "description": "面向日常 MV 歌词的现代 UI 级毛玻璃材质：支持采样底层背景媒体或下层合成画面，使用动态高斯模糊配合喷砂微粒散射与亮度提纯，确保复杂画面上文字清晰易读，透明导出自动回退柔和白灰渐变。",
+  "category": "material",
+  "tags": [
+    "毛玻璃",
+    "亚克力",
+    "背景柔焦",
+    "纯材质",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "blur"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "都市夜景与散景 MV",
+    "现代流行与 R&B 抒情",
+    "复杂动态视频背景"
+  ],
+  "previewNotes": "推荐在 lantern-bokeh 背景上预览光斑柔焦与磨砂倒角。",
+  "verifiedAt": "2026-12-30"
+}

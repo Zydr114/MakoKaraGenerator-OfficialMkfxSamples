@@ -1,0 +1,201 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cursor-heart-glint",
+  "name": "扫字恋心微光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a1733d47a878b4f29240eb4fce63f50d1450b643e503ec9f6ff2ac0ebb2cdc0d",
+  "archiveSizeBytes": 5676,
+  "archiveSha256": "efa394a560620c7e848b3f51d5549a4c22941de4f44a5bdaf5076076278f0f53",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "visuals.dots"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 2400000
+    }
+  ],
+  "exports": [
+    {
+      "id": "cursor-heart-glint",
+      "kind": "controller",
+      "name": "扫字恋心微光",
+      "entryType": "CursorHeartGlint",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "sizePx",
+        "riseSpeed",
+        "glintRatio",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "hearts-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "hearts-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "glints-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "glints-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 14.0,
+      "id": "rate",
+      "label": "爱心密度",
+      "max": 60.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 20.0,
+      "id": "sizePx",
+      "label": "爱心尺寸",
+      "max": 56.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 46.0,
+      "id": "riseSpeed",
+      "label": "上浮飘速",
+      "max": 160.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 0.45,
+      "id": "glintRatio",
+      "label": "微闪点比例",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.94,
+        "b": 0.8,
+        "g": 0.62,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "甜心粉主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.94,
+        "r": 0.86
+      },
+      "id": "colorB",
+      "label": "星钻冰白",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 199,
+      "sha256": "ee4314e972622506def03b8cea6ecacf028ca47800be9e52974ad10520b62eff"
+    },
+    {
+      "path": "assets/heart.svg",
+      "role": "svg",
+      "sizeBytes": 741,
+      "sha256": "0f1d396fe452c49634087fad7d962ee4539386a0a31ac20a41b05bd344ddc301"
+    },
+    {
+      "path": "resources/heart.json",
+      "role": "svgResource",
+      "sizeBytes": 398,
+      "sha256": "1f5d3aecb8209c21f9df229b9745ee4c2dc365a97cbb824e1323beeedb67dbf5"
+    },
+    {
+      "path": "src/CursorHeartGlint.cs",
+      "role": "csharp",
+      "sizeBytes": 11510,
+      "sha256": "3dfb037098378524289b56127ff59cd9fb1e63b5acaa5f84c8c536a6b2318c7a"
+    }
+  ],
+  "readme": "# 扫字恋心微光（Cursor Heart Glint）\n\n甜歌与偶像曲高实用扫字粒子：沿扫字前沿轻盈浮出透亮渐变小爱心与碎钻微闪，克制不遮挡歌词，100% 透明安全。\n"
+}

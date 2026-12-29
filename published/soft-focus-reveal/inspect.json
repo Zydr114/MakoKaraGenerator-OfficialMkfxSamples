@@ -1,0 +1,154 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.soft-focus-reveal",
+  "name": "柔焦显影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:848d8399be52c5dddf79fc3bfb19e5d89c02d6f1629b4810950de585870456df",
+  "archiveSizeBytes": 3883,
+  "archiveSha256": "cb201544a06160129ffbeaaa8c8153d4fd5a4afe9be0125044ce33c42c20ceb7",
+  "lineExitDurationUs": 1000000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "soft-focus-reveal",
+      "kind": "controller",
+      "name": "柔焦显影",
+      "entryType": "SoftFocusReveal",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "maxBlurSigmaPx",
+        "scaleDelta",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族柔焦图",
+      "graph": "graphs/token-blur.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 14.0,
+      "id": "maxBlurSigmaPx",
+      "label": "最大柔焦半径",
+      "max": 24.0,
+      "min": 1.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.0,
+      "id": "blurSigmaPx",
+      "label": "图节点模糊半径",
+      "max": 24.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.08,
+      "id": "scaleDelta",
+      "label": "显影微缩幅度",
+      "max": 0.35,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 540.0,
+      "id": "enterDurationMs",
+      "label": "入场显影时长",
+      "max": 1500.0,
+      "min": 150.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 580.0,
+      "id": "exitDurationMs",
+      "label": "退场虚化时长",
+      "max": 1500.0,
+      "min": 150.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 209,
+      "sha256": "353028842a227aa992d309570dae6e28f91e04acadfa4df2217af30c81c3f5d5"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sizeBytes": 1297,
+      "sha256": "d3521b56bdc8891a50405282f15f796669157116d9b41134cf09b28b6cef585f"
+    },
+    {
+      "path": "src/SoftFocusReveal.cs",
+      "role": "csharp",
+      "sizeBytes": 6484,
+      "sha256": "3c1b2bbf12889e60c0222a3f3855d7e8d9eb8df2c0063fc157f397a9b5b207aa"
+    }
+  ],
+  "readme": "# 柔焦显影 (Soft Focus Reveal)\n\n电影感失焦渐清出入场混合包：入退场期局部绑定全画布 `fit` 保护的高斯柔焦图，演唱驻留期严格跳过图绑定，不糊字、无裁切。\n"
+}

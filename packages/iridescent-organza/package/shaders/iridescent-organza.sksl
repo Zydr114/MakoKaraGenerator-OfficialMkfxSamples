@@ -1,0 +1,102 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+
+uniform shader regionCov;
+layout(color) uniform float4 pearlColor;
+uniform float iridescence;
+uniform float gauzeDetail;
+uniform float foldIntensity;
+
+float hash21(float2 p) {
+    p = fract(p * float2(173.3, 389.7));
+    p += dot(p, p + 41.19);
+    return fract(p.x * p.y);
+}
+
+float organzaHeight(float2 lp, float t) {
+    float n = fbm(float2(lp.x * 0.0082 + t * 0.16, lp.y * 0.0105 - t * 0.11));
+    float foldA = sin(lp.x * 0.028 + lp.y * 0.022 + n * 2.8 - t * 0.52);
+    float foldB = cos(lp.x * 0.019 - lp.y * 0.036 + n * 2.3 + t * 0.36);
+    float crease = sin(lp.x * 0.052 - lp.y * 0.018 + n * 3.4 - t * 0.25);
+    return foldA * 0.46 + foldB * 0.34 + crease * 0.20;
+}
+
+float3 pastelThinFilm(float phase) {
+    float3 cyan = float3(0.42, 0.88, 0.99);
+    float3 pink = float3(0.99, 0.56, 0.82);
+    float3 lavender = float3(0.68, 0.55, 0.99);
+    float u = fract(phase);
+    if (u < 0.3333) {
+        return mix(cyan, lavender, smoothstep(0.0, 1.0, u * 3.0));
+    } else if (u < 0.6667) {
+        return mix(lavender, pink, smoothstep(0.0, 1.0, (u - 0.3333) * 3.0));
+    }
+    return mix(pink, cyan, smoothstep(0.0, 1.0, (u - 0.6667) * 3.0));
+}
+
+half4 main(float2 coord) {
+    float cov = clamp(float(regionCov.eval(coord).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float2 lp = mako.lineLocal;
+    float2 uv = mako.lineUV;
+    float t = mako.time * 0.85;
+    float iridAmt = clamp(iridescence, 0.0, 1.0);
+    float fInt = clamp(foldIntensity, 0.0, 1.0);
+    float gDet = clamp(gauzeDetail, 0.0, 1.0);
+
+    float3 sdfN = mako.glyphNormal;
+    float bevelMask = 1.0 - smoothstep(0.0, 4.5, abs(mako.glyphDistance));
+
+    float hC = organzaHeight(lp, t);
+    float hX = organzaHeight(lp + float2(3.5, 0.0), t);
+    float hY = organzaHeight(lp + float2(0.0, 3.5), t);
+    float2 foldSlope = float2(hC - hX, hC - hY) * (1.55 + 2.1 * fInt);
+    float2 nXY = foldSlope + sdfN.xy * (0.62 * bevelMask);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    float fres = fresnel(N, float3(0.0, 0.0, 1.0), 1.45);
+    float sungWave = smoothstep(-0.04, 0.08, mako.sweepAge);
+    float filmPhase = uv.x * 1.15 - uv.y * 0.68 + hC * 0.42 + fres * 0.90 - t * 0.24 + sungWave * 0.18;
+    float3 filmRgb = pastelThinFilm(filmPhase);
+
+    // Fine dual-color cross-gauze weave
+    float2 gRot = float2(lp.x * 0.94 + lp.y * 0.34, -lp.x * 0.34 + lp.y * 0.94);
+    float warp = 0.5 + 0.5 * sin(gRot.x * 1.45 + hC * 1.8);
+    float weft = 0.5 + 0.5 * sin(gRot.y * 1.45 - hC * 1.6);
+    float openCell = pow(max(warp * weft, 0.0001), 0.65);
+    float3 shotColor = mix(float3(0.46, 0.88, 0.99), float3(0.99, 0.60, 0.85), smoothstep(0.2, 0.8, warp - weft + 0.5));
+
+    float foldCrest = clamp(0.5 + 0.5 * hC, 0.0, 1.0);
+    float3 deepLavender = float3(0.46, 0.40, 0.68);
+    float3 baseFilm = mix(pearlColor.rgb, filmRgb, iridAmt * (0.72 + 0.28 * fres));
+    float3 foldBase = mix(mix(deepLavender, filmRgb, 0.55), baseFilm, mix(0.58, smoothstep(0.08, 0.92, foldCrest), fInt));
+
+    float3 organzaRgb = mix(foldBase, mix(foldBase, shotColor, 0.72), (openCell - 0.32) * 0.42 * gDet);
+    float crispCross = pow(max(max(warp, weft), 0.0001), 4.0);
+    organzaRgb += float3(0.96, 0.95, 1.0) * (crispCross * 0.09 * gDet);
+
+    float3 keyDir = normalize(float3(-0.52, -0.74, 0.42));
+    float spec = pow(max(clamp(dot(N, normalize(keyDir + float3(0.0, 0.0, 1.0))), 0.0, 1.0), 0.0001), 11.0);
+    float sweepBand = exp(-pow(mako.sweepAge * 4.5, 2.0)) * (1.0 - smoothstep(0.92, 1.0, saturate01(mako.sweepProgress)) * 0.6);
+
+    float speck = hash21(floor(lp * 0.55));
+    float microShimmer = smoothstep(0.945, 0.995, speck) * (0.30 + 0.70 * sungWave) * (0.4 + 0.6 * gDet);
+
+    float3 rimIrid = pastelThinFilm(filmPhase + 0.24);
+    float3 finalRgb = organzaRgb + rimIrid * (fres * 0.34 * iridAmt + bevelMask * 0.20);
+    finalRgb = mix(finalRgb, float3(1.0, 0.98, 1.0), clamp(spec * 0.32 + sweepBand * 0.28 + microShimmer * 0.36, 0.0, 0.65));
+    finalRgb = clamp(finalRgb, 0.0, 0.99);
+
+    float sheenOpacity = mix(0.84, 1.0, clamp(foldCrest * 0.5 + bevelMask * 0.5, 0.0, 1.0));
+    float outAlpha = clamp(cov * pearlColor.a * mix(1.0, sheenOpacity, 0.42), 0.0, 1.0);
+    return half4(half3(finalRgb) * outAlpha, outAlpha);
+}

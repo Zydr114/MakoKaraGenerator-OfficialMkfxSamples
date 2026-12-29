@@ -1,0 +1,142 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.soft-float-breath",
+  "name": "柔和起唱微浮呼吸",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SoftFloatBreath.cs",
+      "role": "csharp",
+      "sha256": "8fd42b6b8ea1967971b38d46d32601f33c45b9398862721b965d625283f8f071"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9e6d1bbf37838396c534985bf10369991bd9421e7a281a6d429dcb0be861a4fa"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "floatHeightPx",
+      "type": "number",
+      "label": "上浮幅度",
+      "default": 7.0,
+      "min": 0.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "breathScale",
+      "type": "number",
+      "label": "呼吸放大倍率",
+      "default": 1.07,
+      "min": 1.0,
+      "max": 1.4
+    },
+    {
+      "id": "afterSungMode",
+      "type": "enum",
+      "label": "唱后姿态",
+      "default": "settle",
+      "values": [
+        {
+          "value": "settle",
+          "label": "优雅落回基线"
+        },
+        {
+          "value": "hover",
+          "label": "保留微浮余韵"
+        }
+      ]
+    },
+    {
+      "id": "releaseDuration",
+      "type": "duration",
+      "label": "呼吸缓落时长",
+      "default": 320000,
+      "min": 60000,
+      "max": 1200000
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "柔光半径",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "柔光强度",
+      "default": 0.42,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "柔光颜色",
+      "default": {
+        "r": 0.72,
+        "g": 0.90,
+        "b": 1.0,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "soft-float-breath",
+      "kind": "controller",
+      "name": "柔和起唱微浮呼吸",
+      "entryType": "SoftFloatBreath",
+      "parameters": [
+        "floatHeightPx",
+        "breathScale",
+        "afterSungMode",
+        "releaseDuration",
+        "glowBlurPx",
+        "glowOpacity",
+        "glowColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "style.glow.transient"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,14 @@
+{
+  "programVersion": 1,
+  "source": "shaders/pearlescent-nacre.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "baseColor", "type": "color" },
+    { "name": "iridescence", "type": "float" },
+    { "name": "fresnelGlow", "type": "float" },
+    { "name": "sweepWake", "type": "float" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.buoyant-soap-bubbles",
+  "name": "浮升幻彩气泡",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/BuoyantSoapBubbles.cs",
+      "role": "csharp",
+      "sha256": "ea446367b214150226c694cfe9df88dcba9e1c2bb05ce0e910d6cb7573c36e67"
+    },
+    {
+      "path": "assets/bubble-cyan.svg",
+      "role": "svg",
+      "sha256": "960d6c4b7be009e0964cfeeefae5bb41dba10c6b1f3e3325f428b6ab79dbdf7d"
+    },
+    {
+      "path": "assets/bubble-rose.svg",
+      "role": "svg",
+      "sha256": "aec7f2110f33cc9aec32b48ceb2413f3aff760bdcfaf9ce5480572c305c9dc6f"
+    },
+    {
+      "path": "resources/bubble-cyan.json",
+      "role": "svgResource",
+      "sha256": "69d930e730ab25e2ae96feacf7682625eae69e7ce17689cb5caaac197ec223e6"
+    },
+    {
+      "path": "resources/bubble-rose.json",
+      "role": "svgResource",
+      "sha256": "19df5975a051969082b15b74df71c611cab0ad87bba56aa1476fdc00909feeff"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6c0bfc93324c38acad9cea77568a4c2f74c85003ee7140d291097a5a3df9ced8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bubbleCount",
+      "type": "integer",
+      "label": "气泡数量",
+      "default": 20,
+      "min": 6,
+      "max": 48,
+      "unit": "个"
+    },
+    {
+      "id": "riseSpeedPx",
+      "type": "number",
+      "label": "浮升速率",
+      "default": 46.0,
+      "min": 12.0,
+      "max": 140.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "bubbleSizePx",
+      "type": "number",
+      "label": "气泡尺寸",
+      "default": 24.0,
+      "min": 10.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "swayAmplitudePx",
+      "type": "number",
+      "label": "摇摆振幅",
+      "default": 18.0,
+      "min": 0.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "幻彩青边",
+      "default": {
+        "r": 0.62,
+        "g": 0.95,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "幻彩粉边",
+      "default": {
+        "r": 0.98,
+        "g": 0.72,
+        "b": 0.92,
+        "a": 0.86
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "buoyant-soap-bubbles",
+      "kind": "controller",
+      "name": "浮升幻彩气泡",
+      "entryType": "BuoyantSoapBubbles",
+      "parameters": [
+        "bubbleCount",
+        "riseSpeedPx",
+        "bubbleSizePx",
+        "swayAmplitudePx",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "enter-bubbles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-bubbles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "bubbles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "bubbles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "enter-bubbles",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-bubbles",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ]
+}

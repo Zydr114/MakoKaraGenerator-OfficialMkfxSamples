@@ -1,0 +1,116 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.char-pop-zoom",
+  "name": "逐字微缩弹入",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f3d731005a2eb03ea4a7ba2a08bd3d14b2ce92562eec350c29031ffbea996777",
+  "archiveSizeBytes": 2875,
+  "archiveSha256": "3d5171efa16df4a3b457f9f2bda36be37cc610cf0c12f59ae0b6484c12dae6cb",
+  "lineExitDurationUs": 800000,
+  "requires": [
+    "cluster.affine",
+    "cluster.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "char-pop-zoom",
+      "kind": "controller",
+      "name": "逐字微缩弹入",
+      "entryType": "CharPopZoom",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "startScale",
+        "overshoot",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.48,
+      "id": "startScale",
+      "label": "起始缩放比",
+      "max": 0.95,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 0.14,
+      "id": "overshoot",
+      "label": "弹性过冲强度",
+      "max": 0.35,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 34.0,
+      "id": "staggerMs",
+      "label": "逐字间隔",
+      "max": 120.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 400.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1200.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 420.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1200.0,
+      "min": 100.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 165,
+      "sha256": "80f647312848880fdfc00b4c8e09a0297a673b06b10a1758ffa85935385fc56b"
+    },
+    {
+      "path": "src/CharPopZoom.cs",
+      "role": "csharp",
+      "sizeBytes": 6704,
+      "sha256": "3d1024288012e4b51ef48dec5af817f0d78f4f704747e42d8bd9157d7df7f466"
+    }
+  ],
+  "readme": "# 逐字微缩弹入 (Char Pop Zoom)\n\n按独立字簇逐字错峰从微缩态弹性放大至 `1.0×` 落定，演唱驻留期零干预，退场反向微缩淡隐。\n"
+}

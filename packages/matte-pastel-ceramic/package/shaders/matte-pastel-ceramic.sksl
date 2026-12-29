@@ -1,0 +1,100 @@
+#include <mako/math>
+#include <mako/noise>
+
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 sungTint;
+uniform float speckleDensity;
+uniform float rimSheen;
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 41.31);
+    return fract(p.x * p.y);
+}
+
+float mineralSpeckle(float2 p, float cellPx, float threshold, float maxRadius) {
+    float2 uv = p / cellPx;
+    float2 g = floor(uv);
+    float2 f = fract(uv);
+    float mark = 0.0;
+    for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = -1; dx <= 1; dx++) {
+            float2 o = float2(float(dx), float(dy));
+            float2 id = g + o;
+            float rnd = hash21(id * 1.37 + float2(3.1, 7.7));
+            if (rnd > threshold) {
+                float2 center = o + mix(float2(0.22), float2(0.78), float2(hash21(id + 13.7), hash21(id + 57.3)));
+                float r = mix(0.08, maxRadius, hash21(id + float2(19.4, 2.3)));
+                float dist = length(f - center);
+                float spot = 1.0 - smoothstep(r * 0.42, r, dist);
+                mark = max(mark, spot * mix(0.55, 1.0, hash21(id + float2(6.5, 43.2))));
+            }
+        }
+    }
+    return mark;
+}
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float spk = clamp(speckleDensity, 0.0, 1.0);
+    float rSheen = clamp(rimSheen, 0.0, 1.0);
+    float rough = 0.72;
+
+    // Soft pillowed SDF contour normal + subtle clay micro-relief
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float slope = 1.0 - smoothstep(0.0, 8.5, edgeDist);
+    float microX = (noise(lp * 0.35 + float2(1.7, 3.1)) - 0.5) * 0.16;
+    float microY = (noise(lp * 0.35 + float2(11.3, 7.9)) - 0.5) * 0.16;
+    float2 nXY = mako.glyphNormal.xy * (0.82 * slope) + float2(microX, microY);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    // Gentle unglazed clay variation + wheel-thrown horizontal striations
+    float bodyVar = fbm(lp * 0.018);
+    float turning = sin(lp.y * 0.24 + fbm(lp * 0.03) * 3.0) * 0.5 + 0.5;
+    float fineChalk = (noise(lp * 0.70) - 0.5) * 0.045;
+    float3 activeClay = mix(baseColor.rgb, sungTint.rgb, sungMask);
+    float3 shadowTone = activeClay * float3(0.76, 0.71, 0.66);
+
+    float3 clayRgb = mix(activeClay, shadowTone, clamp(0.08 + (1.0 - bodyVar) * 0.16, 0.0, 0.38));
+    clayRgb += float3((turning - 0.5) * 0.02 + fineChalk + (bodyVar - 0.5) * 0.10);
+
+    // Kiln-fired mineral speckles locked to lineLocal
+    float bigIron = mineralSpeckle(lp, 14.0, mix(0.98, 0.64, spk), 0.17);
+    float fineIron = mineralSpeckle(lp + float2(8.3, 5.1), 7.5, mix(0.99, 0.72, spk), 0.17);
+    float sandFleck = mineralSpeckle(lp + float2(4.7, 13.2), 10.5, mix(0.98, 0.68, spk), 0.19);
+
+    float3 ironCol = float3(0.24, 0.19, 0.16);
+    float3 warmMineralCol = float3(0.72, 0.56, 0.44);
+    clayRgb = mix(clayRgb, ironCol, clamp(bigIron * 0.80 + fineIron * 0.55, 0.0, 0.82));
+    clayRgb = mix(clayRgb, warmMineralCol, sandFleck * 0.38 * spk);
+
+    // Powdery Oren-Nayar matte diffuse lighting
+    float3 L = normalize(float3(-0.46 + sin(mako.time * 0.32) * 0.10, -0.72, 0.52));
+    float wrapDiff = clamp((dot(N, L) + 0.45) / 1.45, 0.0, 1.0);
+    float3 litRgb = mix(mix(shadowTone, clayRgb, 0.55), clayRgb, smoothstep(0.05, 0.75, wrapDiff));
+
+    // Broad velvety rim sheen (no mirror specular)
+    float fres = pow(1.0 - N.z, 2.0);
+    float upperCatch = smoothstep(-0.15, 0.85, -N.y * 0.72 - N.x * 0.55);
+    float velvetRim = fres * (0.42 + 0.58 * upperCatch) * slope * rSheen;
+    litRgb = mix(litRgb, float3(1.0, 0.98, 0.95), clamp(velvetRim * 0.58, 0.0, 0.52));
+
+    // Subtle kiln-fired edge break
+    float edgeBreak = 1.0 - smoothstep(0.0, 2.5, edgeDist);
+    litRgb = mix(litRgb, shadowTone * 0.82, edgeBreak * 0.28);
+    litRgb += float3(1.0, 0.96, 0.90) * frontier * 0.18;
+
+    litRgb = clamp(litRgb, 0.0, 1.0);
+    float outA = clamp(baseColor.a, 0.0, 1.0);
+    return half4(half3(litRgb) * outA, half(outA));
+}

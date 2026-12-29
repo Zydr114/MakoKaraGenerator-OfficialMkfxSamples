@@ -128,9 +128,14 @@ public sealed class GlassShatterExit : IPureKaraokeEffect<GlassShatterExitData>,
             double halfSpan = Math.Max(0.5, (count - 1) * 0.5);
             double centerDist = count <= 1 ? 0.0 : Math.Abs(rank - halfSpan) / halfSpan;
             double delayMs = centerDist * (data.EnterDurationMs * 0.36);
-            double charDurationMs = Math.Max(100.0, data.EnterDurationMs * 0.64);
+            double charDurationMs = Math.Max(40.0, data.EnterDurationMs * 0.64);
 
             double u = Animation.Enter(frame.TimeUs, load.RevealTimeUs, charDurationMs, delayMs);
+            if (u <= 0.0)
+            {
+                output.MultiplyOpacity(token.WithRuby, 0.0);
+                continue;
+            }
             if (u >= 1.0)
                 continue;
 

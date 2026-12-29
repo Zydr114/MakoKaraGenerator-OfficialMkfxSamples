@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "polar-lights",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "aurora-frost-motes",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "polar-lights" }
+    }
+  ]
+}

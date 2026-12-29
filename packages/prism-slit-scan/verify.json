@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "optics",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,10 +14,11 @@
       "exportId": "prism-slit-scan",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "optics" },
       "overrides": {}
     },
     {
-      "name": "slit-optics",
+      "name": "slit-optics-ruby",
       "exportId": "prism-slit-scan",
       "layout": "single",
       "background": "optics",

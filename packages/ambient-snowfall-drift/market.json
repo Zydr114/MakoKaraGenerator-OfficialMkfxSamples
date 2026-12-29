@@ -1,0 +1,38 @@
+{
+  "slug": "ambient-snowfall-drift",
+  "packageId": "mako.ambient-snowfall-drift",
+  "title": "漫天飘雪寒幕",
+  "subtitle": "Ambient Snowfall Drift",
+  "summary": "歌词装载即开启的三层景深漫天飘雪幕布，六角冰晶与柔光雪点在行前后空域轻盈旋落。",
+  "description": "面向冬夜抒情、雪景意境与治愈慢歌打造的氛围飘雪粒子包。区别于随扫字推进的局部雪花，从行入场起即在歌词周边降下远中近三层雪幕，并支持斜风角度调节与字高自适应，零侵入文字样式。",
+  "category": "controller",
+  "tags": [
+    "漫天飘雪",
+    "三层景深",
+    "氛围粒子",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "snow",
+    "wind"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 32,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "冬夜抒情慢歌",
+    "古风雪景与空灵曲目",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "雪松冬林背景展示三层景深冰晶与柔光雪花在歌词前后空域缓降。",
+  "verifiedAt": "2026-12-30"
+}

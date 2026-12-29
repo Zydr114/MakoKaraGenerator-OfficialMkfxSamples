@@ -1,0 +1,114 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.squash-stretch-perspective",
+  "name": "透视仰倾与挤压拉伸",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SquashStretchPerspective.cs",
+      "role": "csharp",
+      "sha256": "dae8ccc988237912abb60dea5a3bf71a98e6e98de80bedaa5cac69b9d8d0b194"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "352e550e1e327af70a5203a845eee500cd0d12770b0b147678a2d97232e64710"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "stretchTension",
+      "type": "number",
+      "label": "拉伸张力",
+      "default": 0.34,
+      "min": 0.0,
+      "max": 0.65
+    },
+    {
+      "id": "squashAmount",
+      "type": "number",
+      "label": "回弹挤压量",
+      "default": 0.18,
+      "min": 0.0,
+      "max": 0.40
+    },
+    {
+      "id": "perspectiveTilt",
+      "type": "number",
+      "label": "仰倾透视度",
+      "default": 0.26,
+      "min": 0.0,
+      "max": 0.50
+    },
+    {
+      "id": "anchorMode",
+      "type": "enum",
+      "label": "锚点模式",
+      "default": "bottomStable",
+      "values": [
+        {
+          "value": "bottomStable",
+          "label": "底边稳固"
+        },
+        {
+          "value": "center",
+          "label": "字心对称"
+        }
+      ]
+    },
+    {
+      "id": "motionSpeed",
+      "type": "number",
+      "label": "动效速度倍率",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.2,
+      "unit": "倍"
+    }
+  ],
+  "exports": [
+    {
+      "id": "squash-stretch-perspective",
+      "kind": "controller",
+      "name": "透视仰倾与挤压拉伸",
+      "entryType": "SquashStretchPerspective",
+      "parameters": [
+        "stretchTension",
+        "squashAmount",
+        "perspectiveTilt",
+        "anchorMode",
+        "motionSpeed"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "warp",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.warp",
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.warp",
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

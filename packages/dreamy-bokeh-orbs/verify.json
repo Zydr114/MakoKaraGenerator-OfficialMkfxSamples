@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "lantern-bokeh",
+    "font": "embedded",
+    "audioAnalysis": "synthetic-120bpm"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "dreamy-bokeh-orbs",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "lantern-bokeh" }
+    }
+  ]
+}

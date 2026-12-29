@@ -53,8 +53,8 @@
       "default": 1.35,
       "id": "streakIntensity",
       "label": "水平拉丝耀斑强度",
-      "max": 3,
-      "min": 0,
+      "max": 3.0,
+      "min": 0.0,
       "type": "number"
     },
     {
@@ -62,21 +62,21 @@
       "id": "bloomIntensity",
       "label": "宽银幕柔光强度",
       "max": 2.5,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 0.65,
       "id": "aberrationMix",
       "label": "镜头色散权重",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.78,
         "r": 0.25
       },
@@ -86,10 +86,10 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.28,
         "g": 0.68,
-        "r": 1
+        "r": 1.0
       },
       "id": "amberLensColor",
       "label": "琥珀暖斑色调",

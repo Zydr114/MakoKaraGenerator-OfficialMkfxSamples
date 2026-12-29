@@ -1,0 +1,206 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.rising-ember-ash",
+  "name": "余烬灰羽升腾",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/RisingEmberAsh.cs",
+      "role": "csharp",
+      "sha256": "c9bee99988a1f0b7f155f6782b2defe4448b8f12b1615b9796d7d0544e283ab2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "f6cfeeffb8a5ba59ef8ab1259d1221d349ce6652ad19c132d48f02fb5b0a515c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "burstCount",
+      "type": "integer",
+      "label": "余烬密度",
+      "default": 24,
+      "min": 6,
+      "max": 48,
+      "unit": "颗"
+    },
+    {
+      "id": "riseSpeedPx",
+      "type": "number",
+      "label": "升腾风速",
+      "default": 66.0,
+      "min": 20.0,
+      "max": 180.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "ashRatio",
+      "type": "number",
+      "label": "灰羽比例",
+      "default": 0.36,
+      "min": 0.0,
+      "max": 0.85
+    },
+    {
+      "id": "turbulencePx",
+      "type": "number",
+      "label": "热流扰动",
+      "default": 28.0,
+      "min": 4.0,
+      "max": 72.0,
+      "unit": "px"
+    },
+    {
+      "id": "emberColor",
+      "type": "color",
+      "label": "余烬焰色",
+      "default": {
+        "r": 1.0,
+        "g": 0.46,
+        "b": 0.12,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "ashColor",
+      "type": "color",
+      "label": "灰羽炭色",
+      "default": {
+        "r": 0.46,
+        "g": 0.36,
+        "b": 0.30,
+        "a": 0.86
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "rising-ember-ash",
+      "kind": "controller",
+      "name": "余烬灰羽升腾",
+      "entryType": "RisingEmberAsh",
+      "parameters": [
+        "burstCount",
+        "riseSpeedPx",
+        "ashRatio",
+        "turbulencePx",
+        "emberColor",
+        "ashColor",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "embers-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "embers-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ash-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ash-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.mesh2d"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "line-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 4800000
+    },
+    {
+      "id": "token-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 2600000
+    }
+  ]
+}

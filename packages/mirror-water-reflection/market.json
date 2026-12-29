@@ -3,34 +3,35 @@
   "packageId": "mako.mirror-water-reflection",
   "title": "水镜倒影涟漪",
   "subtitle": "Mirror Water Reflection",
-  "summary": "利用文字表面采样与 2D 透视网格在歌词下方实时投射水镜倒影，并叠加多频水波涟漪与深度衰减。",
+  "summary": "利用 SDK 2.10 文字表面实时捕获上游文字与注音，经多层透视网格投射近大远小水镜倒影、多频涟漪与水岸碎光。",
   "category": "controller",
   "tags": [
-    "水镜倒影",
-    "文字表面",
-    "2D网格",
-    "水面涟漪"
+    "水镜",
+    "倒影",
+    "涟漪",
+    "2.10专项",
+    "透明安全"
   ],
   "uses": [
     "composite"
   ],
   "looks": [
     "water",
-    "reflect",
-    "wave"
+    "reflect"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 9,
+  "featuredOrder": 45,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "雨夜抒情",
-    "治愈慢歌",
-    "滨海蓝调"
-  ]
+    "雨景抒情",
+    "水岸夜景",
+    "古风唯美",
+    "2.10旗舰展示"
+  ],
+  "verifiedAt": "2026-12-30"
 }

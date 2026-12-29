@@ -6,15 +6,15 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:bb79b43c162de362c6615fb161b699675dee69a807f8347dcf4c20fb2b03c753",
-  "archiveSizeBytes": 5335,
-  "archiveSha256": "4245049602bcf873111ca83e2edcf424bd44b2fcbdab3d1ed6cfccc2e4c9417b",
+  "revision": "sha256:31f07ff3aefac0751784f822d371bb9c368d68bbce2d8cdb713744ed4f41b35a",
+  "archiveSizeBytes": 4990,
+  "archiveSha256": "cfee36a618db756559ed480ebdb04726d416068aa363cffcd75804ace3c31834",
   "lineExitDurationUs": 650000,
   "requires": [
     "token.affine",
     "token.opacity",
     "material.layer.transient",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "emitters": [],
@@ -60,20 +60,20 @@
   ],
   "parameters": [
     {
-      "default": 180,
+      "default": 180.0,
       "id": "strikeDurationMs",
       "label": "撞击时长",
-      "max": 450,
-      "min": 60,
+      "max": 450.0,
+      "min": 60.0,
       "type": "number",
       "unit": "ms"
     },
     {
-      "default": 36,
+      "default": 36.0,
       "id": "staggerMs",
       "label": "逐字间隔",
-      "max": 120,
-      "min": 10,
+      "max": 120.0,
+      "min": 10.0,
       "type": "number",
       "unit": "ms"
     },
@@ -82,15 +82,15 @@
       "id": "impactOvershoot",
       "label": "撞击过冲",
       "max": 0.65,
-      "min": 0,
+      "min": 0.0,
       "type": "number"
     },
     {
       "default": 5.5,
       "id": "recoilPx",
       "label": "邻字震动位移",
-      "max": 20,
-      "min": 0,
+      "max": 20.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -98,34 +98,34 @@
       "default": 0.85,
       "id": "flashIntensity",
       "label": "墨迹瞬闪强度",
-      "max": 1,
-      "min": 0,
+      "max": 1.0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 12,
+      "default": 12.0,
       "id": "glowBlurPx",
       "label": "撞击辉光半径",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 150,
+      "default": 150.0,
       "id": "carriageExitPx",
       "label": "回车退场位移",
-      "max": 400,
-      "min": 20,
+      "max": 400.0,
+      "min": 20.0,
       "type": "number",
       "unit": "px"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.45,
         "g": 0.88,
-        "r": 1
+        "r": 1.0
       },
       "id": "flashColor",
       "label": "墨迹瞬闪颜色",
@@ -136,15 +136,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 637,
-      "sha256": "57228734dd4043a58a36d23f76208ec2f98837e1156a21857a78fc850bd56c5a"
+      "sizeBytes": 102,
+      "sha256": "dc2468fa62cdeb7fec4bc3cef60c4fc8b9d1f861dcff1ae3ddb89e4467fe7a84"
     },
     {
       "path": "src/KineticTypewriterPop.cs",
       "role": "csharp",
-      "sizeBytes": 14542,
-      "sha256": "0e0b0eddd021d97167d1e641378c95161ad6ed42dcec73c9f249b2822487189b"
+      "sizeBytes": 14603,
+      "sha256": "f198cf0eb8266e709b69be02e2c6159c8fa98de7c4c0b10c4750c617d1137321"
     }
   ],
-  "readme": "# 机械打字机撞击 (`mako.kinetic-typewriter-pop`)\n\n基于 SDK 2.10 `token.affine`、`material.layer.transient` 瞬态着色层与 `line.exit` 打造的机械打字机动效：\n\n- **撞击过冲与邻字震动**：每个词元以机械字锤般的短促过冲落位，同时向相邻字符传递微弱物理震动，并叠加一闪而逝的墨迹高亮。\n- **机械回车退场**：行尾结束时整行模拟打字机滑架快速回拉淡出，节奏干净利落。\n- **核心参数**：可调撞击时长、逐字间隔、撞击过冲、邻字震动位移、墨迹瞬闪强度/颜色、撞击辉光半径与回车退场位移。\n"
+  "readme": "# 机械打字机撞击\n\nSDK v2 控制器效果包模板（逐字柔和缩放、上浮与辉光）。\n"
 }

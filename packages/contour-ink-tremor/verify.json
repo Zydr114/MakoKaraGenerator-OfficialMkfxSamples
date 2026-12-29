@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "washi",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "contour-ink-tremor",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "washi" },
+      "overrides": {}
+    },
+    {
+      "name": "hollow-and-kanji",
+      "exportId": "contour-ink-tremor",
+      "layout": "single",
+      "background": "washi",
+      "customLines": [
+        { "text": "O口鳥風舞", "startMs": 2000, "endMs": 4500 }
+      ],
+      "timesMs": [2250, 2750, 3250, 3750, 4250],
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {}
+    }
+  ]
+}

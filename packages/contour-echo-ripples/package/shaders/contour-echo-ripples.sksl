@@ -1,0 +1,61 @@
+#include <mako/math>
+
+uniform shader original;
+uniform shader glyphHalo;
+uniform shader sungHalo;
+uniform shader glyph;
+uniform shader sung;
+
+uniform float rippleRadiusPx;
+uniform float ringDensity;
+layout(color) uniform float4 rippleColor;
+layout(color) uniform float4 accentColor;
+uniform float sweepSensitivity;
+uniform float contourBoost;
+uniform float sweepImpulse;
+uniform float ripplePhase;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    float origA = clamp(float(orig.a), 0.0, 1.0);
+    float glyphCov = float(glyph.eval(p).a);
+    float sungCov = float(sung.eval(p).a);
+
+    float visGate = smoothstep(0.0, 0.035, float(glyphHalo.eval(p).a));
+    float sweptGate = saturate01(max(sungCov, smoothstep(0.0, 0.045, float(sungHalo.eval(p).a))));
+
+    float d = mako.glyphDistance;
+    float3 n = mako.glyphNormal;
+    float maxReach = clamp(rippleRadiusPx, 8.0, 30.0);
+
+    // Strictly emit ripples OUTSIDE the glyph contour (zero occlusion on glyph core)
+    float outsideMask = smoothstep(0.35, 1.45, d) * (1.0 - smoothstep(maxReach * 0.58, maxReach, d));
+    float rNorm = clamp(d / maxReach, 0.0, 1.0);
+
+    float age = mako.sweepAge;
+    float activeTravel = (age >= 0.0) ? age * (2.4 * sweepSensitivity) : 0.0;
+    float travelPhase = activeTravel + ripplePhase * 0.55;
+
+    float waveArg = (rNorm * clamp(ringDensity, 2.0, 8.0) - travelPhase) * 6.2831853;
+    float crest = pow(saturate01(0.5 + 0.5 * sin(waveArg)), 2.4);
+
+    // Subtle crisp inner contour echo ring near glyph boundary + radiating outer harmonics
+    float baseEcho = 0.22 * clamp(contourBoost, 0.1, 1.5);
+    float activeBoost = sweptGate * (0.68 + 0.42 * clamp(sweepImpulse, 0.0, 1.5));
+    float envelope = max(baseEcho, activeBoost) * visGate * outsideMask;
+
+    // Chromatic dispersion shift along normal direction across outer rings
+    float prismMix = saturate01(rNorm * 0.85 + 0.18 * n.x);
+    float3 ringRgb = mix(rippleColor.rgb, accentColor.rgb, prismMix);
+    float colorAlpha = mix(rippleColor.a, accentColor.a, prismMix);
+
+    float rippleA = saturate01(crest * envelope * colorAlpha);
+    float3 rippleRgb = ringRgb * rippleA * (1.05 + 0.25 * (1.0 - rNorm));
+
+    // Keep glyph interior 100% razor-sharp and unoccluded
+    float interiorKeep = saturate01(max(origA, glyphCov * visGate));
+    float outAlpha = saturate01(origA + rippleA * (1.0 - interiorKeep));
+    float3 outRgb = float3(orig.rgb) + rippleRgb * (1.0 - interiorKeep);
+
+    return half4(clamp(outRgb, 0.0, outAlpha), outAlpha);
+}

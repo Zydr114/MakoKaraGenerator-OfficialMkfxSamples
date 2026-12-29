@@ -1,0 +1,182 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.baseline-mask-rise",
+  "name": "基线裁切浮现",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/BaselineMaskRise.cs",
+      "role": "csharp",
+      "sha256": "fdcafaa2620ab5f62d17eff8de50fbbfbe66789e7833a566957489114437e72d"
+    },
+    {
+      "path": "graphs/baseline-clip.graph.json",
+      "role": "graph",
+      "sha256": "6eefbac27d5acb70ada18d650db5ba155ef060caf96275acc8ea1bd0b4ee1e6c"
+    },
+    {
+      "path": "shaders/baseline-clip.program.json",
+      "role": "shaderProgram",
+      "sha256": "fc3dc82260434b17bcc26429e4cf8f2da4ef0cc48dd3821c4bdc9b0babdd1703"
+    },
+    {
+      "path": "shaders/baseline-clip.sksl",
+      "role": "shader",
+      "sha256": "9b1bff313c7c28588ff664d5dfc09f039cc7a5ae22a9132756e914af649819dc"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2009b831b3c4cbbee6adb0ed8338c954f3de70bfb97aaada4a8fa5982b759406"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "clipOffsetPx",
+      "type": "number",
+      "label": "基线裁切偏移",
+      "default": 4.0,
+      "min": -20.0,
+      "max": 36.0,
+      "unit": "px"
+    },
+    {
+      "id": "slidePx",
+      "type": "number",
+      "label": "破土滑移距离",
+      "default": 108.0,
+      "min": 24.0,
+      "max": 240.0,
+      "unit": "px"
+    },
+    {
+      "id": "staggerMode",
+      "type": "enum",
+      "label": "错峰模式",
+      "default": "charWave",
+      "values": [
+        {
+          "value": "wholeLine",
+          "label": "整行同步破土"
+        },
+        {
+          "value": "charWave",
+          "label": "逐字波浪浮出"
+        }
+      ]
+    },
+    {
+      "id": "featherPx",
+      "type": "number",
+      "label": "切边羽化像素",
+      "default": 4.0,
+      "min": 0.5,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 540.0,
+      "min": 140.0,
+      "max": 1400.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 560.0,
+      "min": 140.0,
+      "max": 1400.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "baseline-mask-rise",
+      "kind": "controller",
+      "name": "基线裁切浮现",
+      "entryType": "BaselineMaskRise",
+      "parameters": [
+        "clipOffsetPx",
+        "slidePx",
+        "staggerMode",
+        "featherPx",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "clip",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "baseline-clip",
+      "kind": "graph",
+      "name": "基线水平裁切图",
+      "graph": "graphs/baseline-clip.graph.json",
+      "parameters": [
+        "featherPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "clip",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "shader.stdlib.v1",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

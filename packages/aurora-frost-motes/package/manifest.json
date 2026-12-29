@@ -1,0 +1,214 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.aurora-frost-motes",
+  "name": "极光雪晶轻尘",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AuroraFrostMotes.cs",
+      "role": "csharp",
+      "sha256": "1bf613cb8e7ed1ab729e9eb68c40fefd9aee53c3dcd95856caa32e5660bf5f2e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ff90e8788898d52e8dd4e00efa5a0db67375be0493f6b21b10ddcb59ce198fe2"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "晶尘密度",
+      "default": 105.0,
+      "min": 20.0,
+      "max": 220.0,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "liftSpeedPx",
+      "type": "number",
+      "label": "浮升速度",
+      "default": 38.0,
+      "min": 10.0,
+      "max": 110.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "crystalSizePx",
+      "type": "number",
+      "label": "晶体大小",
+      "default": 7.0,
+      "min": 2.5,
+      "max": 16.0,
+      "unit": "px"
+    },
+    {
+      "id": "spreadPx",
+      "type": "number",
+      "label": "散射扩散",
+      "default": 22.0,
+      "min": 4.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "极光青蓝",
+      "default": {
+        "r": 0.36,
+        "g": 0.96,
+        "b": 0.88,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "霜紫星尘",
+      "default": {
+        "r": 0.68,
+        "g": 0.56,
+        "b": 1.0,
+        "a": 0.88
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "aurora-frost-motes",
+      "kind": "controller",
+      "name": "极光雪晶轻尘",
+      "entryType": "AuroraFrostMotes",
+      "parameters": [
+        "rate",
+        "liftSpeedPx",
+        "crystalSizePx",
+        "spreadPx",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "outline-frost",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sweep-frost",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dust-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dust-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "shards-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "shards-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.instances",
+            "visuals.mesh2d"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "geometry.outline",
+    "sweep.ink",
+    "visuals.dots",
+    "visuals.instances",
+    "visuals.mesh2d"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "outline-frost",
+      "kind": "cursor",
+      "maxLifetimeUs": 1450000
+    },
+    {
+      "id": "sweep-frost",
+      "kind": "cursor",
+      "maxLifetimeUs": 1150000
+    }
+  ]
+}

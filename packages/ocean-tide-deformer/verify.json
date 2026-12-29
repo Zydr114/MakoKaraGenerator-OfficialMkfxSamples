@@ -6,7 +6,7 @@
     "layout": "double",
     "background": "tide",
     "font": "embedded",
-    "audioAnalysis": "none"
+    "audioAnalysis": "synthetic-120bpm"
   },
   "variants": [
     {
@@ -14,13 +14,14 @@
       "exportId": "ocean-tide-deformer",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "tide" },
       "overrides": {}
     },
     {
-      "name": "audio-tide",
+      "name": "no-audio-fallback",
       "exportId": "ocean-tide-deformer",
-      "background": "midnight-silk",
-      "audioAnalysis": "synthetic-120bpm",
+      "background": "tide",
+      "audioAnalysis": "none",
       "mount": "instance",
       "binding": "project",
       "overrides": {}

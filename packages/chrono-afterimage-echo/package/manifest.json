@@ -9,7 +9,7 @@
     {
       "path": "src/ChronoAfterimageEcho.cs",
       "role": "csharp",
-      "sha256": "9d988ce7b164ed21ebc4ed4eeb3488758c00c52e1bc5434d62cf21cbe1f6cad3"
+      "sha256": "0332f62078299c2418939c69934fb88607c597881e9fd5579b20449cdfbbf5fb"
     },
     {
       "path": "README.md",
@@ -25,6 +25,15 @@
       "default": 6,
       "min": 2,
       "max": 6
+    },
+    {
+      "id": "intervalMs",
+      "type": "number",
+      "label": "采样间隔",
+      "default": 36.0,
+      "min": 12.0,
+      "max": 80.0,
+      "unit": "ms"
     },
     {
       "id": "decay",
@@ -86,6 +95,7 @@
       "entryType": "ChronoAfterimageEcho",
       "parameters": [
         "ghostCount",
+        "intervalMs",
         "decay",
         "chromaShiftPx",
         "liftPx",
@@ -113,7 +123,9 @@
           "id": "style",
           "kind": "StyleModulation",
           "target": "tokenFamily",
-          "requires": [],
+          "requires": [
+            "style.glow.transient"
+          ],
           "dependsOn": []
         },
         {
@@ -165,12 +177,10 @@
     "visuals.mesh2d",
     "visuals.layers.extended",
     "token.affine",
-    "token.opacity",
-    "style.glow",
-    "line.exit"
+    "style.glow.transient"
   ],
   "lineExit": {
-    "durationUs": 1100000
+    "durationUs": 0
   },
   "emitters": []
 }

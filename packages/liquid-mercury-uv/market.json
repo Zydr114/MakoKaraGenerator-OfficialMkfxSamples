@@ -2,35 +2,38 @@
   "slug": "liquid-mercury-uv",
   "packageId": "mako.liquid-mercury-uv",
   "title": "液态水银流光",
-  "subtitle": "Liquid Mercury UV",
-  "summary": "高反差液态水银流光与 SDF 立体倒角镀铬文字材质，唱字扫过处涌起冷冽铂金液面高光。",
+  "subtitle": "Liquid Mercury Chrome",
+  "summary": "无需背景采样的纯棚拍级液态镀铬水银材质，具备高反差天际线反射与 SDF 弯月面凸缘。",
+  "description": "纯金属液态镀铬质感材质：通过域扭曲流体波纹与字形 SDF 表面张力弯月面构造陡峭水银法线，映射高反差棚拍天际线与双高光镜面反射，唱字扫过涌起冷冽铂金液面流光，100% 透明原生一致。",
   "category": "material",
   "tags": [
-    "液态水银",
-    "镀铬金属",
-    "字形SDF",
-    "透明安全"
+    "液态金属",
+    "水银",
+    "镀铬",
+    "流光",
+    "零C#"
   ],
   "uses": [
     "material"
   ],
   "looks": [
     "metal",
-    "water",
-    "reflect"
+    "reflect",
+    "wave"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 16,
+  "featured": false,
+  "featuredOrder": 999,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "未来电子",
-    "暗黑摇滚",
-    "时尚流行"
-  ]
+    "赛博电子与 Hyperpop",
+    "未来金属摇滚与 Trap",
+    "冷冽科幻视觉 MV"
+  ],
+  "previewNotes": "推荐在 tide 上预览液态水银流体起伏与镀铬天际线反射。",
+  "verifiedAt": "2026-12-30"
 }

@@ -9,12 +9,12 @@
     {
       "path": "src/StainedHaloMandala.cs",
       "role": "csharp",
-      "sha256": "110ff12c5e2ea9bec3f5673f4fc6159d48202e01ba1a8affb88eeb8abe419448"
+      "sha256": "03de747a0e2390c0e9c83fc69e21259f4bd718662b0204f7420ed7f6f9aac552"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "02866c1e7ce827d820572ed82c67332a555d4a074213a336e250f46068902973"
+      "sha256": "2819789a1cf62a0b966b25d800bdaa2758f1bc7dc777a3692fd0668bf98bfd0f"
     }
   ],
   "parameters": [
@@ -65,7 +65,7 @@
       "id": "peakScale",
       "type": "number",
       "label": "重音缩放",
-      "default": 1.12,
+      "default": 1.05,
       "min": 1.0,
       "max": 1.5
     },
@@ -73,7 +73,7 @@
       "id": "glowBlurPx",
       "type": "number",
       "label": "圣环辉光半径",
-      "default": 14.0,
+      "default": 9.0,
       "min": 0.0,
       "max": 36.0,
       "unit": "px"

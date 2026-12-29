@@ -1,0 +1,43 @@
+{
+  "graphVersion": 1,
+  "id": "baseline-clip",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["featherPx"],
+  "nodes": [
+    {
+      "id": "clip",
+      "op": "RuntimeShader",
+      "program": "shaders/baseline-clip.program.json",
+      "children": { "image": "input:original" },
+      "uniforms": {
+        "clipCanvasY": 10000.0,
+        "featherPx": "parameter:featherPx"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:clip",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

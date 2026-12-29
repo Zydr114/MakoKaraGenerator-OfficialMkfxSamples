@@ -19,7 +19,7 @@
     {
       "path": "shaders/radial-zoom-focus.sksl",
       "role": "shader",
-      "sha256": "7647af9c8d54f68d669508d3b80a0b03491e3c19fef88a505ce280e609460a0f"
+      "sha256": "70bbbee0c7bf15e4151223e0428b0ce6d0c516af11aa8cfe3dd119015f6d81c8"
     },
     {
       "path": "README.md",

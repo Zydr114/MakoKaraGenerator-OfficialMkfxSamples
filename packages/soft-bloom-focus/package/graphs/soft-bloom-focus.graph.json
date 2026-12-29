@@ -1,0 +1,102 @@
+{
+  "graphVersion": 1,
+  "id": "soft-bloom-focus",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "threshold",
+    "bloomRadius",
+    "bloomIntensity",
+    "softMix"
+  ],
+  "nodes": [
+    {
+      "id": "bright",
+      "op": "ExtractBrightness",
+      "input": "input:original",
+      "threshold": 0.2,
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "tightBlur",
+      "op": "Blur",
+      "input": "node:bright",
+      "sigmaPx": "parameter:bloomRadius",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:bloomRadius)",
+        "maxExpandPx": 96,
+        "maxSampleOffsetPx": 96
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "wideBloom",
+      "op": "Bloom",
+      "input": "node:bright",
+      "threshold": 0.14,
+      "intensity": 1.25,
+      "radiusPx": 20.0,
+      "bounds": { "expandPx": 60, "maxExpandPx": 60, "maxSampleOffsetPx": 60 },
+      "edge": "transparent"
+    },
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/soft-bloom-focus.program.json",
+      "children": {
+        "original": "input:original",
+        "tightBlur": "node:tightBlur",
+        "wideBloom": "node:wideBloom",
+        "glyph": "input:glyph"
+      },
+      "uniforms": {
+        "threshold": "parameter:threshold",
+        "bloomIntensity": "parameter:bloomIntensity",
+        "softMix": "parameter:softMix"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 104 },
+  "composite": { "mode": "sourceOver" }
+}

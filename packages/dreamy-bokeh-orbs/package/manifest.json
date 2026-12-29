@@ -1,0 +1,220 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.dreamy-bokeh-orbs",
+  "name": "散景柔光斑",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/DreamyBokehOrbs.cs",
+      "role": "csharp",
+      "sha256": "184b175cf23d89d2f117630d3793b5477bf7e21a4b7dcbbedb926f1486e7c464"
+    },
+    {
+      "path": "assets/bokeh-disc.svg",
+      "role": "svg",
+      "sha256": "f475bb9c3a5574628d6417496b70b2bbda4229c2d1649c7c936fbf856ca90404"
+    },
+    {
+      "path": "assets/bokeh-ring.svg",
+      "role": "svg",
+      "sha256": "e06460daaf8f7fa29de536e243c03d1c565e14e814c94be34788b57fb9a423a5"
+    },
+    {
+      "path": "resources/bokeh-disc.json",
+      "role": "svgResource",
+      "sha256": "4dae66f55d5ca8c938c7772b96c570c9a85db7ec86dc192b4c2ffe6eabf950db"
+    },
+    {
+      "path": "resources/bokeh-ring.json",
+      "role": "svgResource",
+      "sha256": "cb35b28592fbc7c796912d89d90bdb0650705690a0f0e6d7b47e97160c93d5b0"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e2fef6f588972bca504a87ace3a1d0a4f85d447788f6fe333399169635477ce1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "orbCount",
+      "type": "integer",
+      "label": "光斑数量",
+      "default": 22,
+      "min": 6,
+      "max": 48,
+      "unit": "个"
+    },
+    {
+      "id": "maxSizePx",
+      "type": "number",
+      "label": "最大直径",
+      "default": 58.0,
+      "min": 18.0,
+      "max": 120.0,
+      "unit": "px"
+    },
+    {
+      "id": "driftSpeedPx",
+      "type": "number",
+      "label": "漂浮速度",
+      "default": 26.0,
+      "min": 6.0,
+      "max": 80.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "breathSoftness",
+      "type": "number",
+      "label": "呼吸柔和度",
+      "default": 0.75,
+      "min": 0.1,
+      "max": 1.0
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "光斑主色",
+      "default": {
+        "r": 1.0,
+        "g": 0.84,
+        "b": 0.56,
+        "a": 0.78
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "光斑辅色",
+      "default": {
+        "r": 0.98,
+        "g": 0.64,
+        "b": 0.82,
+        "a": 0.72
+      }
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "备用呼吸BPM",
+      "default": 92.0,
+      "min": 40.0,
+      "max": 180.0,
+      "unit": "BPM"
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "above",
+          "label": "文字前方"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "dreamy-bokeh-orbs",
+      "kind": "controller",
+      "name": "散景柔光斑",
+      "entryType": "DreamyBokehOrbs",
+      "parameters": [
+        "orbCount",
+        "maxSizePx",
+        "driftSpeedPx",
+        "breathSoftness",
+        "colorA",
+        "colorB",
+        "fallbackBpm",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-bokeh",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "token-bokeh",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "orbs-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas",
+            "audio.spectrum"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "orbs-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas",
+            "audio.spectrum"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "audio.spectrum"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "line-bokeh",
+      "kind": "burst",
+      "maxLifetimeUs": 4900000
+    },
+    {
+      "id": "token-bokeh",
+      "kind": "burst",
+      "maxLifetimeUs": 3200000
+    }
+  ]
+}

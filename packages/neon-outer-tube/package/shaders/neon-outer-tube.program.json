@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/neon-outer-tube.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "neonColor", "type": "color" },
+    { "name": "glowIntensity", "type": "float" },
+    { "name": "pulseAmp", "type": "float" },
+    { "name": "timeSeconds", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "innerTube", "type": "color" },
+    { "name": "outerHalo", "type": "color" }
+  ]
+}

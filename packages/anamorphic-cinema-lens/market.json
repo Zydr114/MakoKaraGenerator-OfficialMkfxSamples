@@ -3,35 +3,36 @@
   "packageId": "mako.anamorphic-cinema-lens",
   "title": "变形宽银幕镜头",
   "subtitle": "Anamorphic Cinema Lens",
-  "summary": "基于 SDK 2.10 RGBA16F 浮点管线的宽银幕变形镜头拉丝耀斑、青琥珀镀膜晕光与边缘微色散后处理。",
+  "summary": "基于 RGBA16F 浮点 HDR 管线的宽银幕电影变形镜头水平拉丝耀斑、青琥珀镀膜柔光与边缘微色散后处理。",
   "category": "graph",
   "tags": [
-    "宽银幕",
-    "浮点HDR",
-    "光学耀斑",
-    "电影质感"
+    "电影感",
+    "拉丝耀斑",
+    "HDR",
+    "舞台",
+    "透明安全"
   ],
   "uses": [
-    "composite",
-    "transform"
+    "composite"
   ],
   "looks": [
+    "blur",
     "prism",
-    "reflect",
-    "blur"
+    "stretch"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 5,
+  "featuredOrder": 21,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "电影感抒情",
-    "交响摇滚",
-    "慢歌高潮"
-  ]
+    "电影感MV",
+    "摇滚舞台",
+    "科幻电音",
+    "燃曲演出"
+  ],
+  "verifiedAt": "2026-12-30"
 }

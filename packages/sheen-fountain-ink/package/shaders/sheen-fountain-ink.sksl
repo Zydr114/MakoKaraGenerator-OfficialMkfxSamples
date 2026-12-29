@@ -1,0 +1,78 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+#include <mako/lighting>
+
+layout(color) uniform float4 inkColor;
+layout(color) uniform float4 sheenColor;
+uniform float poolEdgeWidth;
+uniform float sheenIntensity;
+uniform float wetGloss;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.075, age);
+    float frontier = exp(-pow(abs(age) * 4.4, 2.0)) * (1.0 - smoothstep(0.94, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float pw = max(1.5, poolEdgeWidth);
+    float sInt = clamp(sheenIntensity, 0.0, 1.5);
+    float gloss = clamp(wetGloss, 0.0, 1.2);
+
+    // Fountain pen ink pooling thickness driven by SDF glyphDistance + nib flow noise
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float edgePool = 1.0 - smoothstep(0.0, pw, edgeDist);
+    float flowNoise = fbm(lp * 0.018 + float2(2.1, 5.4));
+    float shadeRipple = fbm(lp * 0.044 + float2(flowNoise * 1.5, -flowNoise * 1.1));
+    float interiorPool = smoothstep(0.28, 0.85, flowNoise * 0.62 + shadeRipple * 0.38);
+    float inkDensity = clamp(interiorPool * 0.60 + edgePool * 0.65, 0.0, 1.0);
+
+    // Rich deep peacock cyan-teal -> Prussian blue-black ink pools
+    float3 baseLch = rgbToOklch(clamp(inkColor.rgb, 0.001, 1.0));
+    float3 peacockMid = oklchToRgb(float3(clamp(baseLch.x * 0.62, 0.24, 0.46), min(0.22, baseLch.y * 1.05), baseLch.z));
+    float3 prussianDeep = oklchToRgb(float3(clamp(baseLch.x * 0.34, 0.14, 0.28), min(0.24, baseLch.y * 1.12), baseLch.z + 0.22));
+    float3 inkRgb = mix(peacockMid, prussianDeep, smoothstep(0.15, 0.85, inkDensity));
+
+    // Subtle cotton paper tooth absorption
+    float microTooth = noise(lp * 0.56);
+    inkRgb *= (0.93 + 0.12 * microTooth);
+
+    // Meniscus bevel normal from glyphNormal for wet specular highlight
+    float bevelMask = 1.0 - smoothstep(0.0, pw * 1.0, edgeDist);
+    float3 N = normalize(float3(mako.glyphNormal.xy * bevelMask * 0.85, max(0.38, mako.glyphNormal.z)));
+    float t = mako.time * 0.85;
+    float3 L = normalize(float3(-0.38 + sin(t * 0.65) * 0.28, -0.68 + cos(t * 0.45) * 0.14, 0.62));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 H = normalize(L + V);
+
+    float specTight = pow(saturate01(dot(N, H)), 48.0);
+    float specBroad = pow(saturate01(dot(N, H)), 10.0);
+    float fres = fresnel(N, V, 3.2);
+
+    // OKLCH dual-color metallic sheen (magenta-crimson <-> warm copper-bronze)
+    float angleShift = 0.5 + 0.5 * sin(mako.lineUV.x * 5.2 - mako.lineUV.y * 2.5 - t * 1.15 + flowNoise * 2.8);
+    float3 sheenLch = rgbToOklch(clamp(sheenColor.rgb, 0.001, 1.0));
+    float3 bronzeLch = float3(min(0.76, sheenLch.x + 0.06), sheenLch.y * 0.94, sheenLch.z + 0.68);
+    float3 dualSheen = oklchToRgb(mix(sheenLch, bronzeLch, clamp(angleShift * 0.55 + specBroad * 0.40, 0.0, 1.0)));
+
+    // Selective metallic Sheen on high-density ink pools & oblique light catch (keeps peacock ink rich!)
+    float obliqueCatch = smoothstep(0.25, 0.85, angleShift * 0.65 + specBroad * 0.55);
+    float edgePoolSheen = pow(edgePool, 1.5) * obliqueCatch * 0.85;
+    float ridgeSheen = smoothstep(0.54, 0.88, inkDensity) * obliqueCatch * 0.82;
+    float sheenStrength = mix(0.28, 0.95, sungMask) * sInt;
+    float sheenMask = clamp(max(edgePoolSheen, ridgeSheen) * sheenStrength, 0.0, 0.88);
+
+    inkRgb = mix(inkRgb, dualSheen, sheenMask * 0.85);
+
+    // Crisp jewel-like wet-ink meniscus specular without washing out the deep peacock core
+    float3 glossCol = mix(float3(0.68, 0.92, 1.0), dualSheen, sheenMask * 0.65);
+    inkRgb = mix(inkRgb, glossCol, clamp((specTight * 0.42 + fres * 0.10) * gloss, 0.0, 0.45));
+
+    // Fresh wet-ink gleam at active singing sweep frontier
+    inkRgb += mix(glossCol, dualSheen, 0.52) * frontier * (0.24 + 0.28 * gloss);
+
+    inkRgb = clamp(inkRgb, 0.0, 1.0);
+    float outA = clamp(inkColor.a, 0.0, 1.0);
+    return half4(half3(inkRgb) * outA, half(outA));
+}

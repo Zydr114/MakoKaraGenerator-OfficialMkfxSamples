@@ -1,0 +1,39 @@
+{
+  "slug": "sheen-fountain-ink",
+  "packageId": "mako.sheen-fountain-ink",
+  "title": "钢笔彩墨偏光",
+  "subtitle": "Sheen Fountain Ink",
+  "summary": "孔雀青钢笔彩墨纯材质，借 glyphDistance 聚出内缘积墨厚度并绽放紫红/古铜双色金属 Sheen 偏光。",
+  "description": "模拟钢笔彩墨书写干涸后的高光「Sheen」现象：利用 SDF 计算笔画内缘表面张力积墨，以 OKLCH 色彩空间呈现孔雀青蓝黑与金属紫红古铜双色偏光光泽，兼具湿润弯月面水光且 100% 透明原生一致。",
+  "category": "material",
+  "tags": [
+    "钢笔墨水",
+    "偏光",
+    "Sheen",
+    "手写感",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "ink",
+    "reflect",
+    "prism"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "文艺流行与手写叙事 MV",
+    "冬日清冷与城市夜景歌词",
+    "书信体与文艺标题字幕"
+  ],
+  "previewNotes": "推荐在 snow-pines 上预览孔雀青墨池深度与紫红/古铜双色金属偏光。",
+  "verifiedAt": "2026-12-30"
+}

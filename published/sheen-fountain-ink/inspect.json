@@ -1,0 +1,124 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.sheen-fountain-ink",
+  "name": "钢笔彩墨偏光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:681b0be357ed1c08ef4a71920ff221ebe0cee9d1f0aeff3fe60c5dc2a4374296",
+  "archiveSizeBytes": 4109,
+  "archiveSha256": "c0ef9e3b1d854001598580612c2508b94e79a498ce83f2fc02252cf141d31b85",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "sheen-fountain-ink",
+      "kind": "material",
+      "name": "钢笔彩墨偏光",
+      "graph": "graphs/sheen-fountain-ink.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "inkColor",
+        "sheenColor",
+        "poolEdgeWidth",
+        "sheenIntensity",
+        "wetGloss"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.54,
+        "g": 0.42,
+        "r": 0.08
+      },
+      "id": "inkColor",
+      "label": "彩墨主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.52,
+        "g": 0.18,
+        "r": 0.9
+      },
+      "id": "sheenColor",
+      "label": "金属偏光色",
+      "type": "color"
+    },
+    {
+      "default": 4.5,
+      "id": "poolEdgeWidth",
+      "label": "积墨边缘宽度",
+      "max": 10.0,
+      "min": 1.5,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.9,
+      "id": "sheenIntensity",
+      "label": "偏光强度",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.75,
+      "id": "wetGloss",
+      "label": "湿润水光",
+      "max": 1.2,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 210,
+      "sha256": "c341c5ad71bc245449be097228d1cff2aba93b60d18d32c0f618fc354dbe9407"
+    },
+    {
+      "path": "graphs/sheen-fountain-ink.graph.json",
+      "role": "graph",
+      "sizeBytes": 1361,
+      "sha256": "0ffbad59a41ada6964131ba0115e6d4caa3f87b4fd50ccdaac5f9390129ec616"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 388,
+      "sha256": "42a90401435b56c48bd2d14b9136e0fdc6a640d3b5894f48cf2850d4ee4f368b"
+    },
+    {
+      "path": "shaders/sheen-fountain-ink.sksl",
+      "role": "shader",
+      "sizeBytes": 3969,
+      "sha256": "6eb22c05673e5342e81f7a8b5d7dee34996f0132ddd64d7cfd3259f8277588ef"
+    }
+  ],
+  "readme": "# 钢笔彩墨偏光\n\n湿润孔雀青钢笔彩墨纯材质，基于 glyphDistance 计算笔画内缘积墨厚度，在积墨区绽放 OKLCH 紫红与古铜双色 Sheen 金属偏光，100% 透明原生一致。\n"
+}

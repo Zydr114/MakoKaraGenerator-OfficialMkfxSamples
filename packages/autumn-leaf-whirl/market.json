@@ -1,0 +1,39 @@
+{
+  "slug": "autumn-leaf-whirl",
+  "packageId": "mako.autumn-leaf-whirl",
+  "title": "落叶旋舞",
+  "subtitle": "Autumn Leaf Whirl",
+  "summary": "内置秋日枫叶、新绿嫩叶与幸运四叶草三态图集，围绕歌词旋舞翻滚飘落。",
+  "description": "兼顾四季 MV 氛围的落叶旋舞环绕粒子包。支持在「秋日枫叶 / 新绿嫩叶 / 幸运四叶草」三套高精度 SVG 图集间一键切换，乘旋风涡流围绕歌词 3D 翻滚飞舞并支持色调偏移。",
+  "category": "controller",
+  "tags": [
+    "落叶",
+    "枫叶",
+    "四叶草",
+    "旋舞",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "wind",
+    "flip",
+    "feather"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 40,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "秋日思念与古风民谣",
+    "清新春日与校园青春曲",
+    "四季主题切换 MV"
+  ],
+  "previewNotes": "雾谷背景下展示秋日枫叶（及嫩叶/四叶草变体）围绕歌词旋舞翻滚效果。",
+  "verifiedAt": "2026-12-30"
+}

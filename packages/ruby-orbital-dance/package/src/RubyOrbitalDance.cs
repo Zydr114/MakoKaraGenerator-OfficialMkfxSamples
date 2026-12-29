@@ -8,19 +8,20 @@ public readonly record struct RubySegmentSpan(int Utf16Start, int Utf16End, Time
 public readonly record struct RubySliceWindow(long StartUs, long EndUs, bool HasTiming);
 
 public sealed record RubyOrbitalDanceData(
+    bool GentleLiftOnly,
     double RubyArcHeightPx,
     double RubyTiltDeg,
     double BaseScale,
     double BaseLiftPx,
-    ImmutableArray<GlowValue> GlowTable,
+    bool HasGlow,
+    GlowValue CrestGlow,
     ImmutableDictionary<RubyId, ImmutableArray<RubySegmentSpan>> RubySegments) : PreparedEffect;
 
 public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
 {
-    private const int GlowSteps = 32;
-
     public RubyOrbitalDanceData Declare(DeclareContext source)
     {
+        bool gentleLiftOnly = string.Equals(source.Parameters.GetEnum("danceStyle"), "gentleLift", StringComparison.Ordinal);
         double rubyArcHeightPx = Math.Clamp(source.Parameters.GetNumber("rubyArcHeightPx"), 4.0, 48.0);
         double rubyTiltDeg = Math.Clamp(source.Parameters.GetNumber("rubyTiltDeg"), -35.0, 35.0);
         double baseScale = Math.Clamp(source.Parameters.GetNumber("baseScale"), 1.0, 1.5);
@@ -29,18 +30,8 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
         double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
         ColorRgba glowColor = source.Parameters.GetColor("glowColor");
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0 && glowOpacity > 0.0 && glowColor.Alpha > 0.0)
-        {
-            var glowBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                double op = Math.Clamp(glowOpacity * t, 0.0, 1.0);
-                glowBuilder.Add(new GlowValue(glowColor, op, glowBlurPx * (0.4 + 0.6 * t), spreadPx: 1.5 * t));
-            }
-            glowTable = glowBuilder.MoveToImmutable();
-        }
+        bool hasGlow = glowBlurPx > 1e-4 && glowOpacity > 1e-4 && glowColor.Alpha > 1e-4;
+        GlowValue crestGlow = new GlowValue(glowColor, glowOpacity, glowBlurPx, spreadPx: 1.5);
 
         var rubyMapBuilder = ImmutableDictionary.CreateBuilder<RubyId, ImmutableArray<RubySegmentSpan>>();
         var rubies = source.Content.Ruby;
@@ -61,11 +52,13 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
         }
 
         return new(
+            gentleLiftOnly,
             rubyArcHeightPx,
             rubyTiltDeg,
             baseScale,
             baseLiftPx,
-            glowTable,
+            hasGlow,
+            crestGlow,
             rubyMapBuilder.ToImmutable());
     }
 
@@ -125,9 +118,9 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
                 {
                     Point2 rPivot = cluster.Geometry.AdvanceBounds.Center;
                     double dir = (c % 2 == 0) ? 1.0 : -1.0;
-                    double rx = dir * 10.0 * exitP;
+                    double rx = data.GentleLiftOnly ? 0.0 : dir * 10.0 * exitP;
                     double ry = -22.0 * exitP;
-                    double rRot = dir * (data.RubyTiltDeg * Math.PI / 180.0) * 0.5 * exitP;
+                    double rRot = data.GentleLiftOnly ? 0.0 : dir * (data.RubyTiltDeg * Math.PI / 180.0) * 0.5 * exitP;
                     double rScale = Math.Max(0.05, 1.0 - 0.15 * exitP);
                     Affine2 rubyXf = ComposePivotTransform(rPivot, rx, ry, rScale, rScale, rRot);
                     output.AppendTransform(cluster.Target, rubyXf);
@@ -187,11 +180,8 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
                     baseDy -= data.BaseLiftPx * env;
                     baseScale = Math.Max(0.05, 1.0 + (data.BaseScale - 1.0) * env);
 
-                    if (!data.GlowTable.IsEmpty)
-                    {
-                        int bucket = Math.Clamp((int)Math.Round(env * GlowSteps), 1, GlowSteps);
-                        output.SetGlow(family.BaseOnly, TextState.Both, data.GlowTable[bucket]);
-                    }
+                    if (data.HasGlow)
+                        output.AddGlow(family.BaseOnly, TextState.Both, data.CrestGlow, Math.Clamp(env, 0.0, 1.0));
                 }
             }
 
@@ -203,7 +193,6 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
                 output.AppendTransform(family.BaseOnly, baseXf);
             }
 
-            // Independent Ruby Cluster Choreography
             var clusters = family.Clusters;
             int rubyOrder = 0;
             for (int c = 0; c < clusters.Length; c++)
@@ -234,9 +223,16 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
                     double sway = Math.Sin(2.0 * theta);
 
                     rDy -= data.RubyArcHeightPx * arch;
-                    rDx += 0.42 * data.RubyArcHeightPx * sway;
-                    rTilt = (data.RubyTiltDeg * Math.PI / 180.0) * sway;
-                    rScale = Math.Max(0.05, 1.0 + 0.18 * arch);
+                    if (!data.GentleLiftOnly)
+                    {
+                        rDx += 0.42 * data.RubyArcHeightPx * sway;
+                        rTilt = (data.RubyTiltDeg * Math.PI / 180.0) * sway;
+                    }
+                    else
+                    {
+                        rTilt = (data.RubyTiltDeg * Math.PI / 180.0) * 0.25 * sway;
+                    }
+                    rScale = Math.Max(0.05, 1.0 + 0.16 * arch);
                 }
 
                 if (Math.Abs(rDx) > 1e-4 || Math.Abs(rDy) > 1e-4 || Math.Abs(rScale - 1.0) > 1e-4 || Math.Abs(rTilt) > 1e-4)
@@ -286,7 +282,6 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
         if (activeRange is not { } baseRange || baseRange.EndUs <= baseRange.StartUs)
             return new RubySliceWindow(0, 0, false);
 
-        // Width-proportional slicing across all ruby clusters sharing the same timing span
         double totalWidth = 0.0;
         double prefixWidth = 0.0;
         double myWidth = Math.Max(0.0, cluster.Geometry.AdvanceBounds.Width);
@@ -310,7 +305,6 @@ public sealed class RubyOrbitalDance : IPureKaraokeEffect<RubyOrbitalDanceData>
             }
             else
             {
-                // Ensure unsegmented fallback does not steal clusters that belong to their own timed segment
                 bool hasOwnTimedSeg = false;
                 for (int s = 0; s < spans.Length; s++)
                 {

@@ -1,0 +1,39 @@
+{
+  "slug": "rising-ember-ash",
+  "packageId": "mako.rising-ember-ash",
+  "title": "余烬灰羽升腾",
+  "subtitle": "Rising Ember & Ash",
+  "summary": "炽热余烬与翻飞炭灰受热对流螺旋升腾降温褪色，纯粒子零遮挡百搭。",
+  "description": "重构去杂化的纯粒子余烬灰羽氛围包。利用 `EventBurstPlan` 与 `Motion.CurlNoise` 驱动火星微粒与 3D 翻滚炭灰片自歌词下方受热对流螺旋升腾，冷却褪色而不修改文字本体。",
+  "category": "controller",
+  "tags": [
+    "余烬",
+    "灰羽",
+    "热流升腾",
+    "纯粒子",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "spark",
+    "wind",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 38,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "史诗燃系与古风战歌",
+    "忧郁叙事与抒情摇滚",
+    "多效果安全叠用"
+  ],
+  "previewNotes": "暖铜琥珀底上展示余烬火星与炭灰片沿螺旋热流升腾冷却过程。",
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,15 @@
+{
+  "programVersion": 1,
+  "source": "shaders/rain-window-glass.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "dropDensity", "type": "float" },
+    { "name": "refractPx", "type": "float" },
+    { "name": "trailSpeed", "type": "float" }
+  ],
+  "children": [
+    { "name": "mistyBg", "type": "color" },
+    { "name": "sharpBg", "type": "color" },
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

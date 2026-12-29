@@ -1,0 +1,225 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.dreamy-bokeh-orbs",
+  "name": "散景柔光斑",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ff70ab7b0386c8d132a23f5aec3105c0dd1da58e2717e990a0b29ee9be1da6d4",
+  "archiveSizeBytes": 7395,
+  "archiveSha256": "f5c7ab8bd1901e4eb63ffc0f603f20b0adc7da73d6dc53b6a6b35319cd2f572a",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "audio.spectrum"
+  ],
+  "emitters": [
+    {
+      "id": "line-bokeh",
+      "kind": "burst",
+      "maxLifetimeUs": 4900000
+    },
+    {
+      "id": "token-bokeh",
+      "kind": "burst",
+      "maxLifetimeUs": 3200000
+    }
+  ],
+  "exports": [
+    {
+      "id": "dreamy-bokeh-orbs",
+      "kind": "controller",
+      "name": "散景柔光斑",
+      "entryType": "DreamyBokehOrbs",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "orbCount",
+        "maxSizePx",
+        "driftSpeedPx",
+        "breathSoftness",
+        "colorA",
+        "colorB",
+        "fallbackBpm",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "line-bokeh",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-bokeh",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "orbs-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas",
+            "audio.spectrum"
+          ]
+        },
+        {
+          "id": "orbs-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas",
+            "audio.spectrum"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 22,
+      "id": "orbCount",
+      "label": "光斑数量",
+      "max": 48,
+      "min": 6,
+      "type": "integer",
+      "unit": "个"
+    },
+    {
+      "default": 58.0,
+      "id": "maxSizePx",
+      "label": "最大直径",
+      "max": 120.0,
+      "min": 18.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 26.0,
+      "id": "driftSpeedPx",
+      "label": "漂浮速度",
+      "max": 80.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 0.75,
+      "id": "breathSoftness",
+      "label": "呼吸柔和度",
+      "max": 1.0,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.78,
+        "b": 0.56,
+        "g": 0.84,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "光斑主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.72,
+        "b": 0.82,
+        "g": 0.64,
+        "r": 0.98
+      },
+      "id": "colorB",
+      "label": "光斑辅色",
+      "type": "color"
+    },
+    {
+      "default": 92.0,
+      "id": "fallbackBpm",
+      "label": "备用呼吸BPM",
+      "max": 180.0,
+      "min": 40.0,
+      "type": "number",
+      "unit": "BPM"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 313,
+      "sha256": "e2fef6f588972bca504a87ace3a1d0a4f85d447788f6fe333399169635477ce1"
+    },
+    {
+      "path": "assets/bokeh-disc.svg",
+      "role": "svg",
+      "sizeBytes": 962,
+      "sha256": "f475bb9c3a5574628d6417496b70b2bbda4229c2d1649c7c936fbf856ca90404"
+    },
+    {
+      "path": "assets/bokeh-ring.svg",
+      "role": "svg",
+      "sizeBytes": 708,
+      "sha256": "e06460daaf8f7fa29de536e243c03d1c565e14e814c94be34788b57fb9a423a5"
+    },
+    {
+      "path": "resources/bokeh-disc.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "4dae66f55d5ca8c938c7772b96c570c9a85db7ec86dc192b4c2ffe6eabf950db"
+    },
+    {
+      "path": "resources/bokeh-ring.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "cb35b28592fbc7c796912d89d90bdb0650705690a0f0e6d7b47e97160c93d5b0"
+    },
+    {
+      "path": "src/DreamyBokehOrbs.cs",
+      "role": "csharp",
+      "sizeBytes": 14286,
+      "sha256": "184b175cf23d89d2f117630d3793b5477bf7e21a4b7dcbbedb926f1486e7c464"
+    }
+  ],
+  "readme": "# 散景柔光斑 (Dreamy Bokeh Orbs)\n\n电影感虚焦散景光斑粒子包。在歌词前后空间营造大中小三档虚焦柔光圆斑与空心光环，支持主音轨 `audio.spectrum` RMS 柔和呼吸明灭（无音轨时自动按备用 BPM 平滑呼吸），不侵入文字本体，百搭各类抒情 MV。\n"
+}

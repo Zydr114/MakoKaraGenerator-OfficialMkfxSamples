@@ -1,0 +1,294 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.floating-feather-butterfly",
+  "name": "羽蝶浮光巡游",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3a1eb0aee7aca6a71fd15dd51cfac0bd8274c1e4813c754292aa8a8c37d96f5d",
+  "archiveSizeBytes": 10213,
+  "archiveSha256": "bf5b81225282f9fc1cf75ed24e58b5c4ae35f77811223ab2e488f2184f4d42b9",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "visuals.dots",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "line-butterflies",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "sing-butterflies",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-feathers",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    },
+    {
+      "id": "line-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "sing-embers",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "floating-feather-butterfly",
+      "kind": "controller",
+      "name": "羽蝶浮光巡游",
+      "entryType": "FloatingFeatherButterfly",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "butterflyCount",
+        "featherDensity",
+        "flapHz",
+        "emberRatio",
+        "butterflyColor",
+        "featherColor",
+        "emberColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "line-butterflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "sing-butterflies",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-feathers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "line-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "sing-embers",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "wings-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "wings-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "embers-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "embers-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 2,
+      "id": "butterflyCount",
+      "label": "幻蝶数量",
+      "max": 5,
+      "min": 1,
+      "type": "integer",
+      "unit": "只"
+    },
+    {
+      "default": 1.0,
+      "id": "featherDensity",
+      "label": "轻羽比例",
+      "max": 2.0,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 4.8,
+      "id": "flapHz",
+      "label": "振翅频率",
+      "max": 9.0,
+      "min": 1.5,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": 1.0,
+      "id": "emberRatio",
+      "label": "微烛光点",
+      "max": 2.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 1.0,
+        "g": 0.74,
+        "r": 0.46
+      },
+      "id": "butterflyColor",
+      "label": "蝶翼主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.9,
+        "b": 1.0,
+        "g": 0.96,
+        "r": 0.92
+      },
+      "id": "featherColor",
+      "label": "轻羽主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 0.48,
+        "g": 0.84,
+        "r": 1.0
+      },
+      "id": "emberColor",
+      "label": "微烛暖金",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 302,
+      "sha256": "f39cad0d0ca5c64c963969b40113a1be61f434774d17f5c9708f79be25f0c03e"
+    },
+    {
+      "path": "assets/butterfly.svg",
+      "role": "svg",
+      "sizeBytes": 1551,
+      "sha256": "0709609c81191bb615ff0d6366b32f75b2e4e967768e8faa77fefa9240e77891"
+    },
+    {
+      "path": "assets/feather-a.svg",
+      "role": "svg",
+      "sizeBytes": 1294,
+      "sha256": "ed8dcb5a47658ffc674a3e9a40dc47363b2872c68b93352c528930f0462dcb57"
+    },
+    {
+      "path": "assets/feather-b.svg",
+      "role": "svg",
+      "sizeBytes": 740,
+      "sha256": "4b309e4a9fbb0226a3825324dc7f91dd66cbd5bf43e3396ddaf805505feff45e"
+    },
+    {
+      "path": "resources/butterfly.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "82716bbc640256156b327ec750286d2bc0b912a9fe7aae3feb97e29f1fa708b7"
+    },
+    {
+      "path": "resources/feather-a.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "b5e2b1c5ec705ef189702e8d287ddad37a28bbb83c4758ea6a8516332d9ad31f"
+    },
+    {
+      "path": "resources/feather-b.json",
+      "role": "svgResource",
+      "sizeBytes": 406,
+      "sha256": "2ea0b504dc65b7bafebd875c1426c0509da5119466958d658c89f1911bf164f3"
+    },
+    {
+      "path": "src/FloatingFeatherButterfly.cs",
+      "role": "csharp",
+      "sizeBytes": 23340,
+      "sha256": "c8150de75f2086a3b6d07c18ae9d816aedc1f3772018994f853f46b2277db7cf"
+    }
+  ],
+  "readme": "# 羽蝶浮光巡游 (Feather & Butterfly Drift)\n\nSDK 2.10 纯粒子重构效果包：融合蓝白幻蝶展翼飞舞、纯白轻羽缓落与暖金微烛浮尘三元素协同，通过 `EventBurstPlan` 与 `Affine2` 展翼缩放呈现夜色月华氛围，支持字高自适应与零文字侵入叠用。\n"
+}

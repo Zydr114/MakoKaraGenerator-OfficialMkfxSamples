@@ -1,0 +1,179 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.contour-echo-ripples",
+  "name": "真轮廓等高线波纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d76fa720669e865c4c5175a221a8505c3118ba2a245d53e0a153ae0f074541d4",
+  "archiveSizeBytes": 5875,
+  "archiveSha256": "1f26646252e6938aacdce30fb34d690ca3d69c08b935e014b939d11d4879077c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "style.glow.transient",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local",
+    "material.glyphSdf",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "contour-echo-ripples",
+      "kind": "controller",
+      "name": "真轮廓等高线波纹",
+      "entryType": "ContourEchoRipples",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rippleRadiusPx",
+        "ringDensity",
+        "rippleColor",
+        "accentColor",
+        "sweepSensitivity"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient"
+          ]
+        },
+        {
+          "id": "echoGraph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contour-echo-graph",
+      "kind": "graph",
+      "name": "真轮廓等高线波纹图",
+      "graph": "graphs/contour-echo-ripples.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rippleRadiusPx",
+        "ringDensity",
+        "rippleColor",
+        "accentColor",
+        "sweepSensitivity"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 24.0,
+      "id": "rippleRadiusPx",
+      "label": "等高线扩散半径",
+      "max": 30.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 4.2,
+      "id": "ringDensity",
+      "label": "波纹层数密度",
+      "max": 8.0,
+      "min": 2.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.22
+      },
+      "id": "rippleColor",
+      "label": "波纹主色调",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 1.0,
+        "g": 0.44,
+        "r": 0.74
+      },
+      "id": "accentColor",
+      "label": "外环色散偏色",
+      "type": "color"
+    },
+    {
+      "default": 1.25,
+      "id": "sweepSensitivity",
+      "label": "扫字触发敏度",
+      "max": 2.5,
+      "min": 0.2,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 340,
+      "sha256": "e0a5f1d8f489a1ae3e89d3f2ea8a533c61ed1469d20a4f963fdb71262fd2a55c"
+    },
+    {
+      "path": "graphs/contour-echo-ripples.graph.json",
+      "role": "graph",
+      "sizeBytes": 3507,
+      "sha256": "d3a5dae2487ad61641db0382f7046b4cf58bb9f60b69b29fe3cc06b2089cefbc"
+    },
+    {
+      "path": "shaders/contour-echo-ripples.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 773,
+      "sha256": "bd1ea2707c62797a0f6cb6ed35ee6be294ffd752f578071c9b6b8b1498b3478f"
+    },
+    {
+      "path": "shaders/contour-echo-ripples.sksl",
+      "role": "shader",
+      "sizeBytes": 2507,
+      "sha256": "3d967107d0c1e3c4716df4860239de9dfdd8762f635191e6afdb3a4a6f94bd4b"
+    },
+    {
+      "path": "src/ContourEchoRipples.cs",
+      "role": "csharp",
+      "sizeBytes": 5630,
+      "sha256": "5b8abc35b0bfbb0453c111382bc872f09456e69d23e6d53b4cc7a5cc86fb0663"
+    }
+  ],
+  "readme": "# 真轮廓等高线波纹 (True Contour Echo Ripples)\n\n利用 SDK 2.10 `geometry.outline`（`TryGetOutline`）与 `sweep.ink`（`GetInkSpans`）测算真实字形轮廓长度与扫字交点密度，经 `AppendGraph` 动态驱动 `RGBA16F` 距离场着色器向字外空间辐射多层同心等高线波纹，字芯完全清晰无遮挡。\n"
+}

@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:53af662a401e63346ce4fe1004b10a80d7eaf24867bc069a6f6b7e4162527fe1",
-  "archiveSizeBytes": 5841,
-  "archiveSha256": "624cb503b069cdd3b07925b68eed96cc51004a8fa0d8b778cd0b5a8b766cbd3a",
+  "revision": "sha256:30872f360ce8109d48acb7080c9aa3e746a5ad4d6de197d128fbba749df863da",
+  "archiveSizeBytes": 5850,
+  "archiveSha256": "2ac7a425fc3c99e0fb631052cd90c1e21423de1bb8273d165aa054937ed3e0ba",
   "lineExitDurationUs": 0,
   "requires": [
     "image.graph",
@@ -55,17 +55,17 @@
       "default": 11.5,
       "id": "bleedRadiusPx",
       "label": "水墨晕染半径",
-      "max": 18,
-      "min": 3,
+      "max": 18.0,
+      "min": 3.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 14,
+      "default": 14.0,
       "id": "paperGrainScale",
       "label": "宣纸纤维尺度",
-      "max": 32,
-      "min": 6,
+      "max": 32.0,
+      "min": 6.0,
       "type": "number",
       "unit": "px"
     },
@@ -73,13 +73,13 @@
       "default": 1.15,
       "id": "wetnessBoost",
       "label": "湿墨扩散强度",
-      "max": 2,
+      "max": 2.0,
       "min": 0.3,
       "type": "number"
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.38,
         "g": 0.22,
         "r": 0.16
@@ -90,7 +90,7 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.64,
         "g": 0.46,
         "r": 0.36
@@ -110,8 +110,8 @@
     {
       "path": "graphs/sdf-ink-bleed-edge.graph.json",
       "role": "graph",
-      "sizeBytes": 3931,
-      "sha256": "beef9b798e129ba5f4eca8c32d2fa0d7c64f74900485c97b78658d5aff076c68"
+      "sizeBytes": 3933,
+      "sha256": "3feb753a1ff3d39ec2f373157155e005b5d1443049c04de039c7864fd9fec201"
     },
     {
       "path": "shaders/ink-bleed-field.program.json",

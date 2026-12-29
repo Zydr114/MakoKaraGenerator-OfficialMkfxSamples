@@ -1,0 +1,134 @@
+{
+  "graphVersion": 1,
+  "id": "contour-echo-ripples",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "sung",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "rippleRadiusPx",
+    "ringDensity",
+    "rippleColor",
+    "accentColor",
+    "sweepSensitivity"
+  ],
+  "nodes": [
+    {
+      "id": "glyphMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:glyph",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "glyphHalo",
+      "op": "Blur",
+      "input": "node:glyphMask",
+      "sigmaPx": 10.0,
+      "bounds": { "expandPx": 30, "maxExpandPx": 32, "maxSampleOffsetPx": 32 },
+      "edge": "transparent"
+    },
+    {
+      "id": "sungMask",
+      "op": "Mask",
+      "color": "input:original",
+      "coverage": "input:sung",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "sungHalo",
+      "op": "Blur",
+      "input": "node:sungMask",
+      "sigmaPx": 10.0,
+      "bounds": { "expandPx": 30, "maxExpandPx": 32, "maxSampleOffsetPx": 32 },
+      "edge": "transparent"
+    },
+    {
+      "id": "ripples",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/contour-echo-ripples.program.json",
+      "children": {
+        "original": "input:original",
+        "glyphHalo": "node:glyphHalo",
+        "sungHalo": "node:sungHalo",
+        "glyph": "input:glyph",
+        "sung": "input:sung"
+      },
+      "uniforms": {
+        "rippleRadiusPx": "parameter:rippleRadiusPx",
+        "ringDensity": "parameter:ringDensity",
+        "rippleColor": "parameter:rippleColor",
+        "accentColor": "parameter:accentColor",
+        "sweepSensitivity": "parameter:sweepSensitivity",
+        "contourBoost": 0.45,
+        "sweepImpulse": 0.0,
+        "ripplePhase": 0.0
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:ripples",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 48
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

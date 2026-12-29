@@ -3,35 +3,34 @@
   "packageId": "mako.glass-shatter-exit",
   "title": "琉璃碎散退场",
   "subtitle": "Glass Shatter Exit",
-  "summary": "利用文字本体接管与留边网格切片，将唱完歌词裂解为带晶面高光的琉璃碎片随重力飞散退场。",
+  "summary": "SDK 2.10 本体接管与留边切片旗舰之作：弹性落位入场后，退场精准裂解为带晶面高光的琉璃碎片随重力飞散坠落，透明无黑边。",
   "category": "controller",
   "tags": [
+    "琉璃碎散",
+    "留边切片",
     "本体替换",
-    "琉璃碎裂",
-    "物理退场",
-    "留边切片"
+    "快门模糊兼容"
   ],
   "uses": [
-    "transition",
-    "experimental"
+    "transition"
   ],
   "looks": [
     "glass",
-    "dissolve",
-    "prism"
+    "spark",
+    "dissolve"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 2,
+  "featured": false,
+  "featuredOrder": 32,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "史诗副歌",
-    "戏腔国风",
-    "高潮转折"
-  ]
+    "戏剧高潮",
+    "电子流行",
+    "ACG OP/ED"
+  ],
+  "verifiedAt": "2026-12-30"
 }

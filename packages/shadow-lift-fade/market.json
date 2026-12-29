@@ -1,0 +1,36 @@
+{
+  "slug": "shadow-lift-fade",
+  "packageId": "mako.shadow-lift-fade",
+  "title": "浮影轻起",
+  "subtitle": "Shadow Lift Fade",
+  "summary": "质感卡片式日常出入场：文字伴随非覆盖临时柔影缓缓浮起落定，退场轻落淡出，完全保留原有字体阴影与配色。",
+  "category": "controller",
+  "tags": [
+    "出入场",
+    "浮影轻起",
+    "临时投影",
+    "质感百搭"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "scale",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 25,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "高级质感 MV",
+    "钢琴抒情",
+    "极简卡拉 OK"
+  ],
+  "verifiedAt": "2026-12-30"
+}

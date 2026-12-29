@@ -1,0 +1,38 @@
+{
+  "slug": "ambient-metallic-foil",
+  "packageId": "mako.ambient-metallic-foil",
+  "title": "环境光感烫金箔",
+  "subtitle": "Ambient Metallic Foil",
+  "summary": "通过图级大半径模糊实时吸纳背景环境光色温的零 C# 3D 烫金箔材质，兼具奢华金属感与融景光影。",
+  "description": "由旧版混合包升级为纯 SDK 2.10 零 C# 材质：利用图管线 Blur 节点低频采样底层画面天光与地面反光色温，映射至 3D 箔面褶皱、斜向拉丝与 SDF 浮雕倒角上；透明导出自动回退暖香槟烫金渐变。",
+  "category": "material",
+  "tags": [
+    "金属箔",
+    "环境光感",
+    "烫金",
+    "纯材质",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "暖金华丽流行与古风",
+    "舞台现场光影变化 MV",
+    "剧场片头与质感字幕"
+  ],
+  "previewNotes": "推荐在 ember 背景上预览环境琥珀暖光融入烫金箔面的反射效果。",
+  "verifiedAt": "2026-12-30"
+}

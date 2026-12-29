@@ -61,13 +61,39 @@ public sealed class PrismSlitScan : IPureKaraokeEffect<PrismSlitScanData>, IPure
     public void Evaluate(in TextFrame frame, PrismSlitScanData data, TextOutput output)
     {
         var loads = frame.LineLoads;
+        var tokens = frame.Presentations.TokensInBinding;
         for (int i = 0; i < loads.Length; i++)
         {
             var line = loads[i];
+            if (line.Phase == TextLinePhase.ExitReplica)
+                continue;
             GeometrySample? geom = frame.GeometryIndex.Get(line.Target);
-            if (geom is not null && !geom.DrawUnits.IsEmpty)
-                output.RequestReplacement(line.Target);
+            if (geom is null || geom.DrawUnits.IsEmpty)
+                continue;
+            if (!HasNearActiveSinging(frame.TimeUs, line.Line.BindingId, tokens))
+                continue;
+            output.RequestReplacement(line.Target);
         }
+    }
+
+    private static bool HasNearActiveSinging(long timeUs, BindingId bindingId, ImmutableArray<FrameToken> tokens)
+    {
+        long minStart = long.MaxValue;
+        long maxEnd = long.MinValue;
+        bool hasTimed = false;
+        for (int i = 0; i < tokens.Length; i++)
+        {
+            var tok = tokens[i];
+            if (tok.BindingId != bindingId)
+                continue;
+            if (tok.Performance.TimeRange is { } tr)
+            {
+                hasTimed = true;
+                if (tr.StartUs < minStart) minStart = tr.StartUs;
+                if (tr.EndUs > maxEnd) maxEnd = tr.EndUs;
+            }
+        }
+        return hasTimed && maxEnd > minStart && timeUs >= minStart - 80_000L && timeUs <= maxEnd + 160_000L;
     }
 
     private static double ComputeWaveCenterU(in VisualFrame frame, TextTarget target, Rect2 inkBounds)

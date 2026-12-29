@@ -1,0 +1,145 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.soft-float-breath",
+  "name": "柔和起唱微浮呼吸",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ab6a10ae33a2ada9a7e8afdf83e6b78bc230b0871f11393c0edfe562ffffb069",
+  "archiveSizeBytes": 3445,
+  "archiveSha256": "ddf650c6707db3a1fb68d39f42d0468eb05d5cc69a867380ba81a97e4e3973e7",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "style.glow.transient"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "soft-float-breath",
+      "kind": "controller",
+      "name": "柔和起唱微浮呼吸",
+      "entryType": "SoftFloatBreath",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "floatHeightPx",
+        "breathScale",
+        "afterSungMode",
+        "releaseDuration",
+        "glowBlurPx",
+        "glowOpacity",
+        "glowColor"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.glow.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 7.0,
+      "id": "floatHeightPx",
+      "label": "上浮幅度",
+      "max": 28.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.07,
+      "id": "breathScale",
+      "label": "呼吸放大倍率",
+      "max": 1.4,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": "settle",
+      "id": "afterSungMode",
+      "label": "唱后姿态",
+      "type": "enum",
+      "values": [
+        {
+          "label": "优雅落回基线",
+          "value": "settle"
+        },
+        {
+          "label": "保留微浮余韵",
+          "value": "hover"
+        }
+      ]
+    },
+    {
+      "default": 320000,
+      "id": "releaseDuration",
+      "label": "呼吸缓落时长",
+      "max": 1200000,
+      "min": 60000,
+      "type": "duration"
+    },
+    {
+      "default": 14.0,
+      "id": "glowBlurPx",
+      "label": "柔光半径",
+      "max": 36.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.42,
+      "id": "glowOpacity",
+      "label": "柔光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.72
+      },
+      "id": "glowColor",
+      "label": "柔光颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 470,
+      "sha256": "9e6d1bbf37838396c534985bf10369991bd9421e7a281a6d429dcb0be861a4fa"
+    },
+    {
+      "path": "src/SoftFloatBreath.cs",
+      "role": "csharp",
+      "sizeBytes": 5219,
+      "sha256": "8fd42b6b8ea1967971b38d46d32601f33c45b9398862721b965d625283f8f071"
+    }
+  ],
+  "readme": "# 柔和起唱微浮呼吸\n\n专为抒情慢歌、民谣与质感 MV 设计的极度克制唱字强调控制器：\n\n- **微风轻托呼吸**：当前演唱字符柔和上浮 `4~8px` 并伴随微幅呼吸放大，保证字形锐利清晰不抖动。\n- **双态唱后收尾**：支持唱完后平滑落回基线，或保留微弱的已唱悬浮余韵。\n- **非覆盖柔光**：通过 SDK 2.1 `AddGlow` 叠加轻柔边缘光晕，与任意入退场及材质完美兼容。\n"
+}

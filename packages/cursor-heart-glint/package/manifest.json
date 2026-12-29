@@ -1,0 +1,199 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cursor-heart-glint",
+  "name": "扫字恋心微光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CursorHeartGlint.cs",
+      "role": "csharp",
+      "sha256": "3dfb037098378524289b56127ff59cd9fb1e63b5acaa5f84c8c536a6b2318c7a"
+    },
+    {
+      "path": "assets/heart.svg",
+      "role": "svg",
+      "sha256": "0f1d396fe452c49634087fad7d962ee4539386a0a31ac20a41b05bd344ddc301"
+    },
+    {
+      "path": "resources/heart.json",
+      "role": "svgResource",
+      "sha256": "1f5d3aecb8209c21f9df229b9745ee4c2dc365a97cbb824e1323beeedb67dbf5"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ee4314e972622506def03b8cea6ecacf028ca47800be9e52974ad10520b62eff"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "爱心密度",
+      "default": 14.0,
+      "min": 2.0,
+      "max": 60.0,
+      "unit": "颗/秒"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "爱心尺寸",
+      "default": 20.0,
+      "min": 8.0,
+      "max": 56.0,
+      "unit": "px"
+    },
+    {
+      "id": "riseSpeed",
+      "type": "number",
+      "label": "上浮飘速",
+      "default": 46.0,
+      "min": 6.0,
+      "max": 160.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "glintRatio",
+      "type": "number",
+      "label": "微闪点比例",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "甜心粉主色",
+      "default": {
+        "r": 1.0,
+        "g": 0.62,
+        "b": 0.80,
+        "a": 0.94
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "星钻冰白",
+      "default": {
+        "r": 0.86,
+        "g": 0.94,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "cursor-heart-glint",
+      "kind": "controller",
+      "name": "扫字恋心微光",
+      "entryType": "CursorHeartGlint",
+      "parameters": [
+        "rate",
+        "sizePx",
+        "riseSpeed",
+        "glintRatio",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "hearts-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "hearts-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glints-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "glints-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 2400000
+    }
+  ]
+}

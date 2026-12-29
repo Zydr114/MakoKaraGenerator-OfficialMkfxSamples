@@ -3,20 +3,21 @@
   "packageId": "mako.ocean-tide-deformer",
   "title": "海浪弹性变形链",
   "subtitle": "Ocean Tide Deformer",
-  "summary": "结合 SDK 2.5 弹性变形链与低频音频频谱，让整行文字如海浪潮涌般起伏切变并掠过清透浪花高光。",
+  "summary": "组合 Wave、Bulge 与 Shear 变形链并接入音频低频频谱能量（无音轨平滑回退），让歌词呈现连续潮汐起伏并点亮浪尖微光。",
   "category": "controller",
   "tags": [
-    "弹性变形链",
-    "海浪潮涌",
+    "变形链",
     "音频频谱",
-    "浪花高光"
+    "海浪起伏",
+    "临时材质层",
+    "2.10新变换"
   ],
   "uses": [
     "transform"
   ],
   "looks": [
-    "water",
     "wave",
+    "water",
     "rhythm"
   ],
   "author": {
@@ -24,13 +25,13 @@
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 13,
+  "featuredOrder": 44,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "夏日海风",
-    "清凉日音",
-    "律动流行"
-  ]
+    "海洋风 / 夏日清新曲风",
+    "电子脉冲与频谱联动",
+    "多效果无冲突叠用"
+  ],
+  "verifiedAt": "2026-12-30"
 }

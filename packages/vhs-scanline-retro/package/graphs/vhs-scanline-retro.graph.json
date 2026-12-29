@@ -1,0 +1,54 @@
+{
+  "graphVersion": 1,
+  "id": "vhs-scanline-retro",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "scanDensity",
+    "scanDarkness",
+    "tapeJitterPx",
+    "chromaBleed"
+  ],
+  "nodes": [
+    {
+      "id": "vhs",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/vhs-scanline-retro.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "scanDensity": "parameter:scanDensity",
+        "scanDarkness": "parameter:scanDarkness",
+        "tapeJitterPx": "parameter:tapeJitterPx",
+        "chromaBleed": "parameter:chromaBleed",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 20, "maxExpandPx": 20, "maxSampleOffsetPx": 20 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:vhs",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 20 },
+  "composite": { "mode": "sourceOver" }
+}

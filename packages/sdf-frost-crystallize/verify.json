@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "snow-pines",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,7 +14,8 @@
       "exportId": "sdf-frost-crystallize",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {},
+      "preview": { "background": "snow-pines" }
     }
   ]
 }

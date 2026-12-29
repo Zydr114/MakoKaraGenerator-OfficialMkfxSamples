@@ -9,7 +9,7 @@
     {
       "path": "graphs/sdf-ink-bleed-edge.graph.json",
       "role": "graph",
-      "sha256": "beef9b798e129ba5f4eca8c32d2fa0d7c64f74900485c97b78658d5aff076c68"
+      "sha256": "3feb753a1ff3d39ec2f373157155e005b5d1443049c04de039c7864fd9fec201"
     },
     {
       "path": "shaders/ink-bleed-field.program.json",

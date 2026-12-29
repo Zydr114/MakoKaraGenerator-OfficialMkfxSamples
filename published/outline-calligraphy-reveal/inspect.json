@@ -6,20 +6,18 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:b1501e6f8ee41670d8908c93fa356d931c3ba48e2f82fd12a316a095c9bc0a93",
-  "archiveSizeBytes": 8692,
-  "archiveSha256": "a206bdb74bc7d4d855110cbc2849027ac51d44f058d4fbfdac1a35d46e8b6e79",
+  "revision": "sha256:59fbeecff4924bcbad552da6b231acc9a6e57c6985c525a6ae7aa2057ca9dc9d",
+  "archiveSizeBytes": 8603,
+  "archiveSha256": "6fd7ae2b466063fcc209e7ba725e188f7c7f6aa5c3ddef9a16f9170a578cdc84",
   "lineExitDurationUs": 1100000,
   "requires": [
     "geometry.outline",
     "sweep.ink",
     "cluster.opacity",
     "token.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit",
     "image.graph",
-    "image.graph.weight",
-    "graph.params.dynamic",
     "graph.space.local",
     "material.glyphSdf",
     "shader.stdlib.v1",
@@ -83,9 +81,7 @@
           "kind": "ImageGraph",
           "target": "tokenFamily",
           "requires": [
-            "image.graph",
-            "image.graph.weight",
-            "graph.params.dynamic"
+            "image.graph"
           ]
         },
         {
@@ -172,7 +168,7 @@
       "default": 3.4,
       "id": "strokeWidthPx",
       "label": "轮廓描线宽度",
-      "max": 8,
+      "max": 8.0,
       "min": 1.5,
       "type": "number",
       "unit": "px"
@@ -181,24 +177,24 @@
       "default": 4.2,
       "id": "nibSparkSizePx",
       "label": "笔尖流光尺寸",
-      "max": 12,
-      "min": 0,
+      "max": 12.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 10,
+      "default": 10.0,
       "id": "glowBlurPx",
       "label": "扫字辉光半径",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
     {
       "default": {
-        "a": 1,
-        "b": 1,
+        "a": 1.0,
+        "b": 1.0,
         "g": 0.92,
         "r": 0.42
       },
@@ -208,10 +204,10 @@
     },
     {
       "default": {
-        "a": 1,
+        "a": 1.0,
         "b": 0.72,
         "g": 0.94,
-        "r": 1
+        "r": 1.0
       },
       "id": "nibColor",
       "label": "笔锋高光颜色",
@@ -222,14 +218,14 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 668,
-      "sha256": "6a0a5d40889d35b0fa359a8791eaf0539390e081f31060e516935d9f000ddac7"
+      "sizeBytes": 153,
+      "sha256": "b8d1c33ad10beca4ff608272a8b767037ff7d0e9b3b96171a9821dc60d5fd871"
     },
     {
       "path": "graphs/calligraphy-reveal.json",
       "role": "graph",
-      "sizeBytes": 2364,
-      "sha256": "7bd5f19c7673864621a4381fe5c085a21558d9f487edb56c903fd0ff44eab5b0"
+      "sizeBytes": 2655,
+      "sha256": "f36d58d68efe61afe4440b31a13bc89754994b69ab5f234c9a9d9078333028a9"
     },
     {
       "path": "shaders/calligraphy-reveal.program.json",
@@ -246,9 +242,9 @@
     {
       "path": "src/OutlineCalligraphyReveal.cs",
       "role": "csharp",
-      "sizeBytes": 17968,
-      "sha256": "1078cb8bfd727e661d2ce73764acfeea599d90a278c5f9046676924d04a5b1da"
+      "sizeBytes": 19409,
+      "sha256": "9eadd8178b79d5050bbe7e4037f31bd4091cf1fe2511f455730650afab39f058"
     }
   ],
-  "readme": "# 轮廓循迹描摹显现 (`mako.outline-calligraphy-reveal`)\n\n融合 SDK 2.10 `geometry.outline` 字形轮廓、`sweep.ink`、`material.glyphSdf` 局部图（`calligraphy-reveal-graph`）与 `particles.sources.v2` 的书法描摹混合特效：\n\n- **真实轮廓循迹描入**：入场阶段沿字形真实外轮廓绘制流动光墨描边与炽亮笔锋游标，随后同步揭开文字本体。\n- **笔锋流光粒子**：沿轮廓游走轨迹释放细腻附着光粒，退场阶段收笔淡出不留残影。\n- **核心参数**：可调描摹入场时长、轮廓描线宽度、笔尖流光尺寸、扫字辉光半径、描摹光墨颜色与笔锋高光颜色。\n"
+  "readme": "# 轮廓循迹描摹显现\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

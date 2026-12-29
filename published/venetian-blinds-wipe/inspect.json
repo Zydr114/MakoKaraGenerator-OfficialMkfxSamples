@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:54ec69ad238513947b90c30178b480f939c7a43d1316333010999ace31d9a1d0",
-  "archiveSizeBytes": 3273,
-  "archiveSha256": "4ce3882d6797fc5cbd0e741810f0925020236c11a642685f2236f91e4230b324",
+  "revision": "sha256:ca46e5534683b0a52be5c5d89ae451d2465c7341a3a20633ff120043ceceebb2",
+  "archiveSizeBytes": 2997,
+  "archiveSha256": "faa3ea95bca7bdef5c90360b3a1318b9027b3f678dba558d8f6e586578ea7ffe",
   "lineExitDurationUs": 600000,
   "requires": [
     "visuals.textSurface",
@@ -58,20 +58,20 @@
       "type": "number"
     },
     {
-      "default": 36,
+      "default": 36.0,
       "id": "staggerMs",
       "label": "扇叶错峰延迟",
-      "max": 150,
-      "min": 0,
+      "max": 150.0,
+      "min": 0.0,
       "type": "number",
       "unit": "ms"
     },
     {
-      "default": 360,
+      "default": 360.0,
       "id": "enterDurationMs",
       "label": "翻开时长",
-      "max": 1200,
-      "min": 150,
+      "max": 1200.0,
+      "min": 150.0,
       "type": "number",
       "unit": "ms"
     },
@@ -79,25 +79,25 @@
       "default": 0.52,
       "id": "shearAmount",
       "label": "斜切倾角",
-      "max": 1,
-      "min": -1,
+      "max": 1.0,
+      "min": -1.0,
       "type": "number"
     },
     {
-      "default": 22,
+      "default": 22.0,
       "id": "exitDriftPx",
       "label": "退场上浮",
-      "max": 80,
-      "min": -80,
+      "max": 80.0,
+      "min": -80.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 56,
+      "default": 56.0,
       "id": "paddingPx",
       "label": "描边留边",
-      "max": 120,
-      "min": 12,
+      "max": 120.0,
+      "min": 12.0,
       "type": "number",
       "unit": "px"
     }
@@ -106,15 +106,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 590,
-      "sha256": "a22cf4ae90a2791f7b64b46eca062fc45ff0ee67e89276bbd423d340b68cfcbf"
+      "sizeBytes": 150,
+      "sha256": "a4cb104841f5da327c0f277a0e723d3b5c784aac38dd3c1863fb50692675e1e2"
     },
     {
       "path": "src/VenetianBlindsWipe.cs",
       "role": "csharp",
-      "sizeBytes": 5579,
-      "sha256": "c17603787e593ea33a3aa1f384e50db708149274bc0f444eac77bc9edf29862b"
+      "sizeBytes": 5589,
+      "sha256": "2f229b2b6ff717260677a95dd1a0f03e82d4ec53cc8af3a2b6f049ce9e15e7f6"
     }
   ],
-  "readme": "# 百叶窗切入切出 (`mako.venetian-blinds-wipe`)\n\n基于 SDK 2.10 `visuals.textSurface`、`visuals.replacement` 本体接管与留边切片实现的现代几何百叶窗过渡效果：\n\n- **斜切错峰扇叶**：将整行文字表面等分为多片斜切百叶扇叶，入场时按错峰延迟逐片翻开揭示，退场时伴随轻柔上浮合拢隐去。\n- **完整描边留边**：采用留边切片机制，翻折边缘不裁切文字描边与投影。\n- **核心参数**：可调百叶扇叶数、扇叶错峰延迟、翻开时长、斜切倾角、退场上浮与描边留边。\n"
+  "readme": "# 百叶窗切入切出\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

@@ -1,0 +1,114 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.rainlight-watercolor",
+  "name": "雨霁水彩水光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:452f8ee3788f83f0e7ddc86c766eb61639a40c8a41dfd731bcf6c03e89b23cb2",
+  "archiveSizeBytes": 3507,
+  "archiveSha256": "0fe0a4a73c940b5a01cdc9c495692ddf1ac435485c95eae353b21f5a8d607e21",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "rainlight-watercolor",
+      "kind": "material",
+      "name": "雨霁水彩水光",
+      "graph": "graphs/rainlight-watercolor.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "unsungColor",
+        "sungColor",
+        "rippleAmount",
+        "rimGlow"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.88,
+        "g": 0.75,
+        "r": 0.48
+      },
+      "id": "unsungColor",
+      "label": "未唱天青",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.61,
+        "g": 0.78,
+        "r": 0.96
+      },
+      "id": "sungColor",
+      "label": "已唱晴暖",
+      "type": "color"
+    },
+    {
+      "default": 0.75,
+      "id": "rippleAmount",
+      "label": "水光波纹",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "rimGlow",
+      "label": "水润边光",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 172,
+      "sha256": "9fb85b738271574107b01d08b93a38b99889c144228ac982da5d8cedc3afb346"
+    },
+    {
+      "path": "graphs/rainlight-watercolor.graph.json",
+      "role": "graph",
+      "sizeBytes": 1297,
+      "sha256": "91ab95319fcee388cc340e0d926aef031a3f45b61bee6251f3fa61e1255a1dd2"
+    },
+    {
+      "path": "shaders/rainlight-watercolor.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 339,
+      "sha256": "a3f4aa72a3eb614d53134d92d7bcd4f2fc5588731fb17c86c5f73e6cdaa7ddce"
+    },
+    {
+      "path": "shaders/rainlight-watercolor.sksl",
+      "role": "shader",
+      "sizeBytes": 2489,
+      "sha256": "735e344cde95cf420fe8a1ac7a72290d5d40059c8200d46e9051cb760e3c2f7e"
+    }
+  ],
+  "readme": "# 雨霁水彩水光\n\n晴空雨后般清透的三色水彩晕染与水润 SDF 边光材质，唱字经过如露珠轻润笔画，干净清爽且 100% 透明原生一致。\n"
+}

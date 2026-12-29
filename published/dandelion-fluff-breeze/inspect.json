@@ -1,0 +1,201 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.dandelion-fluff-breeze",
+  "name": "蒲公英柔绒",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:379ed4362e9da409653c381eb5cb119950fa096a7bdca16e13df65ff96f2386e",
+  "archiveSizeBytes": 7842,
+  "archiveSha256": "ee806a71fd22268c222105efe907d7c56abc3167f032598a41a8bb670199c448",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "enter-fluff",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-fluff",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "dandelion-fluff-breeze",
+      "kind": "controller",
+      "name": "蒲公英柔绒",
+      "entryType": "DandelionFluffBreeze",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "fluffCount",
+        "breezeSpeedPx",
+        "liftSpeedPx",
+        "fluffSizePx",
+        "fluffColor",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "enter-fluff",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-fluff",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "fluff-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "fluff-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 22,
+      "id": "fluffCount",
+      "label": "柔绒密度",
+      "max": 48,
+      "min": 6,
+      "type": "integer",
+      "unit": "朵"
+    },
+    {
+      "default": 68.0,
+      "id": "breezeSpeedPx",
+      "label": "微风方向",
+      "max": 180.0,
+      "min": -180.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 38.0,
+      "id": "liftSpeedPx",
+      "label": "飘飞速度",
+      "max": 120.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 24.0,
+      "id": "fluffSizePx",
+      "label": "种子大小",
+      "max": 56.0,
+      "min": 10.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.94,
+        "g": 0.99,
+        "r": 1.0
+      },
+      "id": "fluffColor",
+      "label": "绒毛透明度",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 268,
+      "sha256": "dd95a9f91c29e4e3d9bff064e9f4568124145d1fe2ee2bdf33eb01694445556b"
+    },
+    {
+      "path": "assets/dandelion-fluff.svg",
+      "role": "svg",
+      "sizeBytes": 1607,
+      "sha256": "fedfe0d87e43200034e0da618001093665f2bdb315df391953b83c3fe143883b"
+    },
+    {
+      "path": "assets/dandelion-seed.svg",
+      "role": "svg",
+      "sizeBytes": 1126,
+      "sha256": "4d770f042bde96875cb10ee3a6deccd75266b7e9fbe0b5078cce84fc76ce1fdc"
+    },
+    {
+      "path": "resources/dandelion-fluff.json",
+      "role": "svgResource",
+      "sizeBytes": 418,
+      "sha256": "c3788b3ab3ae69de285bfa745e06065e4e5a3f4cb3d9edfa1a124f52833ca489"
+    },
+    {
+      "path": "resources/dandelion-seed.json",
+      "role": "svgResource",
+      "sizeBytes": 416,
+      "sha256": "d0f8d2e5e4783515b104795e785404191db52a8b8d6625b26c8900d303184feb"
+    },
+    {
+      "path": "src/DandelionFluffBreeze.cs",
+      "role": "csharp",
+      "sizeBytes": 14584,
+      "sha256": "3b559c10a7b037ac262b3ca6832719576c5a28f565fbac39564ff5d4ac31b7ab"
+    }
+  ],
+  "readme": "# 蒲公英柔绒 (Dandelion Fluff Breeze)\n\nSDK 2.10 纯粒子氛围效果包：借助 `Motion.Drag` 空气阻力模型与 `TokenStarted` 轻促起飞，驱动洁白细腻的蒲公英冠毛绒絮沿微风斜向升腾飘散，支持字高自适应与前后景层级。\n"
+}

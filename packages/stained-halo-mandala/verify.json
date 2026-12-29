@@ -14,7 +14,8 @@
       "exportId": "stained-halo-mandala",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {},
+      "preview": { "background": "midnight-silk" }
     }
   ]
 }

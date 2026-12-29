@@ -1,0 +1,148 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.frosted-acrylic-glass",
+  "name": "雾面亚克力毛玻",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/frosted-acrylic-glass.graph.json",
+      "role": "graph",
+      "sha256": "f99cb6d256c57c4cc31d78d4a369c2ca5fc40875b32c7723a2d08a97a725a1ad"
+    },
+    {
+      "path": "shaders/frosted-acrylic-glass.program.json",
+      "role": "shaderProgram",
+      "sha256": "76e314ea4bbb7eee9e0575ddfea17fc8e91f64d44829ee3e194fc20f5cb5b35e"
+    },
+    {
+      "path": "shaders/frosted-acrylic-glass.sksl",
+      "role": "shader",
+      "sha256": "b8d0272519fcb4d612d50d60ec1f3a7cb0d60f4c24ad8032368470311efe8c7a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "71d8a06959f4981d877f02b755b969f5ffbb1f14cfe1d7473fd3606d86cd5def"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "backdropSource",
+      "type": "enum",
+      "label": "采样来源",
+      "default": "media",
+      "values": [
+        {
+          "value": "media",
+          "label": "底层背景媒体"
+        },
+        {
+          "value": "below",
+          "label": "下层合成画面"
+        }
+      ]
+    },
+    {
+      "id": "blurPx",
+      "type": "number",
+      "label": "磨砂半径",
+      "default": 12.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "grainAmount",
+      "type": "number",
+      "label": "喷砂颗粒",
+      "default": 0.12,
+      "min": 0.0,
+      "max": 0.35
+    },
+    {
+      "id": "vibrancy",
+      "type": "number",
+      "label": "透光提亮",
+      "default": 0.45,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "bevelHighlight",
+      "type": "number",
+      "label": "倒角亮边",
+      "default": 0.9,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "frosted-acrylic-glass",
+      "kind": "material",
+      "name": "雾面亚克力毛玻",
+      "graph": "graphs/frosted-acrylic-glass.graph.json",
+      "parameters": [
+        "backdropSource",
+        "blurPx",
+        "grainAmount",
+        "vibrancy",
+        "bevelHighlight"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#F4F7FAEE"
+            },
+            {
+              "offset": 1,
+              "color": "#DCE4EEF0"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

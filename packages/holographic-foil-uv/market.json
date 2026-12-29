@@ -2,14 +2,16 @@
   "slug": "holographic-foil-uv",
   "packageId": "mako.holographic-foil-uv",
   "title": "镭射全息箔片",
-  "subtitle": "Holographic Foil UV",
-  "summary": "基于局部 UV 与字形距离场 SDF 的全息镭射衍射光栅箔片材质，随扫字进度流转七彩浮雕扫光。",
+  "subtitle": "Holographic Foil",
+  "summary": "物理薄膜干涉七彩光栅与细碎闪粉微粒融合的镭射卡牌箔片材质，随扫字流转炫彩浮雕扫光。",
+  "description": "集换式闪卡级物理光栅纯材质：结合逐字不同向微槽光栅、星芒切面与 OKLCH 匀色光谱干涉，未唱呈拉丝银箔微衍射，已唱绽放高饱和全息七彩与钻石微闪，100% 透明原生一致。",
   "category": "material",
   "tags": [
-    "全息镭射",
-    "字形SDF",
-    "局部UV",
-    "透明安全"
+    "镭射",
+    "全息",
+    "闪卡",
+    "七彩光栅",
+    "零C#"
   ],
   "uses": [
     "material"
@@ -23,14 +25,15 @@
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 6,
+  "featured": false,
+  "featuredOrder": 999,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "未来流行",
-    "虚拟歌姬",
-    "华丽副歌"
-  ]
+    "偶像舞台与电音舞曲",
+    "Synth-Pop 与未来科技风格",
+    "高能副歌与炫彩标题"
+  ],
+  "previewNotes": "推荐在 milky-way 上预览各向异性光栅与浮雕激光扫光。",
+  "verifiedAt": "2026-12-30"
 }

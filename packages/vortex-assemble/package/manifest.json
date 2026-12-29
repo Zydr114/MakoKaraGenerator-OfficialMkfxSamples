@@ -9,12 +9,12 @@
     {
       "path": "src/VortexAssemble.cs",
       "role": "csharp",
-      "sha256": "ffc183d45af13d59ea6ba55f2789c4922ff27fc4ff97a668fa8906818ee23a51"
+      "sha256": "64f80d3ad0e322f7302278b829e335502b47698ff5ddce6b890763b32c2fb01c"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "d71375712832af2c9ca887e1da153374e99c4cbb89141e437d3d8f305196ca2d"
+      "sha256": "0554c862c9cada38acb7c6fbffb04602065a4cb436b0637604543703cb34d988"
     }
   ],
   "parameters": [
@@ -140,7 +140,7 @@
           "target": "tokenFamily",
           "requires": [
             "token.opacity",
-            "style.glow"
+            "style.glow.transient"
           ],
           "dependsOn": []
         },
@@ -168,7 +168,7 @@
   "requires": [
     "token.affine",
     "token.opacity",
-    "style.glow",
+    "style.glow.transient",
     "line.exit",
     "visuals.segments",
     "visuals.dots"

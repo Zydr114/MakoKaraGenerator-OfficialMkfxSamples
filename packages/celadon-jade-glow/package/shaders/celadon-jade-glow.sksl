@@ -1,0 +1,51 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/color>
+#include <mako/lighting>
+
+layout(color) uniform float4 jadeColor;
+layout(color) uniform float4 edgeColor;
+uniform float sssDepth;
+uniform float sweepWarmth;
+uniform float veinAmount;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float edgeDist = max(0.0, -mako.glyphDistance);
+
+    // Pseudo-subsurface scattering: thin stroke edges transmit luminous pale jade, cores stay rich celadon
+    float depthScale = 9.0 / clamp(sssDepth, 0.1, 1.5);
+    float thinTrans = 1.0 - smoothstep(0.0, depthScale, edgeDist);
+    float coreThick = smoothstep(2.0, 12.0, edgeDist);
+
+    // Faint organic nephrite jade cloud veins in lineLocal
+    float2 q = float2(fbm(lp * 0.018), fbm(lp * 0.018 + float2(4.2, 1.9)));
+    float cloud = fbm(lp * 0.024 + q * 1.4);
+    float vein = smoothstep(0.45, 0.80, cloud) * clamp(veinAmount, 0.0, 1.0);
+
+    float3 deepJade = jadeColor.rgb * float3(0.68, 0.78, 0.74);
+    float3 bodyJade = mix(jadeColor.rgb, edgeColor.rgb, clamp(thinTrans * 0.62 + vein * 0.35, 0.0, 0.88));
+    bodyJade = mix(bodyJade, deepJade, coreThick * 0.25 * (1.0 - 0.55 * sungMask));
+
+    // Smooth polished jade bevel normal & waxy specular
+    float3 N = normalize(float3(mako.glyphNormal.xy * (0.78 * thinTrans), max(0.25, mako.glyphNormal.z)));
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 L = normalize(float3(-0.52, -0.74, 0.43));
+    float spec = pow(saturate01(dot(N, normalize(L + V))), 22.0) * (0.35 + 0.65 * thinTrans);
+    float fres = fresnel(N, V, 2.2) * thinTrans;
+
+    // Warm translucent amber-jade inner glow as sweep crosses
+    float3 warmJade = mix(edgeColor.rgb, float3(1.0, 0.96, 0.86), 0.42);
+    float3 rgb = bodyJade * (0.88 + 0.16 * saturate01(dot(N, L)))
+        + edgeColor.rgb * (spec * 0.48 + fres * 0.32)
+        + warmJade * ((0.14 * sungMask + 0.46 * frontier) * clamp(sweepWarmth, 0.0, 1.5));
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    float outA = clamp(jadeColor.a, 0.0, 1.0);
+    return half4(half3(rgb) * outA, half(outA));
+}

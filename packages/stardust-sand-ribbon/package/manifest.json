@@ -1,0 +1,187 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.stardust-sand-ribbon",
+  "name": "星尘细砂流光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/StardustSandRibbon.cs",
+      "role": "csharp",
+      "sha256": "2465181480bc61db45d66b8c5d9b6177c108a5b695b695617bc1d03e8cc6d68e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "326d4370f386f350febd0aaf0f30d00da90e6e66f512e8da0a0024bf30e57e84"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "细砂密度",
+      "default": 64.0,
+      "min": 12.0,
+      "max": 180.0,
+      "unit": "粒/秒"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "流光拖尾",
+      "default": 620000,
+      "min": 200000,
+      "max": 2200000,
+      "unit": "us"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "砂粒粗细",
+      "default": 2.4,
+      "min": 0.8,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "windSpeed",
+      "type": "number",
+      "label": "风漂速度",
+      "default": 68.0,
+      "min": 10.0,
+      "max": 240.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "星砂金主色",
+      "default": {
+        "r": 1.0,
+        "g": 0.86,
+        "b": 0.56,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "微光冰白",
+      "default": {
+        "r": 0.94,
+        "g": 0.97,
+        "b": 1.0,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "stardust-sand-ribbon",
+      "kind": "controller",
+      "name": "星尘细砂流光",
+      "entryType": "StardustSandRibbon",
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "windSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "sand-stream",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flecks-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "flecks-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sand-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sand-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "sand-stream",
+      "kind": "cursor",
+      "maxLifetimeUs": 2200000
+    }
+  ]
+}

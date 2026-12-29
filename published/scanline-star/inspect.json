@@ -1,0 +1,194 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.scanline-star",
+  "name": "扫字星光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f80b053c8fc1a0f5f3af69054258a68cddc5358c772974c4fd8e98f39f7590cc",
+  "archiveSizeBytes": 5463,
+  "archiveSha256": "27e67cc7e149b63f8e8b1aeb3532a6bd12ace1843885b4d3de8db83a94353fd2",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 2500000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-star",
+      "kind": "controller",
+      "name": "扫字星光",
+      "entryType": "ScanlineStar",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "twinkleStrength",
+        "travelScale",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 20.0,
+      "id": "rate",
+      "label": "发射密度",
+      "max": 80.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "颗/秒"
+    },
+    {
+      "default": 460000,
+      "id": "lifeUs",
+      "label": "星光寿命",
+      "max": 2500000,
+      "min": 180000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 22.0,
+      "id": "sizePx",
+      "label": "星芒尺寸",
+      "max": 72.0,
+      "min": 6.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.55,
+      "id": "twinkleStrength",
+      "label": "闪烁强度",
+      "max": 0.95,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 1.8,
+      "id": "travelScale",
+      "label": "飘散行程",
+      "max": 5.0,
+      "min": 0.4,
+      "type": "number",
+      "unit": "×尺寸"
+    },
+    {
+      "default": {
+        "a": 0.98,
+        "b": 0.84,
+        "g": 0.97,
+        "r": 1.0
+      },
+      "id": "colorA",
+      "label": "主星色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 0.29,
+        "g": 0.82,
+        "r": 1.0
+      },
+      "id": "colorB",
+      "label": "副星色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 223,
+      "sha256": "8309547677a2071727282b2af9c753dabb302872450a44d0ef9cfe419949dd69"
+    },
+    {
+      "path": "assets/star4.svg",
+      "role": "svg",
+      "sizeBytes": 967,
+      "sha256": "87364aceb9fecb98a4009bd6a34707ac5967a602387d6b76e85d7f9259b61e20"
+    },
+    {
+      "path": "resources/star4.json",
+      "role": "svgResource",
+      "sizeBytes": 408,
+      "sha256": "4374cee475d6cb63a196f50f71327816c182e539b5ba7aac0c29d5284587380b"
+    },
+    {
+      "path": "src/ScanlineStar.cs",
+      "role": "csharp",
+      "sizeBytes": 10079,
+      "sha256": "c42e349fcf3fc7aef7321a134928f37614864e3844278a86003256cc1981c2d2"
+    }
+  ],
+  "readme": "# 扫字星光（Scanline Starlight）\n\n随卡拉 OK 扫字前沿高频闪烁飘散的双色四角星芒粒子，具备四档景深脉冲、字高自适应缩放与文字前/后/穿插三层级调节，100% 透明安全。\n"
+}

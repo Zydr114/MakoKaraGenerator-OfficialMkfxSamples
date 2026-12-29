@@ -1,0 +1,40 @@
+{
+  "slug": "gilded-ink-splatter",
+  "packageId": "mako.gilded-ink-splatter",
+  "title": "金粉墨点飞溅",
+  "subtitle": "Gilded Ink Splatter",
+  "summary": "基于轮廓与扫字墨迹探针，仅在切割真实笔画时迸溅浓墨细点与不规则碎金箔。",
+  "description": "国风与新中式精品扫字粒子包。通过 SDK 2.3/2.7 `EmitterSource.SweepInk` 精确捕捉扫字前沿与实心笔画交点，迸射浓墨微滴、笔锋飞丝与立体碎金箔，停顿与字孔绝不误触发。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "金粉墨点",
+    "国风新中式",
+    "轮廓扫字",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "ink",
+    "metal",
+    "spark",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 31,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "国风古风与新中式流行",
+    "书法意境歌词视频",
+    "戏腔与古韵吟唱段落"
+  ],
+  "previewNotes": "象牙和纸亮底背景展示浓墨微滴与碎金箔沿笔画扫字交点飞溅效果。",
+  "verifiedAt": "2026-12-30"
+}

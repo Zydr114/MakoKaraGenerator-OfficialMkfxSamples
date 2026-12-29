@@ -2,19 +2,19 @@
   "packageVersion": 3,
   "packageId": "mako.gravity-jelly-ripple",
   "name": "果冻涟漪波导",
-  "version": "1.0.0",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/GravityJellyRipple.cs",
       "role": "csharp",
-      "sha256": "46c5d3eb1797b7144294a56a42fc2c930226590a0e1c1ee3ac76640798b598de"
+      "sha256": "701896c4c4e46dd47693639a8f4f13854680c1d2f039f1478b7ee807b530577d"
     },
     {
       "path": "graphs/jelly-gloss.graph.json",
       "role": "graph",
-      "sha256": "e976a672b1fba0b2e84e91ade11fb6d1e316e455afcdca310e1c0ef37b2f35b9"
+      "sha256": "5d5dab7cfa32c6b61141b2a6d7ab00ea4150e3326c7ce52f9df5dd4a564648aa"
     },
     {
       "path": "shaders/jelly-gloss.program.json",
@@ -29,7 +29,7 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "59175d27b9ed112f3cbbba0f54de3e136593406df3f912007a460faa2dea0a09"
+      "sha256": "9e62060163a8eba557a02326d4bdcaaf23bb6f7c70ad34d297788ffecbffed6b"
     }
   ],
   "parameters": [
@@ -107,6 +107,7 @@
         "project",
         "branch",
         "lines",
+        "tokens",
         "clips",
         "node"
       ],
@@ -128,7 +129,7 @@
         {
           "id": "gloss",
           "kind": "ImageGraph",
-          "target": "line",
+          "target": "tokenFamily",
           "requires": [],
           "dependsOn": []
         }
@@ -148,6 +149,7 @@
         "project",
         "branch",
         "lines",
+        "tokens",
         "clips",
         "node"
       ],
@@ -155,7 +157,7 @@
         {
           "id": "gloss",
           "kind": "ImageGraph",
-          "target": "line",
+          "target": "tokenFamily",
           "requires": [],
           "dependsOn": []
         }
@@ -164,18 +166,15 @@
   ],
   "requires": [
     "token.affine",
-    "token.opacity",
     "geometry.deformer",
     "material.layer.transient",
     "graph.params.dynamic",
     "graph.space.local",
     "shader.stdlib.v1",
-    "image.graph",
-    "image.graph.weight",
-    "line.exit"
+    "image.graph"
   ],
   "lineExit": {
-    "durationUs": 700000
+    "durationUs": 0
   },
   "emitters": []
 }

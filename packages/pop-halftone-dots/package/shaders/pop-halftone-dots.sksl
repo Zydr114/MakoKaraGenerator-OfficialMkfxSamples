@@ -1,0 +1,100 @@
+#include <mako/math>
+#include <mako/color>
+
+uniform shader regionCov;
+uniform int dotShape;
+uniform float dotPitchPx;
+layout(color) uniform float4 unsungColor;
+layout(color) uniform float4 sungColor;
+uniform float misregisterPx;
+
+float evalDotSdf(float2 cellUv, float radius, int shape) {
+    if (shape == 1) {
+        // Diamond screen dot
+        return (abs(cellUv.x) + abs(cellUv.y)) * 0.74 - radius;
+    } else if (shape == 2) {
+        // 4-point comic star dot
+        float2 a = abs(cellUv);
+        float star = pow(pow(a.x + 0.0001, 0.66) + pow(a.y + 0.0001, 0.66), 1.0 / 0.66) * 0.58;
+        return star - radius;
+    }
+    // Classic circular halftone dot
+    return length(cellUv) - radius;
+}
+
+float sampleHalftoneScreen(float2 p, float pitch, float rad, float tone, int shape) {
+    float2 rp = rotate2D(p, rad) / pitch;
+    float2 cellUv = fract(rp) - 0.5;
+    float radius = clamp(tone, 0.0, 1.0) * 0.60;
+    float sdf = evalDotSdf(cellUv, radius, shape);
+    float aa = max(0.06, 1.20 / pitch);
+    return 1.0 - smoothstep(-aa, aa, sdf);
+}
+
+half4 main(float2 coord) {
+    float cov = clamp(float(regionCov.eval(coord).a), 0.0, 1.0);
+    if (cov <= 0.0005) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.035, 0.06, age);
+    float frontier = exp(-pow(abs(age) * 4.6, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float pitch = max(3.0, dotPitchPx);
+    float2 lp = mako.lineLocal;
+    float2 uv = mako.lineUV;
+
+    // Comic directional shade from glyphNormal + vertical halftone density ramp
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float shadeDir = saturate01(dot(mako.glyphNormal.xy, normalize(float2(0.45, 0.89))) * 0.5 + 0.5);
+    float verticalTone = saturate01(uv.y * 0.78 + 0.14);
+    float wave = 0.5 + 0.5 * sin(uv.x * 7.5 - uv.y * 4.2 - mako.time * 3.8);
+    float rawTone = 0.52 * verticalTone + 0.28 * shadeDir + 0.20 * wave;
+
+    float toneA = clamp(0.18 + rawTone * 0.66, 0.12, 0.88);
+    float toneB = clamp(0.14 + (1.0 - rawTone) * 0.54, 0.10, 0.78);
+
+    float radA = 0.54; // ~31 deg classic comic screen angle
+    float maskA = sampleHalftoneScreen(lp, pitch, radA, toneA, dotShape);
+
+    // CMYK Risograph misregistration offset sub-screen
+    float shift = max(0.0, misregisterPx);
+    float splitWeight = smoothstep(0.0, 0.4, shift);
+    float2 offsetVec = rotate2D(float2(shift, shift * 0.42), radA);
+    float maskB = sampleHalftoneScreen(lp + offsetVec, pitch * 1.03, radA + 0.46, toneB, dotShape) * splitWeight;
+
+    // High-contrast pop paper & ink pairing (adaptive if user picks bright vs dark sungColor)
+    float3 creamPaper = float3(1.0, 0.97, 0.89);
+    float3 cyanMisreg = float3(0.06, 0.76, 0.96);
+
+    float sungLuma = dot(sungColor.rgb, float3(0.299, 0.587, 0.114));
+    float3 unsungPaper = creamPaper;
+    float3 unsungDot = unsungColor.rgb;
+
+    float3 sungPaper = (sungLuma > 0.52) ? sungColor.rgb : creamPaper;
+    float3 sungDot = (sungLuma > 0.52) ? unsungColor.rgb : sungColor.rgb;
+
+    float3 paper = mix(unsungPaper, sungPaper, sungMask);
+    float3 dotCol = mix(unsungDot, sungDot, sungMask);
+
+    // Crisp comic ink overprint blending
+    float3 withCyan = mix(paper, mix(paper, cyanMisreg, 0.72), maskB * 0.78);
+    float3 overlapInk = clamp(mix(dotCol, cyanMisreg, 0.35) * 0.75 + float3(0.06, 0.02, 0.12), 0.0, 1.0);
+    float3 overprint = mix(dotCol, overlapInk, maskB * 0.48);
+    float3 rgb = mix(withCyan, overprint, maskA);
+
+    // Crisp comic ink silhouette rim protects thin strokes & small ruby text
+    float rim = 1.0 - smoothstep(0.0, 1.5, edgeDist);
+    float3 comicOutline = mix(dotCol * 0.42, float3(0.12, 0.09, 0.18), 0.55);
+    rgb = mix(rgb, comicOutline, rim * 0.72);
+
+    // Energetic pop flash at the active singing sweep frontier
+    rgb = mix(rgb, float3(1.0, 0.99, 0.92), frontier * 0.45);
+    rgb = clamp(rgb, 0.0, 1.0);
+
+    float baseA = clamp(mix(unsungColor.a, sungColor.a, sungMask), 0.0, 1.0);
+    float outA = clamp(cov * baseA, 0.0, 1.0);
+    return half4(half3(rgb) * outA, half(outA));
+}

@@ -1,0 +1,124 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.arch-lens-warp",
+  "name": "唱字凸镜网格形变",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:c563ba2e163217374fbf9897568bb29a90ec18b863421207aee328fe6bd994d3",
+  "archiveSizeBytes": 6431,
+  "archiveSha256": "747443e1440dc4c3f03114fd2a042d5c4c27a6f4c19760e4439262f9a21bdeab",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.warp",
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "arch-lens-warp",
+      "kind": "controller",
+      "name": "唱字凸镜网格形变",
+      "entryType": "ArchLensWarp",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "lensScale",
+        "domeLiftPx",
+        "lensRadiusChars",
+        "gridDensity",
+        "smoothness"
+      ],
+      "outputs": [
+        {
+          "id": "warp",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.warp",
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.26,
+      "id": "lensScale",
+      "label": "凸镜放大倍率",
+      "max": 1.85,
+      "min": 1.0,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 8.0,
+      "id": "domeLiftPx",
+      "label": "球面凸起高度",
+      "max": 24.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.15,
+      "id": "lensRadiusChars",
+      "label": "透镜影响半径",
+      "max": 2.5,
+      "min": 0.5,
+      "type": "number",
+      "unit": "字"
+    },
+    {
+      "default": "8x4",
+      "id": "gridDensity",
+      "label": "网格密度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "8×4（经典凸镜）",
+          "value": "8x4"
+        },
+        {
+          "label": "12×6（精细球面）",
+          "value": "12x6"
+        },
+        {
+          "label": "6×3（轻量网格）",
+          "value": "6x3"
+        }
+      ]
+    },
+    {
+      "default": 0.55,
+      "id": "smoothness",
+      "label": "回弹平滑度",
+      "max": 1.0,
+      "min": 0.1,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 273,
+      "sha256": "3b386d6c6231b329cba042a64f66811c821e1e2a2093bb1c7ba9f863dedab4e1"
+    },
+    {
+      "path": "src/ArchLensWarp.cs",
+      "role": "csharp",
+      "sizeBytes": 18706,
+      "sha256": "3abfd33e1b6b9e2b3c84b31dd1249a74d9c2aed87f5242a0bebaa53cb5359438"
+    }
+  ],
+  "readme": "# 唱字凸镜网格形变 (Arch Lens GridWarp)\n\n在 `Declare` 预建 `8×4` 正交网格拓扑，随着演唱播放头平滑掠过整行形成隐形光学放大凸镜与柔和球面拱起，边缘自然收拢，不遮挡相邻字符且兼容全部出入场过渡效果。\n"
+}

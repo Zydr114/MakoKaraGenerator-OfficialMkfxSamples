@@ -1,0 +1,213 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.buoyant-soap-bubbles",
+  "name": "浮升幻彩气泡",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:44055508271b0e94b76ab47740699328b0771527f05dbafbe77f03c4cf2e3ca9",
+  "archiveSizeBytes": 7628,
+  "archiveSha256": "5bfffe5646157dc0b9dd41e4665dc4ef0bfc76bf9b1a1f0d00b3a0f771524489",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "timeline.index",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "enter-bubbles",
+      "kind": "burst",
+      "maxLifetimeUs": 5000000
+    },
+    {
+      "id": "token-bubbles",
+      "kind": "burst",
+      "maxLifetimeUs": 4000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "buoyant-soap-bubbles",
+      "kind": "controller",
+      "name": "浮升幻彩气泡",
+      "entryType": "BuoyantSoapBubbles",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "bubbleCount",
+        "riseSpeedPx",
+        "bubbleSizePx",
+        "swayAmplitudePx",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "enter-bubbles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-bubbles",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "bubbles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "bubbles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 20,
+      "id": "bubbleCount",
+      "label": "气泡数量",
+      "max": 48,
+      "min": 6,
+      "type": "integer",
+      "unit": "个"
+    },
+    {
+      "default": 46.0,
+      "id": "riseSpeedPx",
+      "label": "浮升速率",
+      "max": 140.0,
+      "min": 12.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 24.0,
+      "id": "bubbleSizePx",
+      "label": "气泡尺寸",
+      "max": 64.0,
+      "min": 10.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 18.0,
+      "id": "swayAmplitudePx",
+      "label": "摇摆振幅",
+      "max": 60.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.88,
+        "b": 1.0,
+        "g": 0.95,
+        "r": 0.62
+      },
+      "id": "colorA",
+      "label": "幻彩青边",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.86,
+        "b": 0.92,
+        "g": 0.72,
+        "r": 0.98
+      },
+      "id": "colorB",
+      "label": "幻彩粉边",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "文字前方",
+          "value": "above"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 257,
+      "sha256": "6c0bfc93324c38acad9cea77568a4c2f74c85003ee7140d291097a5a3df9ced8"
+    },
+    {
+      "path": "assets/bubble-cyan.svg",
+      "role": "svg",
+      "sizeBytes": 1391,
+      "sha256": "960d6c4b7be009e0964cfeeefae5bb41dba10c6b1f3e3325f428b6ab79dbdf7d"
+    },
+    {
+      "path": "assets/bubble-rose.svg",
+      "role": "svg",
+      "sizeBytes": 1391,
+      "sha256": "aec7f2110f33cc9aec32b48ceb2413f3aff760bdcfaf9ce5480572c305c9dc6f"
+    },
+    {
+      "path": "resources/bubble-cyan.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "69d930e730ab25e2ae96feacf7682625eae69e7ce17689cb5caaac197ec223e6"
+    },
+    {
+      "path": "resources/bubble-rose.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "19df5975a051969082b15b74df71c611cab0ad87bba56aa1476fdc00909feeff"
+    },
+    {
+      "path": "src/BuoyantSoapBubbles.cs",
+      "role": "csharp",
+      "sizeBytes": 14218,
+      "sha256": "ea446367b214150226c694cfe9df88dcba9e1c2bb05ce0e910d6cb7573c36e67"
+    }
+  ],
+  "readme": "# 浮升幻彩气泡 (Buoyant Soap Bubbles)\n\nSDK 2.10 纯粒子氛围效果包：随 `BindingEntered` 与 `TokenStarted` 从歌词行下方释放青粉双色通透幻彩气泡，伴随左右摇摆与弹性微颤缓缓浮升消散，零侵入文字样式。\n"
+}

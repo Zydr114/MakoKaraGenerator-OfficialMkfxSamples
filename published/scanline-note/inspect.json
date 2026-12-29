@@ -1,0 +1,207 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.scanline-note",
+  "name": "扫字音符",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:576e88f55ce4b4d7e84f5dc91f9f38e3aecccf14a415c78656eae4fa69a824cb",
+  "archiveSizeBytes": 6757,
+  "archiveSha256": "096dc72ba2503fed9bfce877e3e5472d407d26c17e8da2f089f75b45563383ec",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-note",
+      "kind": "controller",
+      "name": "扫字音符",
+      "entryType": "ScanlineNote",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "riseSpeed",
+        "swayAmp",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ]
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 14.0,
+      "id": "rate",
+      "label": "音符密度",
+      "max": 70.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "个/秒"
+    },
+    {
+      "default": 880000,
+      "id": "lifeUs",
+      "label": "飘升寿命",
+      "max": 3000000,
+      "min": 250000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 24.0,
+      "id": "sizePx",
+      "label": "音符大小",
+      "max": 68.0,
+      "min": 8.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 54.0,
+      "id": "riseSpeed",
+      "label": "上浮速度",
+      "max": 200.0,
+      "min": 5.0,
+      "type": "number",
+      "unit": "px/s"
+    },
+    {
+      "default": 14.0,
+      "id": "swayAmp",
+      "label": "摆动幅度",
+      "max": 48.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1.0,
+        "g": 0.92,
+        "r": 0.61
+      },
+      "id": "colorA",
+      "label": "主音符色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.94,
+        "b": 0.91,
+        "g": 0.62,
+        "r": 1.0
+      },
+      "id": "colorB",
+      "label": "次音符色",
+      "type": "color"
+    },
+    {
+      "default": "mixed",
+      "id": "layer",
+      "label": "前后景层级",
+      "type": "enum",
+      "values": [
+        {
+          "label": "文字前方",
+          "value": "above"
+        },
+        {
+          "label": "文字后方",
+          "value": "behind"
+        },
+        {
+          "label": "前后穿插",
+          "value": "mixed"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 216,
+      "sha256": "21a5c077cd6b981afe37eba030871994eb0d9a8016a3fe9c39b06a274452b8c1"
+    },
+    {
+      "path": "assets/note-beamed.svg",
+      "role": "svg",
+      "sizeBytes": 1381,
+      "sha256": "6b4a6b6a434f87189df0cd623c2a2c18d83eacbf430d8cf8dc656f09d57cc240"
+    },
+    {
+      "path": "assets/note-single.svg",
+      "role": "svg",
+      "sizeBytes": 1186,
+      "sha256": "3b80bb92dd4429673b7586aa7bc8e3f8d6ff8eeb2b97e1aa079d78de57890983"
+    },
+    {
+      "path": "resources/note-beamed.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "39d38aebcfea905746911fe7bd47cf6d55306e6e0faf3f0fa2d97a5eb1ee3ba5"
+    },
+    {
+      "path": "resources/note-single.json",
+      "role": "svgResource",
+      "sizeBytes": 410,
+      "sha256": "d97c8b632e0d661025111de3520e183706d0f8b6c96f2d8b5d9702ae77ffe043"
+    },
+    {
+      "path": "src/ScanlineNote.cs",
+      "role": "csharp",
+      "sizeBytes": 10191,
+      "sha256": "e3e7935df9917bd308bb7766145bb12666052022c97459cd10bfbcfe103d7887"
+    }
+  ],
+  "readme": "# 扫字音符（Scanline Music Notes）\n\n融合单音符（♪）与双连音符（♫）双造型 SVG 图集，随扫字前沿轻盈升起并带节拍感微摆渐隐，支持四档景深与字高自适应缩放。\n"
+}

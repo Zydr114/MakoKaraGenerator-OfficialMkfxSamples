@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "cloud-sea",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "faceted-fold-breathe",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "cloud-sea" },
+      "overrides": {}
+    },
+    {
+      "name": "fold-2x2-stepped",
+      "exportId": "faceted-fold-breathe",
+      "layout": "single",
+      "background": "cloud-sea",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {
+        "gridLayout": "2x2",
+        "foldMode": "stepped"
+      }
+    }
+  ]
+}

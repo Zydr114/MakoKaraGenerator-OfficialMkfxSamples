@@ -1,0 +1,38 @@
+{
+  "slug": "dandelion-fluff-breeze",
+  "packageId": "mako.dandelion-fluff-breeze",
+  "title": "蒲公英柔绒",
+  "subtitle": "Dandelion Fluff Breeze",
+  "summary": "洁白细腻的蒲公英绒絮随起唱微风斜向升腾飘飞，带真实空气阻尼缓降与字高自适应。",
+  "description": "面向治愈系民谣、毕业季与清新抒情曲打造的蒲公英粒子包。结合 `Motion.Drag` 空气阻力衰减与双造型 SVG 冠毛绒絮图集，随 `BindingEntered` 与 `TokenStarted` 轻盈起飞飘散，零侵入文字样式。",
+  "category": "controller",
+  "tags": [
+    "蒲公英",
+    "空气阻力",
+    "治愈民谣",
+    "SVG图集",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "wind",
+    "feather"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 36,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "治愈系民谣与毕业曲",
+    "森林阳光与清新 MV",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "林间光束背景展示双造型蒲公英柔绒随微风斜向升腾飘散。",
+  "verifiedAt": "2026-12-30"
+}

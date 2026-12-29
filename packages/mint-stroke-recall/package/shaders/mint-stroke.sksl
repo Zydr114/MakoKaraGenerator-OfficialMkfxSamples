@@ -1,0 +1,102 @@
+#include <mako/math>
+
+uniform float isExit;
+uniform float strokeP;
+uniform float fillP;
+uniform float outlineWidthPx;
+layout(color) uniform float4 mintColor;
+layout(color) uniform float4 deepMintColor;
+
+uniform shader original;
+uniform shader glyph;
+
+half4 main(float2 p) {
+    half4 orig = original.eval(p);
+    float origA = float(orig.a);
+    float3 origRgb = origA > 1e-4 ? float3(orig.rgb) / origA : float3(0.95, 0.98, 1.0);
+
+    // 真实字形 SDF（自动包含主轮廓与内部字孔）
+    float d = mako.glyphDistance;
+    float w = clamp(outlineWidthPx, 1.0, 6.0);
+    float halfW = max(0.65, w * 0.5);
+
+    float hollowRing = 1.0 - smoothstep(halfW - 0.65, halfW + 0.65, abs(d));
+    float haloRing = exp(-abs(d) / max(1.5, halfW * 1.9)) * 0.45;
+
+    // 沿真实字形局部 UV 与法线方向构建顺滑书写流序（非极角近似）
+    float2 gUV = clamp(mako.glyphUV, 0.0, 1.0);
+    float strokeOrder = clamp(gUV.x * 0.52 + gUV.y * 0.48 + 0.06 * mako.glyphNormal.x, 0.0, 1.0);
+    float3 mintGrad = mix(mintColor.rgb, deepMintColor.rgb, clamp(gUV.y * 0.78 + gUV.x * 0.22, 0.0, 1.0));
+    float3 crispMintWhite = mix(mintColor.rgb, float3(1.0, 1.0, 1.0), 0.72);
+
+    if (isExit < 0.5) {
+        // ===== 入场：先描薄荷空心轮廓 → 再填白（fillP: 0 -> 1） =====
+        float drawMask = (1.0 - smoothstep(strokeP - 0.065, strokeP + 0.025, strokeOrder))
+            * smoothstep(0.0, 0.035, strokeP);
+
+        float tipDist = abs(strokeOrder - strokeP);
+        float tipActive = smoothstep(0.0, 0.05, strokeP) * (1.0 - smoothstep(0.92, 1.0, strokeP));
+        float tipCore = exp(-tipDist * tipDist * 260.0) * tipActive;
+
+        float outlineFade = 1.0 - smoothstep(0.42, 0.96, fillP);
+        float bodyA = origA * clamp(fillP, 0.0, 1.0);
+        float fillFlash = sin(clamp(fillP, 0.0, 1.0) * 3.14159265) * 0.22;
+        float3 bodyRgb = mix(origRgb, crispMintWhite, fillFlash);
+
+        float strokeA = clamp(hollowRing * drawMask * outlineFade, 0.0, 1.0);
+        float glowA = clamp(haloRing * drawMask * outlineFade * 0.52, 0.0, 0.65);
+        float tipA = clamp((hollowRing * tipCore * 1.15 + haloRing * tipCore * 0.65) * outlineFade, 0.0, 1.0);
+
+        float3 strokeRgb = mix(mintGrad, crispMintWhite, clamp(0.42 + tipCore * 0.58, 0.0, 1.0));
+        float3 tipRgb = float3(0.96, 1.0, 0.99);
+
+        float3 outP = mintGrad * glowA;
+        float outA = glowA;
+
+        outP = bodyRgb * bodyA + outP * (1.0 - bodyA);
+        outA = bodyA + outA * (1.0 - bodyA);
+
+        outP = strokeRgb * strokeA + outP * (1.0 - strokeA);
+        outA = strokeA + outA * (1.0 - strokeA);
+
+        outP = tipRgb * tipA + outP * (1.0 - tipA);
+        outA = tipA + outA * (1.0 - tipA);
+
+        return half4(half3(clamp(outP, 0.0, outA)), half(clamp(outA, 0.0, 1.0)));
+    } else {
+        // ===== 退场：先褪白填色保留空心轮廓 → 逆向回笔擦除 =====
+        float bodyKeep = clamp(fillP, 0.0, 1.0);
+        float outlineIgnite = smoothstep(0.0, 0.14, 1.0 - bodyKeep * 0.65);
+        float remainMask = (1.0 - smoothstep(strokeP - 0.065, strokeP + 0.025, 1.0 - strokeOrder))
+            * smoothstep(0.0, 0.05, strokeP);
+
+        float eraseFrontier = 1.0 - strokeP;
+        float tipDist = abs(strokeOrder - eraseFrontier);
+        float tipActive = smoothstep(0.02, 0.08, eraseFrontier) * (1.0 - smoothstep(0.92, 1.0, eraseFrontier));
+        float tipCore = exp(-tipDist * tipDist * 280.0) * tipActive;
+
+        float bodyA = origA * bodyKeep;
+        float3 bodyRgb = origRgb;
+
+        float strokeA = clamp(hollowRing * remainMask * outlineIgnite, 0.0, 1.0);
+        float glowA = clamp(haloRing * remainMask * outlineIgnite * (0.48 + 0.24 * (1.0 - bodyKeep)), 0.0, 0.72);
+        float tipA = clamp((hollowRing * tipCore * 1.2 + haloRing * tipCore * 0.7) * smoothstep(0.0, 0.08, strokeP), 0.0, 1.0);
+
+        float3 strokeRgb = mix(mintGrad, crispMintWhite, clamp(0.30 + tipCore * 0.70, 0.0, 1.0));
+        float3 tipRgb = float3(0.96, 1.0, 0.99);
+
+        float3 outP = mintGrad * glowA;
+        float outA = glowA;
+
+        outP = bodyRgb * bodyA + outP * (1.0 - bodyA);
+        outA = bodyA + outA * (1.0 - bodyA);
+
+        outP = strokeRgb * strokeA + outP * (1.0 - strokeA);
+        outA = strokeA + outA * (1.0 - strokeA);
+
+        outP = tipRgb * tipA + outP * (1.0 - tipA);
+        outA = tipA + outA * (1.0 - tipA);
+
+        return half4(half3(clamp(outP, 0.0, outA)), half(clamp(outA, 0.0, 1.0)));
+    }
+}

@@ -1,0 +1,131 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.sweep-highlight-glow",
+  "name": "逐字扫光高亮辉光",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SweepHighlightGlow.cs",
+      "role": "csharp",
+      "sha256": "6cdf1ac8549bed3f382e705d101f941a367b3d1d8097c579c43d9db37be02a9d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2634408fd77ddda8cb46eb1e7e3938c0719a3aae727587734b688d5a59c6b9dc"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "highlightColor",
+      "type": "color",
+      "label": "扫字高光色",
+      "default": {
+        "r": 0.90,
+        "g": 0.98,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "highlightWidthRatio",
+      "type": "number",
+      "label": "高光带宽度比",
+      "default": 0.42,
+      "min": 0.05,
+      "max": 1.6
+    },
+    {
+      "id": "wipeFeatherRatio",
+      "type": "number",
+      "label": "扫字羽化度",
+      "default": 0.22,
+      "min": 0.0,
+      "max": 1.2
+    },
+    {
+      "id": "glowOpacity",
+      "type": "number",
+      "label": "起唱辉光强度",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "glowBlurPx",
+      "type": "number",
+      "label": "起唱辉光半径",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 42.0,
+      "unit": "px"
+    },
+    {
+      "id": "glowColor",
+      "type": "color",
+      "label": "起唱辉光颜色",
+      "default": {
+        "r": 0.45,
+        "g": 0.85,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "preCueMs",
+      "type": "number",
+      "label": "起唱预亮提前量",
+      "default": 80.0,
+      "min": 0.0,
+      "max": 300.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "sweep-highlight-glow",
+      "kind": "controller",
+      "name": "逐字扫光高亮辉光",
+      "entryType": "SweepHighlightGlow",
+      "parameters": [
+        "highlightColor",
+        "highlightWidthRatio",
+        "wipeFeatherRatio",
+        "glowOpacity",
+        "glowBlurPx",
+        "glowColor",
+        "preCueMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "style.wipe",
+            "style.glow.transient"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "style.wipe",
+    "style.glow.transient"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

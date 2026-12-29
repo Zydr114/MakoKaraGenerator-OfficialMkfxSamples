@@ -1,0 +1,270 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.wave-scale-emphasis",
+  "name": "逐字波浪放缩",
+  "version": "2.10.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:7f425a39ec94ceaabf4d1b5a222615c2b9d289381829bacb7bff1d52ccdd41d6",
+  "archiveSizeBytes": 9196,
+  "archiveSha256": "2ee4c85a52db218d29b8ff06158799baf9e4af54c6d7f87db9f39f222713586f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "cluster.affine",
+    "style.glow.transient"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "wave-scale-emphasis",
+      "kind": "controller",
+      "name": "逐字波浪放缩",
+      "entryType": "WaveScaleEmphasis",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "waveMode",
+        "granularity",
+        "basePeakScale",
+        "rubyPeakScale",
+        "peakPosition",
+        "maxRiseUs",
+        "releaseUs",
+        "preGrowUs",
+        "waveRadiusChars",
+        "waveCurve",
+        "baseAnchor",
+        "rubyAnchor",
+        "sliceRubyClusters",
+        "glowOpacity",
+        "glowBlurPx",
+        "glowColor"
+      ],
+      "outputs": [
+        {
+          "id": "base-scale",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": []
+        },
+        {
+          "id": "cluster-scale",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": []
+        },
+        {
+          "id": "crest-glow",
+          "kind": "StyleModulation",
+          "target": "baseToken",
+          "requires": [
+            "style.glow.transient"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "syllableWave",
+      "id": "waveMode",
+      "label": "波浪驱动模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "逐字钟形波浪",
+          "value": "syllableWave"
+        },
+        {
+          "label": "播放头空间高斯波浪",
+          "value": "spatialGaussian"
+        }
+      ]
+    },
+    {
+      "default": "cluster",
+      "id": "granularity",
+      "label": "主字作用粒度",
+      "type": "enum",
+      "values": [
+        {
+          "label": "逐字簇",
+          "value": "cluster"
+        },
+        {
+          "label": "逐词元",
+          "value": "token"
+        }
+      ]
+    },
+    {
+      "default": 1.24,
+      "id": "basePeakScale",
+      "label": "主字峰值缩放",
+      "max": 2.5,
+      "min": 1.0,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 1.2,
+      "id": "rubyPeakScale",
+      "label": "注音峰值缩放",
+      "max": 2.5,
+      "min": 1.0,
+      "type": "number",
+      "unit": "倍"
+    },
+    {
+      "default": 0.65,
+      "id": "peakPosition",
+      "label": "逐字波峰位置",
+      "max": 1.0,
+      "min": 0.3,
+      "type": "number",
+      "unit": "比例"
+    },
+    {
+      "default": 450000,
+      "id": "maxRiseUs",
+      "label": "长音上升时长上限",
+      "max": 2000000,
+      "min": 60000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 280000,
+      "id": "releaseUs",
+      "label": "回落拖尾时长",
+      "max": 1500000,
+      "min": 20000,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 40000,
+      "id": "preGrowUs",
+      "label": "起唱前预热时长",
+      "max": 200000,
+      "min": 0,
+      "type": "duration",
+      "unit": "us"
+    },
+    {
+      "default": 1.35,
+      "id": "waveRadiusChars",
+      "label": "空间高斯波浪半径",
+      "max": 4.0,
+      "min": 0.4,
+      "type": "number",
+      "unit": "字"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "waveCurve",
+      "label": "波浪缓动曲线",
+      "type": "curve"
+    },
+    {
+      "default": "bottom",
+      "id": "baseAnchor",
+      "label": "主字缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框底部中心（稳固基线）",
+          "value": "bottom"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框中心",
+          "value": "center"
+        }
+      ]
+    },
+    {
+      "default": "bottom",
+      "id": "rubyAnchor",
+      "label": "注音缩放支点",
+      "type": "enum",
+      "values": [
+        {
+          "label": "字框底部",
+          "value": "bottom"
+        },
+        {
+          "label": "基线中心",
+          "value": "baseline"
+        },
+        {
+          "label": "字框中心",
+          "value": "center"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "id": "sliceRubyClusters",
+      "label": "注音按字簇逐个切片",
+      "type": "boolean"
+    },
+    {
+      "default": 0.32,
+      "id": "glowOpacity",
+      "label": "波峰微光强度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 10.0,
+      "id": "glowBlurPx",
+      "label": "波峰微光半径",
+      "max": 36.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 0.9,
+        "r": 0.68
+      },
+      "id": "glowColor",
+      "label": "波峰微光颜色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 542,
+      "sha256": "060b69275b97bce8c55b06813ac66ca7c31038cc7da33a64aba5b4350301d130"
+    },
+    {
+      "path": "src/WaveScaleEmphasis.cs",
+      "role": "csharp",
+      "sizeBytes": 35932,
+      "sha256": "3a1960263dbf1e997a54746d2e3961215441c69222c27011a0d5910faddc38f1"
+    }
+  ],
+  "readme": "# 逐字波浪放缩\n\n经典日音卡拉 OK 整行起伏波浪缩放模型（SDK 2.10 重构升级版）：\n\n- **双波浪引擎**：支持「逐字钟形波浪」与「播放头空间高斯波浪」，前者贴合单字进度起落重叠，后者以实时播放头为中心连续托起整行字形。\n- **稳固基线锚点**：默认采用底心锚点防止行高抖动，支持注音独立避让缩放与分段切片。\n- **波峰瞬态微光**：利用 SDK 2.1 `AddGlow` 叠加轻柔波峰光晕，绝不覆盖用户原有基础发光。\n"
+}

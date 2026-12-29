@@ -3,35 +3,37 @@
   "packageId": "mako.paper-petal-swarm",
   "title": "落樱折翼群舞",
   "subtitle": "Paper Petal Swarm",
-  "summary": "通过批量实例绘制在歌词前后景释放横风飘落的折翼樱瓣群舞，兼顾前景近景景深与行退场收束。",
+  "summary": "整行入场与逐字起唱批量释放 3D 翻折樱花瓣，兼具前后景分层与字高自适应，零侵入文字样式。",
+  "description": "面向古风、日系抒情与春日意境打造的纯粒子樱瓣群舞效果包。通过预建矢量网格实例化输出前景近景大瓣与后景远瓣，伴随微风摆动与花蕊微尘在行周旋舞飘落，可与任意转场、材质自由叠加。",
   "category": "controller",
   "tags": [
-    "樱花花瓣",
-    "前后景深",
-    "批量实例",
-    "风吹群舞"
+    "落樱",
+    "折翼花瓣",
+    "3D翻转",
+    "网格实例",
+    "透明安全"
   ],
   "uses": [
-    "particle",
-    "composite"
+    "particle"
   ],
   "looks": [
     "sakura",
     "wind",
-    "fade"
+    "flip"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 18,
+  "featuredOrder": 31,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "春日花信",
-    "日系抒情",
-    "动漫 OP/ED"
-  ]
+    "春日抒情与日系慢歌",
+    "古风唯美意境",
+    "多效果无冲突叠加"
+  ],
+  "previewNotes": "雾湖背景展示前后景双层 3D 翻折樱瓣群舞与柔和花蕊微尘。",
+  "verifiedAt": "2026-12-30"
 }

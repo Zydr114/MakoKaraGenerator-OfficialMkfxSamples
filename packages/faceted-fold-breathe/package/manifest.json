@@ -1,0 +1,122 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.faceted-fold-breathe",
+  "name": "折面呼吸切片变换",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FacetedFoldBreathe.cs",
+      "role": "csharp",
+      "sha256": "04261470e89a0aa686afc94f778affd466c68cb72fa93fdff23842d170c7fdcc"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8882f7b449404aa0bdd91228c4e98f00935686ecf0ecc45c2bd711c83b9ae08f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "gridLayout",
+      "type": "enum",
+      "label": "折面行列规格",
+      "default": "4x2",
+      "values": [
+        {
+          "value": "2x2",
+          "label": "2×2 大折面"
+        },
+        {
+          "value": "4x2",
+          "label": "4×2 细折面"
+        }
+      ]
+    },
+    {
+      "id": "foldAmplitudePx",
+      "type": "number",
+      "label": "折角起伏幅度",
+      "default": 15.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "breathRate",
+      "type": "number",
+      "label": "呼吸波速",
+      "default": 1.6,
+      "min": 0.2,
+      "max": 5.0
+    },
+    {
+      "id": "foldMode",
+      "type": "enum",
+      "label": "折面模式",
+      "default": "valley",
+      "values": [
+        {
+          "value": "valley",
+          "label": "对称谷折"
+        },
+        {
+          "value": "stepped",
+          "label": "阶梯折面"
+        }
+      ]
+    },
+    {
+      "id": "paddingPx",
+      "type": "number",
+      "label": "安全留边",
+      "default": 48.0,
+      "min": 16.0,
+      "max": 96.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "faceted-fold-breathe",
+      "kind": "controller",
+      "name": "折面呼吸切片变换",
+      "entryType": "FacetedFoldBreathe",
+      "parameters": [
+        "gridLayout",
+        "foldAmplitudePx",
+        "breathRate",
+        "foldMode",
+        "paddingPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "stage",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

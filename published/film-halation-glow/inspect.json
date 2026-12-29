@@ -1,0 +1,114 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.film-halation-glow",
+  "name": "电影黑柔红晕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:1794be74e74e1aa62a84246675c9961b3f4f98505edeee6102730e23f50704ef",
+  "archiveSizeBytes": 3076,
+  "archiveSha256": "b709e503fcd4629e3c3dccbfd46c05d03d0ead2de4655a45589360dbf084fadc",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.nodes.v2",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "film-halation-glow",
+      "kind": "graph",
+      "name": "电影黑柔红晕",
+      "graph": "graphs/film-halation-glow.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "halationThreshold",
+        "halationRadius",
+        "halationIntensity",
+        "halationColor"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.24,
+      "id": "halationThreshold",
+      "label": "黑柔阈值",
+      "max": 0.95,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 15.0,
+      "id": "halationRadius",
+      "label": "红晕扩散半径",
+      "max": 36.0,
+      "min": 4.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.2,
+      "id": "halationIntensity",
+      "label": "红晕强度",
+      "max": 2.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.14,
+        "g": 0.26,
+        "r": 1.0
+      },
+      "id": "halationColor",
+      "label": "暖红偏色色调",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 228,
+      "sha256": "cfb71d8c02b2d2cfc4877033abb3726086dca3c693847174e46d318c5ee25a7e"
+    },
+    {
+      "path": "graphs/film-halation-glow.graph.json",
+      "role": "graph",
+      "sizeBytes": 2431,
+      "sha256": "cf8344d9441565686b50c43a2d024411f8908d324caea4cba88c25f22d31a143"
+    },
+    {
+      "path": "shaders/film-halation-glow.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 445,
+      "sha256": "1293b819ea24213e28dbd91a9ea374172ddf46667b02610b4509ba26cb371767"
+    },
+    {
+      "path": "shaders/film-halation-glow.sksl",
+      "role": "shader",
+      "sizeBytes": 1213,
+      "sha256": "96154abb240f6befb91d7e3c6e12eb449b046f907687879194b86d7fd92cc299"
+    }
+  ],
+  "readme": "# 电影黑柔红晕（Film Halation Glow）\n\n提取文字高光亮部在浮点缓冲中散射出暖红琥珀电影红晕，结合字形覆盖率保护文字内芯，为夜色与逆光 MV 提供黑柔滤镜般的高级氛围。\n"
+}

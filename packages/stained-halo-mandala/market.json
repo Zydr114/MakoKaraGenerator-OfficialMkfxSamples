@@ -3,35 +3,35 @@
   "packageId": "mako.stained-halo-mandala",
   "title": "几何圣环法阵",
   "subtitle": "Stained Halo Mandala",
-  "summary": "在歌词后景展开旋转圣金几何法阵、多层星阵线环与环绕符文实例，随演唱重音缩放点亮琉璃辉光。",
+  "summary": "在歌词后景展开多层反向旋转圣金几何法阵、星阵线环与环绕符文，随演唱收敛点亮，舞台演出华丽不抢字。",
   "category": "controller",
   "tags": [
-    "圣环法阵",
-    "几何星阵",
-    "2D网格",
-    "史诗演出"
+    "法阵",
+    "圣环",
+    "几何",
+    "舞台",
+    "透明安全"
   ],
   "uses": [
-    "composite",
-    "experimental"
+    "composite"
   ],
   "looks": [
     "geometry",
-    "star",
-    "metal"
+    "clock"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 9,
+  "featuredOrder": 42,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
     "奇幻史诗",
-    "交响二次元",
-    "神圣主题曲"
-  ]
+    "交响摇滚",
+    "二次元舞台",
+    "BOSS战曲"
+  ],
+  "verifiedAt": "2026-12-30"
 }

@@ -3,20 +3,20 @@
   "packageId": "mako.radial-zoom-focus",
   "title": "变焦推镜脉冲",
   "subtitle": "Radial Zoom Focus",
-  "summary": "纯 SDK 2.10 RGBA16F 浮点光学径向变焦推镜后处理图，随扫字节奏迸发色散拉伸与高光辉映脉冲。",
+  "summary": "基于 RGBA16F 浮点图与 ZoomBlur/ChromaticAberration 节点，随扫字节奏迸发光学推镜辐射模糊与微色散高光脉冲。",
   "category": "graph",
   "tags": [
-    "径向变焦",
-    "浮点HDR",
-    "扫字脉冲",
-    "后处理图"
+    "径向推镜",
+    "浮点图",
+    "光学色散",
+    "扫字脉冲"
   ],
   "uses": [
     "transform"
   ],
   "looks": [
-    "blur",
     "prism",
+    "blur",
     "burst"
   ],
   "author": {
@@ -24,13 +24,13 @@
   },
   "license": "MIT",
   "featured": false,
-  "featuredOrder": 23,
+  "featuredOrder": 222,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "高能副歌",
-    "动感电音",
-    "视觉冲击转场"
-  ]
+    "日系燃曲 / 副歌爆发",
+    "电影感林间光束舞台",
+    "光学推进转场叠用"
+  ],
+  "verifiedAt": "2026-12-30"
 }

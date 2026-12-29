@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "coastal-morning",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "wave-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "coastal-morning" },
+      "overrides": {}
+    },
+    {
+      "name": "spatial-gaussian",
+      "exportId": "wave-scale-emphasis",
+      "mount": "instance",
+      "binding": "project",
+      "background": "coastal-morning",
+      "overrides": {
+        "waveMode": "spatialGaussian",
+        "waveRadiusChars": 1.6
+      }
+    }
+  ]
+}

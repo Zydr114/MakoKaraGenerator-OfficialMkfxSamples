@@ -1,0 +1,36 @@
+{
+  "slug": "soft-vignette-frame",
+  "packageId": "mako.soft-vignette-frame",
+  "title": "焦点暗角柔框",
+  "subtitle": "Soft Vignette Focus Frame",
+  "summary": "围绕可见歌词行在后景层铺设局部椭圆径向羽化暗角衬底，非全局压暗而在高亮或复杂背景下突出字幕焦点。",
+  "category": "controller",
+  "tags": [
+    "暗角",
+    "聚光衬底",
+    "可读性",
+    "日常",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 38,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "高亮水面MV",
+    "户外实拍",
+    "抒情字幕",
+    "复杂背景"
+  ],
+  "verifiedAt": "2026-12-30"
+}

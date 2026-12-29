@@ -2,19 +2,19 @@
   "packageVersion": 3,
   "packageId": "mako.elastic-spring-bounce",
   "name": "弹簧物理弹跳",
-  "version": "1.0.0",
+  "version": "2.10.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
   "files": [
     {
       "path": "src/ElasticSpringBounce.cs",
       "role": "csharp",
-      "sha256": "3e8119283600a67b91f889e694b60a4e1a3015380ac6d01c077f05d4bdba025e"
+      "sha256": "c1c5cd78240368304ade0dba9a2a0c511524a0d73c40413c299632eeb6cc121d"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "27ab7051adaf539e88be28754681fe39d2a06cd0435a5e91a8aaafaf08b42d66"
+      "sha256": "e9f1a9ebb2dd835619c8621961cde2ce00b738a8c877b6e014ff001836d33942"
     }
   ],
   "parameters": [
@@ -142,7 +142,9 @@
           "id": "style",
           "kind": "StyleModulation",
           "target": "tokenFamily",
-          "requires": [],
+          "requires": [
+            "style.glow.transient"
+          ],
           "dependsOn": []
         }
       ]
@@ -152,7 +154,7 @@
     "token.affine",
     "token.opacity",
     "cluster.affine",
-    "style.glow",
+    "style.glow.transient",
     "line.exit"
   ],
   "lineExit": {

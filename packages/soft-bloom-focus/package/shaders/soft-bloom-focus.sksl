@@ -1,0 +1,30 @@
+uniform shader original;
+uniform shader tightBlur;
+uniform shader wideBloom;
+uniform shader glyph;
+uniform float threshold;
+uniform float bloomIntensity;
+uniform float softMix;
+
+half4 main(float2 coord) {
+    half4 base = original.eval(coord);
+    half4 softAura = tightBlur.eval(coord);
+    half4 wideAura = wideBloom.eval(coord);
+    half coreMask = clamp(glyph.eval(coord).a, 0.0, 1.0);
+
+    half4 combinedAura = softAura * half(0.62) + wideAura * half(0.58);
+    half auraLuma = max(combinedAura.a, max(combinedAura.r, max(combinedAura.g, combinedAura.b)));
+    half gate = half(smoothstep(clamp(threshold * 0.45, 0.0, 0.9), 0.95, float(auraLuma)));
+
+    half3 haloRgb = combinedAura.rgb * gate * half(bloomIntensity);
+    half haloAlpha = clamp(combinedAura.a * gate * half(bloomIntensity) * half(0.75), 0.0, 1.0);
+
+    // Keep text interior crisp while letting soft focus wrap outer contours gently
+    half coreProtect = mix(half(1.0), half(0.18 + 0.35 * clamp(softMix, 0.0, 1.0)), coreMask);
+    half3 softLift = softAura.rgb * half(clamp(softMix, 0.0, 1.0) * 0.45) * coreMask;
+
+    half outAlpha = clamp(base.a + haloAlpha * coreProtect * (1.0 - base.a), 0.0, 1.0);
+    half3 outRgb = base.rgb + haloRgb * coreProtect + softLift;
+    outRgb = clamp(outRgb, half3(0.0), half3(outAlpha));
+    return half4(outRgb, outAlpha);
+}

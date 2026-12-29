@@ -2,35 +2,37 @@
   "slug": "volcanic-obsidian-uv",
   "packageId": "mako.volcanic-obsidian-uv",
   "title": "黑曜岩浆脉络",
-  "subtitle": "Volcanic Obsidian UV",
-  "summary": "深邃玄武岩黑曜石表壳裂开滚烫熔岩脉络的零 C# SDF 文字材质，随扫字进度点燃炽热火山裂隙。",
+  "subtitle": "Volcanic Obsidian",
+  "summary": "深邃玄武岩黑曜石硬壳裂开滚烫熔岩脉络，随扫字点亮炽热火山裂隙与温度渐变，100% 透明一致。",
+  "description": "硬核燃曲风格纯材质：借旋度噪波构建蜿蜒岩浆裂隙并结合玄武岩微法线反光，待唱时呈冷峻黑曜石壳隐隐余烬，演唱扫过裂开暗红至炽白热熔岩脉络，普通与透明导出完全一致。",
   "category": "material",
   "tags": [
-    "黑曜熔岩",
-    "字形SDF",
-    "暗黑燃系",
-    "透明安全"
+    "黑曜石",
+    "岩浆",
+    "熔岩",
+    "燃曲",
+    "零C#"
   ],
   "uses": [
     "material"
   ],
   "looks": [
-    "spark",
     "crimson",
-    "metal"
+    "spark"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": false,
-  "featuredOrder": 27,
+  "featuredOrder": 999,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "重金属",
-    "暗黑摇滚",
-    "Boss 战燃曲"
-  ]
+    "热血燃曲与重型摇滚",
+    "动漫战斗 OP/ED",
+    "暗黑史诗与高能副歌"
+  ],
+  "previewNotes": "推荐在 solid 上预览黑曜岩壳光泽与多阶段高温岩浆裂隙。",
+  "verifiedAt": "2026-12-30"
 }

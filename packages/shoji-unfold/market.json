@@ -3,13 +3,13 @@
   "packageId": "mako.shoji-unfold",
   "title": "障子折扇展合",
   "subtitle": "Shoji Unfold",
-  "summary": "通过文字本体接管与留边折扇切片，将整行歌词如和风障子折扇般立体展开，伴随温暖纸灯微光柔和合拢退场。",
+  "summary": "和风障子纸门与折扇展合转场：留边切片构成奇偶透视纸屏伴随暖黄纸灯晕展开与合拢，演唱驻留期还原无损原字。",
   "category": "controller",
   "tags": [
+    "和风折扇",
+    "留边切片",
     "本体替换",
-    "障子折扇",
-    "和风转场",
-    "留边切片"
+    "暖光纸门"
   ],
   "uses": [
     "transition"
@@ -24,13 +24,13 @@
   },
   "license": "MIT",
   "featured": false,
-  "featuredOrder": 25,
+  "featuredOrder": 33,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
     "和风民谣",
-    "国风抒情",
-    "雅致片尾"
-  ]
+    "叙事抒情",
+    "舞台MV"
+  ],
+  "verifiedAt": "2026-12-30"
 }

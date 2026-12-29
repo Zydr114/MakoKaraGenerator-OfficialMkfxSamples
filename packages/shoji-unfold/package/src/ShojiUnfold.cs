@@ -8,12 +8,10 @@ public sealed record ShojiUnfoldData(
     double EnterDurationMs,
     double ExitSlidePx,
     double PaddingPx,
-    double LiftPx,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    GlowValue? WarmGlow) : PreparedEffect;
 
 public sealed class ShojiUnfold : IPureKaraokeEffect<ShojiUnfoldData>, IPureVisualEffect<ShojiUnfoldData>
 {
-    private const int GlowSteps = 32;
     private const long ExitDurationUs = 650_000L;
 
     public ShojiUnfoldData Declare(DeclareContext source)
@@ -22,29 +20,22 @@ public sealed class ShojiUnfold : IPureKaraokeEffect<ShojiUnfoldData>, IPureVisu
         double enterDurationMs = Math.Clamp(source.Parameters.GetNumber("enterDurationMs"), 150.0, 1500.0);
         double exitSlidePx = source.Parameters.GetNumber("exitSlidePx");
         double paddingPx = Math.Clamp(source.Parameters.GetNumber("paddingPx"), 16.0, 140.0);
-        double liftPx = source.Parameters.GetNumber("liftPx");
         double glowBlurPx = source.Parameters.GetNumber("glowBlurPx");
-        double glowOpacity = source.Parameters.GetNumber("glowOpacity");
+        double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
         ColorRgba accentColor = source.Parameters.GetColor("accentColor");
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0 && glowOpacity > 0.0)
-        {
-            var builder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                builder.Add(new GlowValue(accentColor, Math.Clamp(glowOpacity * t, 0.0, 1.0), glowBlurPx, spreadPx: 1.2 * t));
-            }
-            glowTable = builder.MoveToImmutable();
-        }
+        GlowValue? warmGlow = glowBlurPx > 0.0 && glowOpacity > 0.0
+            ? new GlowValue(accentColor, glowOpacity, glowBlurPx, spreadPx: 1.2)
+            : null;
 
-        return new ShojiUnfoldData(panels, enterDurationMs, exitSlidePx, paddingPx, liftPx, glowTable);
+        return new ShojiUnfoldData(panels, enterDurationMs, exitSlidePx, paddingPx, warmGlow);
     }
 
     public void Evaluate(in TextFrame frame, ShojiUnfoldData data, TextOutput output)
     {
         var loads = frame.LineLoads;
+        var tokens = frame.Presentations.TokensInBinding;
+
         for (int l = 0; l < loads.Length; l++)
         {
             var load = loads[l];
@@ -54,6 +45,19 @@ public sealed class ShojiUnfold : IPureKaraokeEffect<ShojiUnfoldData>, IPureVisu
             if (load.Phase == TextLinePhase.ExitReplica)
             {
                 output.RequestReplacement(load.Target);
+                if (data.WarmGlow is not null)
+                {
+                    double exitP = Math.Clamp(load.ExitProgress, 0.0, 1.0);
+                    double gw = Math.Sin(exitP * Math.PI) * Math.Clamp(1.0 - exitP, 0.0, 1.0);
+                    if (gw > 0.02)
+                    {
+                        for (int i = 0; i < tokens.Length; i++)
+                        {
+                            if (tokens[i].BindingId == load.Line.BindingId)
+                                output.AddGlow(tokens[i].WithRuby, TextState.Both, data.WarmGlow, gw);
+                        }
+                    }
+                }
                 continue;
             }
 
@@ -61,49 +65,20 @@ public sealed class ShojiUnfold : IPureKaraokeEffect<ShojiUnfoldData>, IPureVisu
             if (enterU < 1.0)
             {
                 output.RequestReplacement(load.Target);
-            }
-        }
-
-        var tokens = frame.Presentations.TokensInBinding;
-        var geometries = frame.Geometry;
-
-        for (int i = 0; i < tokens.Length; i++)
-        {
-            var token = tokens[i];
-            var load = frame.GeometryIndex.GetLineLoad(token.BindingId);
-            if (load is null || load.Phase == TextLinePhase.ExitReplica)
-                continue;
-
-            double enterU = Animation.Enter(frame.TimeUs, load.RevealTimeUs, data.EnterDurationMs);
-            if (enterU < 1.0)
-                continue;
-
-            if (!token.Performance.IsCurrent || token.Performance.Progress is not { } progress)
-                continue;
-
-            double envelope = Math.Sin(Math.Clamp(progress, 0.0, 1.0) * Math.PI);
-            if (envelope <= 1e-4)
-                continue;
-
-            for (int g = 0; g < geometries.Length; g++)
-            {
-                var geometry = geometries[g];
-                if (geometry.WithRuby != token.WithRuby || !geometry.BaseGeometry.CanTransformIndependently)
-                    continue;
-
-                double scale = Math.Max(0.05, 1.0 + 0.045 * envelope);
-                Point2 pivot = geometry.BaseGeometry.AdvanceBounds.Center;
-                output.AppendTransform(
-                    token.WithRuby,
-                    Affine2.Translation(0.0, -data.LiftPx * envelope).Compose(Affine2.ScaleAt(scale, pivot)));
-
-                if (!data.GlowTable.IsEmpty)
+                if (data.WarmGlow is not null && enterU > 0.02)
                 {
-                    int bucket = Math.Clamp((int)Math.Round(envelope * GlowSteps), 1, GlowSteps);
-                    output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
+                    double gw = Math.Sin(enterU * Math.PI);
+                    if (gw > 0.02)
+                    {
+                        for (int i = 0; i < tokens.Length; i++)
+                        {
+                            if (tokens[i].BindingId == load.Line.BindingId)
+                                output.AddGlow(tokens[i].WithRuby, TextState.Both, data.WarmGlow, gw);
+                        }
+                    }
                 }
-                break;
             }
+            // Singing dwell (enterU >= 1.0): 100% pass-through original text style!
         }
     }
 
@@ -145,7 +120,7 @@ public sealed class ShojiUnfold : IPureKaraokeEffect<ShojiUnfoldData>, IPureVisu
                 double enterP = Animation.Enter(frame.TimeUs, revealUs, data.EnterDurationMs);
                 double ease = Ease.OutCubic(enterP);
                 fold = Math.Max(0.06, 0.06 + 0.94 * ease);
-                alpha = Math.Clamp(0.20 + enterP * 1.15, 0.0, 1.0);
+                alpha = enterP <= 0.0 ? 0.0 : Math.Clamp(enterP * 1.35, 0.0, 1.0);
                 slideX = 0.0;
                 slideY = 10.0 * (1.0 - ease);
             }

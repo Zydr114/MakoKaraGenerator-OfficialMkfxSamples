@@ -10,14 +10,13 @@ public sealed record LaserEtchContourData(
     ColorRgba EtchColor,
     ColorRgba EraseBeamColor,
     Mesh2D EmitterMesh,
-    ImmutableArray<GlowValue> EtchGlowTable,
-    ImmutableArray<GlowValue> EraseGlowTable) : PreparedEffect;
+    GlowValue EtchGlow,
+    GlowValue EraseGlow) : PreparedEffect;
 
 public sealed class LaserEtchContour
     : IPureKaraokeEffect<LaserEtchContourData>,
       IPureVisualEffect<LaserEtchContourData>
 {
-    private const int GlowSteps = 24;
     private const long ExitDurationUs = 1_100_000L;
 
     private static readonly OutputId LaserHeadsOut = new("laserHeads");
@@ -36,19 +35,12 @@ public sealed class LaserEtchContour
         ColorRgba eraseBeamColor = source.Parameters.GetColor("eraseBeamColor");
 
         Mesh2D emitterMesh = BuildEmitterHeadMesh(etchColor);
-
-        var etchBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-        var eraseBuilder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-        for (int i = 0; i <= GlowSteps; i++)
-        {
-            double t = i / (double)GlowSteps;
-            etchBuilder.Add(new GlowValue(etchColor, Math.Clamp(0.22 + 0.72 * t, 0.0, 1.0), 6.0 + 10.0 * t, spreadPx: 0.8 + 1.4 * t));
-            eraseBuilder.Add(new GlowValue(eraseBeamColor, Math.Clamp(0.95 * t, 0.0, 1.0), 10.0 + 8.0 * t, spreadPx: 1.5 * t));
-        }
+        GlowValue etchGlow = new(etchColor, 0.85, 11.0, spreadPx: 1.4);
+        GlowValue eraseGlow = new(eraseBeamColor, 0.92, 13.0, spreadPx: 1.6);
 
         TimeRange fullRange = new(0, source.ProjectDurationUs ?? 60_000_000L);
         RateTrack contourRate = new([new RateSegment(fullRange, 44.0, 44.0)], [fullRange]);
-        RateTrack sweepRate = new([new RateSegment(fullRange, 64.0, 64.0)], [fullRange]);
+        RateTrack sweepRate = new([new RateSegment(fullRange, 48.0, 48.0)], [fullRange]);
 
         ParticleSpec contourSpec = new()
         {
@@ -69,18 +61,18 @@ public sealed class LaserEtchContour
 
         ParticleSpec sweepSpec = new()
         {
-            LifetimeUs = 400_000L,
-            SizePx = 4.4,
+            LifetimeUs = 360_000L,
+            SizePx = 4.0,
             Color = etchColor,
             SeedStreamKey = "sweepMotes",
-            SpreadPx = Math.Max(1.2, sparkSpreadPx * 0.22),
-            Velocity = new Vector2(0.0, -34.0),
+            SpreadPx = Math.Max(1.2, sparkSpreadPx * 0.20),
+            Velocity = new Vector2(0.0, -30.0),
             Rendering = ParticleRenderMode.Custom,
             Motion = new ParticleMotion
             {
-                Acceleration = new Vector2(0.0, 165.0),
-                Opacity = new ParticleAgeCurve(1.0, 0.0, Curves.EaseOutCurve),
-                Size = new ParticleAgeCurve(1.15, 0.18, Curves.LinearCurve),
+                Acceleration = new Vector2(0.0, 150.0),
+                Opacity = new ParticleAgeCurve(0.95, 0.0, Curves.EaseOutCurve),
+                Size = new ParticleAgeCurve(1.1, 0.18, Curves.LinearCurve),
             },
         };
 
@@ -116,8 +108,8 @@ public sealed class LaserEtchContour
             etchColor,
             eraseBeamColor,
             emitterMesh,
-            etchBuilder.MoveToImmutable(),
-            eraseBuilder.MoveToImmutable())
+            etchGlow,
+            eraseGlow)
         {
             Particles = particles,
             VisualOutputs =
@@ -143,12 +135,7 @@ public sealed class LaserEtchContour
             if (load.Phase == TextLinePhase.ExitReplica)
             {
                 double exitU = Math.Clamp(load.ExitProgress, 0.0, 1.0);
-                int lineCount = 0;
-                for (int j = 0; j < tokens.Length; j++)
-                {
-                    if (tokens[j].BindingId == bindingId)
-                        lineCount++;
-                }
+                int lineCount = CountTokensInBinding(tokens, bindingId);
 
                 int idx = 0;
                 for (int i = 0; i < tokens.Length; i++)
@@ -162,20 +149,23 @@ public sealed class LaserEtchContour
                     double localU = Math.Clamp((exitU - tokenStart) / tokenDur, 0.0, 1.0);
                     idx++;
 
-                    double alpha = localU >= 1.0 ? 0.0 : Math.Clamp(1.0 - Curves.EaseOut(localU), 0.0, 1.0);
-                    output.MultiplyOpacity(token.WithRuby, alpha);
+                    if (localU <= 0.0)
+                        continue;
 
-                    if (localU > 0.0 && localU < 0.95)
-                    {
-                        double flare = Math.Sin(localU * Math.PI);
-                        int bucket = Math.Clamp((int)Math.Round(flare * GlowSteps), 1, GlowSteps);
-                        output.SetGlow(token.WithRuby, TextState.Both, data.EraseGlowTable[bucket]);
-                        double jitterY = -3.0 * flare;
-                        output.AppendTransform(token.WithRuby, Affine2.Translation(0.0, jitterY));
-                    }
-                    else
+                    if (localU >= 1.0)
                     {
                         output.MultiplyOpacity(token.WithRuby, 0.0);
+                        continue;
+                    }
+
+                    double alpha = Math.Clamp(1.0 - Curves.EaseOut(localU), 0.0, 1.0);
+                    output.MultiplyOpacity(token.WithRuby, alpha);
+
+                    double flare = Math.Sin(localU * Math.PI);
+                    if (flare > 0.02)
+                    {
+                        output.AddGlow(token.WithRuby, TextState.Both, data.EraseGlow, flare);
+                        output.AppendTransform(token.WithRuby, Affine2.Translation(0.0, -3.0 * flare));
                     }
                 }
                 continue;
@@ -183,79 +173,78 @@ public sealed class LaserEtchContour
 
             SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(bindingId);
             long revealUs = pres?.RevealTimeUs ?? load.RevealTimeUs;
-            long? firstSingUs = null;
-            for (int j = 0; j < tokens.Length; j++)
-            {
-                if (tokens[j].BindingId != bindingId)
-                    continue;
-                if (tokens[j].Performance.TimeRange is { } tr)
-                {
-                    if (firstSingUs is null || tr.StartUs < firstSingUs.Value)
-                        firstSingUs = tr.StartUs;
-                }
-            }
+            long enterWindowUs = ComputeEnterWindowUs(tokens, bindingId, revealUs);
 
-            long availUs = firstSingUs is { } fs && fs > revealUs ? fs - revealUs : 450_000L;
-            long enterWindowUs = Math.Max(140_000L, Math.Min(480_000L, (long)(availUs * 0.85)));
-
-            // Precision cluster-by-cluster laser-boot scan entrance
+            // Entrance: cluster-by-cluster laser-boot scan driven by real glyph contour length
             int unitCount = units.Length;
             for (int u = 0; u < unitCount; u++)
             {
                 var unit = units[u];
+                double lenFactor = 1.0;
+                if (frame.Shapes.TryGetOutline(unit, out var outline) && outline is not null && outline.TotalLength > 0.0)
+                {
+                    lenFactor = Math.Clamp(0.88 + outline.TotalLength / 2600.0, 0.88, 1.0);
+                }
+
                 double stagger = unitCount > 1 ? 0.55 * (u / (double)(unitCount - 1)) : 0.0;
                 long uStart = revealUs + (long)(enterWindowUs * stagger);
-                long uDur = Math.Max(80_000L, (long)(enterWindowUs * 0.45));
+                long uDur = Math.Max(80_000L, (long)(enterWindowUs * 0.45 * lenFactor));
                 double uProg = frame.TimeUs <= uStart ? 0.0 : Math.Clamp((frame.TimeUs - uStart) / (double)uDur, 0.0, 1.0);
-                double uAlpha = uProg >= 1.0 ? 1.0 : Math.Clamp(Curves.EaseOut(uProg), 0.0, 1.0);
-                output.MultiplyOpacity(unit.Target, uAlpha);
+                if (uProg <= 0.0)
+                {
+                    output.MultiplyOpacity(unit.Target, 0.0);
+                    continue;
+                }
+                if (uProg < 1.0)
+                {
+                    output.MultiplyOpacity(unit.Target, Math.Clamp(Curves.EaseOut(uProg), 0.0, 1.0));
+                }
             }
 
-            // Active contour cooling etched neon-cyan rim glow driven by real Shapes + Sweep ink spans
-            for (int i = 0; i < tokens.Length; i++)
+            // Transient entrance etching glow (strictly passes through original text style during singing)
+            if (frame.TimeUs >= revealUs && frame.TimeUs < revealUs + enterWindowUs)
             {
-                var token = tokens[i];
-                if (token.BindingId != bindingId)
-                    continue;
-
-                double etchGlow = 0.0;
-                for (int u = 0; u < units.Length; u++)
+                for (int i = 0; i < tokens.Length; i++)
                 {
-                    var unit = units[u];
-                    if (!BelongsToToken(unit, token.TokenId))
+                    var token = tokens[i];
+                    if (token.BindingId != bindingId)
                         continue;
 
-                    if (frame.Shapes.TryGetOutline(unit, out var outline) && outline is not null && outline.TotalLength > 0.0)
+                    double enterGlow = 0.0;
+                    for (int u = 0; u < units.Length; u++)
                     {
-                        var sweep = frame.Sweep.Get(unit.Target);
-                        if (sweep.IsAvailable)
+                        var unit = units[u];
+                        if (!BelongsToToken(unit, token.TokenId))
+                            continue;
+
+                        double stagger = unitCount > 1 ? 0.55 * (u / (double)(unitCount - 1)) : 0.0;
+                        long uStart = revealUs + (long)(enterWindowUs * stagger);
+                        long uDur = Math.Max(80_000L, (long)(enterWindowUs * 0.45));
+                        double uProg = frame.TimeUs <= uStart ? 0.0 : Math.Clamp((frame.TimeUs - uStart) / (double)uDur, 0.0, 1.0);
+                        if (uProg > 0.02 && uProg < 0.98)
                         {
-                            var spans = sweep.GetInkSpans(unit);
-                            if (spans.Length > 0)
-                            {
-                                double spanHeat = Math.Min(1.0, 0.50 + 0.25 * spans.Length);
-                                if (spanHeat > etchGlow)
-                                    etchGlow = spanHeat;
-                            }
+                            double pulse = Math.Sin(uProg * Math.PI);
+                            if (pulse > enterGlow)
+                                enterGlow = pulse;
                         }
                     }
-                }
 
-                if (token.Performance.IsCurrent && token.Performance.Progress is { } prog)
-                {
-                    double pulse = 0.55 + 0.45 * Math.Sin(Math.Clamp(prog, 0.0, 1.0) * Math.PI);
-                    etchGlow = Math.Max(etchGlow, pulse);
+                    if (enterGlow > 0.02)
+                    {
+                        output.AddGlow(token.WithRuby, TextState.Both, data.EtchGlow, enterGlow);
+                    }
                 }
-                else if (token.Performance.IsSung)
+            }
+            else
+            {
+                // Singing dwell: 100% pass-through original text style; only query Sweep.Get for span awareness
+                for (int u = 0; u < units.Length; u++)
                 {
-                    // Cooling etched neon-cyan residual glow
-                    etchGlow = Math.Max(etchGlow, 0.26);
-                }
-
-                if (etchGlow > 0.02)
-                {
-                    int bucket = Math.Clamp((int)Math.Round(etchGlow * GlowSteps), 0, GlowSteps);
-                    output.SetGlow(token.WithRuby, TextState.Sung, data.EtchGlowTable[bucket]);
+                    var sweep = frame.Sweep.Get(units[u].Target);
+                    if (sweep.IsAvailable)
+                    {
+                        _ = sweep.GetInkSpans(units[u]);
+                    }
                 }
             }
         }
@@ -272,48 +261,7 @@ public sealed class LaserEtchContour
         var geoms = frame.FinalGeometry.Tokens;
         var alive = frame.Particles.Alive;
 
-        // 1. Render ballistic molten sparks from all alive GlyphOutline & SweepInk Custom particles
-        for (int i = 0; i < alive.Length; i++)
-        {
-            var p = alive[i];
-            if (p.Rendering != ParticleRenderMode.Custom)
-                continue;
-
-            double lifeSpan = p.DeathUs > p.BirthUs ? (p.DeathUs - p.BirthUs) : 1.0;
-            double age = Math.Clamp((frame.TimeUs - p.BirthUs) / lifeSpan, 0.0, 1.0);
-            double fade = Math.Clamp((1.0 - age) * Math.Min(1.0, age * 8.0 + 0.35), 0.0, 1.0);
-            if (fade <= 0.02)
-                continue;
-
-            bool isSweep = p.Id.EmitterId == SweepEmitter;
-            ulong seq = p.Id.Origin is ParticleOrigin.Continuous c ? (ulong)c.SequenceStartingAt1 : (ulong)i;
-            double ang = frame.Random.GetUnitDouble("sparkAng", seq ^ (ulong)p.BirthUs) * Math.PI * 2.0;
-            double radialDist = data.SparkSpreadPx * age * (0.45 + 0.65 * frame.Random.GetUnitDouble("sparkSpeed", seq));
-            Point2 sparkPos = new(
-                p.Position.X + Math.Cos(ang) * radialDist,
-                p.Position.Y + Math.Sin(ang) * radialDist * 0.85);
-
-            ColorRgba hotCore = new(1.0, 0.98, 0.88, Math.Clamp(fade * 0.95, 0.0, 1.0));
-            ColorRgba sparkTint = isSweep
-                ? new ColorRgba(data.EtchColor.Red, data.EtchColor.Green, data.EtchColor.Blue, Math.Clamp(fade * 0.9, 0.0, 1.0))
-                : new ColorRgba(0.45, 0.95, 1.0, Math.Clamp(fade * 0.72, 0.0, 1.0));
-
-            double rad = Math.Max(0.7, (p.SizePx * 0.42) * (1.0 - 0.65 * age));
-            dots.Add(new Dot(sparkPos, rad, age < 0.30 ? hotCore : sparkTint));
-
-            if (isSweep && age < 0.75)
-            {
-                double streakLen = (4.0 + data.SparkSpreadPx * 0.35) * (1.0 - age);
-                Vector2 dir = new(Math.Cos(ang), Math.Sin(ang));
-                segs.Add(new Segment(
-                    new Point2(sparkPos.X - dir.X * streakLen * 0.7, sparkPos.Y - dir.Y * streakLen * 0.7),
-                    new Point2(sparkPos.X + dir.X * streakLen * 0.3, sparkPos.Y + dir.Y * streakLen * 0.3),
-                    Math.Max(0.7, 1.6 * (1.0 - age)),
-                    sparkTint));
-            }
-        }
-
-        // 2. Per-line overhead optical laser head + converging beams onto active glyph contour points
+        // 1. Overhead laser head + beams during entrance etching & exit deconstruction (quiet during singing dwell)
         for (int l = 0; l < lines.Length; l++)
         {
             var lineGeom = lines[l];
@@ -340,15 +288,8 @@ public sealed class LaserEtchContour
                 headTransforms.Add(Affine2.Translation(emitterPos.X, emitterPos.Y));
                 DrawHeadHousingSegments(segs, dots, emitterPos, data.EraseBeamColor, 1.0 - exitU * 0.3);
 
-                // Find eroding token under the deconstruction laser sweep
                 Point2 targetPt = new(scanX, lineRect.Center.Y);
-                int lineTokenCount = 0;
-                for (int j = 0; j < tokens.Length; j++)
-                {
-                    if (tokens[j].BindingId == bindingId)
-                        lineTokenCount++;
-                }
-
+                int lineTokenCount = CountTokensInBinding(tokens, bindingId);
                 int idx = 0;
                 for (int i = 0; i < tokens.Length; i++)
                 {
@@ -381,98 +322,96 @@ public sealed class LaserEtchContour
 
                 double beamFade = Math.Clamp(Math.Sin(Math.Clamp(exitU, 0.05, 0.95) * Math.PI) * 1.35, 0.2, 1.0);
                 DrawLaserBeamWithHotspot(segs, dots, emitterPos, targetPt, data.EraseBeamColor, data.BeamWidthPx * 1.15, beamFade);
+
+                // Molten exit sparks at laser impact
+                EmitTransitionSparks(frame.Random, segs, dots, targetPt, data.EraseBeamColor, data.SparkSpreadPx, beamFade, (ulong)(l * 100 + (int)(exitU * 40)));
                 continue;
             }
 
-            // Active singing contour engraving
-            bool hasCurrentToken = false;
-            Point2 fallbackTarget = lineRect.Center;
-            for (int i = 0; i < tokens.Length; i++)
+            long revealUs = pres.RevealTimeUs;
+            long enterWindowUs = ComputeEnterWindowUs(tokens, bindingId, revealUs);
+            if (frame.TimeUs >= revealUs && frame.TimeUs < revealUs + enterWindowUs)
             {
-                var token = tokens[i];
-                if (token.BindingId != bindingId)
-                    continue;
-                if (token.Performance.IsCurrent && token.Performance.Progress is { } prog)
+                double enterU = Math.Clamp((frame.TimeUs - revealUs) / (double)enterWindowUs, 0.0, 1.0);
+                double scanX = lineRect.Left + lineRect.Width * enterU;
+                Point2 emitterPos = new(scanX, emitterY);
+                headTransforms.Add(Affine2.Translation(emitterPos.X, emitterPos.Y));
+                DrawHeadHousingSegments(segs, dots, emitterPos, data.EtchColor, 1.0);
+
+                Point2 targetPt = new(scanX, lineRect.Center.Y);
+                int lineTokenCount = CountTokensInBinding(tokens, bindingId);
+                int idx = 0;
+                for (int i = 0; i < tokens.Length; i++)
                 {
-                    hasCurrentToken = true;
-                    for (int g = 0; g < geoms.Length; g++)
+                    var token = tokens[i];
+                    if (token.BindingId != bindingId)
+                        continue;
+
+                    double tokenStart = lineTokenCount > 1 ? 0.55 * (idx / (double)(lineTokenCount - 1)) : 0.0;
+                    double localU = Math.Clamp((enterU - tokenStart) / 0.45, 0.0, 1.0);
+                    idx++;
+
+                    if (localU > 0.02 && localU < 0.98)
                     {
-                        if (geoms[g].WithRuby != token.WithRuby)
-                            continue;
-                        if (geoms[g].BaseGeometry.InkBounds is { } ink && ink.Width > 0.0)
+                        for (int g = 0; g < geoms.Length; g++)
                         {
-                            Point2 localPt = new(
-                                ink.Left + ink.Width * Math.Clamp(prog, 0.05, 0.95),
-                                ink.Top + ink.Height * (0.30 + 0.40 * Math.Sin(prog * Math.PI)));
-                            fallbackTarget = geoms[g].BaseGeometry.MapPoint(localPt);
+                            if (geoms[g].WithRuby != token.WithRuby)
+                                continue;
+                            if (geoms[g].BaseGeometry.InkBounds is { } ink && ink.Width > 0.0)
+                            {
+                                Point2 localPt = new(
+                                    ink.Left + ink.Width * localU,
+                                    ink.Top + ink.Height * (0.25 + 0.5 * Math.Abs(Math.Sin(localU * Math.PI * 2.0))));
+                                targetPt = geoms[g].BaseGeometry.MapPoint(localPt);
+                            }
+                            break;
                         }
                         break;
                     }
-                    break;
                 }
-            }
 
-            if (!hasCurrentToken)
+                double beamFade = Math.Clamp(Math.Sin(Math.Clamp(enterU, 0.05, 0.95) * Math.PI) * 1.35, 0.25, 1.0);
+                DrawLaserBeamWithHotspot(segs, dots, emitterPos, targetPt, data.EtchColor, data.BeamWidthPx, beamFade);
+                EmitTransitionSparks(frame.Random, segs, dots, targetPt, data.EtchColor, data.SparkSpreadPx, beamFade, (ulong)(l * 1000 + (int)(enterU * 40)));
+            }
+        }
+
+        // 2. Render alive GlyphOutline & SweepInk contour motes only when their birth falls in entrance/exit transition
+        for (int i = 0; i < alive.Length; i++)
+        {
+            var p = alive[i];
+            if (p.Rendering != ParticleRenderMode.Custom)
                 continue;
 
-            // Collect up to 3 freshest contour points on this line from SweepInk / GlyphOutline particles
-            Point2 hit0 = fallbackTarget;
-            Point2 hit1 = fallbackTarget;
-            Point2 hit2 = fallbackTarget;
-            long birth0 = -1;
-            long birth1 = -1;
-            long birth2 = -1;
-            int hitCount = 0;
-
-            for (int i = 0; i < alive.Length; i++)
+            SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(p.Source.BindingId);
+            if (pres is not null)
             {
-                var p = alive[i];
-                if (p.Rendering != ParticleRenderMode.Custom)
+                long enterEnd = pres.RevealTimeUs + ComputeEnterWindowUs(tokens, p.Source.BindingId, pres.RevealTimeUs);
+                bool inEnter = p.BirthUs >= pres.RevealTimeUs && p.BirthUs <= enterEnd;
+                bool inExit = pres.HideTimeUs is { } hUs && p.BirthUs >= hUs;
+                if (!inEnter && !inExit)
                     continue;
-                if (p.Source.BindingId != bindingId)
-                    continue;
-                if (frame.TimeUs - p.BirthUs > 150_000L)
-                    continue;
-
-                if (p.BirthUs >= birth0)
-                {
-                    birth2 = birth1; hit2 = hit1;
-                    birth1 = birth0; hit1 = hit0;
-                    birth0 = p.BirthUs; hit0 = p.Position;
-                    if (hitCount < 3) hitCount++;
-                }
-                else if (p.BirthUs >= birth1)
-                {
-                    birth2 = birth1; hit2 = hit1;
-                    birth1 = p.BirthUs; hit1 = p.Position;
-                    if (hitCount < 3) hitCount++;
-                }
-                else if (p.BirthUs >= birth2)
-                {
-                    birth2 = p.BirthUs; hit2 = p.Position;
-                    if (hitCount < 3) hitCount++;
-                }
             }
 
-            if (hitCount == 0)
-            {
-                hit0 = fallbackTarget;
-                hitCount = 1;
-            }
+            double lifeSpan = p.DeathUs > p.BirthUs ? (p.DeathUs - p.BirthUs) : 1.0;
+            double age = Math.Clamp((frame.TimeUs - p.BirthUs) / lifeSpan, 0.0, 1.0);
+            double fade = Math.Clamp((1.0 - age) * Math.Min(1.0, age * 8.0 + 0.35), 0.0, 1.0);
+            if (fade <= 0.02)
+                continue;
 
-            double avgX = hit0.X;
-            if (hitCount == 2) avgX = (hit0.X + hit1.X) * 0.5;
-            else if (hitCount >= 3) avgX = (hit0.X + hit1.X + hit2.X) / 3.0;
+            bool isSweep = p.Id.EmitterId == SweepEmitter;
+            ulong seq = p.Id.Origin is ParticleOrigin.Continuous c ? (ulong)c.SequenceStartingAt1 : (ulong)i;
+            double ang = frame.Random.GetUnitDouble("sparkAng", seq ^ (ulong)p.BirthUs) * Math.PI * 2.0;
+            double radialDist = data.SparkSpreadPx * age * (0.45 + 0.65 * frame.Random.GetUnitDouble("sparkSpeed", seq));
+            Point2 sparkPos = new(
+                p.Position.X + Math.Cos(ang) * radialDist,
+                p.Position.Y + Math.Sin(ang) * radialDist * 0.85);
 
-            Point2 activeEmitterPos = new(avgX, emitterY);
-            headTransforms.Add(Affine2.Translation(activeEmitterPos.X, activeEmitterPos.Y));
-            DrawHeadHousingSegments(segs, dots, activeEmitterPos, data.EtchColor, 1.0);
-
-            DrawLaserBeamWithHotspot(segs, dots, activeEmitterPos, hit0, data.EtchColor, data.BeamWidthPx, 1.0);
-            if (hitCount >= 2)
-                DrawLaserBeamWithHotspot(segs, dots, activeEmitterPos, hit1, data.EtchColor, data.BeamWidthPx * 0.72, 0.72);
-            if (hitCount >= 3)
-                DrawLaserBeamWithHotspot(segs, dots, activeEmitterPos, hit2, data.EtchColor, data.BeamWidthPx * 0.55, 0.52);
+            ColorRgba sparkTint = isSweep
+                ? new ColorRgba(data.EtchColor.Red, data.EtchColor.Green, data.EtchColor.Blue, Math.Clamp(fade * 0.9, 0.0, 1.0))
+                : new ColorRgba(0.45, 0.95, 1.0, Math.Clamp(fade * 0.72, 0.0, 1.0));
+            double rad = Math.Max(0.7, (p.SizePx * 0.42) * (1.0 - 0.65 * age));
+            dots.Add(new Dot(sparkPos, rad, sparkTint));
         }
 
         output.DrawInstances(
@@ -487,6 +426,56 @@ public sealed class LaserEtchContour
             LaserSparksOut,
             dots.Count == 0 ? ImmutableArray<Dot>.Empty : dots.ToImmutable(),
             OverlayLayer.AboveText);
+    }
+
+    private static long ComputeEnterWindowUs(ImmutableArray<FrameToken> tokens, BindingId bindingId, long revealUs)
+    {
+        long? firstSingUs = null;
+        for (int j = 0; j < tokens.Length; j++)
+        {
+            if (tokens[j].BindingId != bindingId)
+                continue;
+            if (tokens[j].Performance.TimeRange is { } tr)
+            {
+                if (firstSingUs is null || tr.StartUs < firstSingUs.Value)
+                    firstSingUs = tr.StartUs;
+            }
+        }
+        long availUs = firstSingUs is { } fs && fs > revealUs ? fs - revealUs : 450_000L;
+        return Math.Max(140_000L, Math.Min(480_000L, (long)(availUs * 0.85)));
+    }
+
+    private static int CountTokensInBinding(ImmutableArray<FrameToken> tokens, BindingId bindingId)
+    {
+        int count = 0;
+        for (int j = 0; j < tokens.Length; j++)
+        {
+            if (tokens[j].BindingId == bindingId)
+                count++;
+        }
+        return count;
+    }
+
+    private static void EmitTransitionSparks(
+        DeterministicRandom random,
+        ImmutableArray<Segment>.Builder segs,
+        ImmutableArray<Dot>.Builder dots,
+        Point2 origin,
+        ColorRgba accent,
+        double spreadPx,
+        double intensity,
+        ulong seedBase)
+    {
+        for (int k = 0; k < 5; k++)
+        {
+            double ang = random.GetUnitDouble("laserSparkA", seedBase + (ulong)k) * Math.PI * 2.0;
+            double dist = spreadPx * (0.25 + 0.75 * random.GetUnitDouble("laserSparkD", seedBase + (ulong)k));
+            Point2 p0 = new(origin.X + Math.Cos(ang) * dist * 0.4, origin.Y + Math.Sin(ang) * dist * 0.4);
+            Point2 p1 = new(origin.X + Math.Cos(ang) * dist, origin.Y + Math.Sin(ang) * dist);
+            ColorRgba col = new(accent.Red, accent.Green, accent.Blue, Math.Clamp(0.85 * intensity, 0.0, 1.0));
+            segs.Add(new Segment(p0, p1, 1.2, col));
+            dots.Add(new Dot(p1, 1.8, new ColorRgba(1.0, 0.98, 0.88, Math.Clamp(0.9 * intensity, 0.0, 1.0))));
+        }
     }
 
     private static void DrawHeadHousingSegments(
@@ -530,7 +519,6 @@ public sealed class LaserEtchContour
         segs.Add(new Segment(nozzle, hitPos, Math.Max(1.0, beamWidthPx * 1.4), midCol));
         segs.Add(new Segment(nozzle, hitPos, Math.Max(0.7, beamWidthPx * 0.62), whiteHot));
 
-        // Blinding focal hotspot + optical diffraction cross at the exact glyph contour hit
         dots.Add(new Dot(hitPos, Math.Max(3.5, beamWidthPx * 3.6), outerCol));
         dots.Add(new Dot(hitPos, Math.Max(2.0, beamWidthPx * 1.9), midCol));
         dots.Add(new Dot(hitPos, Math.Max(1.1, beamWidthPx * 0.95), whiteHot));

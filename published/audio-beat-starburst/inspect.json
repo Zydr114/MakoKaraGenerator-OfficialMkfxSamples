@@ -1,0 +1,207 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.audio-beat-starburst",
+  "name": "音拍星震跃尘",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:28d38566c7f948fb1db7ae1cb613fc2d596e39e25e504997755e0ed5004ed117",
+  "archiveSizeBytes": 7071,
+  "archiveSha256": "8b8250b0f444d1e78b36c921f152d1b038ce992218e736e095e19409e0e84012",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "particles.burst",
+    "particles.sources.v2",
+    "timeline.index",
+    "audio.rhythm",
+    "audio.spectrum",
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [
+    {
+      "id": "beat-starburst",
+      "kind": "burst",
+      "maxLifetimeUs": 880000
+    },
+    {
+      "id": "ambient-stardust",
+      "kind": "burst",
+      "maxLifetimeUs": 4600000
+    },
+    {
+      "id": "token-stardust",
+      "kind": "burst",
+      "maxLifetimeUs": 2400000
+    }
+  ],
+  "exports": [
+    {
+      "id": "audio-beat-starburst",
+      "kind": "controller",
+      "name": "音拍星震跃尘",
+      "entryType": "AudioBeatStarburst",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "burstCount",
+        "fallbackBpm",
+        "sensitivity",
+        "burstRadiusPx",
+        "bassColor",
+        "trebleColor"
+      ],
+      "outputs": [
+        {
+          "id": "beat-starburst",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "particles.sources.v2",
+            "audio.rhythm"
+          ]
+        },
+        {
+          "id": "ambient-stardust",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "token-stardust",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "timeline.index"
+          ]
+        },
+        {
+          "id": "rays-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments",
+            "audio.spectrum",
+            "audio.rhythm"
+          ]
+        },
+        {
+          "id": "rays-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments",
+            "audio.spectrum",
+            "audio.rhythm"
+          ]
+        },
+        {
+          "id": "dust-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots",
+            "audio.spectrum",
+            "audio.rhythm"
+          ]
+        },
+        {
+          "id": "dust-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots",
+            "audio.spectrum",
+            "audio.rhythm"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 18,
+      "id": "burstCount",
+      "label": "爆星颗粒数",
+      "max": 36,
+      "min": 6,
+      "type": "integer",
+      "unit": "颗"
+    },
+    {
+      "default": 120.0,
+      "id": "fallbackBpm",
+      "label": "备用 BPM",
+      "max": 200.0,
+      "min": 60.0,
+      "type": "number",
+      "unit": "BPM"
+    },
+    {
+      "default": 1.0,
+      "id": "sensitivity",
+      "label": "节拍灵敏度",
+      "max": 2.0,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 115.0,
+      "id": "burstRadiusPx",
+      "label": "星尘扩散径",
+      "max": 260.0,
+      "min": 40.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": {
+        "a": 0.96,
+        "b": 1.0,
+        "g": 0.88,
+        "r": 0.42
+      },
+      "id": "bassColor",
+      "label": "低频星震色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 0.92,
+        "b": 0.94,
+        "g": 0.62,
+        "r": 1.0
+      },
+      "id": "trebleColor",
+      "label": "高频星尘色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 343,
+      "sha256": "7c0c9ad065fe8a4d477239950d851014fa3492c8435407d810e97d5b34b36235"
+    },
+    {
+      "path": "src/AudioBeatStarburst.cs",
+      "role": "csharp",
+      "sizeBytes": 22483,
+      "sha256": "c1c029236802b7016892e04b86ceeaa19d254e336af07f2fe94ca8dbed3cbbfd"
+    }
+  ],
+  "readme": "# 音拍星震跃尘 (Audio Beat Starburst)\n\nSDK 2.7/2.10 音画节拍粒子效果包。平时在歌词周围轻盈飘浮细碎星尘；当主音轨 `RhythmEmissionPlan` (`EmitterSource.AudioBeat`) 捕获真实节拍时立即迸发放射星芒、星震冲击环与跃动星尘，并在无音轨分析时按 `fallbackBpm` 自动平滑兜底。\n"
+}

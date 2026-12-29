@@ -1,0 +1,38 @@
+{
+  "slug": "iridescent-organza",
+  "packageId": "mako.iridescent-organza",
+  "title": "虹彩欧根纱",
+  "subtitle": "Iridescent Organza",
+  "summary": "轻盈珠光欧根纱材质，兼具双色细密纱网、交叠流动纱褶与青粉薰衣草薄膜虹彩，100% 透明安全。",
+  "category": "material",
+  "tags": [
+    "文字材质",
+    "欧根纱",
+    "虹彩",
+    "梦幻",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "silk",
+    "prism",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 43,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "梦幻流行",
+    "偶像抒情",
+    "CityPop",
+    "少女幻想"
+  ],
+  "verifiedAt": "2026-12-30"
+}

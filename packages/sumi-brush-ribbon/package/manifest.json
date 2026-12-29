@@ -9,12 +9,12 @@
     {
       "path": "src/SumiBrushRibbon.cs",
       "role": "csharp",
-      "sha256": "4b3f1f791ae036fb77e86277bb84679a1bd19fab947786c69f4a383b3968999d"
+      "sha256": "2561f7812516e66ca906b951543973f421dda46c5d51045d5a9c496ac70d0c7e"
     },
     {
       "path": "README.md",
       "role": "asset",
-      "sha256": "6a4bf3c4150af48708f68b0c5eb731484a8477c8007b204e8d4cdff45b6b15e5"
+      "sha256": "996f2d5efa2c37422db033a4d1c05f07a88e07b9a3360d9118f1ec510513d09b"
     }
   ],
   "parameters": [
@@ -22,7 +22,7 @@
       "id": "ribbonWidthPx",
       "type": "number",
       "label": "笔触主带宽度",
-      "default": 28.0,
+      "default": 24.0,
       "min": 8.0,
       "max": 64.0,
       "unit": "px"
@@ -47,7 +47,7 @@
       "id": "peakScale",
       "type": "number",
       "label": "重音缩放",
-      "default": 1.14,
+      "default": 1.05,
       "min": 1.0,
       "max": 1.6
     },
@@ -55,7 +55,7 @@
       "id": "glowBlurPx",
       "type": "number",
       "label": "墨晕光半径",
-      "default": 12.0,
+      "default": 7.0,
       "min": 0.0,
       "max": 36.0,
       "unit": "px"

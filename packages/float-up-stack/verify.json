@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "float-up-stack",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "midnight-silk" },
+      "overrides": {}
+    },
+    {
+      "name": "ja-standard-handoff",
+      "exportId": "float-up-stack",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-standard",
+      "background": "midnight-silk",
+      "timesMs": [2080, 2240, 3250, 5080, 5250, 5480],
+      "overrides": {}
+    }
+  ]
+}

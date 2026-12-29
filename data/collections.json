@@ -1,5 +1,33 @@
 [
 	{
+		"id": "everyday-essentials",
+		"title": "日常高频百搭底座",
+		"summary": "覆盖现代 MV 与日常歌词剪辑最高频的淡入裁切、Utopia 瞬弹、柔焦衬带与清爽微渐变，透明安全可自由叠用。",
+		"slugs": [
+			"directional-fade",
+			"baseline-mask-rise",
+			"pop-scale-emphasis",
+			"wave-scale-emphasis",
+			"soft-bloom-focus",
+			"backdrop-soft-ribbon",
+			"sleek-satin-gradient",
+			"scanline-star"
+		]
+	},
+	{
+		"id": "backdrop-optics",
+		"title": "背景交互光学材质",
+		"summary": "零 C# 纯材质实时采样下层画面：液态玻璃凸镜折射、雾面毛玻、雨窗水滴、阴阳智能反色、彩窗焦散与环境光感烫金。",
+		"slugs": [
+			"liquid-glass-refraction",
+			"frosted-acrylic-glass",
+			"rain-window-glass",
+			"backdrop-smart-invert",
+			"stained-glass-caustics",
+			"ambient-metallic-foil"
+		]
+	},
+	{
 		"id": "sdk-210-flagships",
 		"title": "SDK 2.10 旗舰演出",
 		"summary": "集中展示 SDK 2.10 字形轮廓、留边切片本体接管、慢门残影与多采样快门模糊等新代际能力。",
@@ -7,6 +35,9 @@
 			"contour-flame-ignition",
 			"glass-shatter-exit",
 			"laser-etch-contour",
+			"mint-stroke-recall",
+			"contour-echo-ripples",
+			"contour-stroke-pulse",
 			"prism-slit-scan",
 			"chrono-afterimage-echo",
 			"kinetic-shutter-whip"
@@ -15,37 +46,59 @@
 	{
 		"id": "oriental-ink-craft",
 		"title": "东方墨韵器物",
-		"summary": "从轮廓循迹描摹、狂草飞白笔触、距离场湿墨晕染到金缮青瓷与和风障子折扇的东方美学。",
+		"summary": "从轮廓循迹描摹、松烟徽墨、狂草飞白笔触、距离场湿墨晕染到金缮青瓷、温润和纸与障子折扇的东方美学。",
 		"slugs": [
 			"outline-calligraphy-reveal",
+			"pine-soot-ink",
 			"sumi-brush-ribbon",
 			"sdf-ink-bleed-edge",
 			"ink-curtain-dissolve",
 			"kintsugi-porcelain-uv",
+			"warm-washi-paper",
 			"shoji-unfold"
 		]
 	},
 	{
 		"id": "optics-and-materials",
-		"title": "光学材质工坊",
-		"summary": "结合局部 UV 与字形距离场 SDF 的全息箔片、液态水银、彩窗焦散、冰霜凝结与宽银幕浮点耀斑。",
+		"title": "工艺质感材质工坊",
+		"summary": "无需背景依赖、100% 透明原生一致的全息箔片、液态水银、温润玉石、柔光丝缎、钢笔彩墨偏光与冰霜凝结。",
 		"slugs": [
 			"anamorphic-cinema-lens",
 			"holographic-foil-uv",
-			"stained-glass-caustics",
 			"liquid-mercury-uv",
+			"celadon-jade-glow",
+			"silk-satin-drape",
+			"sheen-fountain-ink",
 			"sdf-frost-crystallize",
 			"volcanic-obsidian-uv"
 		]
 	},
 	{
+		"id": "ambient-particles",
+		"title": "扫字与四季氛围粒子",
+		"summary": "涵盖扫字樱瓣、星尘细砂、漫天飘雪、萤火虫浮光、散景柔光斑、落叶旋舞与极光雪晶轻尘，零文字侵入。",
+		"slugs": [
+			"scanline-sakura",
+			"stardust-sand-ribbon",
+			"ambient-snowfall-drift",
+			"firefly-meadow-glow",
+			"dreamy-bokeh-orbs",
+			"autumn-leaf-whirl",
+			"aurora-frost-motes",
+			"paper-petal-swarm"
+		]
+	},
+	{
 		"id": "rhythm-and-kinetic",
 		"title": "律动与弹性物理",
-		"summary": "由实时音频频谱、节拍检测与弹性变形链驱动的声波柱阵、波导果冻、海浪潮涌与弹簧弹跳。",
+		"summary": "由实时音频频谱、节拍检测与弹性变形链/网格驱动的声波柱阵、音拍星震、波导果冻、海浪潮涌与凸镜形变。",
 		"slugs": [
 			"audio-equalizer-skyline",
+			"audio-beat-starburst",
+			"beat-pulse-backglow",
 			"gravity-jelly-ripple",
 			"ocean-tide-deformer",
+			"arch-lens-warp",
 			"elastic-spring-bounce",
 			"ruby-orbital-dance",
 			"rubber-hose-swing"

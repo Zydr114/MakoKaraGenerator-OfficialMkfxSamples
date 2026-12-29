@@ -1,0 +1,132 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.beat-pulse-backglow",
+  "name": "拍点节奏底辉",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:0d163a48e6c80631a29e3b3bf97a63f894a9de48f26742b073a7652939fcadbe",
+  "archiveSizeBytes": 4270,
+  "archiveSha256": "a784de8958a6f2c16f17d8e389fd96901a0ded826f6591232ab34fe577e07a49",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "audio.spectrum",
+    "audio.rhythm",
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "beat-pulse-backglow",
+      "kind": "controller",
+      "name": "拍点节奏底辉",
+      "entryType": "BeatPulseBackglow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "glowColor",
+        "pulseGain",
+        "fallbackBpm",
+        "baseGlow"
+      ],
+      "outputs": [
+        {
+          "id": "glow-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glow-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glow-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "glow-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 0.68,
+        "b": 0.68,
+        "g": 0.88,
+        "r": 0.44
+      },
+      "id": "glowColor",
+      "label": "底辉主色",
+      "type": "color"
+    },
+    {
+      "default": 0.55,
+      "id": "pulseGain",
+      "label": "脉冲扩散倍率",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 120.0,
+      "id": "fallbackBpm",
+      "label": "缺省 BPM",
+      "max": 200.0,
+      "min": 60.0,
+      "type": "number",
+      "unit": "BPM"
+    },
+    {
+      "default": 0.28,
+      "id": "baseGlow",
+      "label": "基础常亮辉度",
+      "max": 0.85,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 529,
+      "sha256": "3c2540d7b37df32ab396f7011c12bbe540fd3febfa3344b155f003c40e74aa27"
+    },
+    {
+      "path": "src/BeatPulseBackglow.cs",
+      "role": "csharp",
+      "sizeBytes": 9728,
+      "sha256": "6a3a8e82b312ce13d817356d06069651f81cca19e5a66d59b93a623e7e808a92"
+    }
+  ],
+  "readme": "# 拍点节奏底辉（`mako.beat-pulse-backglow`）\n\n基于 SDK 2.10 `VisualLayer.BehindLine`（`audio.spectrum`、`audio.rhythm`、`visuals.mesh2d`、`visuals.layers.extended`）的音频律动衬底辉光特效。\n\n- 实时读取主音轨低频能量（`Audio.Mix.Band`）与节拍事件（`Audio.Rhythm.Beats`），在歌词正后方生成平滑径向渐隐的低饱和椭圆底辉。\n- 无音轨或静音片段自动平滑切换为基于 `fallbackBpm` 的确定性律动呼吸，100% 透明安全且不侵入文字本体。\n"
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "stardust-fade",
+  "packageId": "mako.stardust-fade",
+  "title": "星尘淡显",
+  "subtitle": "Stardust Fade",
+  "summary": "克制百搭的微光出入场：入退场瞬间在字框内闪烁轻盈细碎星尘微点，演唱驻留期零遮挡零绘制，100% 透明安全。",
+  "category": "controller",
+  "tags": [
+    "星尘微点",
+    "柔淡显隐",
+    "夜间氛围",
+    "零干扰叠加"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "star"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 15,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "星空抒情",
+    "柔美独唱",
+    "夜曲MV"
+  ],
+  "verifiedAt": "2026-12-30"
+}

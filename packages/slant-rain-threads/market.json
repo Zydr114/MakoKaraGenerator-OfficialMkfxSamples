@@ -1,0 +1,38 @@
+{
+  "slug": "slant-rain-threads",
+  "packageId": "mako.slant-rain-threads",
+  "title": "斜雨细丝风幕",
+  "subtitle": "Slant Rain Threads",
+  "summary": "覆盖歌词整行空域的冷峻斜雨细丝与雨雾微粒，前后双层半透明雨幕营造雨夜氛围。",
+  "description": "面向雨夜抒情、城市民谣与情绪摇滚打造的氛围雨幕粒子包。通过 `BindingEntered` 与 `TokenStarted` 协同补帧，以渐细雨丝线段和雨雾点阵铺陈斜风细雨，不遮挡歌词阅读并可任意叠用。",
+  "category": "controller",
+  "tags": [
+    "斜雨细丝",
+    "雨夜氛围",
+    "双层雨幕",
+    "线段微粒",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "rain",
+    "wind"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 34,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "雨夜情绪抒情曲",
+    "城市夜曲与 Indie 民谣",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "雨窗背景展示前后双层半透明斜雨细丝与微弱雨雾微粒穿过歌词空域。",
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "firefly-meadow",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "random-char-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "firefly-meadow" },
+      "overrides": {}
+    },
+    {
+      "name": "ja-standard-enter-exit",
+      "exportId": "random-char-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-standard",
+      "background": "firefly-meadow",
+      "timesMs": [2100, 2280, 3250, 5180, 5450, 5600],
+      "overrides": {}
+    }
+  ]
+}

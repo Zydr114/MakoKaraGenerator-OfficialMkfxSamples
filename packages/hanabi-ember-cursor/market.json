@@ -1,0 +1,39 @@
+{
+  "slug": "hanabi-ember-cursor",
+  "packageId": "mako.hanabi-ember-cursor",
+  "title": "花火余烬",
+  "subtitle": "Hanabi Ember Cursor",
+  "summary": "依托真实轮廓与扫字墨迹探针洒出垂柳余烬光丝，并在起唱瞬间绽放微型夏夜花火。",
+  "description": "升级版 SDK 2.10 花火余烬扫字粒子包。利用 `EmitterSource.SweepInk` 精准在扫字前沿与真实笔画交点处喷洒暖金赤橙余烬光丝，并在每个字起唱瞬间轻盈绽放微花火，空白停顿绝不误触发。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "花火余烬",
+    "轮廓扫字",
+    "起唱爆发",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "spark",
+    "burst",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 27,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "夏夜祭典与燃系摇滚",
+    "抒情高潮花火氛围",
+    "日系动画 ED 渲染"
+  ],
+  "previewNotes": "黄昏城市灯影背景展示扫字笔画交点余烬光丝与起唱微型花火效果。",
+  "verifiedAt": "2026-12-30"
+}

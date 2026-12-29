@@ -3,34 +3,36 @@
   "packageId": "mako.crt-phosphor-matrix",
   "title": "阴极荧光像素阵",
   "subtitle": "CRT Phosphor Matrix",
-  "summary": "基于局部 UV 与扫字探针的复古阴极射线管 RGB 荧光像素栅格与扫描线余晖文字材质，自带透明安全回退。",
+  "summary": "复古阴极射线管字内 RGB 亚像素磷光栅格与微扫描线余晖质感，随扫字触发荧光衰减且 100% 透明一致。",
+  "description": "复古电子显示纯材质：聚焦文字内部 RGB 亚像素荧光栅格、水平扫描线与阴极射线电子束扫字余晖（不扭曲整行背景），待唱青绿荧光过渡至已唱暖金荧光，普通与透明导出完全一致。",
   "category": "material",
   "tags": [
-    "CRT像素",
-    "扫描线",
+    "CRT",
+    "像素阵",
+    "荧光",
     "复古电子",
-    "透明安全"
+    "零C#"
   ],
   "uses": [
     "material"
   ],
   "looks": [
     "pixel",
-    "neon",
-    "glitch"
+    "neon"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": false,
-  "featuredOrder": 22,
+  "featuredOrder": 999,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "合成波",
-    "8-bit 电音",
-    "复古赛博"
-  ]
+    "蒸汽波与复古电子乐",
+    "Synthwave 与芯片音乐",
+    "街机风与像素主题 MV"
+  ],
+  "previewNotes": "推荐在 midnight-silk 上预览 RGB 亚像素荧光栅格与电子束扫字余晖。",
+  "verifiedAt": "2026-12-30"
 }

@@ -1,0 +1,242 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.mint-stroke-recall",
+  "name": "薄荷回笔真轮廓",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MintStrokeRecall.cs",
+      "role": "csharp",
+      "sha256": "e65597c28c203aecad0b2761b9187c71676bb5263489cb9b88e9f2c9bb71f505"
+    },
+    {
+      "path": "graphs/mint-stroke.graph.json",
+      "role": "graph",
+      "sha256": "8dce8dde29cbfbac2b1c01e8e686e6611815969d4730e03c0df1bd946b87cae0"
+    },
+    {
+      "path": "shaders/mint-stroke.program.json",
+      "role": "shaderProgram",
+      "sha256": "0692270431834a1ce4f44087bcc037ae49426055b090dca9138407288db66a74"
+    },
+    {
+      "path": "shaders/mint-stroke.sksl",
+      "role": "shader",
+      "sha256": "47ad312c6b74c593be20f576a74f917e5fba31c331982baa3b9a44be257742dc"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7a36a1ce345b5d0bbf8623a66890fa7a7ef9b52c3a827613365c5d718d62285d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "mintColor",
+      "type": "color",
+      "label": "薄荷轮廓色",
+      "default": {
+        "r": 0.431,
+        "g": 0.961,
+        "b": 0.871,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "deepMintColor",
+      "type": "color",
+      "label": "青薄荷扫字尾色",
+      "default": {
+        "r": 0.243,
+        "g": 0.847,
+        "b": 0.784,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "unsungColor",
+      "type": "color",
+      "label": "未唱清白色",
+      "default": {
+        "r": 0.933,
+        "g": 0.961,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "outlineWidthPx",
+      "type": "number",
+      "label": "轮廓线宽",
+      "default": 2.6,
+      "min": 1.0,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterStrokeMs",
+      "type": "number",
+      "label": "入场描边时长",
+      "default": 540.0,
+      "min": 180.0,
+      "max": 1400.0,
+      "unit": "ms"
+    },
+    {
+      "id": "fillTransitionMs",
+      "type": "number",
+      "label": "填白过渡时长",
+      "default": 320.0,
+      "min": 120.0,
+      "max": 900.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场回笔时长",
+      "default": 980.0,
+      "min": 300.0,
+      "max": 1100.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "mint-stroke-recall",
+      "kind": "controller",
+      "name": "薄荷回笔真轮廓",
+      "entryType": "MintStrokeRecall",
+      "parameters": [
+        "mintColor",
+        "deepMintColor",
+        "unsungColor",
+        "outlineWidthPx",
+        "enterStrokeMs",
+        "fillTransitionMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "recall",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "nibDots",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "outlineMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "geometry.outline",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sweepMotes",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous",
+            "particles.sources.v2",
+            "particles.attachment",
+            "sweep.ink",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "mint-stroke-graph",
+      "kind": "graph",
+      "name": "薄荷空心真轮廓图",
+      "graph": "graphs/mint-stroke.graph.json",
+      "parameters": [
+        "outlineWidthPx",
+        "mintColor",
+        "deepMintColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "image",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "geometry.outline",
+    "sweep.ink",
+    "token.opacity",
+    "style.fill",
+    "style.wipe",
+    "style.glow",
+    "image.graph",
+    "graph.space.local",
+    "material.glyphSdf",
+    "shader.stdlib.v1",
+    "particles.continuous",
+    "particles.sources.v2",
+    "particles.attachment",
+    "visuals.dots",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1100000
+  },
+  "emitters": [
+    {
+      "id": "outlineMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 360000
+    },
+    {
+      "id": "sweepMotes",
+      "kind": "cursor",
+      "maxLifetimeUs": 360000
+    }
+  ]
+}

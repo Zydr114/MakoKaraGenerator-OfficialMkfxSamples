@@ -3,35 +3,35 @@
   "packageId": "mako.sdf-ink-bleed-edge",
   "title": "轮廓水墨晕染渗透",
   "subtitle": "SDF Ink Bleed Edge",
-  "summary": "结合字形距离场 SDF、多级模糊扩散与宣纸纤维噪波，在笔画外缘生成自然湿墨晕染与积墨水线。",
+  "summary": "在字形外缘结合距离场与宣纸纤维噪波扩散湿墨淡晕与积墨水线，保留字芯清晰度，国风与古风抒情 MV 百搭。",
   "category": "graph",
   "tags": [
-    "字形SDF",
-    "水墨晕染",
-    "宣纸纤维",
-    "后处理图"
+    "水墨",
+    "宣纸",
+    "古风",
+    "SDF",
+    "透明安全"
   ],
   "uses": [
-    "composite",
-    "material"
+    "composite"
   ],
   "looks": [
     "ink",
-    "cloud",
     "blur"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
-  "featured": true,
-  "featuredOrder": 12,
+  "featured": false,
+  "featuredOrder": 19,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "水墨国风",
-    "和风叙事",
-    "古韵民谣"
-  ]
+    "古风国风",
+    "和风抒情",
+    "水墨意境",
+    "百搭叠用"
+  ],
+  "verifiedAt": "2026-12-30"
 }

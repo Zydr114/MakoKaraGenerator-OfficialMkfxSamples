@@ -1,0 +1,37 @@
+{
+  "slug": "matte-pastel-ceramic",
+  "packageId": "mako.matte-pastel-ceramic",
+  "title": "雾面素瓷磨砂",
+  "subtitle": "Matte Pastel Ceramic",
+  "summary": "温润米白与淡粉彩素烧陶土质感，配天然矿物斑点与克制哑光 SDF 立体倒角，耐看百搭。",
+  "description": "面向文艺、民谣与治愈系歌曲的哑光日常材质：以 Oren-Nayar 柔光漫反射结合窑变铁矿微粒，无刺眼镜面反光，普通与透明导出完全一致。",
+  "category": "material",
+  "tags": [
+    "素瓷",
+    "哑光磨砂",
+    "手作陶土",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "silk"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "原声民谣与独立音乐",
+    "日出晨雾与温柔叙事",
+    "全片常驻克制字幕"
+  ],
+  "previewNotes": "推荐在 misty-lake 上预览温润哑光素瓷质感。",
+  "verifiedAt": "2026-12-30"
+}

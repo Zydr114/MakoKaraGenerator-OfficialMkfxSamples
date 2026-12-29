@@ -46,7 +46,7 @@ half4 main(float2 p) {
     float enterNoise = fbm(uv * float2(noiseScale, noiseScale * 1.4));
     float frontier = remap(revealEdge, 0.0, 1.0, -soft - 0.25, 1.0 + soft + 0.25);
     float maskField = frontier - uv.x + (enterNoise - 0.5) * soft * 1.8;
-    float mask = smoothstep(-soft, soft, maskField);
+    float mask = smoothstep(-soft, soft, maskField) * smoothstep(0.0, 0.04, revealEdge);
 
     float2 enterOffset = enterCurl * driftPx * 0.38 * (1.0 - mask);
     half4 enterSrc = image.eval(p + enterOffset);

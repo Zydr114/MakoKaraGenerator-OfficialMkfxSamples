@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.line-light-glitch",
+  "name": "整行轻量故障",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/line-light-glitch.graph.json",
+      "role": "graph",
+      "sha256": "b2f21086480f64d4652cdb174a4a9b6050d9eaee947969e8457cf39b97268a83"
+    },
+    {
+      "path": "shaders/line-light-glitch.program.json",
+      "role": "shaderProgram",
+      "sha256": "a64c16f0d4297924fb609617738c9b9889279a814eedaf88e9664ae42c65270d"
+    },
+    {
+      "path": "shaders/line-light-glitch.sksl",
+      "role": "shader",
+      "sha256": "be8e1ecbcc919f819a04d7fdda2460048820dcf81585bb8d200bd5d50d48e746"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "18a91d54e86da328f9ba2e3a28bd69ad6ff9f6f6127f35e24fe55373afe1315d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "glitchFreq",
+      "type": "number",
+      "label": "故障触发频率",
+      "default": 1.6,
+      "min": 0.2,
+      "max": 4.0
+    },
+    {
+      "id": "shiftPx",
+      "type": "number",
+      "label": "条带错位幅度",
+      "default": 9.0,
+      "min": 0.0,
+      "max": 20.0,
+      "unit": "px"
+    },
+    {
+      "id": "sliceDensity",
+      "type": "number",
+      "label": "条带密度",
+      "default": 12.0,
+      "min": 4.0,
+      "max": 32.0
+    },
+    {
+      "id": "chromaSplit",
+      "type": "number",
+      "label": "RGB分离强度",
+      "default": 3.5,
+      "min": 0.0,
+      "max": 8.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "line-light-glitch",
+      "kind": "graph",
+      "name": "整行轻量故障",
+      "graph": "graphs/line-light-glitch.graph.json",
+      "parameters": [
+        "glitchFreq",
+        "shiftPx",
+        "sliceDensity",
+        "chromaSplit"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,123 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.warm-brushed-gold",
+  "name": "暖金拉丝烫金",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:70b10a250c9eb4aed12d8a6d7160087b84b09ff2543ba2f967b947ab01980a10",
+  "archiveSizeBytes": 3775,
+  "archiveSha256": "275134d0d45de712579fb39dc463fc9d5e68b481aa794dafa32aa6bf1fc3ccb1",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "warm-brushed-gold",
+      "kind": "material",
+      "name": "暖金拉丝烫金",
+      "graph": "graphs/warm-brushed-gold.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "unsungGold",
+        "sungGold",
+        "brushDensity",
+        "chamferSharpness",
+        "sweepGlow"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.25,
+        "g": 0.47,
+        "r": 0.62
+      },
+      "id": "unsungGold",
+      "label": "未唱暗金",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.49,
+        "g": 0.85,
+        "r": 0.99
+      },
+      "id": "sungGold",
+      "label": "已唱亮金",
+      "type": "color"
+    },
+    {
+      "default": 1.0,
+      "id": "brushDensity",
+      "label": "拉丝密度",
+      "max": 2.5,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "chamferSharpness",
+      "label": "倒角锐度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.95,
+      "id": "sweepGlow",
+      "label": "扫字金辉",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 164,
+      "sha256": "dacb9f21ac3186477d0fc30efb373fbc3108d4b5aa2fdd375431ca98a827b325"
+    },
+    {
+      "path": "graphs/warm-brushed-gold.graph.json",
+      "role": "graph",
+      "sizeBytes": 1357,
+      "sha256": "7397246ad623b832054eadf89256de19fd609e2ca47ff6a8b70230bffedead85"
+    },
+    {
+      "path": "shaders/warm-brushed-gold.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 389,
+      "sha256": "694b8e8bc15908b30345e3f678372042671d6f809b1d301192a3905e77f89192"
+    },
+    {
+      "path": "shaders/warm-brushed-gold.sksl",
+      "role": "shader",
+      "sizeBytes": 3369,
+      "sha256": "b5a3d0e152930eff495274df59c0d13a933caddc0cbe745751de37e9d8b27b04"
+    }
+  ],
+  "readme": "# 暖金拉丝烫金\n\n细密横向金属拉丝纹理与暖香槟烫金反光，结合 SDF 精密 CNC 倒角亮边与扫字金辉掠过，100% 透明原生一致。\n"
+}

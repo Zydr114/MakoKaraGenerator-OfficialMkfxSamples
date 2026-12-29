@@ -1,0 +1,186 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.directional-fade",
+  "name": "方向淡入淡出",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:33432db89e115c36be045c39a476327fe579b8d4669185b6353842991e86f244",
+  "archiveSizeBytes": 3107,
+  "archiveSha256": "1e9d2753b49c6fbbc196a88d6850151190348ca01c3831b3a7af3fdf6358c8b2",
+  "lineExitDurationUs": 1500000,
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "directional-fade",
+      "kind": "controller",
+      "name": "方向淡入淡出",
+      "entryType": "DirectionalFade",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterDirection",
+        "exitDirection",
+        "enterDistancePx",
+        "exitDistancePx",
+        "enterDurationMs",
+        "exitDurationMs",
+        "enterCurve",
+        "exitCurve"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "fromBottom",
+      "id": "enterDirection",
+      "label": "入场方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "原地柔淡",
+          "value": "none"
+        },
+        {
+          "label": "自左滑入",
+          "value": "fromLeft"
+        },
+        {
+          "label": "自右滑入",
+          "value": "fromRight"
+        },
+        {
+          "label": "自上落入",
+          "value": "fromTop"
+        },
+        {
+          "label": "自下上浮",
+          "value": "fromBottom"
+        }
+      ]
+    },
+    {
+      "default": "toTop",
+      "id": "exitDirection",
+      "label": "退场方向",
+      "type": "enum",
+      "values": [
+        {
+          "label": "原地柔淡",
+          "value": "none"
+        },
+        {
+          "label": "向左滑出",
+          "value": "toLeft"
+        },
+        {
+          "label": "向右滑出",
+          "value": "toRight"
+        },
+        {
+          "label": "向上浮出",
+          "value": "toTop"
+        },
+        {
+          "label": "向下落出",
+          "value": "toBottom"
+        }
+      ]
+    },
+    {
+      "default": 28.0,
+      "id": "enterDistancePx",
+      "label": "入场滑距",
+      "max": 240.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 24.0,
+      "id": "exitDistancePx",
+      "label": "退场滑距",
+      "max": 240.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 450.0,
+      "id": "enterDurationMs",
+      "label": "入场时长",
+      "max": 1500.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 450.0,
+      "id": "exitDurationMs",
+      "label": "退场时长",
+      "max": 1500.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": {
+        "easing": "easeOut",
+        "kind": "easing"
+      },
+      "id": "enterCurve",
+      "label": "入场曲线",
+      "type": "curve"
+    },
+    {
+      "default": {
+        "easing": "easeInOut",
+        "kind": "easing"
+      },
+      "id": "exitCurve",
+      "label": "退场曲线",
+      "type": "curve"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 240,
+      "sha256": "c3396d4017563b20d025e7a4a491148087e4263f428b745fcd759e6c52e06423"
+    },
+    {
+      "path": "src/DirectionalFade.cs",
+      "role": "csharp",
+      "sizeBytes": 6978,
+      "sha256": "8fa81613f578b59c8ef2c7d4190b2a0c8b99e05f01394968b3588f2e030dc83a"
+    }
+  ],
+  "readme": "# 方向淡入淡出 (Directional Fade)\n\n最纯净的基础出入场控制器，整合原地柔淡与上下左右四向滑入滑出，入场与退场方向、滑距、时长与曲线各自独立可调，演唱期 100% 透传原字样式。\n"
+}

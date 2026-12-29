@@ -1,0 +1,126 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.page-turn-flip",
+  "name": "轻盈翻页",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PageTurnFlip.cs",
+      "role": "csharp",
+      "sha256": "36ae0186a11366719d500aa7dc164ea44eb78a4b1d6501dfd31a855e02482c08"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2ed17ad1b0b6eaa4c1f49db6ac10d3407a18fb844fcfd74d00f5535ad6faa2ff"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "hingeMode",
+      "type": "enum",
+      "label": "翻页轴向",
+      "default": "perTokenTop",
+      "values": [
+        {
+          "value": "topEdge",
+          "label": "整行上缘翻入"
+        },
+        {
+          "value": "leftEdge",
+          "label": "整行左侧翻入"
+        },
+        {
+          "value": "perTokenTop",
+          "label": "逐字书页翻折"
+        }
+      ]
+    },
+    {
+      "id": "maxAngleDeg",
+      "type": "number",
+      "label": "最大翻折角",
+      "default": 64.0,
+      "min": 15.0,
+      "max": 82.0,
+      "unit": "deg"
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "逐字错峰",
+      "default": 32.0,
+      "min": 0.0,
+      "max": 100.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 480.0,
+      "min": 120.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 520.0,
+      "min": 120.0,
+      "max": 1500.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "page-turn-flip",
+      "kind": "controller",
+      "name": "轻盈翻页",
+      "entryType": "PageTurnFlip",
+      "parameters": [
+        "hingeMode",
+        "maxAngleDeg",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "transform.25d",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

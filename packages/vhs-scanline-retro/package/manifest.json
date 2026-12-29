@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.vhs-scanline-retro",
+  "name": "VHS扫描线复古",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/vhs-scanline-retro.graph.json",
+      "role": "graph",
+      "sha256": "cb0bca0369a1d3386025229b80ae74e366f34c8770ed691b48c7d9eb875927b4"
+    },
+    {
+      "path": "shaders/vhs-scanline-retro.program.json",
+      "role": "shaderProgram",
+      "sha256": "ebbb40522c73ae1b76f54a17b71e1400f031c449fd62e0e8f53a04deaf44a549"
+    },
+    {
+      "path": "shaders/vhs-scanline-retro.sksl",
+      "role": "shader",
+      "sha256": "2fcc533af1578d41d9580e4040037636796d5b33f1b5b088a032a95e969551b0"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e2af571a52e853fce1709cc0303d37d7cd2c99345753799085b514f3cd1611b9"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "scanDensity",
+      "type": "number",
+      "label": "扫描线密度",
+      "default": 130.0,
+      "min": 40.0,
+      "max": 240.0
+    },
+    {
+      "id": "scanDarkness",
+      "type": "number",
+      "label": "扫描线暗度",
+      "default": 0.28,
+      "min": 0.0,
+      "max": 0.65
+    },
+    {
+      "id": "tapeJitterPx",
+      "type": "number",
+      "label": "磁带微晃幅度",
+      "default": 2.4,
+      "min": 0.0,
+      "max": 8.0,
+      "unit": "px"
+    },
+    {
+      "id": "chromaBleed",
+      "type": "number",
+      "label": "色度渗色度",
+      "default": 4.2,
+      "min": 0.0,
+      "max": 10.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "vhs-scanline-retro",
+      "kind": "graph",
+      "name": "VHS扫描线复古",
+      "graph": "graphs/vhs-scanline-retro.graph.json",
+      "parameters": [
+        "scanDensity",
+        "scanDarkness",
+        "tapeJitterPx",
+        "chromaBleed"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

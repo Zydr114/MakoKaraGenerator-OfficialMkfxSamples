@@ -1,0 +1,152 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.soft-focus-reveal",
+  "name": "柔焦显影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SoftFocusReveal.cs",
+      "role": "csharp",
+      "sha256": "3c1b2bbf12889e60c0222a3f3855d7e8d9eb8df2c0063fc157f397a9b5b207aa"
+    },
+    {
+      "path": "graphs/token-blur.graph.json",
+      "role": "graph",
+      "sha256": "d3521b56bdc8891a50405282f15f796669157116d9b41134cf09b28b6cef585f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "353028842a227aa992d309570dae6e28f91e04acadfa4df2217af30c81c3f5d5"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "maxBlurSigmaPx",
+      "type": "number",
+      "label": "最大柔焦半径",
+      "default": 14.0,
+      "min": 1.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "blurSigmaPx",
+      "type": "number",
+      "label": "图节点模糊半径",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "scaleDelta",
+      "type": "number",
+      "label": "显影微缩幅度",
+      "default": 0.08,
+      "min": 0.0,
+      "max": 0.35
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场显影时长",
+      "default": 540.0,
+      "min": 150.0,
+      "max": 1500.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场虚化时长",
+      "default": 580.0,
+      "min": 150.0,
+      "max": 1500.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "soft-focus-reveal",
+      "kind": "controller",
+      "name": "柔焦显影",
+      "entryType": "SoftFocusReveal",
+      "parameters": [
+        "maxBlurSigmaPx",
+        "scaleDelta",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "token-blur",
+      "kind": "graph",
+      "name": "字族柔焦图",
+      "graph": "graphs/token-blur.graph.json",
+      "parameters": [
+        "blurSigmaPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "blur",
+          "kind": "ImageGraph",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "image.graph",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 1000000
+  },
+  "emitters": []
+}

@@ -1,0 +1,45 @@
+{
+  "graphVersion": 1,
+  "id": "fine-linen-weave",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": ["baseColor", "weftColor", "weaveScale", "sheenStrength"],
+  "nodes": [
+    {
+      "id": "linen",
+      "op": "RuntimeShader",
+      "program": "shaders/fine-linen-weave.program.json",
+      "children": {},
+      "uniforms": {
+        "baseColor": "parameter:baseColor",
+        "weftColor": "parameter:weftColor",
+        "weaveScale": "parameter:weaveScale",
+        "sheenStrength": "parameter:sheenStrength"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:linen",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

@@ -97,7 +97,7 @@
         "edgeRimColor": "parameter:edgeRimColor"
       },
       "outputType": "color",
-      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "bounds": { "expandPx": 16, "maxExpandPx": 16, "maxSampleOffsetPx": 0 },
       "edge": "transparent"
     },
     {
@@ -137,7 +137,7 @@
   "bounds": {
     "space": "line",
     "source": "targetRegion",
-    "maxExpandPx": 40
+    "maxExpandPx": 48
   },
   "composite": {
     "mode": "sourceOver"

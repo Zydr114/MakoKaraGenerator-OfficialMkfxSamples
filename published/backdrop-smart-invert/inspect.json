@@ -1,0 +1,123 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.backdrop-smart-invert",
+  "name": "阴阳智能反色",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:fcf11cb450044dff56b1ba9f64890797310eade0254711d16f9e78b9a00be7be",
+  "archiveSizeBytes": 3767,
+  "archiveSha256": "c4719a5a676756eaab6b6bb51281fe90a13b8e9239ab14bbd8c9146f6e2e2717",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "backdrop-smart-invert",
+      "kind": "material",
+      "name": "阴阳智能反色",
+      "graph": "graphs/backdrop-smart-invert.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "backdropSource",
+        "complementaryMode",
+        "contrast",
+        "colorKeep",
+        "rimGuard"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "media",
+      "id": "backdropSource",
+      "label": "采样来源",
+      "type": "enum",
+      "values": [
+        {
+          "label": "底层背景媒体",
+          "value": "media"
+        },
+        {
+          "label": "下层合成画面",
+          "value": "below"
+        }
+      ]
+    },
+    {
+      "default": true,
+      "id": "complementaryMode",
+      "label": "启用互补反色",
+      "type": "boolean"
+    },
+    {
+      "default": 5.5,
+      "id": "contrast",
+      "label": "对比强度",
+      "max": 12.0,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 0.35,
+      "id": "colorKeep",
+      "label": "色彩保留",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "rimGuard",
+      "label": "护眼轮廓",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 300,
+      "sha256": "0505452a819aafef3e5f5dbf0cbe1618d13b13f1ee416611f2e303d647359843"
+    },
+    {
+      "path": "graphs/backdrop-smart-invert.graph.json",
+      "role": "graph",
+      "sizeBytes": 2146,
+      "sha256": "0e47e64a3526c5240f2e536049ac4a961fc657ea78b86d29e7ac1ba3b6550ba9"
+    },
+    {
+      "path": "shaders/backdrop-smart-invert.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 436,
+      "sha256": "5b4e9374cc22962ac745cf6d6d24e1c83b3c04963bdbe105421d4e6ce669608a"
+    },
+    {
+      "path": "shaders/backdrop-smart-invert.sksl",
+      "role": "shader",
+      "sizeBytes": 2132,
+      "sha256": "8f8ef4ed24d1b983d395a95351a20f1e677fe87dcb71a5f984d0b681e7e5aef9"
+    }
+  ],
+  "readme": "# 阴阳智能反色\n\n逐像素感知底层画面的明暗与色彩，自动在亮区反黑、暗区反白或输出高对比互补色，并结合 SDF 护眼轮廓边缘保证任意复杂画面上的歌词锐利可读；透明导出自动触发 `materialFallback` 回退为高对比黑白灰渐变。\n"
+}

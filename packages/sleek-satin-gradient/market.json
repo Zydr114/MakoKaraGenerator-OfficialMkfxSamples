@@ -1,0 +1,38 @@
+{
+  "slug": "sleek-satin-gradient",
+  "packageId": "mako.sleek-satin-gradient",
+  "title": "清爽微渐变高光",
+  "subtitle": "Sleek Satin Gradient",
+  "summary": "百搭现代流行歌词默认质感升级版，OKLCH 细腻微渐变配合克制 SDF 微浮雕与丝滑扫字高光。",
+  "description": "日常全曲风通用材质：利用 OKLCH 色彩空间平滑衔接未唱与已唱微渐变，叠加克制 SDF 立体微浮雕与柔和扫字流光，不抢戏、零杂色，普通与透明导出完全一致。",
+  "category": "material",
+  "tags": [
+    "微渐变",
+    "清爽高光",
+    "流行通用",
+    "日常通用",
+    "零C#"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "reflect",
+    "silk"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "所有流行与日系电音曲风",
+    "日常卡拉OK高可读歌词模板",
+    "叠加任意控制器特效"
+  ],
+  "previewNotes": "推荐在 blue-platform 冷暖站台背景上预览清爽微渐变。",
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "spacing-gather",
+  "packageId": "mako.spacing-gather",
+  "title": "逐字聚散淡入",
+  "subtitle": "Spacing Gather",
+  "summary": "流水式字距聚散出入场：字符从外侧水平轻滑聚拢至排版基准位，支持顺势飘出与对称散开双退场模式。",
+  "category": "controller",
+  "tags": [
+    "字距聚散",
+    "横向滑入",
+    "抒情转场",
+    "注音跟随"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "fade",
+    "slide",
+    "stretch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 12,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情叙事",
+    "钢琴独白",
+    "慢板日音"
+  ],
+  "verifiedAt": "2026-12-30"
+}

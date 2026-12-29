@@ -1,0 +1,106 @@
+#include <mako/math>
+#include <mako/lighting>
+
+uniform shader background;
+uniform shader coverage;
+uniform float refractPx;
+uniform float dispersion;
+uniform float highlight;
+
+float3 sampleStraight(half4 c) {
+    return c.a > 0.001 ? clamp(float3(c.rgb) / float(c.a), 0.0, 1.0) : float3(0.08, 0.12, 0.18);
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.5, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    // Narrow crisp meniscus rim at glyph boundary (works cleanly for both fill & stroke)
+    float edgeDist = abs(mako.glyphDistance);
+    float rimCurve = 1.0 - smoothstep(0.0, 5.5, edgeDist);
+    float outerRim = 1.0 - smoothstep(0.0, 2.2, edgeDist);
+    float interior = smoothstep(2.0, 8.0, max(0.0, -mako.glyphDistance));
+    float2 sdfXY = mako.glyphNormal.xy;
+
+    // Subtle organic liquid ripple anchored in lineLocal
+    float2 lp = mako.lineLocal;
+    float phase = mako.time * 2.1;
+    float w1 = sin(0.036 * lp.x + 0.024 * lp.y + phase);
+    float w2 = cos(0.029 * lp.y - 0.041 * lp.x - phase * 0.74 + 0.55 * w1);
+    float2 fluidRipple = float2(
+        w1 + 0.40 * cos(0.064 * lp.y + 0.029 * lp.x - phase * 0.52),
+        w2 + 0.40 * sin(0.058 * lp.x - 0.033 * lp.y + phase * 0.61)
+    ) * (0.14 + 0.14 * frontier);
+
+    // Keep surface normal tilt controlled so interior stays crystal-clear
+    float2 nXY = sdfXY * (0.72 * rimCurve) + fluidRipple * (0.18 + 0.16 * interior);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.64) {
+        nXY *= inversesqrt(nLenSq / 0.64);
+        nLenSq = 0.64;
+    }
+    float3 N = float3(nXY, sqrt(max(0.36, 1.0 - nLenSq)));
+
+    // Convex glass lens refraction + chromatic dispersion
+    float dispAmt = clamp(dispersion, 0.0, 1.5);
+    float dispRatio = 0.22 * dispAmt * (0.30 + 0.70 * rimCurve);
+    float2 lensOffset = -sdfXY * (refractPx * 0.40 * interior) + nXY * (refractPx * (0.35 + 0.85 * rimCurve));
+    float offLen = length(lensOffset);
+    if (offLen > 24.0) {
+        lensOffset *= 24.0 / offLen;
+    }
+
+    half4 sR = background.eval(coord + lensOffset * (1.0 + dispRatio));
+    half4 sG = background.eval(coord + lensOffset);
+    half4 sB = background.eval(coord + lensOffset * (1.0 - dispRatio));
+
+    float3 refracted = float3(sampleStraight(sR).r, sampleStraight(sG).g, sampleStraight(sB).b);
+    float luma = dot(refracted, float3(0.2126, 0.7152, 0.0722));
+    float3 vivid = clamp(mix(float3(luma), refracted, 1.28), 0.0, 1.0);
+
+    // Crystal clear transmission (minimal tint so backdrop colors shine vividly through glass)
+    float3 crystalTint = mix(float3(0.84, 0.93, 1.0), float3(0.92, 0.97, 1.0), sungMask);
+    float3 body = mix(vivid, crystalTint, 0.04 + 0.04 * sungMask);
+
+    // Subtle dark total-internal-reflection rim crease on shadow side
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 lightMain = normalize(float3(-0.62, -0.72, 0.31));
+    float3 lightBounce = normalize(float3(0.58, 0.74, 0.34));
+    float edgeShadow = outerRim * (1.0 - saturate01(dot(N.xy, lightMain.xy) * 0.5 + 0.5));
+    body *= (1.0 - 0.36 * edgeShadow);
+
+    // Crisp narrow specular glints only on bevel rim (never milky wash)
+    float specSharp = pow(saturate01(dot(N, normalize(lightMain + V))), 44.0) * rimCurve;
+    float causticRim = pow(saturate01(dot(N, normalize(lightBounce + V))), 24.0) * rimCurve;
+    float fres = fresnel(N, V, 3.6) * outerRim;
+
+    float glossWave = 0.5 + 0.5 * sin(0.024 * lp.x - 0.036 * lp.y + phase * 0.72 + 0.7 * w2);
+    float glossBand = pow(glossWave, 14.0) * (0.06 + 0.08 * sungMask) * interior;
+
+    float3 prismTint = float3(
+        0.5 + 0.5 * sin(3.6 * N.x + 2.2 * N.y),
+        0.5 + 0.5 * sin(3.6 * N.x + 2.2 * N.y + 2.094),
+        0.5 + 0.5 * sin(3.6 * N.x + 2.2 * N.y + 4.188)
+    );
+    float3 rimColor = mix(float3(1.0), mix(float3(1.0), prismTint, 0.55), clamp(dispAmt, 0.0, 1.0));
+
+    float hl = clamp(highlight, 0.0, 1.8) * (0.78 + 0.25 * sungMask);
+    float3 specLight = float3(1.0) * (specSharp * 0.62 + glossBand)
+        + rimColor * (fres * 0.36 + causticRim * 0.34)
+        + float3(0.86, 0.95, 1.0) * frontier * (0.18 + 0.32 * outerRim);
+
+    // Gentle Filmic soft highlight shoulder so glass sparkles without clipping to solid white
+    float3 raw = body + specLight * hl;
+    float3 rgb = clamp(raw / (1.0 + 0.35 * max(raw - 0.72, 0.0)), 0.0, 1.0);
+
+    float bgAlpha = clamp((float(sR.a) + float(sG.a) + float(sB.a)) / 3.0, 0.0, 1.0);
+    half alpha = clamp(cov * half(max(bgAlpha, 0.25)), 0.0, 1.0);
+    return half4(half3(rgb) * alpha, alpha);
+}

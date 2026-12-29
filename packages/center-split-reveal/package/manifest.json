@@ -1,0 +1,122 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.center-split-reveal",
+  "name": "中轴对开显隐",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CenterSplitReveal.cs",
+      "role": "csharp",
+      "sha256": "2cd7eba690becc0a160f92cf4e18e07f5e32fadff57c9a724879b5a5897175db"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8e92debf67aea931295fd616e1081de9dd885c444d1877b489513cfb7e944f6c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "spreadPx",
+      "type": "number",
+      "label": "对称滑距",
+      "default": 54.0,
+      "min": 8.0,
+      "max": 240.0,
+      "unit": "px"
+    },
+    {
+      "id": "enterDirection",
+      "type": "enum",
+      "label": "入场展开方向",
+      "default": "centerOut",
+      "values": [
+        {
+          "value": "centerOut",
+          "label": "自中线向外展开"
+        },
+        {
+          "value": "edgesIn",
+          "label": "自两侧向中线合拢"
+        }
+      ]
+    },
+    {
+      "id": "staggerMs",
+      "type": "number",
+      "label": "对称错峰",
+      "default": 32.0,
+      "min": 0.0,
+      "max": 100.0,
+      "unit": "ms"
+    },
+    {
+      "id": "enterDurationMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 460.0,
+      "min": 100.0,
+      "max": 1400.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitDurationMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 520.0,
+      "min": 100.0,
+      "max": 1400.0,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "center-split-reveal",
+      "kind": "controller",
+      "name": "中轴对开显隐",
+      "entryType": "CenterSplitReveal",
+      "parameters": [
+        "spreadPx",
+        "enterDirection",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "lineExit": {
+    "durationUs": 900000
+  },
+  "emitters": []
+}

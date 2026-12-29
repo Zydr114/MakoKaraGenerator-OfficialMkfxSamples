@@ -1,0 +1,46 @@
+#include <mako/math>
+#include <mako/color>
+
+layout(color) uniform float4 unsungColor;
+layout(color) uniform float4 sungColor;
+uniform float gradientAngle;
+uniform float sweepHighlight;
+uniform float bevelLift;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    // Directional smooth gradient across lineUV
+    float rad = gradientAngle * 0.0174532925;
+    float2 dir = float2(cos(rad), sin(rad));
+    float gradT = saturate01(0.5 + dot(mako.lineUV - 0.5, dir));
+
+    // Perceptually uniform OKLCH interpolation via rgbToOklch / oklchToRgb
+    float3 unsungLch = rgbToOklch(unsungColor.rgb);
+    float3 sungLch = rgbToOklch(sungColor.rgb);
+
+    // Subtle secondary accent across gradient axis
+    float3 unsungShade = oklchToRgb(float3(clamp(unsungLch.x - 0.08 + 0.12 * gradT, 0.0, 1.0), unsungLch.y, unsungLch.z));
+    float3 sungAccent = oklchToRgb(float3(clamp(sungLch.x - 0.06 + 0.14 * gradT, 0.0, 1.0), sungLch.y * 1.08, sungLch.z + (gradT - 0.5) * 0.35));
+
+    float3 baseLch = mix(rgbToOklch(unsungShade), rgbToOklch(sungAccent), sungMask);
+    float3 rgb = oklchToRgb(baseLch);
+
+    // Restrained SDF micro-bevel lift along upper-left edge
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float bevel = 1.0 - smoothstep(0.0, 6.0, edgeDist);
+    float topCatch = saturate01(0.5 + 0.5 * dot(mako.glyphNormal.xy, normalize(float2(-0.6, -0.8))));
+    rgb += float3(1.0) * (bevel * topCatch * 0.22 * clamp(bevelLift, 0.0, 1.2));
+
+    // Silky diagonal satin sheen band & clean sweep highlight
+    float satinBand = pow(0.5 + 0.5 * sin(mako.lineUV.x * 5.2 - mako.lineUV.y * 2.4 - mako.time * 1.4), 5.0);
+    float hl = clamp(sweepHighlight, 0.0, 1.5);
+    rgb += mix(sungAccent, float3(1.0), 0.72) * (satinBand * (0.08 + 0.12 * sungMask) * hl + frontier * 0.42 * hl);
+
+    rgb = clamp(rgb, 0.0, 1.0);
+    float outA = clamp(sungColor.a, 0.0, 1.0);
+    return half4(half3(rgb) * outA, half(outA));
+}

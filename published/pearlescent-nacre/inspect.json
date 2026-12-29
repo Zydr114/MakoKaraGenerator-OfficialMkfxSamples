@@ -1,0 +1,111 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.pearlescent-nacre",
+  "name": "柔和珍珠母贝",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2b2fb8f1286d6ce195945b365600550064dd756997c3a1a4d78843a531257890",
+  "archiveSizeBytes": 3713,
+  "archiveSha256": "e0c0ddec76f62c1300cd79692249ea8e4e96e8844025ab74a1dbd431217107d8",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pearlescent-nacre",
+      "kind": "material",
+      "name": "柔和珍珠母贝",
+      "graph": "graphs/pearlescent-nacre.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "iridescence",
+        "fresnelGlow",
+        "sweepWake"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.93,
+        "g": 0.95,
+        "r": 0.96
+      },
+      "id": "baseColor",
+      "label": "母贝底色",
+      "type": "color"
+    },
+    {
+      "default": 0.75,
+      "id": "iridescence",
+      "label": "珠光虹彩强度",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "fresnelGlow",
+      "label": "掠角泛光",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 0.9,
+      "id": "sweepWake",
+      "label": "扫字唤醒",
+      "max": 1.5,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 187,
+      "sha256": "f01db067704f7ccfeac85b4d1b42ada235aff15d29474ece6567e3c654a34ff0"
+    },
+    {
+      "path": "graphs/pearlescent-nacre.graph.json",
+      "role": "graph",
+      "sizeBytes": 1793,
+      "sha256": "e43ac543d8df711809d4f53c8b67fe6dd60e09667c19aa136b50613a8f0d0191"
+    },
+    {
+      "path": "shaders/pearlescent-nacre.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 387,
+      "sha256": "b4534209248c54ef47b15b516c8925c4c8fad1d83a0aead4b591e829ee93a339"
+    },
+    {
+      "path": "shaders/pearlescent-nacre.sksl",
+      "role": "shader",
+      "sizeBytes": 2734,
+      "sha256": "1525a4e0df3859d3ab69415bc7a7dcf1b63e1ac3d84470750380333381b75543"
+    }
+  ],
+  "readme": "# 柔和珍珠母贝\n\n天然珍珠贝母般的温润乳白底色，随视角法线与扫字泛起极克制的粉青、淡紫薄膜虹彩与柔和掠角珠光，100% 透明原生一致。\n"
+}

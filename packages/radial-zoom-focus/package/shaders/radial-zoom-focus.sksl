@@ -27,32 +27,34 @@ half4 main(float2 coord) {
         ? (1.0 - smoothstep(0.0, widthSec, age)) * smoothstep(-0.02, 0.04, age)
         : 0.0;
 
-    // Spatial wave behind active singing frontier so surrounding zoom streaks animate cleanly
+    // Spatial wave behind active singing frontier; cleanly fades to zero before start & after finish
     float progress = saturate01(mako.sweepProgress);
     float frontierDelta = progress - mako.lineUV.x;
     float frontierBand = smoothstep(-0.06, 0.02, frontierDelta)
         * (1.0 - smoothstep(0.06, 0.36, frontierDelta));
     float startGate = smoothstep(0.0, 0.04, progress);
-    float endFade = 1.0 - smoothstep(0.88, 1.0, progress);
-    float burstEnv = max(agePulse, frontierBand) * startGate * (0.25 + 0.75 * endFade);
+    float endFade = 1.0 - smoothstep(0.90, 1.0, progress);
+    float burstEnv = max(agePulse, frontierBand) * startGate * endFade;
 
     half4 zoomBlend = mix(zCol, caCol, half(saturate01(aberrationMix)));
     half3 tint = half3(flareColor.rgb);
 
     // Keep glyph cores sharp and legible while bursting rays outward
     float outerMask = 1.0 - smoothstep(0.15, 0.85, float(coreCov));
-    float rayWeight = zoomStrength * (0.18 + 0.82 * burstEnv) * outerMask;
-    float haloWeight = 0.42 * (0.20 + 0.80 * burstEnv) * outerMask;
+    float rayWeight = zoomStrength * burstEnv * (0.20 + 0.80 * burstEnv) * outerMask;
+    float haloWeight = 0.44 * burstEnv * (0.20 + 0.80 * burstEnv) * outerMask;
 
     half3 burstRgb = zoomBlend.rgb * mix(half3(1.0), tint, 0.65) * half(rayWeight * emissionGain)
         + hCol.rgb * tint * half(haloWeight * emissionGain);
 
     // Subtle crisp sung edge highlight without muddying letter cores
-    half rimPulse = half(0.22 * burstEnv * emissionGain) * sungCov * (1.0 - smoothstep(0.75, 1.0, coreCov));
+    half rimPulse = half(0.24 * burstEnv * emissionGain) * sungCov * (1.0 - smoothstep(0.75, 1.0, coreCov));
     half3 coreHighlight = tint * rimPulse;
 
+    half rgbLum = max(burstRgb.r, max(burstRgb.g, burstRgb.b));
     half burstAlpha = clamp(
-        (zoomBlend.a * half(rayWeight) + hCol.a * half(haloWeight)) * half(flareColor.a),
+        max((zoomBlend.a * half(rayWeight) + hCol.a * half(haloWeight)) * half(flareColor.a),
+            rgbLum * half(0.72 * flareColor.a)),
         0.0,
         1.0);
 

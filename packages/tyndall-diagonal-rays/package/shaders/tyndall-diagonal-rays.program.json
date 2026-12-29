@@ -1,0 +1,18 @@
+{
+  "programVersion": 1,
+  "source": "shaders/tyndall-diagonal-rays.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "rayAngleDeg", "type": "float" },
+    { "name": "rayLengthPx", "type": "float" },
+    { "name": "rayTint", "type": "color" },
+    { "name": "rayStrength", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" },
+    { "name": "softSource", "type": "color" },
+    { "name": "mistHalo", "type": "color" },
+    { "name": "glyph", "type": "coverage" },
+    { "name": "sung", "type": "coverage" }
+  ]
+}

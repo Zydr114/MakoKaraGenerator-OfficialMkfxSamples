@@ -1,0 +1,131 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.backdrop-soft-ribbon",
+  "name": "柔光字幕衬带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e1c10fdd8ccb3c796609e7fa591d03f3c33aa5ffd081c2f82981716f449fb68c",
+  "archiveSizeBytes": 2980,
+  "archiveSha256": "49e803cd96f7f6c60e23721bc0ada121639ed778cd21bca09c64b45ff77a2fe5",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "backdrop-soft-ribbon",
+      "kind": "controller",
+      "name": "柔光字幕衬带",
+      "entryType": "BackdropSoftRibbon",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "ribbonColor",
+        "ribbonOpacity",
+        "padY",
+        "featherX"
+      ],
+      "outputs": [
+        {
+          "id": "ribbon-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ribbon-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ribbon-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        },
+        {
+          "id": "ribbon-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.15,
+        "g": 0.08,
+        "r": 0.05
+      },
+      "id": "ribbonColor",
+      "label": "衬带主色",
+      "type": "color"
+    },
+    {
+      "default": 0.62,
+      "id": "ribbonOpacity",
+      "label": "衬带不透明度",
+      "max": 0.95,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 16.0,
+      "id": "padY",
+      "label": "纵向留白边距",
+      "max": 48.0,
+      "min": 2.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 64.0,
+      "id": "featherX",
+      "label": "左右羽化宽度",
+      "max": 160.0,
+      "min": 12.0,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 218,
+      "sha256": "a806a56d49edbac3b386ab6cc0b8f4a140ebf6f955c46d0d65d90acf18f38d75"
+    },
+    {
+      "path": "src/BackdropSoftRibbon.cs",
+      "role": "csharp",
+      "sizeBytes": 6183,
+      "sha256": "376a04e84f8c7efaf31cd1a18b90b95df518bf318b67d8dacb843ca85faa4e01"
+    }
+  ],
+  "readme": "# 柔光字幕衬带（Backdrop Soft Ribbon）\n\n基于实时歌词行边界在 `BehindLine` 层绘制四边羽化的半透明暗色或柔光衬带，平滑随行显隐且不遮挡文字与注音，100% 透明安全。\n"
+}

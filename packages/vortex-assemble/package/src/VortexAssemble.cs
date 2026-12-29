@@ -11,11 +11,10 @@ public sealed record VortexAssembleData(
     long ExitDurationUs,
     double ArcOpacity,
     ColorRgba SparkColor,
-    ImmutableArray<GlowValue> GlowTable) : PreparedEffect;
+    GlowValue? StarGlow) : PreparedEffect;
 
 public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPureVisualEffect<VortexAssembleData>
 {
-    private const int GlowSteps = 32;
     private static readonly OutputId ArcsOut = new("arcs");
     private static readonly OutputId SparksOut = new("sparks");
 
@@ -29,19 +28,11 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
         double arcOpacity = Math.Clamp(source.Parameters.GetNumber("arcOpacity"), 0.0, 1.0);
         ColorRgba sparkColor = source.Parameters.GetColor("sparkColor");
         double glowBlurPx = source.Parameters.GetNumber("glowBlurPx");
-        double glowOpacity = source.Parameters.GetNumber("glowOpacity");
+        double glowOpacity = Math.Clamp(source.Parameters.GetNumber("glowOpacity"), 0.0, 1.0);
 
-        ImmutableArray<GlowValue> glowTable = ImmutableArray<GlowValue>.Empty;
-        if (glowBlurPx > 0.0 && glowOpacity > 0.0)
-        {
-            var builder = ImmutableArray.CreateBuilder<GlowValue>(GlowSteps + 1);
-            for (int i = 0; i <= GlowSteps; i++)
-            {
-                double t = i / (double)GlowSteps;
-                builder.Add(new GlowValue(sparkColor, Math.Clamp(glowOpacity * t, 0.0, 1.0), glowBlurPx, spreadPx: 1.2 * t));
-            }
-            glowTable = builder.MoveToImmutable();
-        }
+        GlowValue? starGlow = glowBlurPx > 0.0 && glowOpacity > 0.0
+            ? new GlowValue(sparkColor, glowOpacity, glowBlurPx, spreadPx: 1.2)
+            : null;
 
         return new VortexAssembleData(
             spiralTurns,
@@ -51,7 +42,7 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
             exitUs,
             arcOpacity,
             sparkColor,
-            glowTable)
+            starGlow)
         {
             VisualOutputs =
             [
@@ -77,8 +68,7 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
             if (geomIdx < 0)
                 continue;
             var geom = geometries[geomIdx];
-            if (!geom.BaseGeometry.CanTransformIndependently)
-                continue;
+            bool canTransform = geom.BaseGeometry.CanTransformIndependently;
 
             Point2 pivot = geom.BaseGeometry.AdvanceBounds.Center;
             int lineCount = CountTokensInBinding(tokens, token.BindingId);
@@ -99,17 +89,28 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
                 if (u > 0.0)
                 {
                     double easeIn = Ease.InQuad(u);
-                    Vector2 offset = ComputeExitSpiralOffset(easeIn, visRank, data.SpiralRadiusPx, data.SpiralTurns);
-                    double scale = Math.Max(0.05, 1.0 - 0.52 * easeIn);
-                    double spin = -easeIn * 0.58;
                     double alpha = Math.Clamp(1.0 - Ease.InQuad(Math.Clamp((u - 0.08) / 0.92, 0.0, 1.0)), 0.0, 1.0);
                     output.MultiplyOpacity(token.WithRuby, alpha);
-                    output.AppendTransform(token.WithRuby, MakeSpinScaleAffine(pivot, spin, scale, offset.X, offset.Y));
+
+                    if (canTransform)
+                    {
+                        Vector2 offset = ComputeExitSpiralOffset(easeIn, visRank, data.SpiralRadiusPx, data.SpiralTurns);
+                        double scale = Math.Max(0.05, 1.0 - 0.52 * easeIn);
+                        double spin = -easeIn * 0.58;
+                        output.AppendTransform(token.WithRuby, MakeSpinScaleAffine(pivot, spin, scale, offset.X, offset.Y));
+                    }
+
+                    if (data.StarGlow is not null && u < 0.85)
+                    {
+                        double gw = Math.Sin((u / 0.85) * Math.PI);
+                        if (gw > 0.02)
+                            output.AddGlow(token.WithRuby, TextState.Both, data.StarGlow, gw);
+                    }
                 }
                 continue;
             }
 
-            // Entrance phase (CenterOut + Window.Fit)
+            // Entrance phase (CenterOut + Window.Fit), singing dwell is 100% pass-through
             SourcePresentationLoad? pres = frame.Indexes.Presentations.Get(token.BindingId);
             long availEnterUs = pres?.HideTimeUs is { } hUs && hUs > load.RevealTimeUs
                 ? Math.Max(150_000L, hUs - load.RevealTimeUs)
@@ -125,30 +126,22 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
                 }
 
                 double ease = Ease.OutCubic(enterU);
-                Vector2 offset = ComputeEnterSpiralOffset(ease, visRank, data.SpiralRadiusPx, data.SpiralTurns);
-                double scale = Math.Max(0.05, 0.38 + 0.62 * ease);
-                double spin = (1.0 - ease) * 0.45 * ((visRank & 1) == 0 ? 1.0 : -1.0);
                 double alpha = Math.Clamp(Ease.OutCubic(Math.Clamp(enterU * 1.45, 0.0, 1.0)), 0.0, 1.0);
                 output.MultiplyOpacity(token.WithRuby, alpha);
-                output.AppendTransform(token.WithRuby, MakeSpinScaleAffine(pivot, spin, scale, offset.X, offset.Y));
-                continue;
-            }
 
-            // Singing star-pulse accent (crisp & readable)
-            if (token.Performance.IsCurrent && token.Performance.Progress is { } progress)
-            {
-                double env = Math.Sin(Math.Clamp(progress, 0.0, 1.0) * Math.PI);
-                if (env > 1e-4)
+                if (canTransform)
                 {
-                    double scale = Math.Max(0.05, 1.0 + 0.07 * env);
-                    output.AppendTransform(token.WithRuby,
-                        Affine2.Translation(0.0, -5.0 * env).Compose(Affine2.ScaleAt(scale, pivot)));
+                    Vector2 offset = ComputeEnterSpiralOffset(ease, visRank, data.SpiralRadiusPx, data.SpiralTurns);
+                    double scale = Math.Max(0.05, 0.38 + 0.62 * ease);
+                    double spin = (1.0 - ease) * 0.45 * ((visRank & 1) == 0 ? 1.0 : -1.0);
+                    output.AppendTransform(token.WithRuby, MakeSpinScaleAffine(pivot, spin, scale, offset.X, offset.Y));
+                }
 
-                    if (!data.GlowTable.IsEmpty)
-                    {
-                        int bucket = Math.Clamp((int)Math.Round(env * GlowSteps), 1, GlowSteps);
-                        output.SetGlow(token.WithRuby, TextState.Sung, data.GlowTable[bucket]);
-                    }
+                if (data.StarGlow is not null && enterU > 0.15)
+                {
+                    double gw = Math.Sin(((enterU - 0.15) / 0.85) * Math.PI);
+                    if (gw > 0.02)
+                        output.AddGlow(token.WithRuby, TextState.Both, data.StarGlow, gw);
                 }
             }
         }
@@ -207,16 +200,6 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
                 Vector2 curOff = ComputeEnterSpiralOffset(ease, visRank, data.SpiralRadiusPx, data.SpiralTurns);
                 double fade = Math.Sin(enterU * Math.PI);
                 EmitEnterSpiralVisuals(worldPos, curOff, enterU, visRank, fade, data, frame.Random, i, arcs, sparks);
-                continue;
-            }
-
-            if (token.Performance.IsCurrent && token.Performance.Progress is { } progress)
-            {
-                double env = Math.Sin(Math.Clamp(progress, 0.0, 1.0) * Math.PI);
-                if (env > 0.05)
-                {
-                    EmitSingingStarAccent(worldPos, progress, env, data, frame.Random, i, arcs, sparks);
-                }
             }
         }
 
@@ -320,52 +303,6 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
         }
     }
 
-    private static void EmitSingingStarAccent(
-        Point2 worldPos,
-        double progress,
-        double env,
-        VortexAssembleData data,
-        DeterministicRandom random,
-        int tokenIdx,
-        ImmutableArray<Segment>.Builder arcs,
-        ImmutableArray<Dot>.Builder sparks)
-    {
-        double orbitR = 26.0 + 18.0 * Ease.OutCubic(progress);
-        double alpha = Math.Clamp(data.ArcOpacity * 0.55 * env * data.SparkColor.Alpha, 0.0, 1.0);
-        if (alpha > 0.01)
-        {
-            ColorRgba col = new(data.SparkColor.Red, data.SparkColor.Green, data.SparkColor.Blue, alpha);
-            const int arcSegs = 12;
-            double startAngle = progress * Math.PI * 2.0;
-            for (int s = 0; s < arcSegs; s++)
-            {
-                double a0 = startAngle + s * (Math.PI * 1.1 / arcSegs);
-                double a1 = startAngle + (s + 1) * (Math.PI * 1.1 / arcSegs);
-                arcs.Add(new Segment(
-                    new Point2(worldPos.X + Math.Cos(a0) * orbitR, worldPos.Y + Math.Sin(a0) * orbitR),
-                    new Point2(worldPos.X + Math.Cos(a1) * orbitR, worldPos.Y + Math.Sin(a1) * orbitR),
-                    1.6,
-                    col));
-            }
-        }
-
-        for (int k = 0; k < 3; k++)
-        {
-            double a = k * (Math.PI * 2.0 / 3.0) + progress * 3.8 + random.GetUnitDouble("sing-star", (ulong)(tokenIdx * 8 + k));
-            double r = orbitR * (0.85 + 0.25 * (k % 2));
-            double dotAlpha = Math.Clamp(0.85 * env * data.SparkColor.Alpha, 0.0, 1.0);
-            if (dotAlpha > 0.01)
-            {
-                ColorRgba col = new(
-                    Math.Min(1.0, data.SparkColor.Red + 0.2),
-                    Math.Min(1.0, data.SparkColor.Green + 0.15),
-                    Math.Min(1.0, data.SparkColor.Blue + 0.1),
-                    dotAlpha);
-                sparks.Add(new Dot(new Point2(worldPos.X + Math.Cos(a) * r, worldPos.Y + Math.Sin(a) * r), 2.4 * env + 0.8, col));
-            }
-        }
-    }
-
     private static Vector2 ComputeEnterSpiralOffset(double ease, int visRank, double maxRadius, double turns)
     {
         double remain = Math.Max(0.0, 1.0 - ease);
@@ -379,7 +316,6 @@ public sealed class VortexAssemble : IPureKaraokeEffect<VortexAssembleData>, IPu
     {
         double r = maxRadius * 0.82 * Math.Pow(easeIn, 1.25);
         double baseAngle = visRank * 0.72;
-        // Clockwise spiral drift (negative angular direction)
         double theta = baseAngle - easeIn * turns * Math.PI * 1.55;
         return new Vector2(Math.Cos(theta) * r, Math.Sin(theta) * r - 14.0 * easeIn);
     }

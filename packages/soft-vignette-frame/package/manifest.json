@@ -1,0 +1,128 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.soft-vignette-frame",
+  "name": "焦点暗角柔框",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SoftVignetteFrame.cs",
+      "role": "csharp",
+      "sha256": "655662fd5cda68fb864965c5515c7745515b69c3a508a5f2b25bf5ad9cedacb1"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8ae565587e6722d4b0bdde6d00bb0c2d5bb674f0ba44c384b903262deac330e4"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "vignetteColor",
+      "type": "color",
+      "label": "暗角色调",
+      "default": {
+        "r": 0.03,
+        "g": 0.08,
+        "b": 0.14,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "centerOpacity",
+      "type": "number",
+      "label": "中心压暗透明度",
+      "default": 0.56,
+      "min": 0.10,
+      "max": 0.90
+    },
+    {
+      "id": "horizontalScale",
+      "type": "number",
+      "label": "横向包络系数",
+      "default": 1.28,
+      "min": 1.0,
+      "max": 2.0
+    },
+    {
+      "id": "featherRatio",
+      "type": "number",
+      "label": "边缘羽化比例",
+      "default": 0.55,
+      "min": 0.15,
+      "max": 0.85
+    }
+  ],
+  "exports": [
+    {
+      "id": "soft-vignette-frame",
+      "kind": "controller",
+      "name": "焦点暗角柔框",
+      "entryType": "SoftVignetteFrame",
+      "parameters": [
+        "vignetteColor",
+        "centerOpacity",
+        "horizontalScale",
+        "featherRatio"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "vignette-0",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "vignette-1",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "vignette-2",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "vignette-3",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.layers.extended"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.mesh2d",
+    "visuals.layers.extended"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

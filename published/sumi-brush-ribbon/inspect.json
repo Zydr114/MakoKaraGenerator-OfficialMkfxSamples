@@ -6,9 +6,9 @@
   "version": "1.0.0",
   "sdkVersion": "2.10.0",
   "shaderProfile": "skia-ganesh-3.119.4-v2",
-  "revision": "sha256:c44bd2eb444562a0c680d451bdb7cbc5964590a0850e6e075487365f20e176c4",
-  "archiveSizeBytes": 6479,
-  "archiveSha256": "edbd484bee4ab6f2d9268b82b9efdc191c560768a61e0b4d18d9991b8566f514",
+  "revision": "sha256:698fc43615212a6f0fd339d38ecc8f07a834540dd45a103142d908b2f58f8116",
+  "archiveSizeBytes": 6197,
+  "archiveSha256": "f1aca5c417e27bfddbcd3f19dd6dec8826857e1bec40978e06427eb0f62bd2af",
   "lineExitDurationUs": 1100000,
   "requires": [
     "token.affine",
@@ -97,44 +97,44 @@
   ],
   "parameters": [
     {
-      "default": 28,
+      "default": 24.0,
       "id": "ribbonWidthPx",
       "label": "笔触主带宽度",
-      "max": 64,
-      "min": 8,
+      "max": 64.0,
+      "min": 8.0,
       "type": "number",
       "unit": "px"
     },
     {
-      "default": 4,
+      "default": 4.0,
       "id": "bristleCount",
       "label": "飞白丝缕数",
-      "max": 8,
-      "min": 1,
+      "max": 8.0,
+      "min": 1.0,
       "type": "number"
     },
     {
-      "default": 1,
+      "default": 1.0,
       "id": "splatterIntensity",
       "label": "飞墨溅射强度",
-      "max": 2,
-      "min": 0,
+      "max": 2.0,
+      "min": 0.0,
       "type": "number"
     },
     {
-      "default": 1.14,
+      "default": 1.05,
       "id": "peakScale",
       "label": "重音缩放",
       "max": 1.6,
-      "min": 1,
+      "min": 1.0,
       "type": "number"
     },
     {
-      "default": 12,
+      "default": 7.0,
       "id": "glowBlurPx",
       "label": "墨晕光半径",
-      "max": 36,
-      "min": 0,
+      "max": 36.0,
+      "min": 0.0,
       "type": "number",
       "unit": "px"
     },
@@ -176,15 +176,15 @@
     {
       "path": "README.md",
       "role": "asset",
-      "sizeBytes": 650,
-      "sha256": "6a4bf3c4150af48708f68b0c5eb731484a8477c8007b204e8d4cdff45b6b15e5"
+      "sizeBytes": 150,
+      "sha256": "996f2d5efa2c37422db033a4d1c05f07a88e07b9a3360d9118f1ec510513d09b"
     },
     {
       "path": "src/SumiBrushRibbon.cs",
       "role": "csharp",
-      "sizeBytes": 19211,
-      "sha256": "4b3f1f791ae036fb77e86277bb84679a1bd19fab947786c69f4a383b3968999d"
+      "sizeBytes": 19440,
+      "sha256": "2561f7812516e66ca906b951543973f421dda46c5d51045d5a9c496ac70d0c7e"
     }
   ],
-  "readme": "# 狂草飞白笔触带 (`mako.sumi-brush-ribbon`)\n\n基于 SDK 2.10 `visuals.ribbon` 缎带图元、`visuals.segments`、`visuals.dots` 与 `visuals.layers.extended` 分层打造的书法狂草背景动效：\n\n- **主带与枯笔飞白**：随演唱轨迹在文字后方挥洒粗犷豪放的狂草主笔触带，同时伴生多股飞白枯笔丝缕与朱砂金锋飞墨点。\n- **重音顿挫与收锋**：起唱重音处微微缩放点亮墨晕，行尾顺势收笔消隐。\n- **核心参数**：可调笔触主带宽度、飞白丝缕数、飞墨溅射强度、重音缩放、墨晕光半径，以及墨韵主色/朱砂金锋色/飞白丝缕色。\n"
+  "readme": "# 狂草飞白笔触带\n\nSDK v2 复合动画模板（行浮现入场 + 逐字放大辉光 + 画布晚期绘制圆环/微粒 + `lineExit` 退场）。\n"
 }

@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "blue-platform",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,7 +14,8 @@
       "exportId": "neon-circuit-traces",
       "mount": "instance",
       "binding": "project",
-      "overrides": {}
+      "overrides": {},
+      "preview": { "background": "blue-platform" }
     }
   ]
 }

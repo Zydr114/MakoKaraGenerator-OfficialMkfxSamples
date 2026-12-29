@@ -1,0 +1,114 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.fine-linen-weave",
+  "name": "粗织亚麻布纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:953338d63aab7fc81fc910afd2957ef432fee430a1af0ff8fbe0bcd035516548",
+  "archiveSizeBytes": 3983,
+  "archiveSha256": "c000c0e24d2f62a9ef57145a1c810a2c654e1f0d451fab588667d86ae4af9fb6",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "fine-linen-weave",
+      "kind": "material",
+      "name": "粗织亚麻布纹",
+      "graph": "graphs/fine-linen-weave.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "baseColor",
+        "weftColor",
+        "weaveScale",
+        "sheenStrength"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.64,
+        "g": 0.77,
+        "r": 0.85
+      },
+      "id": "baseColor",
+      "label": "经纱本色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1.0,
+        "b": 0.85,
+        "g": 0.92,
+        "r": 0.96
+      },
+      "id": "weftColor",
+      "label": "纬纱暖色",
+      "type": "color"
+    },
+    {
+      "default": 1.0,
+      "id": "weaveScale",
+      "label": "织纹粗细",
+      "max": 2.2,
+      "min": 0.5,
+      "type": "number"
+    },
+    {
+      "default": 0.58,
+      "id": "sheenStrength",
+      "label": "漫反射柔和度",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 198,
+      "sha256": "d6e787bef528573d85c97e2f6d95b1805972a8388e19c58b02837cd515913b58"
+    },
+    {
+      "path": "graphs/fine-linen-weave.graph.json",
+      "role": "graph",
+      "sizeBytes": 1285,
+      "sha256": "ef9d34a5cd57707f6510f22e2c51619dfcecbeed1883b844dcfaa0d6376bcf53"
+    },
+    {
+      "path": "shaders/fine-linen-weave.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 337,
+      "sha256": "9d3fddcec71a8a7c13f3058a51ab9a16539ddb1d96303bbb2eee5deba450cc69"
+    },
+    {
+      "path": "shaders/fine-linen-weave.sksl",
+      "role": "shader",
+      "sizeBytes": 4028,
+      "sha256": "f3dcd219b675f17ee040066ca768ff4a0759f82539db642f49977d1b30506060"
+    }
+  ],
+  "readme": "# 粗织亚麻布纹（Natural Linen Weave）\n\n基于 SDK 2.10 `material.localUV` 与 `material.glyphSdf` 打造的零 C# 织物材质，支持填充与描边多槽位，透明导出原生一致。\n"
+}

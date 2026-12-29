@@ -14,7 +14,7 @@ public sealed record KineticShutterWhipData(
 public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipData>, IPureVisualEffect<KineticShutterWhipData>
 {
     private const double DecayRate = 6.5;
-    private const long KickDurationUs = 140_000L;
+    private const long BrakeDurationUs = 110_000L;
     private const double ExitWhipRatio = 0.56;
     private static readonly OutputId SpeedLinesOutput = new("speedlines");
 
@@ -53,19 +53,21 @@ public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipDa
         return Math.Clamp(Math.Exp(-DecayRate * u), 0.0, 1.0);
     }
 
-    private static double ComputeKickImpulse(long elapsedUs)
+    private static double ComputeBrakeOvershoot(long enterElapsed, long enterDurationUs)
     {
-        if (elapsedUs < 0L || elapsedUs >= KickDurationUs)
+        long brakeStart = (long)Math.Round(enterDurationUs * 0.65);
+        long totalWindow = enterDurationUs + BrakeDurationUs - brakeStart;
+        if (enterElapsed <= brakeStart || enterElapsed >= enterDurationUs + BrakeDurationUs || totalWindow <= 0L)
             return 0.0;
-        double k = elapsedUs / (double)KickDurationUs;
-        return Math.Sin(k * Math.PI) * Math.Exp(-2.2 * k);
+
+        double k = Math.Clamp((enterElapsed - brakeStart) / (double)totalWindow, 0.0, 1.0);
+        return Math.Sin(k * Math.PI * 2.0) * Math.Exp(-3.2 * k);
     }
 
     public void Evaluate(in TextFrame frame, KineticShutterWhipData data, TextOutput output)
     {
         var loads = frame.LineLoads;
         var tokens = frame.Presentations.TokensInBinding;
-        var geometries = frame.Geometry;
 
         for (int l = 0; l < loads.Length; l++)
         {
@@ -116,6 +118,10 @@ public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipDa
                 continue;
             }
 
+            // Strictly skip all transforms/opacity after entrance + brake recoil -> 100% pass-through during singing dwell!
+            if (enterElapsed >= data.EnterDurationUs + BrakeDurationUs)
+                continue;
+
             double enterAlpha = 1.0;
             if (enterElapsed < data.EnterDurationUs)
             {
@@ -128,25 +134,11 @@ public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipDa
                 enterAlpha = Math.Clamp(u / 0.18, 0.0, 1.0);
             }
 
-            // Subtle camera recoil on active token singing onset
-            double maxKick = 0.0;
-            for (int i = 0; i < tokens.Length; i++)
+            double brake = ComputeBrakeOvershoot(enterElapsed, data.EnterDurationUs);
+            if (Math.Abs(brake) > 1e-4 && data.KickPx > 1e-4)
             {
-                var token = tokens[i];
-                if (token.BindingId != load.Line.BindingId)
-                    continue;
-                if (token.Performance.IsCurrent && token.Performance.ElapsedUs is { } elUs)
-                {
-                    double impulse = ComputeKickImpulse(elUs);
-                    if (impulse > maxKick)
-                        maxKick = impulse;
-                }
-            }
-
-            if (maxKick > 1e-4)
-            {
-                tx -= 0.25 * data.KickPx * maxKick;
-                shear -= 0.08 * data.ShearAmount * maxKick;
+                tx += data.KickPx * brake;
+                shear += 0.12 * data.ShearAmount * brake;
             }
 
             if (Math.Abs(tx) > 1e-4 || Math.Abs(shear) > 1e-4)
@@ -164,35 +156,6 @@ public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipDa
                 }
             }
         }
-
-        // Individual token onset micro-kick
-        if (data.KickPx > 1e-4)
-        {
-            for (int i = 0; i < tokens.Length; i++)
-            {
-                var token = tokens[i];
-                if (!token.Performance.IsCurrent || token.Performance.ElapsedUs is not { } elUs)
-                    continue;
-
-                double impulse = ComputeKickImpulse(elUs);
-                if (impulse <= 1e-4)
-                    continue;
-
-                for (int g = 0; g < geometries.Length; g++)
-                {
-                    var geom = geometries[g];
-                    if (geom.WithRuby != token.WithRuby || !geom.BaseGeometry.CanTransformIndependently)
-                        continue;
-
-                    Point2 pivot = geom.BaseGeometry.AdvanceBounds.Center;
-                    double scale = Math.Max(0.05, 1.0 + 0.05 * impulse);
-                    Affine2 kickTransform = Affine2.Translation(-data.KickPx * impulse, -0.28 * data.KickPx * impulse)
-                        .Compose(Affine2.ScaleAt(scale, pivot));
-                    output.AppendTransform(token.WithRuby, kickTransform);
-                    break;
-                }
-            }
-        }
     }
 
     public void EvaluateVisuals(in VisualFrame frame, KineticShutterWhipData data, VisualOutput output)
@@ -202,7 +165,6 @@ public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipDa
         if (data.SpeedLineOpacity > 0.01)
         {
             var lines = frame.FinalGeometry.Lines;
-            var tokens = frame.FinalGeometry.Presentations.TokensInBinding;
 
             for (int l = 0; l < lines.Length; l++)
             {
@@ -235,22 +197,6 @@ public sealed class KineticShutterWhip : IPureKaraokeEffect<KineticShutterWhipDa
                         dirSign = 1.0;
                     }
                 }
-
-                // Token onset flash streak
-                double kickVel = 0.0;
-                for (int i = 0; i < tokens.Length; i++)
-                {
-                    var token = tokens[i];
-                    if (token.BindingId != line.Target.BindingId)
-                        continue;
-                    if (token.Performance.IsCurrent && token.Performance.ElapsedUs is { } elUs)
-                    {
-                        double imp = ComputeKickImpulse(elUs);
-                        if (imp > kickVel)
-                            kickVel = imp;
-                    }
-                }
-                velNorm = Math.Max(velNorm, kickVel * 0.55);
 
                 if (velNorm <= 0.04)
                     continue;

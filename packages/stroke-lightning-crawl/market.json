@@ -3,35 +3,37 @@
   "packageId": "mako.stroke-lightning-crawl",
   "title": "笔画弧光游走电击",
   "subtitle": "Stroke Lightning Crawl",
-  "summary": "依托真实字形轮廓与扫字墨迹探针，驱动高频闪烁的分叉高压电弧与附着火花沿笔画游走跳跃。",
+  "summary": "依托真实字形轮廓与扫字交点，驱动高频分叉高压电弧沿笔画游走放电。",
+  "description": "SDK 2.10 字形轮廓专项粒子标杆包。使用 `EmitterSource.GlyphOutline` 与 `SweepInk` 在真实笔画轮廓和扫字前沿交点间跳变生成分叉高压电弧与等离子节点，纯粒子绘制不侵入文字本体。",
   "category": "controller",
   "tags": [
-    "笔画电弧",
+    "高压电弧",
     "字形轮廓",
-    "高压电击",
-    "附着粒子"
+    "扫字墨迹",
+    "赛博燃系",
+    "透明安全"
   ],
   "uses": [
-    "particle",
-    "transform"
+    "particle"
   ],
   "looks": [
-    "spark",
     "neon",
-    "glitch"
+    "spark",
+    "trail"
   ],
   "author": {
     "name": "MakoKara Official"
   },
   "license": "MIT",
   "featured": true,
-  "featuredOrder": 13,
+  "featuredOrder": 43,
   "verified": true,
-  "verifiedAt": "2026-12-27",
   "transparentSafe": true,
   "recommendedFor": [
-    "电音摇滚",
-    "高燃战斗曲",
-    "赛博节奏"
-  ]
+    "高能电音与赛博朋克",
+    "燃系摇滚与动作番 OP",
+    "透明通道叠加后期"
+  ],
+  "previewNotes": "纯暗底上展示高频分叉电弧沿笔画真实轮廓与扫字交点游走放电效果。",
+  "verifiedAt": "2026-12-30"
 }

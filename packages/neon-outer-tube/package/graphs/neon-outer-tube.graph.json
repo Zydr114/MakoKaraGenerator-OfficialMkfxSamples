@@ -1,0 +1,116 @@
+{
+  "graphVersion": 1,
+  "id": "neon-outer-tube",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "glyph",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "neonColor",
+    "tubeBlurPx",
+    "glowIntensity",
+    "pulseAmp"
+  ],
+  "nodes": [
+    {
+      "id": "tubeRim",
+      "op": "Dilate",
+      "input": "input:glyph",
+      "radiusPx": 3,
+      "bounds": { "expandPx": 3, "maxExpandPx": 3, "maxSampleOffsetPx": 3 },
+      "edge": "transparent"
+    },
+    {
+      "id": "tubeTint",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/tube-tint.program.json",
+      "children": {
+        "cov": "node:tubeRim"
+      },
+      "uniforms": {
+        "neonColor": "parameter:neonColor"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    },
+    {
+      "id": "innerTube",
+      "op": "Blur",
+      "input": "node:tubeTint",
+      "sigmaPx": 2.4,
+      "bounds": { "expandPx": 8, "maxExpandPx": 8, "maxSampleOffsetPx": 8 },
+      "edge": "transparent"
+    },
+    {
+      "id": "outerHalo",
+      "op": "Blur",
+      "input": "node:tubeTint",
+      "sigmaPx": "parameter:tubeBlurPx",
+      "bounds": {
+        "expandPx": "ceil(3 * parameter:tubeBlurPx)",
+        "maxExpandPx": 96,
+        "maxSampleOffsetPx": 96
+      },
+      "edge": "transparent"
+    },
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/neon-outer-tube.program.json",
+      "children": {
+        "original": "input:original",
+        "glyph": "input:glyph",
+        "innerTube": "node:innerTube",
+        "outerHalo": "node:outerHalo"
+      },
+      "uniforms": {
+        "neonColor": "parameter:neonColor",
+        "glowIntensity": "parameter:glowIntensity",
+        "pulseAmp": "parameter:pulseAmp",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "line", "source": "targetRegion", "maxExpandPx": 104 },
+  "composite": { "mode": "sourceOver" }
+}

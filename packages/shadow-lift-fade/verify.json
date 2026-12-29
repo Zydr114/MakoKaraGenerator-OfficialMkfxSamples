@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "snow-pines",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "shadow-lift-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "snow-pines" },
+      "overrides": {}
+    },
+    {
+      "name": "ja-standard-enter-exit",
+      "exportId": "shadow-lift-fade",
+      "mount": "instance",
+      "binding": "project",
+      "preset": "ja-standard",
+      "background": "snow-pines",
+      "timesMs": [2120, 2320, 3250, 5150, 5350, 5550],
+      "overrides": {}
+    }
+  ]
+}

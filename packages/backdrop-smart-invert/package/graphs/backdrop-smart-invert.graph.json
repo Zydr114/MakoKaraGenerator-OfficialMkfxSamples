@@ -1,0 +1,74 @@
+{
+  "graphVersion": 1,
+  "id": "backdrop-smart-invert",
+  "inputs": [
+    {
+      "id": "coverage",
+      "source": "TargetRegionCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "materialRegion"
+      }
+    },
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "background",
+      "source": "parameter:backdropSource",
+      "choices": { "media": "BackgroundMedia", "below": "BackdropBelow" },
+      "type": "color",
+      "availability": "optional",
+      "backgroundRequirement": "media",
+      "space": "canvas"
+    }
+  ],
+  "parameters": ["backdropSource", "complementaryMode", "contrast", "colorKeep", "rimGuard"],
+  "nodes": [
+    {
+      "id": "invert",
+      "op": "RuntimeShader",
+      "program": "shaders/backdrop-smart-invert.program.json",
+      "children": {
+        "background": "input:background",
+        "coverage": "input:coverage"
+      },
+      "uniforms": {
+        "isComplementary": "parameter:complementaryMode",
+        "contrast": "parameter:contrast",
+        "colorKeep": "parameter:colorKeep",
+        "rimGuard": "parameter:rimGuard"
+      },
+      "outputType": "color",
+      "bounds": { "expandPx": 0, "maxExpandPx": 0, "maxSampleOffsetPx": 0 },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:invert",
+  "anchorMode": "ColorOnly",
+  "bounds": { "space": "canvas", "source": "targetRegion", "maxExpandPx": 0 },
+  "composite": { "mode": "sourceOver" }
+}

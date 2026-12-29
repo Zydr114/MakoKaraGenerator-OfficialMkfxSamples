@@ -1,0 +1,39 @@
+{
+  "slug": "stardust-sand-ribbon",
+  "packageId": "mako.stardust-sand-ribbon",
+  "title": "星尘细砂流光",
+  "subtitle": "Stardust Sand Stream",
+  "summary": "细腻星砂微粒与微光短丝紧贴扫字前沿向后倾泻，带跨隙桥接顺滑流光尾迹。",
+  "description": "现代高实用微粒扫字流光包。采用零 SVG `Dot` 与 `Segment` 组合构建细腻璀璨的星砂尾迹，并通过 `BridgePolicy` 在短字距停顿间自然桥接延续。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "星尘流光",
+    "金砂微粒",
+    "零SVG轻量",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "star",
+    "wind",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 28,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "现代抒情流行与古风吟唱",
+    "精致细密扫字流光",
+    "多效果无冲突叠用"
+  ],
+  "previewNotes": "风成沙丘背景展示星砂微粒与微光短丝沿扫字前沿倾泻飘散效果。",
+  "verifiedAt": "2026-12-30"
+}

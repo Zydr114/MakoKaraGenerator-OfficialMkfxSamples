@@ -1,0 +1,109 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.ambient-twinkle-bed",
+  "name": "背景微闪星光",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AmbientTwinkleBed.cs",
+      "role": "csharp",
+      "sha256": "abdf878448b7e440f27e719e4cf398dcfa6430b710767455ee617cb73f892aff"
+    },
+    {
+      "path": "assets/star-twinkle.svg",
+      "role": "svg",
+      "sha256": "e555c93edf4441cb96dd461b7a6a07a782383bf19b6ba0012a7cb72e3de5aa4e"
+    },
+    {
+      "path": "resources/star-twinkle.json",
+      "role": "svgResource",
+      "sha256": "bba62788ff179fe48af3d9623c0ee862ec27f0ace00297945371f2290aaeb0a6"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2e802ec37cc123356b7e8dd256a87d89de4f739b5899c5537ca4867149635aa1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "starCount",
+      "type": "integer",
+      "label": "星点数量",
+      "default": 18,
+      "min": 4,
+      "max": 48
+    },
+    {
+      "id": "twinkleSpeed",
+      "type": "number",
+      "label": "闪烁速率",
+      "default": 2.4,
+      "min": 0.4,
+      "max": 6.0
+    },
+    {
+      "id": "starColor",
+      "type": "color",
+      "label": "星光色调",
+      "default": {
+        "r": 0.96,
+        "g": 0.92,
+        "b": 0.72,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "spreadPx",
+      "type": "number",
+      "label": "分布外扩范围",
+      "default": 44.0,
+      "min": 8.0,
+      "max": 120.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "ambient-twinkle-bed",
+      "kind": "controller",
+      "name": "背景微闪星光",
+      "entryType": "AmbientTwinkleBed",
+      "parameters": [
+        "starCount",
+        "twinkleSpeed",
+        "starColor",
+        "spreadPx"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "stars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

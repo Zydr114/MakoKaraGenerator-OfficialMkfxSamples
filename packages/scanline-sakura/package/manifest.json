@@ -1,0 +1,201 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.scanline-sakura",
+  "name": "扫字樱瓣",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/ScanlineSakura.cs",
+      "role": "csharp",
+      "sha256": "6efbb9cd7399a6893502cd73927293aa0be41dcc2339bf2c5bbc7f5a4eee771c"
+    },
+    {
+      "path": "assets/petal-a.svg",
+      "role": "svg",
+      "sha256": "7a9d7831c370734450b2114cff04018de56d33c988f7739f90486e6915f1da5a"
+    },
+    {
+      "path": "assets/petal-b.svg",
+      "role": "svg",
+      "sha256": "112b6af9671f16f16157e6676f397471d62ac986341ff87cd28c7be01f97219a"
+    },
+    {
+      "path": "resources/petal-a.json",
+      "role": "svgResource",
+      "sha256": "c59a925dd5c50b594a848d933365016bb32e6695654fef3b583f28142ccde929"
+    },
+    {
+      "path": "resources/petal-b.json",
+      "role": "svgResource",
+      "sha256": "03a7b5c7f3f5ea18863db44891bbd0e7fb330b46662f8cda0dc5cbd28b403af9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "09918e5d3174fa74a10ec0b40880b042bc74972681b2e771f2332320e2146d40"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rate",
+      "type": "number",
+      "label": "花瓣密度",
+      "default": 16.0,
+      "min": 2.0,
+      "max": 75.0,
+      "unit": "瓣/秒"
+    },
+    {
+      "id": "lifeUs",
+      "type": "duration",
+      "label": "飘飞寿命",
+      "default": 900000,
+      "min": 250000,
+      "max": 3000000,
+      "unit": "us"
+    },
+    {
+      "id": "sizePx",
+      "type": "number",
+      "label": "花瓣尺寸",
+      "default": 22.0,
+      "min": 8.0,
+      "max": 64.0,
+      "unit": "px"
+    },
+    {
+      "id": "windX",
+      "type": "number",
+      "label": "横风飘移",
+      "default": -48.0,
+      "min": -200.0,
+      "max": 200.0,
+      "unit": "px/s"
+    },
+    {
+      "id": "flipSpeed",
+      "type": "number",
+      "label": "翻转频率",
+      "default": 1.25,
+      "min": 0.0,
+      "max": 4.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "浅樱主色",
+      "default": {
+        "r": 1.0,
+        "g": 0.82,
+        "b": 0.89,
+        "a": 0.96
+      }
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "绯樱辅色",
+      "default": {
+        "r": 1.0,
+        "g": 0.64,
+        "b": 0.77,
+        "a": 0.92
+      }
+    },
+    {
+      "id": "layer",
+      "type": "enum",
+      "label": "前后景层级",
+      "default": "mixed",
+      "values": [
+        {
+          "value": "above",
+          "label": "文字前方"
+        },
+        {
+          "value": "behind",
+          "label": "文字后方"
+        },
+        {
+          "value": "mixed",
+          "label": "前后穿插"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "scanline-sakura",
+      "kind": "controller",
+      "name": "扫字樱瓣",
+      "entryType": "ScanlineSakura",
+      "parameters": [
+        "rate",
+        "lifeUs",
+        "sizePx",
+        "windX",
+        "flipSpeed",
+        "colorA",
+        "colorB",
+        "layer"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scanline",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.continuous"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-behind",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "particles-above",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.sprites",
+            "resources.svg.atlas"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "particles.continuous",
+    "visuals.sprites",
+    "resources.svg.atlas"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "scanline",
+      "kind": "cursor",
+      "maxLifetimeUs": 3000000
+    }
+  ]
+}

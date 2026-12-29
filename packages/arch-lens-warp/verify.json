@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "moon-ripples",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "arch-lens-warp",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "moon-ripples" },
+      "overrides": {}
+    },
+    {
+      "name": "fine-lens",
+      "exportId": "arch-lens-warp",
+      "mount": "instance",
+      "binding": "project",
+      "background": "moon-ripples",
+      "overrides": {
+        "gridDensity": "12x6",
+        "lensScale": 1.42,
+        "domeLiftPx": 11.0
+      }
+    }
+  ]
+}

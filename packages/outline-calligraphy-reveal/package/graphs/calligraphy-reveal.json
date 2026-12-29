@@ -81,9 +81,22 @@
         "maxSampleOffsetPx": 0
       },
       "edge": "transparent"
+    },
+    {
+      "id": "fit",
+      "op": "Transform",
+      "input": "node:trace",
+      "matrix": [1, 0, 0, 1, 0, 0],
+      "outputBounds": [0, 0, 1, 1],
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
     }
   ],
-  "output": "node:trace",
+  "output": "node:fit",
   "anchorMode": "ColorOnly",
   "bounds": {
     "space": "token",

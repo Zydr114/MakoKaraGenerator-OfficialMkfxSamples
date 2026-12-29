@@ -1,0 +1,13 @@
+{
+  "programVersion": 1,
+  "source": "shaders/warm-brushed-gold.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "unsungGold", "type": "color" },
+    { "name": "sungGold", "type": "color" },
+    { "name": "brushDensity", "type": "float" },
+    { "name": "chamferSharpness", "type": "float" },
+    { "name": "sweepGlow", "type": "float" }
+  ],
+  "children": []
+}

@@ -1,0 +1,136 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.jelly-bounce-transition",
+  "name": "果冻网格弹落",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e311538e8c7faf95ac711f531afffd084d86f0a3a01a8c8a3a3a743fbd0d3efc",
+  "archiveSizeBytes": 5638,
+  "archiveSha256": "155f8299539de01893130637aefc5c9541ed7101c2cfd7cffa844601c0673642",
+  "lineExitDurationUs": 1100000,
+  "requires": [
+    "token.warp",
+    "token.affine",
+    "token.opacity",
+    "line.exit"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "jelly-bounce-transition",
+      "kind": "controller",
+      "name": "果冻网格弹落",
+      "entryType": "JellyBounceTransition",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "dropHeightPx",
+        "squashStrength",
+        "wobbleCycles",
+        "topLag",
+        "staggerMs",
+        "enterDurationMs",
+        "exitDurationMs"
+      ],
+      "outputs": [
+        {
+          "id": "transform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": []
+        },
+        {
+          "id": "style",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 96.0,
+      "id": "dropHeightPx",
+      "label": "坠落高度",
+      "max": 260.0,
+      "min": 20.0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.34,
+      "id": "squashStrength",
+      "label": "Q弹挤压幅度",
+      "max": 0.65,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 2.0,
+      "id": "wobbleCycles",
+      "label": "余震弹性频率",
+      "max": 4.0,
+      "min": 1.0,
+      "type": "number"
+    },
+    {
+      "default": 0.45,
+      "id": "topLag",
+      "label": "顶部滞后惯性",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    {
+      "default": 36.0,
+      "id": "staggerMs",
+      "label": "逐字延迟",
+      "max": 120.0,
+      "min": 0.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 540.0,
+      "id": "enterDurationMs",
+      "label": "入场弹落时长",
+      "max": 1200.0,
+      "min": 200.0,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 550.0,
+      "id": "exitDurationMs",
+      "label": "退场弹射时长",
+      "max": 1200.0,
+      "min": 180.0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 258,
+      "sha256": "bcbe0409699ee19c39bdfd8286cf5cea28c6342c2b6f6c155d3ee8c7642a8e61"
+    },
+    {
+      "path": "src/JellyBounceTransition.cs",
+      "role": "csharp",
+      "sizeBytes": 15819,
+      "sha256": "9546847b5b83879220e32d2c9c5dc9ab92f0372ddc217f4b3351eaca9e055e98"
+    }
+  ],
+  "readme": "# 果冻网格弹落 (Jelly Bounce Transition)\n\n基于 `Declare` 预建 `GridWarp` 弹性网格的 Q 弹入退场控制器：入场触底柔软挤压回弹，演唱驻留期严格跳过网格写入（绝不抹除上游网格），退场轻蹲弹射淡隐。\n"
+}

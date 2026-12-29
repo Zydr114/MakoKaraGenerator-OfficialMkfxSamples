@@ -4,7 +4,7 @@
   "fixture": {
     "preset": "tori",
     "layout": "double",
-    "background": "midnight-silk",
+    "background": "forest-rays",
     "font": "embedded",
     "audioAnalysis": "none"
   },
@@ -14,6 +14,7 @@
       "exportId": "radial-zoom-focus",
       "mount": "instance",
       "binding": "project",
+      "preview": { "background": "forest-rays" },
       "overrides": {}
     },
     {

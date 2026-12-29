@@ -1,0 +1,15 @@
+{
+  "programVersion": 1,
+  "source": "shaders/line-light-glitch.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "glitchFreq", "type": "float" },
+    { "name": "shiftPx", "type": "float" },
+    { "name": "sliceDensity", "type": "float" },
+    { "name": "chromaSplit", "type": "float" },
+    { "name": "timeSeconds", "type": "float" }
+  ],
+  "children": [
+    { "name": "original", "type": "color" }
+  ]
+}

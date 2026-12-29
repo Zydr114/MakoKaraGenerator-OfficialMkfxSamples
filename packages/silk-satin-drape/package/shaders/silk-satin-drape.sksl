@@ -1,0 +1,111 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform int moonlightMode;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 sheenColor;
+uniform float drapeContrast;
+uniform float flowSpeed;
+
+float drapeHeight(float2 p, float t) {
+    float2 d = rotate2D(p, 0.67);
+    float warp = fbm(float2(d.x * 0.0085 + t * 0.14, d.y * 0.0065 - t * 0.09));
+    float mainFold = sin(d.x * 0.044 + warp * 2.5 - t * 0.45);
+    float subFold = sin(d.x * 0.095 - d.y * 0.024 + warp * 1.9 + t * 0.30);
+    float softRoll = cos(d.y * 0.026 + d.x * 0.014 - t * 0.22);
+    return mainFold * 0.54 + subFold * 0.26 + softRoll * 0.20;
+}
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.07, age);
+    float frontier = exp(-pow(abs(age) * 4.2, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float t = mako.time * clamp(flowSpeed, 0.0, 2.5);
+    float dCon = clamp(drapeContrast, 0.0, 1.0);
+
+    // Select warm champagne vs cool moonlight silk palette
+    float3 warmBase = baseColor.rgb;
+    float3 warmShadow = warmBase * float3(0.58, 0.48, 0.38);
+    float3 warmSheen = sheenColor.rgb;
+
+    float3 moonBase = float3(0.88, 0.93, 0.99);
+    float3 moonShadow = float3(0.52, 0.68, 0.78);
+    float3 moonSheen = float3(0.97, 0.99, 1.0);
+
+    float3 activeBase = (moonlightMode != 0) ? moonBase : warmBase;
+    float3 activeShadow = (moonlightMode != 0) ? moonShadow : warmShadow;
+    float3 activeSheen = (moonlightMode != 0) ? moonSheen : warmSheen;
+
+    // SDF piping bevel normal
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float rimCurve = pow(1.0 - smoothstep(0.0, 8.5, edgeDist), 0.85);
+    float innerPillow = smoothstep(2.0, 11.0, edgeDist);
+    float2 bNormal = mako.glyphNormal.xy;
+
+    // Diagonal satin drape finite-difference normal
+    float hC = drapeHeight(lp, t);
+    float hX = drapeHeight(lp + float2(3.5, 0.0), t);
+    float hY = drapeHeight(lp + float2(0.0, 3.5), t);
+    float2 foldSlope = float2(hC - hX, hC - hY) * (1.65 + 2.2 * dCon);
+
+    float2 nXY = foldSlope + bNormal * (0.65 * rimCurve);
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    // Drape shading
+    float foldShade = clamp(0.5 + 0.5 * hC, 0.0, 1.0);
+    float ao = mix(1.0, 0.76 + 0.24 * foldShade, dCon);
+    float3 satinRgb = mix(activeShadow, activeBase, smoothstep(0.05, 0.92, foldShade) * dCon + (1.0 - dCon) * 0.72);
+
+    float3 keyDir = normalize(float3(-0.55, -0.68, 0.48));
+    float ndl = saturate01(dot(N, keyDir));
+    satinRgb *= (0.78 + 0.38 * ndl) * ao;
+
+    // Fine twill silk threads
+    float2 rotT = rotate2D(lp, 0.57);
+    float twillDiag = 0.5 + 0.5 * sin(rotT.x * 1.45 + rotT.y * 0.62 + hC * 1.6);
+    float warpThread = pow(max(0.5 + 0.5 * sin(rotT.y * 0.92 + hC * 2.1), 0.0001), 3.0);
+    float microCross = 0.5 + 0.5 * sin(rotT.x * 2.65 - rotT.y * 0.45);
+    float twillTex = (twillDiag * 0.55 + microCross * 0.45) - 0.5;
+
+    // Kajiya-Kay anisotropic silk tangent highlight
+    float3 tangent = normalize(float3(0.76, -0.52, foldSlope.x * 0.65 - foldSlope.y * 0.45));
+    float3 halfVec = normalize(keyDir + float3(0.0, 0.0, 1.0));
+    float tDotH = dot(tangent, halfVec);
+    float anisoBase = sqrt(max(0.0001, 1.0 - tDotH * tDotH));
+    float anisoTight = pow(max(anisoBase, 0.0001), 10.0);
+    float anisoBroad = pow(max(anisoBase, 0.0001), 3.2);
+
+    float sweep1 = mako.lineUV.x * 1.8 + mako.lineUV.y * 0.65 - t * 0.38 + hC * 0.14;
+    float sheenBand1 = pow(max(0.5 + 0.5 * cos(sweep1 * 6.2831853), 0.0001), 3.4);
+    float sweep2 = mako.lineUV.x * 1.3 - mako.lineUV.y * 0.95 + t * 0.22 - hC * 0.18;
+    float sheenBand2 = pow(max(0.5 + 0.5 * sin(sweep2 * 6.2831853), 0.0001), 4.6);
+
+    float bevelLit = pow(saturate01(dot(bNormal, keyDir.xy)), 1.6) * rimCurve;
+    float bevelShade = pow(saturate01(dot(-bNormal, keyDir.xy)), 1.4) * rimCurve;
+
+    satinRgb *= (1.0 + twillTex * 0.14);
+    satinRgb = mix(satinRgb, activeSheen, warpThread * (0.08 + 0.14 * sheenBand1));
+
+    float totalSheen = clamp(
+        (anisoTight * 0.52 + anisoBroad * 0.24) * (0.45 + 0.70 * sheenBand1)
+        + sheenBand2 * 0.24 * (0.4 + 0.6 * innerPillow)
+        + bevelLit * 0.42,
+        0.0, 1.15
+    ) * (0.72 + 0.36 * sungMask);
+
+    float3 rgb = satinRgb * (1.0 - 0.14 * bevelShade);
+    rgb = mix(rgb, activeSheen, clamp(totalSheen * 0.66, 0.0, 0.86));
+    rgb += activeSheen * (anisoTight * sheenBand1 * 0.22 + bevelLit * 0.16 + frontier * 0.30);
+    rgb = clamp(rgb, 0.0, 1.0);
+
+    float outA = clamp(baseColor.a, 0.0, 1.0);
+    return half4(half3(rgb) * outA, half(outA));
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "scanline-soft-motes",
+  "packageId": "mako.scanline-soft-motes",
+  "title": "扫字素雪微球",
+  "subtitle": "Scanline Soft Motes",
+  "summary": "零 SVG 轻量散景微球扫字粒子，默认素雪白柔和光点，调色即可作百搭柔光微尘。",
+  "description": "兼顾极致性能与柔和质感的纯圆点散景粒子包。默认呈素雅洁白的散景素雪粉球，调整色彩即可无缝化作暖金、樱粉或冷蓝等百搭柔光微球，可安全叠加任意文字材质与转场。",
+  "category": "controller",
+  "tags": [
+    "扫字线",
+    "素雪",
+    "散景微球",
+    "零SVG轻量",
+    "透明安全"
+  ],
+  "uses": [
+    "particle"
+  ],
+  "looks": [
+    "snow",
+    "blur",
+    "trail"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 22,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "极简抒情歌曲",
+    "配合重材质/复杂转场叠用",
+    "冬夜与日常柔光氛围"
+  ],
+  "previewNotes": "深蓝绸缎基准背景展示双层柔晕素雪微球随扫字线轻柔飘散效果。",
+  "verifiedAt": "2026-12-30"
+}

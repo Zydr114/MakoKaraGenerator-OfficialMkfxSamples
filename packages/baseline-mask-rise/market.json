@@ -1,0 +1,36 @@
+{
+  "slug": "baseline-mask-rise",
+  "packageId": "mako.baseline-mask-rise",
+  "title": "基线裁切浮现",
+  "subtitle": "Baseline Mask Rise",
+  "summary": "Apple Music 级现代歌词 MV 经典裁切浮现：文字自隐形水平基线下方破土滑出定格，退场沉回裁切线下方隐去。",
+  "category": "hybrid",
+  "tags": [
+    "基线裁切",
+    "破土浮现",
+    "现代MV",
+    "透明安全"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "fade",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 21,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "现代流行",
+    "R&B",
+    "Apple Music风歌词"
+  ],
+  "verifiedAt": "2026-12-30"
+}

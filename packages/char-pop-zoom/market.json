@@ -1,0 +1,36 @@
+{
+  "slug": "char-pop-zoom",
+  "packageId": "mako.char-pop-zoom",
+  "title": "逐字微缩弹入",
+  "subtitle": "Char Pop Zoom",
+  "summary": "轻快灵动的逐字簇微缩弹性入场，按字框中心弹性放缩落位、反向微缩淡出，100% 保留原字样式且易于与唱字强调叠加。",
+  "category": "controller",
+  "tags": [
+    "微缩弹入",
+    "逐字缩放",
+    "轻快流行",
+    "高兼容叠加"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "scale",
+    "bounce",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 13,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "流行日音",
+    "动画OP",
+    "轻快甜美"
+  ],
+  "verifiedAt": "2026-12-30"
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "solid",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "chromatic-slice-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "preview": { "background": "solid" },
+      "overrides": {}
+    },
+    {
+      "name": "onset-burst",
+      "exportId": "chromatic-slice-pulse",
+      "mount": "instance",
+      "binding": "project",
+      "background": "solid",
+      "timesMs": [2040, 2090, 2140, 3050, 4520, 5480],
+      "overrides": {
+        "sliceCount": 7,
+        "maxOffsetPx": 22.0,
+        "pulseDurationMs": 190.0
+      }
+    }
+  ]
+}
