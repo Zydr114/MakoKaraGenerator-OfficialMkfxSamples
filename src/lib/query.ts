@@ -83,6 +83,7 @@ const EXPORT_KIND_LABELS: Record<string, string> = {
 };
 
 const REQUIRE_LABELS: Record<string, string> = {
+	'sdk.api.2.10.r1': 'SDK 2.10 API r1',
 	'audio.features': '音频特征',
 	'audio.rhythm': '音频节拍',
 	'audio.spectrum': '音频频谱',
@@ -196,7 +197,12 @@ export function formatExportKindLabel(kind: string): string {
 }
 
 export function formatRequireFacetLabel(req: string): string {
-	return REQUIRE_LABELS[req] ?? req;
+	return Object.hasOwn(REQUIRE_LABELS, req) ? REQUIRE_LABELS[req] : req;
+}
+
+export function sdkApiHint(requires: readonly string[]): string | undefined {
+	const apis = requires.filter((id) => id.startsWith('sdk.api.')).map(formatRequireFacetLabel);
+	return apis.length ? `安装前请确认 App 支持 ${apis.join('、')}。` : undefined;
 }
 
 export function getTermLabel(taxonomy: MarketTaxonomy, group: 'uses' | 'looks', id: string): string {

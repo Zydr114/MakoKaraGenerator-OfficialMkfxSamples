@@ -82,6 +82,12 @@ pnpm run test:market    # 校验词表、选集、检索回归样本与 dist 最
 | `GET /api/v1/catalog.json` | 官方市场总索引：含市场元信息、分类定义、可选增量 `taxonomy` / `collections`、所有已验收包的摘要（含 `uses` / `looks`）、预览媒体 URL、`.mkfx` 下载地址与 `archive.sha256` 校验值 |
 | `GET /api/v1/packages/<slug>.json` | 单包完整详情：除摘要字段外，额外包含完整 `parameters`、`exports`、`emitters`、`files` 与 `readmeMarkdown` |
 
+### SDK 和必需能力
+
+SDK 2.10.x 中使用增量 API（例如 `BeatClock` 或 `SectionMap<T>`）的效果包，在 `package/manifest.json` 顶层的 `requires` 中加入 `sdk.api.2.10.r1`，同时保留实际绘制所需的能力。只用原有 API 的旧包无需追加标记。该标记表示最低 API 要求，不能替代输出授权。
+
+发布脚本与站点构建会核对源码清单、`mkfx inspect <归档> --json` 的顶层 `requires` 和归档 SHA-256。市场摘要与详情按检查结果原样保留每项必需能力，未知名称也会保留。详情页在下载前提示 SDK API 要求，最终兼容性由 App 校验。无需修改 `market.json` 或静态 API v1 字段。
+
 ### 维护词表与策划选集
 
 - **受控词表**：[`data/taxonomy.json`](data/taxonomy.json) 按 `uses`（创作用途）与 `looks`（视觉特征）分组，以稳定英文 ID 为键，维护中文展示名 `label` 与搜索别名 `aliases`。改名保留 ID，禁止别名歧义。

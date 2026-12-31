@@ -8,13 +8,12 @@ import {
 	MARKET_INFO,
 	formatBytes,
 	formatDurationUs,
-	formatRequireLabel,
 	loadPublishedPackages,
 	loadTaxonomy,
 } from '../../lib/catalog';
 import { toAbsoluteUrl, withBase } from '../../lib/paths';
 import { buildAppInstallUri } from '../../lib/protocol';
-import { getSimilarPackages, getTermLabel } from '../../lib/query';
+import { formatRequireFacetLabel, getSimilarPackages, getTermLabel, sdkApiHint } from '../../lib/query';
 import type { LoadedMarketPackage, MkfxInspectParameter } from '../../lib/types';
 
 export function getStaticPaths() {
@@ -38,6 +37,7 @@ interface Props {
 
 const { pkg, taxonomy, similar } = Astro.props;
 const categoryMeta = CATEGORY_MAP.get(pkg.category);
+const apiHint = sdkApiHint(pkg.requires);
 const homeHref = withBase('');
 const downloadHref = withBase(`files/${pkg.slug}/${pkg.archiveFileName}`);
 const detailApiHref = withBase(`api/v1/packages/${pkg.slug}.json`);
@@ -214,6 +214,7 @@ function formatParamRange(param: MkfxInspectParameter): string {
 				</div>
 
 				<div class="action-stack">
+					{apiHint && <p class="protocol-hint" data-sdk-api>{apiHint}</p>}
 					<a
 						class="md-btn md-btn-filled"
 						href={downloadHref}
@@ -389,7 +390,7 @@ function formatParamRange(param: MkfxInspectParameter): string {
 							<dt>运行能力依赖</dt>
 							<dd>
 								{pkg.requires.length > 0
-									? pkg.requires.map(formatRequireLabel).join('、')
+									? pkg.requires.map(formatRequireFacetLabel).join('、')
 									: '无额外依赖'}
 							</dd>
 						</div>

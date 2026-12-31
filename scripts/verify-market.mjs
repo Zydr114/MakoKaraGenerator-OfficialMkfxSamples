@@ -11,7 +11,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildQueryIndex, runMarketQuery } from '../src/lib/query.ts';
+import { archiveRequirements, checkedRequirements } from '../src/lib/archive-requirements.ts';
+import { buildQueryIndex, formatRequireFacetLabel, runMarketQuery, sdkApiHint } from '../src/lib/query.ts';
 
 const ROOT = process.cwd();
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -23,6 +24,22 @@ function readJson(filePath) {
 
 function norm(s) {
 	return s.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+function verifySdkApiRequirements() {
+	const marker = 'sdk.api.2.10.r1';
+	const legacy = ['line.opacity'];
+	const current = [marker, 'line.opacity', 'future.feature'];
+	assert.deepEqual(checkedRequirements(legacy, legacy, 'legacy'), legacy);
+	assert.equal(sdkApiHint(legacy), undefined);
+	assert.deepEqual(checkedRequirements([...current].reverse(), current, 'current'), current);
+	assert.match(sdkApiHint(current), /SDK 2\.10 API r1/);
+	assert.match(sdkApiHint(['sdk.api.2.10.r2']), /sdk\.api\.2\.10\.r2/);
+	assert.equal(formatRequireFacetLabel('future.feature'), 'future.feature');
+	assert.equal(formatRequireFacetLabel('constructor'), 'constructor');
+	for (const invalid of [undefined, null, [marker, null], [''], current.slice(1), current.slice(0, 2), [...current, marker]]) {
+		assert.throws(() => checkedRequirements(current, invalid, 'missing'), /requires/);
+	}
 }
 
 function verifyTaxonomyAndCollections() {
@@ -89,7 +106,11 @@ function verifyTaxonomyAndCollections() {
 
 		const pubDir = path.join(ROOT, 'published', meta.slug);
 		assert.ok(fs.existsSync(path.join(pubDir, 'inspect.json')), `缺少 inspect.json: ${meta.slug}`);
-		assert.ok(fs.existsSync(path.join(pubDir, `${meta.slug}.mkfx`)), `缺少 .mkfx 归档: ${meta.slug}`);
+		const archive = path.join(pubDir, `${meta.slug}.mkfx`);
+		assert.ok(fs.existsSync(archive), `缺少 .mkfx 归档: ${meta.slug}`);
+		const manifest = path.join(packagesDir, entry.name, 'package', 'manifest.json');
+		const inspect = readJson(path.join(pubDir, 'inspect.json'));
+		archiveRequirements(manifest, archive, inspect);
 		publishedSlugs.add(meta.slug);
 	}
 
@@ -141,10 +162,18 @@ function verifyDistCatalogAndQueries({ taxonomy, collections, publishedSlugs }) 
 		assert.deepEqual(detail.uses, summary.uses, `摘要与详情 uses 不一致: ${summary.slug}`);
 		assert.deepEqual(detail.looks, summary.looks, `摘要与详情 looks 不一致: ${summary.slug}`);
 		assert.deepEqual(detail.archive, summary.archive, `摘要与详情 archive 不一致: ${summary.slug}`);
+		const inspect = readJson(path.join(ROOT, 'published', summary.slug, 'inspect.json'));
+		assert.equal(summary.archive.sha256, inspect.archiveSha256, `摘要的归档与 inspect 不一致: ${summary.slug}`);
+		assert.deepEqual(summary.requires, inspect.requires, `摘要与 inspect 的 requires 不一致: ${summary.slug}`);
+		assert.deepEqual(detail.requires, summary.requires, `详情与摘要的 requires 不一致: ${summary.slug}`);
 		assert.deepEqual(detail.media, summary.media, `摘要与详情 media 不一致: ${summary.slug}`);
 
 		const detailPagePath = path.join(distDir, 'effects', summary.slug, 'index.html');
 		assert.ok(fs.existsSync(detailPagePath), `缺少详情页 HTML: ${detailPagePath}`);
+		const html = fs.readFileSync(detailPagePath, 'utf8');
+		const hint = sdkApiHint(summary.requires);
+		assert.equal(html.includes('data-sdk-api'), Boolean(hint), `详情页 API 提示不匹配: ${summary.slug}`);
+		if (hint) assert.ok(html.includes(hint), `详情页缺少 API 要求: ${summary.slug}`);
 	}
 
 	// 运行共同查询回归样本
@@ -197,6 +226,7 @@ function verifyDistCatalogAndQueries({ taxonomy, collections, publishedSlugs }) 
 	console.log(`[verify-market] 构建产物通过：${catalog.packages.length} 个详情 API 与页面，${fixture.cases.length} 条检索回归样本全部通过`);
 }
 
+verifySdkApiRequirements();
 const sourceData = verifyTaxonomyAndCollections();
 if (!process.argv.includes('--source-only')) {
 	verifyDistCatalogAndQueries(sourceData);

@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { archiveRequirements } from '../src/lib/archive-requirements.ts';
 
 function parseArgs(argv) {
 	const flags = new Set();
@@ -113,17 +114,19 @@ function main() {
 		runMkfx(mkfxBin, ['verify', pkgDir, '--workshop', '--strict'], { timeoutMs: 300_000 });
 	}
 
-	runMkfx(mkfxBin, ['pack', pkgDir, '--refresh', '--strict', '-o', archivePath]);
-
-	const inspectRaw = runMkfx(mkfxBin, ['inspect', archivePath, '--json'], { captureStdout: true });
-	const inspectPayload = JSON.parse(inspectRaw);
-	// 去除本机绝对路径，保持仓库内元数据可复现、无环境泄露
-	delete inspectPayload.sourcePath;
-	fs.writeFileSync(
-		path.join(pubDir, 'inspect.json'),
-		JSON.stringify(inspectPayload, null, 2) + '\n',
-		'utf-8',
-	);
+	// 检查失败时保留原先可用的归档和元数据。
+	const staging = fs.mkdtempSync(path.join(os.tmpdir(), 'mkfx-pack-'));
+	try {
+		const stagedArchive = path.join(staging, path.basename(archivePath));
+		runMkfx(mkfxBin, ['pack', pkgDir, '--refresh', '--strict', '-o', stagedArchive]);
+		const inspectPayload = JSON.parse(runMkfx(mkfxBin, ['inspect', stagedArchive, '--json'], { captureStdout: true }));
+		archiveRequirements(path.join(pkgDir, 'package', 'manifest.json'), stagedArchive, inspectPayload);
+		delete inspectPayload.sourcePath;
+		fs.copyFileSync(stagedArchive, archivePath);
+		fs.writeFileSync(path.join(pubDir, 'inspect.json'), JSON.stringify(inspectPayload, null, 2) + '\n', 'utf-8');
+	} finally {
+		fs.rmSync(staging, { recursive: true, force: true });
+	}
 
 	runMkfx(mkfxBin, [
 		'preview',
