@@ -1,0 +1,30 @@
+{
+  "slug": "press-evening",
+  "packageId": "mako.press-evening",
+  "title": "夜场纸白",
+  "subtitle": "Paper White",
+  "summary": "给耀眼的白字设一个柔和的亮度上限，暗描边保持原状。稍稍暖化高光，减少夜景中大面积白色的刺激。",
+  "category": "graph",
+  "tags": [
+    "夜景",
+    "亮度管理",
+    "护眼"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "夜间练唱",
+    "低调片尾",
+    "深色实拍"
+  ],
+  "verifiedAt": "2027-01-01"
+}

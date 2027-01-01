@@ -1,0 +1,34 @@
+{
+  "slug": "cue-cutoff",
+  "packageId": "mako.cue-cutoff",
+  "title": "止音双线",
+  "subtitle": "Cutoff",
+  "summary": "行尾的细线在最后一口气里靠拢粗线，提前标出收声位置。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "收声",
+    "倒数",
+    "句尾"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "齐唱",
+    "收尾断奏",
+    "重拍摇滚"
+  ],
+  "verifiedAt": "2027-01-01"
+}

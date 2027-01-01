@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-tile",
+  "name": "玻璃拼砖",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "f68ae2bd3bc6674c512585fa4c51306e898f0d7a260bda21f7569a6ceb261d90"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "59d7b488aa71a317cb37592d886076c7953616caa8f6e73e25c34a63fb099218"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "8c0a78babeb66f7ae3bbd2ce7aba203cb0c1d2ede51e908831d0136d34132a76"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ac179af9f7cd5abc03d438120bcbe01a6ece567d53f50390cf902f22732ec268"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "type": "number",
+      "label": "小砖边长",
+      "default": 12,
+      "min": 8,
+      "max": 24
+    },
+    {
+      "id": "joint",
+      "type": "number",
+      "label": "接缝宽度",
+      "default": 0.88,
+      "min": 0.5,
+      "max": 2.3
+    },
+    {
+      "id": "mortar",
+      "type": "color",
+      "label": "接缝色",
+      "default": {
+        "r": 0.13333,
+        "g": 0.33333,
+        "b": 0.4549,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "facet",
+      "type": "number",
+      "label": "釉面层次",
+      "default": 0.39,
+      "min": 0,
+      "max": 0.8
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-tile",
+      "kind": "graph",
+      "name": "玻璃拼砖",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "pitch",
+        "joint",
+        "mortar",
+        "facet"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "cue-sight",
+  "packageId": "mako.cue-sight",
+  "title": "对位游标",
+  "subtitle": "Sightline",
+  "summary": "从宿主的实际播放头读出横坐标，两枚反向楔形在歌词上下对齐。即使扫色接近原字色，也看得清唱到了哪里。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "无障碍",
+    "播放头",
+    "扫字"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "低色差配色",
+    "色觉辅助",
+    "复杂画面"
+  ],
+  "verifiedAt": "2027-01-01"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "press-intaglio",
+  "packageId": "mako.press-intaglio",
+  "title": "凹版压印",
+  "subtitle": "Intaglio",
+  "summary": "将正文当作压入纸面的凹字。迎着光的内壁暗下去，对面的细薄切口反光，纤细笔画交会处仍然平整。",
+  "category": "graph",
+  "tags": [
+    "压印",
+    "纸雕",
+    "字面"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "庄重片尾",
+    "叙事慢歌",
+    "书页画面"
+  ],
+  "verifiedAt": "2027-01-01"
+}

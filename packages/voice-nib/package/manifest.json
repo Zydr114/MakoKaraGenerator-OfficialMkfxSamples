@@ -1,0 +1,75 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-nib",
+  "name": "钢笔行书",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceNib.cs",
+      "role": "csharp",
+      "sha256": "582e886e4ae044a6b449932e8609ed26d9ec8a9242001babfd0c12d2aa526a40"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3b7d70068f4203f21f78bc846ea3867ed0ca5abab210ec0436963645e0ab412d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "slant",
+      "label": "运笔斜率",
+      "type": "number",
+      "default": 0.138,
+      "min": 0.025,
+      "max": 0.26
+    },
+    {
+      "id": "turn",
+      "label": "回锋位置",
+      "type": "number",
+      "default": 0.69,
+      "min": 0.4,
+      "max": 0.86
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-nib",
+      "kind": "controller",
+      "name": "钢笔行书",
+      "entryType": "VoiceNib",
+      "parameters": [
+        "slant",
+        "turn"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

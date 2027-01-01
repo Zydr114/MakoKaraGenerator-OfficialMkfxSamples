@@ -1,0 +1,34 @@
+{
+  "slug": "cue-horizon",
+  "packageId": "mako.cue-horizon",
+  "title": "过拍窗",
+  "subtitle": "Onset Rail",
+  "summary": "未来一小段的音头从右侧滑入固定刻线。留白表示停顿，靠近的短竖表示连续咬字。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "预读",
+    "节奏",
+    "切分"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "密集说唱",
+    "切分练习",
+    "连续短句"
+  ],
+  "verifiedAt": "2027-01-01"
+}

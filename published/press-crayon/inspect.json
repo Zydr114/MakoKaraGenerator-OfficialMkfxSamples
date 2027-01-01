@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-crayon",
+  "name": "蜡笔侧锋",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a33e6c3d1fef30cc7d2247dc4acc46cf656c8c7d3386dc2e478482e769e4c8df",
+  "archiveSizeBytes": 3585,
+  "archiveSha256": "996cbbba480a5d88f07ff64cc80e30904ce6e2aa82c083a17eca275d44fdd83e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-crayon",
+      "kind": "graph",
+      "name": "蜡笔侧锋",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "slant",
+        "tooth",
+        "wax",
+        "pressure"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": -32,
+      "id": "slant",
+      "label": "斜擦角度",
+      "max": 80,
+      "min": -80,
+      "type": "number"
+    },
+    {
+      "default": 1.8,
+      "id": "tooth",
+      "label": "纸齿粗细",
+      "max": 3.2,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.17255,
+        "g": 0.28235,
+        "r": 0.67843
+      },
+      "id": "wax",
+      "label": "蜡笔色",
+      "type": "color"
+    },
+    {
+      "default": 0.52,
+      "id": "pressure",
+      "label": "侧锋压力",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 993,
+      "sha256": "f5748ecb12957f4e7a4f41eea3cbcc9841fe3315ef919c77f1c440e3fa65fd24"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1828,
+      "sha256": "6b4a5ec150a4659b1f59f55b11a00303e0146b6481d5df989bb5738c9215065c"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 553,
+      "sha256": "fef067f711fb58a76037400dd623fb5b223e567b3437ecd1c7c11cb5650928dc"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1477,
+      "sha256": "c4a96072ed8610ba82f62b09d2b1565bc63c6d548dff7414e4e9e80df505e5bf"
+    }
+  ],
+  "readme": "# 蜡笔侧锋 · Side of a Crayon\n\n宽阔的斜擦里保留细碎纸齿。重叠两次的地方颜色更实，笔触断开处仍透出原字的亮度。\n\n适合绘本风、成长主题、校园民谣。适合明亮笔画，粗体能显出擦拭方向。叠加淡入或平移即可，快速旋转时请减轻纸齿。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 斜擦角度 | -32（-80～80） | 控制蜡笔沿字面的擦拭方向，单位为度。 |\n| 纸齿粗细 | 1.8（1～3.2） | 画面较小时适当提高，减轻细齿闪动。 |\n| 蜡笔色 | #AD482C | 粉橙或深青色在浅底字上更像蜡质颜料。 |\n| 侧锋压力 | 0.52（0～0.85） | 增加重叠笔触的饱和度。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

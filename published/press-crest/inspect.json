@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-crest",
+  "name": "潮汐扇纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a912007271b947b774cc8633cfb1a4b54bf709120fb316d816da208eed280cd9",
+  "archiveSizeBytes": 3631,
+  "archiveSha256": "5310f1f59608238f7754576ddde444b2b59a4e3487492555aae0119031ad9387",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-crest",
+      "kind": "graph",
+      "name": "潮汐扇纹",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "span",
+        "pool",
+        "sea",
+        "intensity"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 34,
+      "id": "span",
+      "label": "扇面宽度",
+      "max": 48,
+      "min": 18,
+      "type": "number"
+    },
+    {
+      "default": 0.19,
+      "id": "pool",
+      "label": "蓄色深浅",
+      "max": 0.55,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.52157,
+        "g": 0.40392,
+        "r": 0.0902
+      },
+      "id": "sea",
+      "label": "海色",
+      "type": "color"
+    },
+    {
+      "default": 0.385,
+      "id": "intensity",
+      "label": "套色浓度",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 978,
+      "sha256": "9bcc8ebf109bcdbc956e5d12c6b2314b81477ad156eaacf87473e6b4545f8e3d"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1824,
+      "sha256": "c64a4ea89e598de852533717a089d678445f36dd997f124026c32ce70238989e"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 552,
+      "sha256": "2a9f4c2b408cc88cffadfe2e354c86a86235f9028ac11054d9c3a867e6c3e641"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1759,
+      "sha256": "88f006e248c1b4373047810601d530d57a392347c743044e9538988d8fe04953"
+    }
+  ],
+  "readme": "# 潮汐扇纹 · Tide Fans\n\n用错开的双弧和细小的浪头留白，在字面铺一层青海波。每隔一层小扇面多蓄一点颜色。\n\n适合海边场景、夏祭、夏日流行。在横画较宽的字体上选择较疏的扇纹。中文密字可先减少蓄色，留出字内白地。注音沿用原样。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 扇面宽度 | 34（18～48） | 扇纹越大，单个字里的弧线越平缓。 |\n| 蓄色深浅 | 0.19（0～0.55） | 加深相间的扇片，设为零可只留双弧。 |\n| 海色 | #176785 | 原字偏蓝时可选青绿或浅紫。 |\n| 套色浓度 | 0.385（0～0.85） | 同时控制双弧和扇片的色量。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

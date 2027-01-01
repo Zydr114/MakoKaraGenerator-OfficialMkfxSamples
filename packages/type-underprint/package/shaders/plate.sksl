@@ -1,0 +1,23 @@
+uniform shader ink;
+uniform float openT;
+uniform float4 boxPx;
+uniform float early;
+uniform float spread;
+layout(color) uniform float4 warmInk;
+layout(color) uniform float4 coldInk;
+// 过渡期间对整行做一次局部合成。提前唱到的行左端先清晰。
+half4 main(float2 p) {
+    float2 uv = clamp((p - boxPx.xy) / max(float2(1.0), boxPx.zw), 0.0, 1.0);
+    float t = openT + (1.0 - openT) * early * (1.0 - smoothstep(0.08, 0.56, uv.x));
+    if (t >= 0.999) return ink.eval(p);
+    if (t <= 0.0001) return half4(0.0);
+    float s = smoothstep(.0, .90, t);
+    // 小字带采用更窄的版距，降低相邻读音互相套印的机会。
+    float fine = .46 + .54 * smoothstep(.0, .26, uv.y);
+    float2 offset = float2(.915, .395) * min(24.0, spread * boxPx.w) * (1.0 - s) * fine;
+    float aw = float(ink.eval(p + offset).a) * warmInk.a * .56 * fine * (1.0 - s);
+    float ac = float(ink.eval(p - offset).a) * coldInk.a * .59 * fine * (1.0 - s);
+    float4 under = float4(warmInk.rgb * aw + coldInk.rgb * ac * (1.0 - aw), aw + ac * (1.0 - aw));
+    half4 face = ink.eval(p) * half(smoothstep(.0, .378, t));
+    return (face + half4(under) * (1.0 - face.a)) * half(smoothstep(.0, .37, t));
+}

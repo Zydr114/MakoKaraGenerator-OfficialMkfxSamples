@@ -1,0 +1,118 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-bowstring",
+  "name": "弦月归平",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a48dbaa92cd3792d07add46396ac46221ff315776d5eee55d8f5216778f14e5e",
+  "archiveSizeBytes": 4040,
+  "archiveSha256": "c59940d1fbc0ffc29c03dc7411b93f0fc6a06feca4e66b1e03f05ef5aaaa394a",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-bowstring",
+      "kind": "controller",
+      "name": "弦月归平",
+      "entryType": "SumiBowstring",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "lift",
+        "delay",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.35,
+      "id": "lift",
+      "label": "弧高",
+      "max": 0.72,
+      "min": 0.08,
+      "type": "number"
+    },
+    {
+      "default": 0.18,
+      "id": "delay",
+      "label": "端点时差",
+      "max": 0.46,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 630,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 430,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1058,
+      "sha256": "fd911f82c557bf3fb6a1f9bc7ae45ba9eb53c661a355a147a54573e4bfd2753c"
+    },
+    {
+      "path": "src/SumiBowstring.cs",
+      "role": "csharp",
+      "sizeBytes": 5936,
+      "sha256": "064b70677192f3c9714077cd46adbf758eaf3b9a2542277806fd49ee8a96346c"
+    }
+  ],
+  "readme": "# 弦月归平 · Bowstring\n\n整行排成一弯浅弧，沿各自的切线回到水平。散场时弦的两端先松开。\n\n横排的字幕借用一瞬弧形构图。弦高随字身变化，短句按行宽限幅，注音与主字共用同一支点。\n\n## 适合用在抒情片尾、夜景 MV\n\n放在地平线留白较多的画面。若天空已有很强的透视线，降低弧高，让文字更接近静止。\n\n## 调节\n\n- **弧高**（0.35）　按字框高度计。只改变两端和中部的高度差。\n- **端点时差**（0.18）　调大让中间先聚焦，两端稍后清晰。\n- **显现时长**（630ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（430ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「弦月归平」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。可搭配扫色指示线。不建议再叠加逐字大幅摆动。\n"
+}

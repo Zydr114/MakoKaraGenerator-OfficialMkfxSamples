@@ -1,0 +1,34 @@
+{
+  "slug": "cue-relay",
+  "packageId": "mako.cue-relay",
+  "title": "双行交棒",
+  "subtitle": "Relay",
+  "summary": "出句末尾的斜切色片依次交给下一句行首。平时只留小小的斜切短签，指向当前行。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "换行",
+    "视线",
+    "预读"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "交错双行",
+    "两人接唱",
+    "连段副歌"
+  ],
+  "verifiedAt": "2027-01-01"
+}

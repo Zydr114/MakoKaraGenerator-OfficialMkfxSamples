@@ -1,0 +1,32 @@
+{
+  "slug": "press-ticket",
+  "packageId": "mako.press-ticket",
+  "title": "奶白刀模",
+  "subtitle": "Die Cut",
+  "summary": "沿字与注音裁出窄窄的奶白纸边，再往纸边下方压一道茶褐色投影，像贴在手帐里的剪字。",
+  "category": "graph",
+  "tags": [
+    "模切",
+    "贴纸",
+    "外沿",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "校园系",
+    "OP",
+    "日记短片",
+    "低反差夜景"
+  ],
+  "verifiedAt": "2027-01-01"
+}

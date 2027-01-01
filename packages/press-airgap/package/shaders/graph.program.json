@@ -1,0 +1,33 @@
+{
+  "programVersion": 1,
+  "source": "shaders/graph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "slip",
+      "type": "float"
+    },
+    {
+      "name": "width",
+      "type": "float"
+    },
+    {
+      "name": "foil",
+      "type": "color"
+    },
+    {
+      "name": "density",
+      "type": "float"
+    },
+    {
+      "name": "canvas",
+      "type": "float2"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    }
+  ]
+}

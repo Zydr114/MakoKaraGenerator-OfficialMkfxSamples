@@ -1,0 +1,107 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-trap",
+  "name": "套色陷印",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "198951b22701f5a67ff4727875d6851c64527ae0c7e29f1b6c2aab8452b1941d"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "c91b49da5390d8d72ba7fd9c41aa79b14cf6ee338d4ff65a81a1b3e8ce712fe2"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "2f276f579a4736ef32328b1ac627ad1e3cc396dccb97abe99856be8b8a4b98fe"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1e84c3431b6ffa20776a64016127625c74ca7ad67d00bd9cea986ccd4f78de82"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "spill",
+      "type": "number",
+      "label": "陷印宽度",
+      "default": 1.85,
+      "min": 0.85,
+      "max": 3.8
+    },
+    {
+      "id": "level",
+      "type": "number",
+      "label": "陷印量",
+      "default": 0.85,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "deep",
+      "type": "color",
+      "label": "暗线色",
+      "default": {
+        "r": 0.12549,
+        "g": 0.07843,
+        "b": 0.18431,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bright",
+      "type": "color",
+      "label": "明线色",
+      "default": {
+        "r": 1.0,
+        "g": 0.94118,
+        "b": 0.87843,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-trap",
+      "kind": "graph",
+      "name": "套色陷印",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "spill",
+        "level",
+        "deep",
+        "bright"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

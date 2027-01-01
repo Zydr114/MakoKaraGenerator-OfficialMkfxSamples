@@ -1,0 +1,131 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-score",
+  "name": "折叠时谱",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueScore.cs",
+      "role": "csharp",
+      "sha256": "ca0c91e1c1bfbafb922493190d196296260ae237bdec384994cad312102a7f0b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "5dd1b117070f685d396cea514826e190603d3faf1231e50b15a869e974edf0e0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "size",
+      "type": "number",
+      "label": "谱面宽度",
+      "default": 320,
+      "min": 180,
+      "max": 600,
+      "unit": "%"
+    },
+    {
+      "id": "needle",
+      "type": "color",
+      "label": "指针色",
+      "default": {
+        "r": 1.0,
+        "g": 0.941,
+        "b": 0.722,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "split",
+      "type": "number",
+      "label": "谱格间隙",
+      "default": 5,
+      "min": 1,
+      "max": 12,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 32,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 0.722,
+        "g": 0.91,
+        "b": 0.988,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-score",
+      "kind": "controller",
+      "name": "折叠时谱",
+      "entryType": "CueScore",
+      "parameters": [
+        "size",
+        "needle",
+        "split",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-veneer",
+  "name": "弦木嵌片",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b8d3e0d4ceeb03b82f792e286c24344af68a8aa3ff27d47fc6db9aeb3b5f0eac",
+  "archiveSizeBytes": 3514,
+  "archiveSha256": "5bd9cbf177ee6d633786daa9ff05fbac8da00e789d6e01307b14c1ca0fc13c3f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-veneer",
+      "kind": "graph",
+      "name": "弦木嵌片",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "grain",
+        "bow",
+        "tannin",
+        "wash"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 10.5,
+      "id": "grain",
+      "label": "年轮间距",
+      "max": 17,
+      "min": 5,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "bow",
+      "label": "纹路起伏",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.13333,
+        "g": 0.23922,
+        "r": 0.48627
+      },
+      "id": "tannin",
+      "label": "木染色",
+      "type": "color"
+    },
+    {
+      "default": 0.49,
+      "id": "wash",
+      "label": "木染浓度",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1033,
+      "sha256": "e5bd517f17fe80a7b21e40accdc3b03df45d4729050b157ffc5b35eda5613f9b"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1819,
+      "sha256": "59f53110c2edbb95b778927af273fbfeefd41a4bf0182a91466d353955d11ba7"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 550,
+      "sha256": "7abf0d1e709690a47c8e9d6da090f36f2d9e83c346db5a1fe80d38f5a48a67f8"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1296,
+      "sha256": "59af3059902d162bba0a3b1661aba53f114e50ec065ec266f0fe7e78a3fae2d1"
+    }
+  ],
+  "readme": "# 弦木嵌片 · Veneer\n\n让一条连贯的木纹穿过整行字面。纹路在木节处绕开，细年轮与浅磨痕交错，保留原字的主色。\n\n适合民谣、日常系、ED、木质配器。搭配奶白未唱字与棕红扫色，粗宋体或圆体更容易看清木纹。纹理只进正文填色，不给小注音加细线。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 年轮间距 | 10.5（5～17） | 间距小适合短字，间距大适合横向拉宽的长句。 |\n| 纹路起伏 | 0.85（0～1.5） | 控制绕开木节时的弯曲程度。 |\n| 木染色 | #7C3D22 | 浅栗木选暖棕，旧木板可选偏灰的茶色。 |\n| 木染浓度 | 0.49（0～0.85） | 保留原扫色的对比度，饱和红字建议略降。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

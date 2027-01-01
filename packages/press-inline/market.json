@@ -1,0 +1,32 @@
+{
+  "slug": "press-inline",
+  "packageId": "mako.press-inline",
+  "title": "字中游丝",
+  "subtitle": "Inline Lettering",
+  "summary": "沿粗笔画内部留一道同心游丝，像老唱片封套上的双线美术字。细小的转折和假名继续使用实心原字。",
+  "category": "graph",
+  "tags": [
+    "美术字",
+    "内描线",
+    "唱片"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "复古唱片",
+    "爵士场景",
+    "标题段落"
+  ],
+  "verifiedAt": "2027-01-01"
+}

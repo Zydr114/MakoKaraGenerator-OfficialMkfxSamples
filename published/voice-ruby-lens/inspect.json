@@ -1,0 +1,81 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-ruby-lens",
+  "name": "小字放大镜",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b6c2fa2b75f65e6bf17dd05c9caa0b1eb0e51f4920ad9e6ca348c90678a4f2e9",
+  "archiveSizeBytes": 2045,
+  "archiveSha256": "fee105ce477e3b2697d169f1cfaf5237159c3ab899cc42ea8bf5212847e63765",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "cluster.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-ruby-lens",
+      "kind": "controller",
+      "name": "小字放大镜",
+      "entryType": "VoiceRubyLens",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "scale",
+        "gap"
+      ],
+      "outputs": [
+        {
+          "id": "ruby",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.2,
+      "id": "scale",
+      "label": "注音放大倍率",
+      "max": 1.38,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": 0.115,
+      "id": "gap",
+      "label": "追加间距",
+      "max": 0.38,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 550,
+      "sha256": "3d39fa3423366f9769253f15a8f92c516bfa8d9f0dda02d62a19a5731176b5a1"
+    },
+    {
+      "path": "src/VoiceRubyLens.cs",
+      "role": "csharp",
+      "sizeBytes": 1362,
+      "sha256": "8b73e830d7bb590004ac69b53eea6a991d6935ea5aa5dd0c0f55cbf84399ce12"
+    }
+  ],
+  "readme": "# 小字放大镜\n\n唱到哪一个读音，就把那一枚假名向上展大。共享同一次打轴的注音按真实扫字位置接力，正文安静。\n\n适合日语学习、密集振假名。只有独立注音字簇生效。歌词没有注音时保持原状。请给上沿留空。\n\n## 调节建议\n\n- **注音放大倍率**　相邻假名很紧时可设成 1.12。\n- **追加间距**　按注音高度抬起，远离正文。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

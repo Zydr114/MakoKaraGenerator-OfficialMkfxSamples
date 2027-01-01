@@ -1,0 +1,32 @@
+// Sumi · Inline Lettering
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform float inset;
+uniform float strand;
+layout(color) uniform float4 wire;
+uniform float weight;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float cov = face.eval(p).a;
+    if (cov < .001) return half4(base);
+    float d = -mako.glyphDistance;
+    float radius = .5*strand*s;
+    float contour = 1.-smoothstep(radius-.53,radius+.53,abs(d-inset*s));
+    float3 metal = mix(wire.rgb,ink+.27+.38*wire.rgb,1.-smoothstep(.15,.58,lum(ink)));
+    return grade(base,metal,contour*cov*wire.a*weight);
+}

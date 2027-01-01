@@ -1,0 +1,112 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-hem",
+  "name": "毡边锁线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:6c448ed6a1f8803c649e350a28e5ede84a6483ebea0fb301e5cd5d2b26824582",
+  "archiveSizeBytes": 3658,
+  "archiveSha256": "110b13c985255558e9c702b879fc9558228c74b54f1e8c43d94c55fbf8adcf91",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-hem",
+      "kind": "graph",
+      "name": "毡边锁线",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "stitch",
+        "lengthPx",
+        "thread",
+        "load"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 8.8,
+      "id": "stitch",
+      "label": "针距",
+      "max": 18,
+      "min": 6,
+      "type": "number"
+    },
+    {
+      "default": 2.9,
+      "id": "lengthPx",
+      "label": "针线外沿",
+      "max": 7,
+      "min": 1.2,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.66667,
+        "g": 0.87059,
+        "r": 1
+      },
+      "id": "thread",
+      "label": "线色",
+      "type": "color"
+    },
+    {
+      "default": 0.59,
+      "id": "load",
+      "label": "针线浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1026,
+      "sha256": "999a17bbe0a2b2850b81b36418d9b972550d553b53f8d58e785556a55ebb8117"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 2798,
+      "sha256": "4808de6434cbacd1b4ead66e688b96a850f77556b7702e89265a30a65d19ed81"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 681,
+      "sha256": "948efcb20d93600879acfbbdc76687fa72ab790217d53feb66240c783a32fccb"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1741,
+      "sha256": "e5d416fbcdcb3297c5b25f48189d4233491c0d96307b9b054fd1942d122e3c0d"
+    }
+  ],
+  "readme": "# 毡边锁线 · Blanket Stitch\n\n把细密的短线缝在原描边内。针脚随笔画的横竖换向，小假名与正文填色都维持干净。\n\n适合童话片尾、手工拼贴、儿童曲。本效果需要可见描边，宜用不小于字高 5% 的深色粗边。线与描边分出一档明度即可。没有描边时不会额外加边。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 针距 | 8.8（6～18） | 细字增大间隔，减少密集的针脚。 |\n| 针线外沿 | 2.9（1.2～7） | 增大装饰线到字芯的间隙，应略小于描边宽度。 |\n| 线色 | #FFDEAA | 深边用亚麻白。在浅色描边处，线色会自动压暗。 |\n| 针线浓度 | 0.59（0～1） | 让针脚稍微透出描边原色。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

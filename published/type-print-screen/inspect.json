@@ -1,0 +1,168 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-print-screen",
+  "name": "斜网显字",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:529228ebb94a2e046d03153fa78aeb83027d4f5fad6163add52fcf9f8b652685",
+  "archiveSizeBytes": 5821,
+  "archiveSha256": "0583e2ecbe50407a519523395a99b988a1e941491d0e2e9d022a47b9ebc796d7",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-print-screen",
+      "kind": "controller",
+      "name": "斜网显字",
+      "entryType": "SumiPrintScreen",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pitch",
+        "slope",
+        "retained",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-print-screen-plate",
+      "kind": "graph",
+      "name": "斜网显字 · 定格印版",
+      "graph": "graphs/plate.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pitch",
+        "slope",
+        "retained"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.108,
+      "id": "pitch",
+      "label": "网距",
+      "max": 0.19,
+      "min": 0.045,
+      "type": "number"
+    },
+    {
+      "default": 25,
+      "id": "slope",
+      "label": "斜网角",
+      "max": 60,
+      "min": 0,
+      "type": "number",
+      "unit": "°"
+    },
+    {
+      "default": 0.295,
+      "id": "retained",
+      "label": "底墨",
+      "max": 0.6,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 540,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 329,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1227,
+      "sha256": "58ec5256d2ac8e193f18fb777679aa3794c3c43811be757e468af4413542eb74"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sizeBytes": 1403,
+      "sha256": "76cc1bb90679b68859e478070ae26456b029330d2a094535741f4a1e82ffc3ee"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 547,
+      "sha256": "bd5b38217a86294c7a1835a2dbafff5ed758944f9cb9e824adcb5115c1a3e834"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sizeBytes": 1229,
+      "sha256": "6307b1e1fd91b955898ce84ce6cada633dc81eac2313a66b39b9639f9596df6e"
+    },
+    {
+      "path": "src/SumiPrintScreen.cs",
+      "role": "csharp",
+      "sizeBytes": 5097,
+      "sha256": "a20ad3e02604faa3e6861013221278b2d0caa153952b697098bf7932ac49f27d"
+    }
+  ],
+  "readme": "# 斜网显字 · Screen Proof\n\n一行字先细如印刷网点，再在倾斜的网版上渐渐合成整块实色。\n\n每个圆点只在原有笔画和样式的覆盖区内生长。网点保持静止，不让眼睛追逐闪动的噪声；换句末端恢复原字。\n\n## 适合用在漫画片头、轻快舞曲\n\n纹理丰富的画面先把网距调大，纯色画面可以试细点和更长的显现时间。\n\n## 调节\n\n- **网距**（0.108）　按本行墨迹高度换算；有下限以减少缩小预览时的闪动。\n- **斜网角**（25°）　改变印刷网点的排列方向。\n- **底墨**（0.295）　调大可让细笔画在网点空隙里也隐约可辨。\n- **显现时长**（540ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（329ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「斜网显字」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。请选择主控制器。另一个「定格印版」图导出用于检查中间状态，不必同时挂载。图仅在转场时启用，不采样背景。\n"
+}

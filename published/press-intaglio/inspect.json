@@ -1,0 +1,110 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-intaglio",
+  "name": "凹版压印",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:c70b03e617b620955912f649ed952123bfd5f4bfc879df21d6fda995439c5487",
+  "archiveSizeBytes": 3339,
+  "archiveSha256": "6d256e2c3a2bacc667a998aa0d8e68befe09a419500caa2e060c76479f3b4345",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-intaglio",
+      "kind": "graph",
+      "name": "凹版压印",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "cut",
+        "angle",
+        "dye",
+        "pressure"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 2.15,
+      "id": "cut",
+      "label": "压印宽度",
+      "max": 5.5,
+      "min": 0.8,
+      "type": "number"
+    },
+    {
+      "default": 53,
+      "id": "angle",
+      "label": "入光角度",
+      "max": 180,
+      "min": -180,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.30196,
+        "g": 0.19216,
+        "r": 0.2
+      },
+      "id": "dye",
+      "label": "暗面色",
+      "type": "color"
+    },
+    {
+      "default": 0.52,
+      "id": "pressure",
+      "label": "压印深度",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1004,
+      "sha256": "4f25849c2772030e6409ef6d42508fa90f2ce7d022c287881c75698e247ec301"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1831,
+      "sha256": "e784a427d8380e5510c838fffa6aa727495a80ef0f5e11c12864f8d866a61bdf"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 551,
+      "sha256": "ef4283512644f2b4b59f71fb32110765895aaafae767430f8b9c13af128f76fb"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1071,
+      "sha256": "ccd6ac6ddea3862f1fdfc77d6ff2d56a84647b346e3b091037e6c4e9cb7b6333"
+    }
+  ],
+  "readme": "# 凹版压印 · Intaglio\n\n将正文当作压入纸面的凹字。迎着光的内壁暗下去，对面的细薄切口反光，纤细笔画交会处仍然平整。\n\n适合庄重片尾、叙事慢歌、书页画面。原色稍浅、描边较细时最像压印。字面太细，可把压印深度减到一半。保留假名原色。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 压印宽度 | 2.15（0.8～5.5） | 单位随画布等比调整，细字取小值。 |\n| 入光角度 | 53（-180～180） | 以水平向右为零度，顺时针旋转。 |\n| 暗面色 | #33314D | 浅底选择与纸面同色系的深色。 |\n| 压印深度 | 0.52（0～0.85） | 同时影响内壁暗部和背光侧的细亮边。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

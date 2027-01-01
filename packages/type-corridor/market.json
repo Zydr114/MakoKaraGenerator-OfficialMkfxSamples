@@ -1,0 +1,32 @@
+{
+  "slug": "type-corridor",
+  "packageId": "mako.type-corridor",
+  "title": "站台纵深",
+  "subtitle": "Platform Perspective",
+  "summary": "整句从透视走廊走向正面。靠近起唱的一端保持原位，远端字面先窄后宽，退出时视点转往句尾。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "城市流行",
+    "列车镜头"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "geometry",
+    "scale"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "城市流行",
+    "列车镜头"
+  ],
+  "verifiedAt": "2027-01-01"
+}

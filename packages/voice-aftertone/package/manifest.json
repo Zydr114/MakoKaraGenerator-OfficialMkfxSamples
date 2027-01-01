@@ -1,0 +1,95 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-aftertone",
+  "name": "沉入纸背",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceAftertone.cs",
+      "role": "csharp",
+      "sha256": "704b04e3d99d1a462d0846c2c5a925ebba42b825b6b780fd7ee7f638b4f4e484"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "0289cee82b44a930b9889866daf3ef130b339b90c1c682e8a833095dcd611596"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "scale",
+      "label": "尾注大小",
+      "type": "number",
+      "default": 0.89,
+      "min": 0.72,
+      "max": 0.98
+    },
+    {
+      "id": "opacity",
+      "label": "余字亮度",
+      "type": "number",
+      "default": 0.78,
+      "min": 0.45,
+      "max": 1.0
+    },
+    {
+      "id": "wait",
+      "label": "保留时长",
+      "type": "number",
+      "default": 110,
+      "min": 0,
+      "max": 500,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-aftertone",
+      "kind": "controller",
+      "name": "沉入纸背",
+      "entryType": "VoiceAftertone",
+      "parameters": [
+        "scale",
+        "opacity",
+        "wait"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "dim",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

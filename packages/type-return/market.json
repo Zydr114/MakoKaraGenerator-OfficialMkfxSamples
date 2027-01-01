@@ -1,0 +1,32 @@
+{
+  "slug": "type-return",
+  "packageId": "mako.type-return",
+  "title": "换行回钩",
+  "subtitle": "Carriage Return",
+  "summary": "行尾收笔时，一段细弯线在行间把视线交给下一句。单行则只在左缘落下一枚回钩。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "双行接唱",
+    "长篇叙事"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "双行接唱",
+    "长篇叙事"
+  ],
+  "verifiedAt": "2027-01-01"
+}

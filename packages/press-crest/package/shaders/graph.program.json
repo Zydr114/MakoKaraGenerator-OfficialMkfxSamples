@@ -1,0 +1,37 @@
+{
+  "programVersion": 1,
+  "source": "shaders/graph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "span",
+      "type": "float"
+    },
+    {
+      "name": "pool",
+      "type": "float"
+    },
+    {
+      "name": "sea",
+      "type": "color"
+    },
+    {
+      "name": "intensity",
+      "type": "float"
+    },
+    {
+      "name": "canvas",
+      "type": "float2"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    },
+    {
+      "name": "face",
+      "type": "coverage"
+    }
+  ]
+}

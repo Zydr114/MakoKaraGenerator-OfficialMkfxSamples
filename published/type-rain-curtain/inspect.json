@@ -1,0 +1,167 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-rain-curtain",
+  "name": "雨脚",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:786e610bee58a870cc0bea5274a13566373e0520251e100a70ab730fd6b138dd",
+  "archiveSizeBytes": 5821,
+  "archiveSha256": "032125df09ece6a09690fe1588c425056bf26f51fa3747c30e1b217b041ec3f3",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-rain-curtain",
+      "kind": "controller",
+      "name": "雨脚",
+      "entryType": "SumiRainCurtain",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pitch",
+        "depth",
+        "baseInk",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-rain-curtain-plate",
+      "kind": "graph",
+      "name": "雨脚 · 定格印版",
+      "graph": "graphs/plate.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pitch",
+        "depth",
+        "baseInk"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.075,
+      "id": "pitch",
+      "label": "雨丝宽度",
+      "max": 0.15,
+      "min": 0.035,
+      "type": "number"
+    },
+    {
+      "default": 0.308,
+      "id": "depth",
+      "label": "长短差",
+      "max": 0.5,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 0.315,
+      "id": "baseInk",
+      "label": "底字",
+      "max": 0.55,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 635,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 337,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1228,
+      "sha256": "8486fb40357e57821c7bd59c3a479f520103d21fdb443988e791eea205731d17"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sizeBytes": 1400,
+      "sha256": "9ec2d27969312fd9cd9d5ba4f302b22af277aadfb9e1d62a02ca2219c71220f2"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 546,
+      "sha256": "8791f9beaaa0966de2be8828cb58f8e37121bb6fd76e7c2c333324681c335ed3"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sizeBytes": 1170,
+      "sha256": "7225892cf180b39c4c19616ce63c94395a646a56d109a189fd8f6f0f6eef8c42"
+    },
+    {
+      "path": "src/SumiRainCurtain.cs",
+      "role": "csharp",
+      "sizeBytes": 5085,
+      "sha256": "4a8d1dba44a2f195352c5df5bbc490d0b3596be1cd0468701eaf016d4456a8fe"
+    }
+  ],
+  "readme": "# 雨脚 · Rain Curtain\n\n长短不一的细雨在字面落下，经过的地方留下清晰的正文。退场时从雨幕里悄悄收走。\n\n每道雨丝有固定的长度，穿过同一个位置只动一次。顶端的注音先出现，主体保留一层薄底，照顾切歌时的读音。\n\n## 适合用在雨景抒情、都市夜景\n\n原画本身在下雨时加宽竖线，减少两种纹理的干扰。深色字置于浅底时建议加厚底字。\n\n## 调节\n\n- **雨丝宽度**（0.075）　按行高缩放的竖向分组宽度。\n- **长短差**（0.308）　越低越接近柔和的整面垂降。\n- **底字**（0.315）　暂未经过的笔画保留多少可见度。\n- **显现时长**（635ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（337ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「雨脚」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。请选择主控制器。另一个「定格印版」图导出用于检查中间状态，不必同时挂载。图仅在转场时启用，不采样背景。\n"
+}

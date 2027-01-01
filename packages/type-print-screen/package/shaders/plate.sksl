@@ -1,0 +1,27 @@
+uniform shader ink;
+uniform float openT;
+uniform float4 boxPx;
+uniform float early;
+uniform float pitch;
+uniform float slope;
+uniform float retained;
+// 过渡期间对整行做一次局部合成。提前唱到的行左端先清晰。
+half4 main(float2 p) {
+    float2 uv = clamp((p - boxPx.xy) / max(float2(1.0), boxPx.zw), 0.0, 1.0);
+    float t = openT + (1.0 - openT) * early * (1.0 - smoothstep(0.08, 0.56, uv.x));
+    if (t >= 0.999) return ink.eval(p);
+    if (t <= 0.0001) return half4(0.0);
+    float pitchPx = clamp(boxPx.w * pitch, 4.0, 26.0);
+    float phi = 0.0174533 * slope;
+    float2 v = (p - boxPx.xy) / pitchPx;
+    float2 q = float2(v.x * cos(phi) - v.y * sin(phi), v.x * sin(phi) + v.y * cos(phi));
+    float dist = length(fract(q) - 0.5);
+    float r = 0.88 * smoothstep(0.0, 0.91, t);
+    float aa = min(0.24, 1.03 / pitchPx);
+    float dotInk = 1.0 - smoothstep(r - aa, r + aa, dist);
+    // 上缘假名比字身更早填实，点阵在小字上只保留一层浅纹。
+    float top = (1.0 - smoothstep(.025, .29, uv.y)) * smoothstep(.02, .42, t);
+    float base = mix(retained, .76, top);
+    float opacity = mix(base, 1.0, dotInk) * smoothstep(0.0, 0.32, t);
+    return ink.eval(p) * half(opacity);
+}

@@ -1,0 +1,118 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-after-rain",
+  "name": "浅水退纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:158460ec3b4a0687797558627a0ad7065c9c92bd2454c3ba94dfe3fda61c6f6c",
+  "archiveSizeBytes": 3951,
+  "archiveSha256": "4507784c200f056ab0c1e73486d2649d99becd6245d3fd79fdafe3422e42ef71",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.opacity",
+    "geometry.deformer"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-after-rain",
+      "kind": "controller",
+      "name": "浅水退纹",
+      "entryType": "SumiAfterRain",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "amplitude",
+        "period",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        },
+        {
+          "id": "ripple",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "geometry.deformer"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.114,
+      "id": "amplitude",
+      "label": "水深",
+      "max": 0.22,
+      "min": 0.025,
+      "type": "number"
+    },
+    {
+      "default": 2.78,
+      "id": "period",
+      "label": "波长",
+      "max": 5,
+      "min": 1.5,
+      "type": "number"
+    },
+    {
+      "default": 650,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 453,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1104,
+      "sha256": "d63cd37b4342e05e6311eae308fad9ffa8d4db205c1a46d9077577591d496650"
+    },
+    {
+      "path": "src/SumiAfterRain.cs",
+      "role": "csharp",
+      "sizeBytes": 5707,
+      "sha256": "fcb0ca09d2de5a79a847df6b245b71bd1febfd801d75e181d521c0bd48ebc71a"
+    }
+  ],
+  "readme": "# 浅水退纹 · Low Water\n\n字形像隔着一层浅水，弯曲的笔画在换气前恢复笔直。退场只留下半道余波。\n\n波形写入字面的变形链，相邻字沿同一空间频率取相位。只在入退场期间计算，连注音和扫色一起弯曲，不加倒影或发光。\n\n## 适合用在盛夏片尾、民谣\n\n长音较多时把波长放大，画面会像一张纸轻轻摊平。小字号应把水深压低。\n\n## 调节\n\n- **水深**（0.114）　相对字框高度的波幅。细笔画宜取 0.08 以下。\n- **波长**（2.78）　用字框高度表示波长，越短局部弯曲越密。\n- **显现时长**（650ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（453ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「浅水退纹」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。每字只追加一道波形。避免与高密度网格和超宽发光同时使用。\n"
+}

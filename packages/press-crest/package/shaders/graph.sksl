@@ -1,0 +1,45 @@
+// Sumi · Tide Fans
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform float span;
+uniform float pool;
+layout(color) uniform float4 sea;
+uniform float intensity;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float f = face.eval(p).a;
+    if (f < .001) return half4(base);
+    float2 q = mako.lineLocal/(s*span);
+    float row = floor(q.y*4.);
+    float v = fract(q.y*4.)*.25;
+    float u = fract(q.x-row*.5)-.5;
+    // Nest the younger waves in front of older rows. Feather both seams.
+    float young = length(float2(u,v-.5));
+    float old = length(float2(.5-abs(u),v-.25));
+    float aa = .55/(s*span);
+    float joint = smoothstep(.5-aa,.5+aa,young);
+    float fork = smoothstep(.5-aa,.5+aa,old);
+    float3 distanceToRow = float3(young,old,length(float2(u,v)));
+    float3 rings = min(abs(distanceToRow-.474),abs(distanceToRow-.352));
+    float3 intensityByRow = 1.-smoothstep(float3(.021-aa),float3(.021+aa),rings);
+    float arcs = mix(intensityByRow.x,mix(intensityByRow.y,intensityByRow.z,fork),joint);
+    float odd = fract(row*.5)*2.;
+    float dye = pool*mix(odd,1.-odd,joint*(1.-fork));
+    float3 pigment = mix(sea.rgb,ink+.18+.43*sea.rgb,1.-smoothstep(.18,.58,lum(ink)));
+    return grade(base,pigment,f*intensity*sea.a*max(arcs,dye));
+}

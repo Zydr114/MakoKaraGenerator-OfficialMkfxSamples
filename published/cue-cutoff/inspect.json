@@ -1,0 +1,113 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-cutoff",
+  "name": "止音双线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2c1eceb1e536177ad47781c699207766c635d46e39ce98882d71d912fe8410c2",
+  "archiveSizeBytes": 3746,
+  "archiveSha256": "f446a5daea25efc0704efe70e369259da1ae2a63f7e6e99bd14c0f64796fae5f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-cutoff",
+      "kind": "controller",
+      "name": "止音双线",
+      "entryType": "CueCutoff",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "notice",
+        "width",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1050,
+      "id": "notice",
+      "label": "收声预告",
+      "max": 2400,
+      "min": 420,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 120,
+      "id": "width",
+      "label": "尺幅",
+      "max": 240,
+      "min": 60,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 29,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.655,
+        "g": 0.882,
+        "r": 1
+      },
+      "id": "ink",
+      "label": "提示色",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1087,
+      "sha256": "03b58a63fd8dc98d7f4d2c9691a64656db59acd6d6fcae11003c440064329325"
+    },
+    {
+      "path": "src/CueCutoff.cs",
+      "role": "csharp",
+      "sizeBytes": 4584,
+      "sha256": "206920b97341bdcdafc720e87f69bd5cbed8c079c6606ebc77ddc2fb21656b2e"
+    }
+  ],
+  "readme": "# 止音双线 · Cutoff\n\n行尾的细线在最后一口气里靠拢粗线，提前标出收声位置。\n\n**适合齐唱、收尾断奏、重拍摇滚。** 借用乐谱终止线，右端粗线代表句尾，左端细线代表剩余时间。适合练习齐收。行末若含有单独定时的标点，收声跟随整行时间。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|收声预告|1050ms|进入预告窗口后细线开始走动。|\n|尺幅|120%|收缩前的最大宽度，受句长限制。|\n|下沿留白|29%|以行身高度为基准，厚描边时适当增大。|\n|提示色|#FFE1A7FF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

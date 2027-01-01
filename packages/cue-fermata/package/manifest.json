@@ -1,0 +1,129 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-fermata",
+  "name": "延音小钟",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueFermata.cs",
+      "role": "csharp",
+      "sha256": "14a350e7cfe74e2e53e1ee14c891aae18f8f46af13c93e3015e0e06255514562"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d852c446c3ee15b26311deb2b43de2e2b3c4f1776c64199b73d3ac5f2aaddae1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "hold",
+      "type": "number",
+      "label": "长音门槛",
+      "default": 530,
+      "min": 180,
+      "max": 2000,
+      "unit": "ms"
+    },
+    {
+      "id": "ahead",
+      "type": "number",
+      "label": "提前看见",
+      "default": 390,
+      "min": 100,
+      "max": 960,
+      "unit": "ms"
+    },
+    {
+      "id": "scale",
+      "type": "number",
+      "label": "钟面半径",
+      "default": 20,
+      "min": 12,
+      "max": 26,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 35,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.89,
+        "b": 0.659,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-fermata",
+      "kind": "controller",
+      "name": "延音小钟",
+      "entryType": "CueFermata",
+      "parameters": [
+        "hold",
+        "ahead",
+        "scale",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

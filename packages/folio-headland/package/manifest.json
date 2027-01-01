@@ -1,0 +1,102 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.folio-headland",
+  "name": "海岬剪影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FolioHeadland.cs",
+      "role": "csharp",
+      "sha256": "b8adbfb697e71287da4bfa60fe693eadec6bf21cb1c9f1f126d4bdb7e5c75e10"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "76ab1a8bc0311fd104354a1f1d716ecac00b2df99a50c6d63327e09161d551bd"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "main",
+      "type": "color",
+      "label": "山色",
+      "default": {
+        "r": 0.204,
+        "g": 0.341,
+        "b": 0.396,
+        "a": 1
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "日色",
+      "default": {
+        "r": 1.0,
+        "g": 0.671,
+        "b": 0.38,
+        "a": 1
+      }
+    },
+    {
+      "id": "density",
+      "label": "整体浓度",
+      "type": "number",
+      "default": 0.93,
+      "min": 0.18,
+      "max": 1
+    },
+    {
+      "id": "height",
+      "label": "景深高度",
+      "type": "number",
+      "default": 0.286,
+      "min": 0.15,
+      "max": 0.37
+    }
+  ],
+  "exports": [
+    {
+      "id": "folio-headland",
+      "kind": "controller",
+      "name": "海岬剪影",
+      "entryType": "FolioHeadland",
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "height"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "press-airgap",
+  "packageId": "mako.press-airgap",
+  "title": "镂版副线",
+  "subtitle": "Hollow Register",
+  "summary": "将第二块印版挪开少许，只保留空心轮廓。细线从原字旁边露出，像海报校样里还没完全压齐的一层专色。",
+  "category": "graph",
+  "tags": [
+    "套印",
+    "空心",
+    "副线"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "都市流行",
+    "平面海报",
+    "电子乐"
+  ],
+  "verifiedAt": "2027-01-01"
+}

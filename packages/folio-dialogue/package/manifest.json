@@ -1,0 +1,102 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.folio-dialogue",
+  "name": "台词括号",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FolioDialogue.cs",
+      "role": "csharp",
+      "sha256": "52a11a720dda861b9f73ebcae33b8b218ea7de762f0eabb1dee58ed1dcdb582c"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "09246851479dde1ca9919697390c64fc4217cb25c6839eba94f4110693dc1676"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "main",
+      "type": "color",
+      "label": "括号底色",
+      "default": {
+        "r": 1.0,
+        "g": 0.945,
+        "b": 0.831,
+        "a": 1
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "传递色",
+      "default": {
+        "r": 1.0,
+        "g": 0.592,
+        "b": 0.388,
+        "a": 1
+      }
+    },
+    {
+      "id": "density",
+      "label": "整体浓度",
+      "type": "number",
+      "default": 0.93,
+      "min": 0.18,
+      "max": 1
+    },
+    {
+      "id": "size",
+      "label": "括号边长",
+      "type": "number",
+      "default": 0.28,
+      "min": 0.14,
+      "max": 0.41
+    }
+  ],
+  "exports": [
+    {
+      "id": "folio-dialogue",
+      "kind": "controller",
+      "name": "台词括号",
+      "entryType": "FolioDialogue",
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "size"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

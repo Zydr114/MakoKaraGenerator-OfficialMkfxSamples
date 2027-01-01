@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "mist-valley",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-breath",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2450,
+        3980,
+        4290,
+        4920,
+        6760,
+        7090
+      ],
+      "preview": {
+        "background": "mist-valley",
+        "coverMs": 6840,
+        "startMs": 2850,
+        "durationMs": 4500
+      },
+      "overrides": {}
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-values",
+  "name": "音值短谱",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:c0b6d6031860fdd10f025c5b52b52065bb1b5bff121a09f7da279d9af0d949e5",
+  "archiveSizeBytes": 4003,
+  "archiveSha256": "ac43e12b9f2598aef1d604a3b56d1e0cda61d6321d1672acee58acd1ce035c35",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-values",
+      "kind": "controller",
+      "name": "音值短谱",
+      "entryType": "CueValues",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "unit",
+        "hint",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 730,
+      "id": "unit",
+      "label": "最长横画时值",
+      "max": 2000,
+      "min": 250,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 54,
+      "id": "hint",
+      "label": "未唱谱线浓度",
+      "max": 90,
+      "min": 20,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 26,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.882,
+        "g": 0.941,
+        "r": 0.635
+      },
+      "id": "ink",
+      "label": "提示色",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1150,
+      "sha256": "774f6cfed20fe00d6e5b6d64018c9574b3e2c4643235cee4cb42eb75ca81afd2"
+    },
+    {
+      "path": "src/CueValues.cs",
+      "role": "csharp",
+      "sizeBytes": 5695,
+      "sha256": "e5e8dec3f71f79c9afc4fc6978aed87f9438cd2fdeb34d6ff9339e4efcb9abd7"
+    }
+  ],
+  "readme": "# 音值短谱 · Note Values\n\n每个定时字下方的横画按音长伸展。未唱显示长度，正在唱的从左侧着色。\n\n**适合不等时歌词、教学副歌、节奏蓝调。** 用横画长短区分短促的弱起和拖拍。唱完的标记自然退出，视线便留在下一字。超过标尺时长的字显示为最长横画，避免与下一字连在一起。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|最长横画时值|730ms|这段时长对应整根横画，慢歌可拉长。|\n|未唱谱线浓度|54%|控制预读部分的存在感。|\n|下沿留白|26%|以行身高度为基准，厚描边时适当增大。|\n|提示色|#A2F0E1FF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

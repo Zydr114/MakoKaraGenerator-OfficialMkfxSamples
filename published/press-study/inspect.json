@@ -1,0 +1,109 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-study",
+  "name": "未唱斜纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2181766159c6128510b6b9626b830c84136cbcd4ffe2a3cfe0de980579ffed56",
+  "archiveSizeBytes": 3515,
+  "archiveSha256": "cecb70506926b534caf61c1b2f0a7859e6021efe5eea20faf7a507779d436170",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-study",
+      "kind": "graph",
+      "name": "未唱斜纹",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pitch",
+        "duty",
+        "strength",
+        "saturation"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 10.4,
+      "id": "pitch",
+      "label": "斜纹间距",
+      "max": 16,
+      "min": 6,
+      "type": "number"
+    },
+    {
+      "default": 0.29,
+      "id": "duty",
+      "label": "纹宽占比",
+      "max": 0.58,
+      "min": 0.16,
+      "type": "number"
+    },
+    {
+      "default": 0.36,
+      "id": "strength",
+      "label": "明暗差",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.84,
+      "id": "saturation",
+      "label": "未唱保色",
+      "max": 1,
+      "min": 0.3,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1052,
+      "sha256": "7c4b1fa2e17b60dd7fb836c47af059af6c81f518eae58bb72f6b368b5e632046"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 2326,
+      "sha256": "12d29c9b545c68a8b181ee602a8407b7f7926754f108febb05ae3e1d54757855"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 622,
+      "sha256": "9dccc5238d337c9340a8cbe4af19919c97e73ad8ea9073be7edc35fafcae842f"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1240,
+      "sha256": "47a8caff9b3bf7c74fb2fd21a3b83a0136a7ef8385d7125ad81c22bfad52b7ff"
+    }
+  ],
+  "readme": "# 未唱斜纹 · Practice Hatching\n\n待唱的正文有一层斜纹，原生扫色经过时擦去纹路。即使两种歌词颜色接近，也能靠纹理变化辨别进度。\n\n适合练唱教学、同色扫字、单色、MV。字高超过四十像素更容易看清。减小彩度后观察未唱与已唱的分界，先调纹距再调浓度。注音保持原样。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 斜纹间距 | 10.4（6～16） | 每个字放下六到九条斜纹比较舒适。 |\n| 纹宽占比 | 0.29（0.16～0.58） | 增加后未唱区有更明显的明度差。 |\n| 明暗差 | 0.36（0～0.85） | 以能在灰度画面里辨认为准。 |\n| 未唱保色 | 0.84（0.3～1） | 保留待唱的原色，降低后更突出已唱区域。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

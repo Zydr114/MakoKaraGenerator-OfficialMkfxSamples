@@ -1,0 +1,99 @@
+{
+  "graphVersion": 1,
+  "id": "press-study",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "face",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": false,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    },
+    {
+      "id": "painted",
+      "source": "SungCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "pitch",
+    "duty",
+    "strength",
+    "saturation"
+  ],
+  "nodes": [
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "program": "shaders/graph.program.json",
+      "children": {
+        "original": "input:original",
+        "face": "input:face",
+        "painted": "input:painted"
+      },
+      "uniforms": {
+        "pitch": "parameter:pitch",
+        "duty": "parameter:duty",
+        "strength": "parameter:strength",
+        "saturation": "parameter:saturation",
+        "canvas": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-cast",
+  "name": "分唱签",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueCast.cs",
+      "role": "csharp",
+      "sha256": "c8b212060293f1400856ff17fe0c02f395f9a541344e6b32b19bc592a1c7ffb7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "890dacfbdeb4b5b0b3cedc59da2b69c4172c2861f85df386a794f3e49690e467"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "other",
+      "type": "color",
+      "label": "无标注偶行色",
+      "default": {
+        "r": 0.541,
+        "g": 0.906,
+        "b": 0.914,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "size",
+      "type": "number",
+      "label": "短签尺度",
+      "default": 113,
+      "min": 60,
+      "max": 132,
+      "unit": "%"
+    },
+    {
+      "id": "signal",
+      "type": "number",
+      "label": "换人预告",
+      "default": 460,
+      "min": 120,
+      "max": 1200,
+      "unit": "ms"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 29,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "默认签与侧线",
+      "default": {
+        "r": 1.0,
+        "g": 0.835,
+        "b": 0.596,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-cast",
+      "kind": "controller",
+      "name": "分唱签",
+      "entryType": "CueCast",
+      "parameters": [
+        "other",
+        "size",
+        "signal",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

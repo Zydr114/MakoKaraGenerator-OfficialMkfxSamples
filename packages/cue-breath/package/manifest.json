@@ -1,0 +1,119 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-breath",
+  "name": "换气逗点",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueBreath.cs",
+      "role": "csharp",
+      "sha256": "594e77a45b5971c3cdbcacc7bbc1f3b5c76a8d23955db57d268eac0e65c4a3e3"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "75b7405853478a85f7c7425621c3b0f059afb2dbc6d44f5903b0fd50b6dfb09e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rest",
+      "type": "number",
+      "label": "气口门槛",
+      "default": 180,
+      "min": 50,
+      "max": 900,
+      "unit": "ms"
+    },
+    {
+      "id": "warn",
+      "type": "number",
+      "label": "提前提醒",
+      "default": 860,
+      "min": 300,
+      "max": 1800,
+      "unit": "ms"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 29,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.875,
+        "b": 0.573,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-breath",
+      "kind": "controller",
+      "name": "换气逗点",
+      "entryType": "CueBreath",
+      "parameters": [
+        "rest",
+        "warn",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

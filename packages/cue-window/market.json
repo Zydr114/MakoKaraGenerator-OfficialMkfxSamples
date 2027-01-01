@@ -1,0 +1,34 @@
+{
+  "slug": "cue-window",
+  "packageId": "mako.cue-window",
+  "title": "跟读视窗",
+  "subtitle": "Reading Window",
+  "summary": "随演唱移动一段柔和的清晰区。区内保留原字，区外略微退淡，两枚角标标出要提前读的范围。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "聚焦",
+    "预读",
+    "视线"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "长句",
+    "口白",
+    "练歌视频"
+  ],
+  "verifiedAt": "2027-01-01"
+}

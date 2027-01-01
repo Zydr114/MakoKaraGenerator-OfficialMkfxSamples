@@ -1,0 +1,128 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-caesura",
+  "name": "句读短章",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:845da7e2f37aa5f17fbc203554a2e0a7d7b9a10febf185d7a41110c3eda8a1ca",
+  "archiveSizeBytes": 4217,
+  "archiveSha256": "a97c5625946333172247a9acc5f4203825bb276c06ba76dfc0c53a7fc6819053",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-caesura",
+      "kind": "controller",
+      "name": "句读短章",
+      "entryType": "SumiCaesura",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "gap",
+        "length",
+        "angle",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 145,
+      "id": "gap",
+      "label": "休止阈值",
+      "max": 460,
+      "min": 50,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 2.25,
+      "id": "length",
+      "label": "参考节宽",
+      "max": 9,
+      "min": 1.5,
+      "type": "number"
+    },
+    {
+      "default": 0.25,
+      "id": "angle",
+      "label": "校正倾角",
+      "max": 0.36,
+      "min": 0.08,
+      "type": "number"
+    },
+    {
+      "default": 530,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 410,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1278,
+      "sha256": "0aa8876864744e4fe966688838dca33eba48c2d2c3c0dd990ba4eeef84c5f661"
+    },
+    {
+      "path": "src/SumiCaesura.cs",
+      "role": "csharp",
+      "sizeBytes": 6285,
+      "sha256": "70b1c7397bdf844aeca9c9eef48fd09d4e58cd9a46c435ec7d5e0e0e84c9c513"
+    }
+  ],
+  "readme": "# 句读短章 · Caesura\n\n从实际停顿与标点分出小节，各段像短句一样一起从倾斜校正到直立。整行退场再逐段让出位置。\n\n空格、标点和演唱间隙形成边界。没有这些线索时按字框宽度分小节。相邻节的倾角相反，像书写时交替换手。\n\n## 适合用在对白叙事、分句密集的快歌\n\n在有分词空格的句子里调大「参考节宽」以保留原词组。间隔太多、每字都在单独翻动时调大休止阈值。\n\n## 调节\n\n- **休止阈值**（145ms）　相邻词元的间隙达到阈值时另起小节。\n- **参考节宽**（2.25）　按字框高度累计，按词元边界划分，句末尽量保留两个字。\n- **校正倾角**（0.25）　斜体剪切量。调小适合长明朝体。\n- **显现时长**（530ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（410ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「句读短章」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。分节只影响出入场，不改变歌词分词。可以搭配有节拍指示的下划线。\n"
+}

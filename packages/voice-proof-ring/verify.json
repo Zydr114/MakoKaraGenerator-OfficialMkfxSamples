@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "fontSizePx": 78,
+    "background": "coastal-morning"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "voice-proof-ring",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "timesMs": [
+        2160,
+        2720,
+        3600,
+        3690,
+        3860,
+        3920,
+        4040
+      ],
+      "preview": {
+        "startMs": 1820,
+        "durationMs": 3960,
+        "coverMs": 3920,
+        "background": "coastal-morning"
+      }
+    }
+  ]
+}

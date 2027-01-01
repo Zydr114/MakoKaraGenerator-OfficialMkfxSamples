@@ -1,0 +1,28 @@
+{
+  "title": "簧片",
+  "subtitle": "Reeds",
+  "slug": "voice-reeds",
+  "packageId": "mako.voice-reeds",
+  "summary": "一声短音带动一枚竖簧。字的顶部沿竖直方向迅速伸出，音节越长越接近原有字形，尾部不回弹。",
+  "category": "controller",
+  "tags": [
+    "短音",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "鼓组摇滚",
+    "快嘴段落"
+  ],
+  "verifiedAt": "2027-01-01"
+}

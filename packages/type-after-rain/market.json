@@ -1,0 +1,32 @@
+{
+  "slug": "type-after-rain",
+  "packageId": "mako.type-after-rain",
+  "title": "浅水退纹",
+  "subtitle": "Low Water",
+  "summary": "字形像隔着一层浅水，弯曲的笔画在换气前恢复笔直。退场只留下半道余波。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "盛夏片尾",
+    "民谣"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "water",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "盛夏片尾",
+    "民谣"
+  ],
+  "verifiedAt": "2027-01-01"
+}

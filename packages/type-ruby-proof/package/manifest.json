@@ -1,0 +1,136 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-ruby-proof",
+  "name": "校样小笺",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiRubyProof.cs",
+      "role": "csharp",
+      "sha256": "5f6f474b999a8bef34458607ec47ca8442174f566dcf40c69301694954bec123"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "235b6c83fa669af4ae50ab8b6c3e2049f445cc5a477ffc4f38acb78abde5fc12"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rise",
+      "type": "number",
+      "label": "正文起幅",
+      "default": 0.32,
+      "min": 0.08,
+      "max": 0.6
+    },
+    {
+      "id": "delay",
+      "type": "number",
+      "label": "小字迟延",
+      "default": 0.21,
+      "min": 0.075,
+      "max": 0.4
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 570,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 390,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-ruby-proof",
+      "kind": "controller",
+      "name": "校样小笺",
+      "entryType": "SumiRubyProof",
+      "parameters": [
+        "rise",
+        "delay",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "base-move",
+          "kind": "VisualTransform",
+          "target": "baseToken",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "base-shade",
+          "kind": "StyleModulation",
+          "target": "baseToken",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "segment-move",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "segment-shade",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity",
+    "cluster.affine",
+    "cluster.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

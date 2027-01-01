@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-values",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2230,
+        2810,
+        3300,
+        3880,
+        4500,
+        6670
+      ],
+      "preview": {
+        "background": "midnight-silk",
+        "coverMs": 2810,
+        "startMs": 1920,
+        "durationMs": 3640
+      },
+      "overrides": {}
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+// Sumi · Asanoha
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform float cell;
+uniform float thread;
+uniform float knot;
+layout(color) uniform float4 threadInk;
+uniform float opacity;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+float circle(float2 uv, float radius, float aa) {
+    return 1.0 - smoothstep(radius-aa, radius+aa, length(uv));
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float value = face.eval(p).a;
+    if (value < .001) return half4(base);
+    float2 a = mako.lineLocal / (cell*s);
+    float2 t = fract(float2(a.x-.5773503*a.y,1.1547005*a.y));
+    if (t.x+t.y > 1.) t = 1.-t;
+    // In one triangular cell, the three seams end at the centroid.
+    float3 b = float3(t,1.-t.x-t.y);
+    float low = min(b.x,min(b.y,b.z));
+    float high = max(b.x,max(b.y,b.z));
+    float fold = max(0.,1.-high-2.*low)*.5;
+    float dist = min(.8660254*low,fold)*cell*s;
+    float seam = 1. - smoothstep(.5*thread*s-.5,.5*thread*s+.5,dist);
+    float joint = circle(float2(t.x+.5*t.y-.5,t.y*.8660254-.2886751)*cell*s,knot*s,.55)*step(.01,knot);
+    float3 pigment = mix(threadInk.rgb, ink + .42*threadInk.rgb + .12,1.-smoothstep(.18,.62,lum(ink)));
+    return grade(base,pigment,max(seam,.93*joint)*opacity*value*threadInk.a);
+}

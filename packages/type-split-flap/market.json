@@ -1,0 +1,32 @@
+{
+  "slug": "type-split-flap",
+  "packageId": "mako.type-split-flap",
+  "title": "候车翻牌",
+  "subtitle": "Split Flap",
+  "summary": "仿候车厅翻牌，字行上下两半围绕同一根水平轴先后打开。末字唱完，近轴的一折抢先叠起。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "列车主题",
+    "节拍切镜"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "列车主题",
+    "节拍切镜"
+  ],
+  "verifiedAt": "2027-01-01"
+}

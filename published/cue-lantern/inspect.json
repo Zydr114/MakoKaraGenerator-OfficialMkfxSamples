@@ -1,0 +1,153 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-lantern",
+  "name": "主行提灯",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e38c66c49fda6e356243865be4af685689ad0ac31559888636dc34e7751b2ccb",
+  "archiveSizeBytes": 4775,
+  "archiveSha256": "139fb05c6608661afb9a5965a326465bafff45ad069a6e581ed048019e255b92",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.dots",
+    "visuals.paths",
+    "resources.svg.vector",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-lantern",
+      "kind": "controller",
+      "name": "主行提灯",
+      "entryType": "CueLantern",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "standby",
+        "ahead",
+        "size",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "wick",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        },
+        {
+          "id": "signs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ]
+        },
+        {
+          "id": "attention",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 79,
+      "id": "standby",
+      "label": "候唱行浓度",
+      "max": 100,
+      "min": 54,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 460,
+      "id": "ahead",
+      "label": "点灯提前量",
+      "max": 1100,
+      "min": 140,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 54,
+      "id": "size",
+      "label": "灯牌大小",
+      "max": 68,
+      "min": 32,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 39,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.549,
+        "g": 0.812,
+        "r": 1
+      },
+      "id": "ink",
+      "label": "提示色",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1234,
+      "sha256": "632bdb9d4ba6a84100bab4b73500c0df525bdbae394e8c724bca801348ad7ffc"
+    },
+    {
+      "path": "assets/mark.svg",
+      "role": "svg",
+      "sizeBytes": 327,
+      "sha256": "a253e9c3031afac90b6d99b9986b877f7d8d90197eab7aa981f05ead2904c8bd"
+    },
+    {
+      "path": "resources/mark.json",
+      "role": "svgResource",
+      "sizeBytes": 219,
+      "sha256": "15e33e2d7ab018ed8ff7987dbbd93a976e598b1e5a52736d7e18206f97963be8"
+    },
+    {
+      "path": "src/CueLantern.cs",
+      "role": "csharp",
+      "sizeBytes": 5208,
+      "sha256": "e9f5f2ed2695735b0ec4ba59493a8b7b5baf5fb3bd8406183f37b593be8a1e0b"
+    }
+  ],
+  "readme": "# 主行提灯 · On Air\n\n行首的小灯在咬字前亮起，伴随一句的演唱从亮心渐渐收成窄边。等候中的另一路略退一步。\n\n**适合双行交错、合唱视觉区分、低对比字幕。** 用行首提示代替逐字运动。提前显示的歌词只略微降低不透明度，唱到第一字前便完全恢复。左边距不足时灯自动移到首字下。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|候唱行浓度|79%|只调整尚未唱到的行。设为满值就只保留灯。|\n|点灯提前量|460ms|临近换行时给读者更多提示。|\n|灯牌大小|54%|按行身高度调节，左侧应留足空间。|\n|下沿留白|39%|以行身高度为基准，厚描边时适当增大。|\n|提示色|#FFCF8CFF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

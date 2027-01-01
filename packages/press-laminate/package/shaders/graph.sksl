@@ -1,0 +1,23 @@
+// Sumi · Laminated Sign
+uniform shader original;
+uniform float depth;
+layout(color) uniform float4 edge;
+layout(color) uniform float4 brass;
+layout(color) uniform float4 wood;
+uniform float2 canvas;
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float2 fall = float2(.56,.83) * depth*s;
+    float side = max(original.eval(p-fall*.19).a,original.eval(p-fall*.40).a);
+    float lip = original.eval(p-fall*.62).a;
+    float foot = max(original.eval(p-fall*.81).a, original.eval(p-fall).a);
+    // Allocate only incremental coverage. A fading plate never regains
+    // density where the three veneers overlap.
+    float skin = max(side-base.a,0.) * edge.a;
+    float seam = max(lip-max(side,base.a),0.) * brass.a;
+    float back = max(foot-max(max(side,lip),base.a),0.) * wood.a;
+    float3 body = base.rgb + skin*edge.rgb + seam*brass.rgb + back*wood.rgb;
+    return half4(body,base.a+skin+seam+back);
+}

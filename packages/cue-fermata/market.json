@@ -1,0 +1,34 @@
+{
+  "slug": "cue-fermata",
+  "packageId": "mako.cue-fermata",
+  "title": "延音小钟",
+  "subtitle": "Fermata",
+  "summary": "遇到长音，字底出现一只静止的延音记号。小圆点沿半圆走完一程，提示收声。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "长音",
+    "收声",
+    "单字"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "拖腔",
+    "长音练习",
+    "叙事慢歌"
+  ],
+  "verifiedAt": "2027-01-01"
+}

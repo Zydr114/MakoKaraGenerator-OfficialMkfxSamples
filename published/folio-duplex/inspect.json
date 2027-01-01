@@ -1,0 +1,115 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-duplex",
+  "name": "双纸页",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d781cb62efcdc630d08118bc2430835ffb1e4381c3a41a2614c056dbfd50f64d",
+  "archiveSizeBytes": 2741,
+  "archiveSha256": "fefdcc6d1400cf569b8b11ef6269c195e510a696c84eca725773e70a530eb7b7",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-duplex",
+      "kind": "controller",
+      "name": "双纸页",
+      "entryType": "FolioDuplex",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "depth",
+        "height"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.624,
+        "g": 0.851,
+        "r": 0.973
+      },
+      "id": "main",
+      "label": "纸面",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.357,
+        "g": 0.443,
+        "r": 0.922
+      },
+      "id": "accent",
+      "label": "纸背",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.098,
+      "id": "depth",
+      "label": "错页深度",
+      "max": 0.19,
+      "min": 0.02,
+      "type": "number"
+    },
+    {
+      "default": 0.61,
+      "id": "height",
+      "label": "正文衬幅",
+      "max": 1.14,
+      "min": 0.32,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 688,
+      "sha256": "ff98129131f4b46ed677b0d0ed1adfb43a28d1a8b915f3bc9e601166159399f0"
+    },
+    {
+      "path": "src/FolioDuplex.cs",
+      "role": "csharp",
+      "sizeBytes": 2957,
+      "sha256": "986059fe3e819a5c5b4e9209eb83d1861fe3559df7c4fec3ec1c0a2f617e11c6"
+    }
+  ],
+  "readme": "# 双纸页\n\n错开两张色纸，露出细窄的第二层。纸张衬住正文的下半部，注音直接落在背景里。\n\n适合明亮广告风、夏日片尾。配深描边，保留底层明快的色彩。注音字号很大时调薄衬纸。\n\n## 调节建议\n\n- **纸面**　面向观众的第一层。\n- **纸背**　选择能在边缘辨认的对比色。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **错页深度**　第二层向右下方挪出的距离。\n- **正文衬幅**　默认衬住下半行，加到 1.1 左右可铺满正文。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

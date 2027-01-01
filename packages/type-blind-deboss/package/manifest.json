@@ -1,0 +1,168 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-blind-deboss",
+  "name": "干压书脊",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiBlindDeboss.cs",
+      "role": "csharp",
+      "sha256": "bd4b8f77367cf2136474b10470a00bad0dfcc98022a856933814aab854285529"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "1880f096637252ba8e7cf4433dee33ae5361d80491faea52f30ac6bc4ba11a68"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sha256": "2124f9e8f66250e64541a85c433f2ce285184a112877a5f202ca5dc1aa23796f"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sha256": "8c3a3de0b87b8eb583e017c58b9e869cb01dd88f7c38fb3c3cd8ca46302c5d83"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sha256": "dadbe16f5d542b890cf1770e6b2aafc65b3fe2833909309f0960d85cda91f04b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "radius",
+      "type": "number",
+      "label": "压痕宽度",
+      "default": 0.028,
+      "min": 0.009,
+      "max": 0.065
+    },
+    {
+      "id": "faceInk",
+      "type": "color",
+      "label": "受光面",
+      "default": {
+        "r": 0.98,
+        "g": 0.92,
+        "b": 0.76,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "shadeInk",
+      "type": "color",
+      "label": "影侧",
+      "default": {
+        "r": 0.27,
+        "g": 0.16,
+        "b": 0.14,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 683,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 315,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-blind-deboss",
+      "kind": "controller",
+      "name": "干压书脊",
+      "entryType": "SumiBlindDeboss",
+      "parameters": [
+        "radius",
+        "faceInk",
+        "shadeInk",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "type-blind-deboss-plate",
+      "name": "干压书脊 · 定格印版",
+      "kind": "graph",
+      "graph": "graphs/plate.graph.json",
+      "parameters": [
+        "radius",
+        "faceInk",
+        "shadeInk"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

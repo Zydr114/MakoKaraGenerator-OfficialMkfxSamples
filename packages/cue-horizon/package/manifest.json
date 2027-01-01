@@ -1,0 +1,131 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-horizon",
+  "name": "过拍窗",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueHorizon.cs",
+      "role": "csharp",
+      "sha256": "e980c6932f0f3b72fba0ae1ba57f92a0ad77607fd924e3bae5e9f1a46ebf0aad"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "fa1f30e977a84a75659127fbae3431eac9cd9c84dcdb9aaff7ad2a47b6acbb91"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "view",
+      "type": "number",
+      "label": "向前观察",
+      "default": 1170,
+      "min": 460,
+      "max": 2240,
+      "unit": "ms"
+    },
+    {
+      "id": "rail",
+      "type": "color",
+      "label": "衬轨色",
+      "default": {
+        "r": 0.141,
+        "g": 0.204,
+        "b": 0.29,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "size",
+      "type": "number",
+      "label": "轨道长度",
+      "default": 265,
+      "min": 130,
+      "max": 440,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 41,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.878,
+        "b": 0.549,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-horizon",
+      "kind": "controller",
+      "name": "过拍窗",
+      "entryType": "CueHorizon",
+      "parameters": [
+        "view",
+        "rail",
+        "size",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

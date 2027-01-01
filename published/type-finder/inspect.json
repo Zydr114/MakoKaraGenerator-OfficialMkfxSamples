@@ -1,0 +1,139 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-finder",
+  "name": "取景窗",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d6cfd44cbec3835cfff19bd878fa855a95d9c01671dae3cc71b934930faa5655",
+  "archiveSizeBytes": 4903,
+  "archiveSha256": "5b35e86372f61004d065aa0bd4fc84bf8de995bd570c4eb935057b34d97bc380",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "line.affine",
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-finder",
+      "kind": "controller",
+      "name": "取景窗",
+      "entryType": "SumiFinder",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "focus",
+        "gap",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "line-move",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "line.affine"
+          ]
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.102,
+      "id": "focus",
+      "label": "镜头行程",
+      "max": 0.24,
+      "min": 0.025,
+      "type": "number"
+    },
+    {
+      "default": 0.148,
+      "id": "gap",
+      "label": "取景留边",
+      "max": 0.32,
+      "min": 0.075,
+      "type": "number"
+    },
+    {
+      "default": 0.034,
+      "id": "width",
+      "label": "线宽",
+      "max": 0.062,
+      "min": 0.009,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.56,
+        "g": 0.87,
+        "r": 0.99
+      },
+      "id": "mark",
+      "label": "装饰色",
+      "type": "color"
+    },
+    {
+      "default": 600,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 395,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1309,
+      "sha256": "93027e592a421e2ec56f7de9dcf8c9c3f5106807fcc8e3bff56276ff3d64e9ee"
+    },
+    {
+      "path": "src/SumiFinder.cs",
+      "role": "csharp",
+      "sizeBytes": 8476,
+      "sha256": "78042fe6cbbc4e8ed875f375f4634d1579baadc76ea875e0e5c64783d5efb78d"
+    }
+  ],
+  "readme": "# 取景窗 · Viewfinder\n\n文字从略小的视野靠近，四角取景标从远处短暂合焦，留下完整原字。\n\n取景标的内移比字面靠近更快，汇合后不再反复呼吸。四角没有封成框，让注音与人物仍有空间。\n\n## 适合用在摄影题材、旅行 MV\n\n可把线条颜色改为相机界面的主色。字号已经很大时，减少镜头行程，保留合焦动作即可。\n\n## 调节\n\n- **镜头行程**（0.102）　在原始行宽上缩小的比例。\n- **取景留边**（0.148）　四角与字面间的最小距离，单位为行高。\n- **线宽**（0.034）　以当前行墨迹高度为单位。缩小输出时至少保留一像素。\n- **装饰色**（#fcde8f）　只影响短暂的辅助图形，透明度可用来减弱存在感。\n- **显现时长**（600ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（395ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「取景窗」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。描画以最终行框为参考，放在字后并在稳定期消失。行边距太窄时可降低装饰色的不透明度。\n"
+}

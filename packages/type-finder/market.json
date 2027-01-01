@@ -1,0 +1,32 @@
+{
+  "slug": "type-finder",
+  "packageId": "mako.type-finder",
+  "title": "取景窗",
+  "subtitle": "Viewfinder",
+  "summary": "文字从略小的视野靠近，四角取景标从远处短暂合焦，留下完整原字。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "摄影题材",
+    "旅行 MV"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "scale",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "摄影题材",
+    "旅行 MV"
+  ],
+  "verifiedAt": "2027-01-01"
+}

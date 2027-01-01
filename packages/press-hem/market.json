@@ -1,0 +1,32 @@
+{
+  "slug": "press-hem",
+  "packageId": "mako.press-hem",
+  "title": "毡边锁线",
+  "subtitle": "Blanket Stitch",
+  "summary": "把细密的短线缝在原描边内。针脚随笔画的横竖换向，小假名与正文填色都维持干净。",
+  "category": "graph",
+  "tags": [
+    "针线",
+    "描边",
+    "织物"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "silk"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "童话片尾",
+    "手工拼贴",
+    "儿童曲"
+  ],
+  "verifiedAt": "2027-01-01"
+}

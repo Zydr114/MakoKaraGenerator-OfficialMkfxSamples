@@ -1,0 +1,139 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-manuscript",
+  "name": "原稿用纸",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b9f2cebc96ff4053061a5d96eceb24238abc9ec85b97e2ab7f87c4b0f26d1266",
+  "archiveSizeBytes": 4882,
+  "archiveSha256": "08112fdef3ee5ce2224c95cc39b32b5c4162ba74f08f7083216ae7f34a9903ec",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity",
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-manuscript",
+      "kind": "controller",
+      "name": "原稿用纸",
+      "entryType": "SumiManuscript",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rise",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.686,
+      "id": "rise",
+      "label": "格高",
+      "max": 1,
+      "min": 0.22,
+      "type": "number"
+    },
+    {
+      "default": 0.027,
+      "id": "width",
+      "label": "线宽",
+      "max": 0.062,
+      "min": 0.009,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.74,
+        "g": 0.85,
+        "r": 0.49
+      },
+      "id": "mark",
+      "label": "装饰色",
+      "type": "color"
+    },
+    {
+      "default": 620,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 390,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1222,
+      "sha256": "9133011072c0f8f8744428651f17a2d95befbfeb670cb7aeaae11a70fed4da4b"
+    },
+    {
+      "path": "src/SumiManuscript.cs",
+      "role": "csharp",
+      "sizeBytes": 8835,
+      "sha256": "9f2bfa8341c4bc232f215163556964a55fe7c1b9ec28f559daf57fa367c1a176"
+    }
+  ],
+  "readme": "# 原稿用纸 · Manuscript\n\n换句的一瞬，词元后浮出淡淡的稿纸格。正文从字框底部站起，格线随之退去。\n\n格子按真实排版宽度分隔，假名所在的上缘留空。比起完整方格，更接近手稿最下面一排的浅色尺线。\n\n## 适合用在书信叙事、校园片尾\n\n用暗红线配纸张背景，浅绿线配黑板背景。字距很密时可降低格高。\n\n## 调节\n\n- **格高**（0.686）　露出的竖线高度与正文字高之比。\n- **线宽**（0.027）　以当前行墨迹高度为单位。缩小输出时至少保留一像素。\n- **装饰色**（#7dd9bd）　只影响短暂的辅助图形，透明度可用来减弱存在感。\n- **显现时长**（620ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（390ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「原稿用纸」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。描画以最终行框为参考，放在字后并在稳定期消失。行边距太窄时可降低装饰色的不透明度。\n"
+}

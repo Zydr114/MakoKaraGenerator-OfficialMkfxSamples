@@ -1,0 +1,80 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-portamento",
+  "name": "连音弓",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:baccb9617a04acf0ab2455393b81483f15a6e1813c2d07b6f06e15c281c78bf3",
+  "archiveSizeBytes": 1971,
+  "archiveSha256": "965638e150f60f2f507bcda373b4b74af6929553877f06d54447b86ba90c017e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-portamento",
+      "kind": "controller",
+      "name": "连音弓",
+      "entryType": "VoicePortamento",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rise",
+        "overlap"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.071,
+      "id": "rise",
+      "label": "抬升比例",
+      "max": 0.18,
+      "min": 0.01,
+      "type": "number"
+    },
+    {
+      "default": 254,
+      "id": "overlap",
+      "label": "相邻音过渡",
+      "max": 365,
+      "min": 70,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 449,
+      "sha256": "6c3acff0a084e52baa80e4da061f59d54c78d1b030111d2d3fc5ee9e725aa81d"
+    },
+    {
+      "path": "src/VoicePortamento.cs",
+      "role": "csharp",
+      "sizeBytes": 1530,
+      "sha256": "ac9ddd28614a5791403321620b1016353b97d2a9a619708f2cebf740d06d18bc"
+    }
+  ],
+  "readme": "# 连音弓\n\n提前托住下一个音，唱过的字慢半拍落回基线。连续的长音中间留一段平稳的悬停。\n\n适合弦乐副歌、长句独白。和轮廓干净的明体相宜。双行紧时先减抬升量。\n\n## 调节建议\n\n- **抬升比例**　按行高计。短促音节自动减轻。\n- **相邻音过渡**　决定提早抬起和延迟落回的总时间。\n\n使用原工程时间。建议挂在歌词分支或所选行上。\n"
+}

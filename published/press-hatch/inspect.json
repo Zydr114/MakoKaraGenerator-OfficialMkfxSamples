@@ -1,0 +1,110 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-hatch",
+  "name": "网版排线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:dcbadfcb4b4f2c77252616aada1641e9b2f8595e2c460bd776d8e94b43b1845e",
+  "archiveSizeBytes": 3233,
+  "archiveSha256": "5b3f4925bd1939ea935567e78bd568b9a9b38f3cb3886157e7f5bdef791bdb2c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-hatch",
+      "kind": "graph",
+      "name": "网版排线",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "reach",
+        "pitch",
+        "dye",
+        "inkLoad"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 8.8,
+      "id": "reach",
+      "label": "排线长度",
+      "max": 16,
+      "min": 3,
+      "type": "number"
+    },
+    {
+      "default": 8,
+      "id": "pitch",
+      "label": "排线间距",
+      "max": 12,
+      "min": 4.8,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.50588,
+        "g": 0.34118,
+        "r": 0.26667
+      },
+      "id": "dye",
+      "label": "印刷色",
+      "type": "color"
+    },
+    {
+      "default": 0.87,
+      "id": "inkLoad",
+      "label": "墨量",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1001,
+      "sha256": "7c33aacf1524fca33f4d0c23d233163d679bb9990a90b332936b38f7eea7a940"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1358,
+      "sha256": "2827ebc3dec8d2e025e37ecdd5d7c0fd1c3379c6a6c922c69bde578274b523a9"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 492,
+      "sha256": "baef03256a37d8a0f9bc91c85514626040dd4ac4ed37c6fd859490419c10a1fa"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 978,
+      "sha256": "0f270262c307612d58dc6e9d0df811474e6905c891c8879450fb9a3e7701422a"
+    }
+  ],
+  "readme": "# 网版排线 · Screened Shadow\n\n把投影拆成等距斜线，透出镜头本身的颜色和纹理。靠字的位置留一层实墨，让排线与细小假名分开。\n\n适合乐队插画、动漫短片、黑白漫画。适合有细描边的字。输入画面纹理较多时，减少排线密度能缓和摩尔纹。图案锚定画面，适合静置或只做淡入的行。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 排线长度 | 8.8（3～16） | 数值越高，影子露出越多。 |\n| 排线间距 | 8（4.8～12） | 间距越大，越接近粗网版印刷。 |\n| 印刷色 | #445781 | 浅底用深色，深底试暖黄。 |\n| 墨量 | 0.87（0～1） | 降低墨量可让复杂镜头透出。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

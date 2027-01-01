@@ -1,0 +1,34 @@
+{
+  "slug": "cue-pickup",
+  "packageId": "mako.cue-pickup",
+  "title": "起唱四点",
+  "subtitle": "Pickup",
+  "summary": "在首字下方逐个收起四个提示点，余下的那一点在开唱时向上贴近字面。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "起唱",
+    "倒数",
+    "预读"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "长前奏",
+    "弱起",
+    "小节外进唱"
+  ],
+  "verifiedAt": "2027-01-01"
+}

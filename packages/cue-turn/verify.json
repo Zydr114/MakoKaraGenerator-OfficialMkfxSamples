@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "blue-platform",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-turn",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2120,
+        2920,
+        3520,
+        4360,
+        5240,
+        6440
+      ],
+      "preview": {
+        "background": "blue-platform",
+        "coverMs": 3720,
+        "startMs": 2760,
+        "durationMs": 4120
+      },
+      "overrides": {},
+      "customLines": [
+        {
+          "text": "一步一叶",
+          "startMs": 2000,
+          "endMs": 3400
+        },
+        {
+          "text": "一步一叶",
+          "startMs": 3400,
+          "endMs": 4800
+        },
+        {
+          "text": "窗始明",
+          "startMs": 4800,
+          "endMs": 6200
+        },
+        {
+          "text": "一步一叶",
+          "startMs": 6200,
+          "endMs": 7600
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-scroll-edge",
+  "name": "展卷边",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiScrollEdge.cs",
+      "role": "csharp",
+      "sha256": "c3174bdf636c0c14d387f48c23199f9b6acb6eb40d89f4304fdac22febbfb24d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4d9cf52ba21ebb9a09d91dc86d98453b2c9fddaac3b095bdd892031df9f68245"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pinch",
+      "type": "number",
+      "label": "卷曲强度",
+      "default": 0.53,
+      "min": 0.18,
+      "max": 0.87
+    },
+    {
+      "id": "length",
+      "type": "number",
+      "label": "过渡宽度",
+      "default": 0.37,
+      "min": 0.16,
+      "max": 0.56
+    },
+    {
+      "id": "pad",
+      "type": "number",
+      "label": "样式留边",
+      "default": 52,
+      "min": 12,
+      "max": 180,
+      "unit": "px"
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 610,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 450,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-scroll-edge",
+      "kind": "controller",
+      "name": "展卷边",
+      "entryType": "SumiScrollEdge",
+      "parameters": [
+        "pinch",
+        "length",
+        "pad",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "mesh",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

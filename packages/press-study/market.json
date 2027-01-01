@@ -1,0 +1,33 @@
+{
+  "slug": "press-study",
+  "packageId": "mako.press-study",
+  "title": "未唱斜纹",
+  "subtitle": "Practice Hatching",
+  "summary": "待唱的正文有一层斜纹，原生扫色经过时擦去纹路。即使两种歌词颜色接近，也能靠纹理变化辨别进度。",
+  "category": "graph",
+  "tags": [
+    "未唱纹理",
+    "辨识度",
+    "练唱"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "练唱教学",
+    "同色扫字",
+    "单色",
+    "MV"
+  ],
+  "verifiedAt": "2027-01-01"
+}

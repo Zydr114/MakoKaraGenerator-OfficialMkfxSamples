@@ -1,0 +1,34 @@
+{
+  "slug": "cue-lantern",
+  "packageId": "mako.cue-lantern",
+  "title": "主行提灯",
+  "subtitle": "On Air",
+  "summary": "行首的小灯在咬字前亮起，伴随一句的演唱从亮心渐渐收成窄边。等候中的另一路略退一步。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "当前行",
+    "起唱",
+    "双行"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "双行交错",
+    "合唱视觉区分",
+    "低对比字幕"
+  ],
+  "verifiedAt": "2027-01-01"
+}

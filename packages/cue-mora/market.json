@@ -1,0 +1,34 @@
+{
+  "slug": "cue-mora",
+  "packageId": "mako.cue-mora",
+  "title": "假名分读",
+  "subtitle": "Mora",
+  "summary": "多段注音的每段对应一颗短点。小点在各自的实际演唱窗口伸长，提示一个汉字里的读音切换。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "注音",
+    "分段",
+    "多音节"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "ruby",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "汉字密集",
+    "日语练唱",
+    "注音教学"
+  ],
+  "verifiedAt": "2027-01-01"
+}

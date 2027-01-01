@@ -1,0 +1,32 @@
+{
+  "slug": "type-cellophane",
+  "packageId": "mako.type-cellophane",
+  "title": "玻璃纸揭面",
+  "subtitle": "Cellophane",
+  "summary": "隔着一层折射的薄膜看到整句，一道细窄的弯折边向行尾揭开，后方文字恢复原色。",
+  "category": "hybrid",
+  "tags": [
+    "换句",
+    "青春校园",
+    "初夏流行"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "glass",
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "青春校园",
+    "初夏流行"
+  ],
+  "verifiedAt": "2027-01-01"
+}

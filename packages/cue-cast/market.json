@@ -1,0 +1,34 @@
+{
+  "slug": "cue-cast",
+  "packageId": "mako.cue-cast",
+  "title": "分唱签",
+  "subtitle": "Cast Tags",
+  "summary": "读取工程的演唱者配色，在行首和换人处放下叠色短签。多人同唱时并列显示各自的颜色。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "分唱",
+    "换人",
+    "合唱"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "角色歌",
+    "对唱",
+    "偶像组合"
+  ],
+  "verifiedAt": "2027-01-01"
+}

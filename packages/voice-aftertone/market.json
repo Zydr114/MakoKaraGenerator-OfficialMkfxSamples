@@ -1,0 +1,30 @@
+{
+  "title": "沉入纸背",
+  "subtitle": "Aftertone",
+  "slug": "voice-aftertone",
+  "packageId": "mako.voice-aftertone",
+  "summary": "唱完的文字缓慢缩成小一号的尾注，仍留在原字位。视线自然移到后半句，便于阅读密集长行。",
+  "category": "controller",
+  "tags": [
+    "回读",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "scale"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "叙事歌",
+    "快速说唱"
+  ],
+  "verifiedAt": "2027-01-01"
+}

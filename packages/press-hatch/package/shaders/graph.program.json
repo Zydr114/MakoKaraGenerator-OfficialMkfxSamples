@@ -1,0 +1,33 @@
+{
+  "programVersion": 1,
+  "source": "shaders/graph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "reach",
+      "type": "float"
+    },
+    {
+      "name": "pitch",
+      "type": "float"
+    },
+    {
+      "name": "dye",
+      "type": "color"
+    },
+    {
+      "name": "inkLoad",
+      "type": "float"
+    },
+    {
+      "name": "canvas",
+      "type": "float2"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    }
+  ]
+}

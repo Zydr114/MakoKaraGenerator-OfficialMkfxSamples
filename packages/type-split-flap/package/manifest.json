@@ -1,0 +1,118 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-split-flap",
+  "name": "候车翻牌",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiSplitFlap.cs",
+      "role": "csharp",
+      "sha256": "4768208a50695be896a98a244baac72600b6a5d4fac6dbb19aadab30db91369b"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9832b10906a412ba9df2d7cedba95d64dd7abecd4b49443edf2123b7ab3a1937"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lag",
+      "type": "number",
+      "label": "上下片时差",
+      "default": 0.16,
+      "min": 0.05,
+      "max": 0.35
+    },
+    {
+      "id": "offset",
+      "type": "number",
+      "label": "翻牌斜量",
+      "default": 0.15,
+      "min": 0,
+      "max": 0.4
+    },
+    {
+      "id": "pad",
+      "type": "number",
+      "label": "样式留边",
+      "default": 52,
+      "min": 12,
+      "max": 180,
+      "unit": "px"
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 490,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 375,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-split-flap",
+      "kind": "controller",
+      "name": "候车翻牌",
+      "entryType": "SumiSplitFlap",
+      "parameters": [
+        "lag",
+        "offset",
+        "pad",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "mesh",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-headland",
+  "name": "海岬剪影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e27d9c34575b4cba689a84f342ce90f06495394e9fe4665dafc4cd62c6ff6457",
+  "archiveSizeBytes": 2879,
+  "archiveSha256": "6e37e19d17441078a7c98b739b5befb9630351d83555ac551eb2263d90b96415",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-headland",
+      "kind": "controller",
+      "name": "海岬剪影",
+      "entryType": "FolioHeadland",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "height"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.396,
+        "g": 0.341,
+        "r": 0.204
+      },
+      "id": "main",
+      "label": "山色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.38,
+        "g": 0.671,
+        "r": 1
+      },
+      "id": "accent",
+      "label": "日色",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.286,
+      "id": "height",
+      "label": "景深高度",
+      "max": 0.37,
+      "min": 0.15,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 622,
+      "sha256": "76ab1a8bc0311fd104354a1f1d716ecac00b2df99a50c6d63327e09161d551bd"
+    },
+    {
+      "path": "src/FolioHeadland.cs",
+      "role": "csharp",
+      "sizeBytes": 3620,
+      "sha256": "b8adbfb697e71287da4bfa60fe693eadec6bf21cb1c9f1f126d4bdb7e5c75e10"
+    }
+  ],
+  "readme": "# 海岬剪影\n\n将三个远近不同的坡面压到行脚，低处露出一点落日。唱完整行，日轮缓慢落入两层山线之间。\n\n适合旅行 ED、慢拍民谣。日轮在字下方，适合略有下方余量的宽画面。不要叠加扫字下划线。\n\n## 调节建议\n\n- **山色**　背面一层自动减淡。\n- **日色**　主色偏冷时宜用暖色。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **景深高度**　小于 0.24 时景物压成一条剪影。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "type-scroll-edge",
+  "packageId": "mako.type-scroll-edge",
+  "title": "展卷边",
+  "subtitle": "Scroll Edge",
+  "summary": "从首字起铺开柔软纸卷。行首已经平展，行尾仍有轻卷的厚度，收卷时折边移向另一端。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "和风乐器",
+    "长句片尾"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "geometry",
+    "stretch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风乐器",
+    "长句片尾"
+  ],
+  "verifiedAt": "2027-01-01"
+}

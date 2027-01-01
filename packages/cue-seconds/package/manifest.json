@@ -1,0 +1,119 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-seconds",
+  "name": "句尾秒签",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueSeconds.cs",
+      "role": "csharp",
+      "sha256": "c0abf272fb0f21d0e2602fcfe53e1fac87b7aa5f5ab3c7a5b0c9a58de219c3c4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "bab6cd80d9c10c53652f3f8b1e80a43cc07274d7434744dfd92b342d63a87b41"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "height",
+      "type": "number",
+      "label": "数字高度",
+      "default": 29,
+      "min": 18,
+      "max": 36,
+      "unit": "%"
+    },
+    {
+      "id": "waiting",
+      "type": "number",
+      "label": "候唱显示浓度",
+      "default": 48,
+      "min": 0,
+      "max": 80,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 35,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 0.914,
+        "g": 0.957,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-seconds",
+      "kind": "controller",
+      "name": "句尾秒签",
+      "entryType": "CueSeconds",
+      "parameters": [
+        "height",
+        "waiting",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

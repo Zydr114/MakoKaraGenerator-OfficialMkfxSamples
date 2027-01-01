@@ -1,0 +1,34 @@
+{
+  "slug": "cue-rush",
+  "packageId": "mako.cue-rush",
+  "title": "快嘴连弧",
+  "subtitle": "Quick Phrases",
+  "summary": "把接连的短音收进一条浅弧。长音和停顿自动断开，让快段的起落先于扫字可见。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "分组",
+    "快嘴",
+    "连音"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "快速主歌",
+    "绕口段",
+    "连唱"
+  ],
+  "verifiedAt": "2027-01-01"
+}

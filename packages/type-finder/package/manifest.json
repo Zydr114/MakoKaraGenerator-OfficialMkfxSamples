@@ -1,0 +1,137 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-finder",
+  "name": "取景窗",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiFinder.cs",
+      "role": "csharp",
+      "sha256": "78042fe6cbbc4e8ed875f375f4634d1579baadc76ea875e0e5c64783d5efb78d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "93027e592a421e2ec56f7de9dcf8c9c3f5106807fcc8e3bff56276ff3d64e9ee"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "focus",
+      "type": "number",
+      "label": "镜头行程",
+      "default": 0.102,
+      "min": 0.025,
+      "max": 0.24
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "取景留边",
+      "default": 0.148,
+      "min": 0.075,
+      "max": 0.32
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "label": "线宽",
+      "default": 0.034,
+      "min": 0.009,
+      "max": 0.062
+    },
+    {
+      "id": "mark",
+      "type": "color",
+      "label": "装饰色",
+      "default": {
+        "r": 0.99,
+        "g": 0.87,
+        "b": 0.56,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 600,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 395,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-finder",
+      "kind": "controller",
+      "name": "取景窗",
+      "entryType": "SumiFinder",
+      "parameters": [
+        "focus",
+        "gap",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "line-move",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "line.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "line.affine",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

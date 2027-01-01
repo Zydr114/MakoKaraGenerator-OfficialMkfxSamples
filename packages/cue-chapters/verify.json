@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "rain-window",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-chapters",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2210,
+        3020,
+        4060,
+        4300,
+        4420,
+        5210
+      ],
+      "preview": {
+        "background": "rain-window",
+        "coverMs": 3970,
+        "startMs": 1920,
+        "durationMs": 3640
+      },
+      "overrides": {}
+    }
+  ]
+}

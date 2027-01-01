@@ -1,0 +1,116 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-after-rain",
+  "name": "浅水退纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiAfterRain.cs",
+      "role": "csharp",
+      "sha256": "fcb0ca09d2de5a79a847df6b245b71bd1febfd801d75e181d521c0bd48ebc71a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d63cd37b4342e05e6311eae308fad9ffa8d4db205c1a46d9077577591d496650"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "amplitude",
+      "type": "number",
+      "label": "水深",
+      "default": 0.114,
+      "min": 0.025,
+      "max": 0.22
+    },
+    {
+      "id": "period",
+      "type": "number",
+      "label": "波长",
+      "default": 2.78,
+      "min": 1.5,
+      "max": 5.0
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 650,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 453,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-after-rain",
+      "kind": "controller",
+      "name": "浅水退纹",
+      "entryType": "SumiAfterRain",
+      "parameters": [
+        "amplitude",
+        "period",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "ripple",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "geometry.deformer"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.opacity",
+    "geometry.deformer"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

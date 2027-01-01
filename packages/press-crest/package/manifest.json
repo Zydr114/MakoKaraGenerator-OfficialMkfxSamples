@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-crest",
+  "name": "潮汐扇纹",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "c64a4ea89e598de852533717a089d678445f36dd997f124026c32ce70238989e"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "2a9f4c2b408cc88cffadfe2e354c86a86235f9028ac11054d9c3a867e6c3e641"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "88f006e248c1b4373047810601d530d57a392347c743044e9538988d8fe04953"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9bcc8ebf109bcdbc956e5d12c6b2314b81477ad156eaacf87473e6b4545f8e3d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "span",
+      "type": "number",
+      "label": "扇面宽度",
+      "default": 34,
+      "min": 18,
+      "max": 48
+    },
+    {
+      "id": "pool",
+      "type": "number",
+      "label": "蓄色深浅",
+      "default": 0.19,
+      "min": 0,
+      "max": 0.55
+    },
+    {
+      "id": "sea",
+      "type": "color",
+      "label": "海色",
+      "default": {
+        "r": 0.0902,
+        "g": 0.40392,
+        "b": 0.52157,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "intensity",
+      "type": "number",
+      "label": "套色浓度",
+      "default": 0.385,
+      "min": 0,
+      "max": 0.85
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-crest",
+      "kind": "graph",
+      "name": "潮汐扇纹",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "span",
+        "pool",
+        "sea",
+        "intensity"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

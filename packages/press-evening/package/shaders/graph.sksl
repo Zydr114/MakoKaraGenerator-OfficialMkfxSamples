@@ -1,0 +1,30 @@
+// Sumi · Paper White
+uniform shader original;
+uniform shader letters;
+uniform float knee;
+uniform float roll;
+layout(color) uniform float4 paperTone;
+uniform float warmth;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float field = letters.eval(p).a;
+    float y = lum(ink);
+    float x = max(y-knee,0.);
+    // Rational shoulder has a continuous first derivative at the knee.
+    float mapped = y-x + x/(1.+roll*x*2.2/(1.-knee));
+    float gain = mapped/max(.0001,y);
+    float3 tint = mix(float3(1.),paperTone.rgb,warmth*paperTone.a*smoothstep(knee,1.,y));
+    return grade(base,ink*gain*tint,field);
+}

@@ -1,0 +1,102 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.folio-celluloid",
+  "name": "第七格",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FolioCelluloid.cs",
+      "role": "csharp",
+      "sha256": "e922e613f28b7b033c3fa4cd63de8d98fbb272e2f51ba9649d18a74568d87ba2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9e186b3591ee73b2f48e6c7139edae38fbd608d66dd2ecfc00efebf998c821eb"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "main",
+      "type": "color",
+      "label": "胶片",
+      "default": {
+        "r": 0.063,
+        "g": 0.09,
+        "b": 0.118,
+        "a": 1
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "片号",
+      "default": {
+        "r": 1.0,
+        "g": 0.741,
+        "b": 0.4,
+        "a": 1
+      }
+    },
+    {
+      "id": "density",
+      "label": "整体浓度",
+      "type": "number",
+      "default": 0.93,
+      "min": 0.18,
+      "max": 1
+    },
+    {
+      "id": "pitch",
+      "label": "孔距",
+      "type": "number",
+      "default": 0.37,
+      "min": 0.2,
+      "max": 0.6
+    }
+  ],
+  "exports": [
+    {
+      "id": "folio-celluloid",
+      "kind": "controller",
+      "name": "第七格",
+      "entryType": "FolioCelluloid",
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "pitch"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

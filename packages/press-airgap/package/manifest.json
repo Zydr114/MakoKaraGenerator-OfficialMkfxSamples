@@ -1,0 +1,104 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-airgap",
+  "name": "镂版副线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "3de649db7ad36c19c40b418a58ae4bdc707e8985d64d5dc03406259cac4f9c08"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "b6c3a5e607f06377905b583f408bec9df6052e4a2df20c651c388802d25964e8"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "bd7f40e7b85f4a0ce1413f87e8af1ddf89f32923da764bcc048dc44dd49e4309"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "b2daa26f734b77145dbc36b3b3ce316f63249626cf46f05a83fb70b6efd6fc16"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "slip",
+      "type": "number",
+      "label": "错版距离",
+      "default": 6.6,
+      "min": 2,
+      "max": 14
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "label": "线版厚度",
+      "default": 1.45,
+      "min": 0.7,
+      "max": 3.5
+    },
+    {
+      "id": "foil",
+      "type": "color",
+      "label": "专色",
+      "default": {
+        "r": 0.96471,
+        "g": 0.77255,
+        "b": 0.55686,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "线版浓度",
+      "default": 0.77,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-airgap",
+      "kind": "graph",
+      "name": "镂版副线",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "slip",
+        "width",
+        "foil",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

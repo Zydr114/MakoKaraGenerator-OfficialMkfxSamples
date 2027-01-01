@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "firefly-meadow",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-tempo",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2190,
+        2410,
+        3190,
+        3460,
+        3740,
+        6090
+      ],
+      "preview": {
+        "background": "firefly-meadow",
+        "coverMs": 3440,
+        "startMs": 1920,
+        "durationMs": 3640
+      },
+      "overrides": {}
+    }
+  ]
+}

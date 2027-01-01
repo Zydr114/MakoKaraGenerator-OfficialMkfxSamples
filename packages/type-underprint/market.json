@@ -1,0 +1,32 @@
+{
+  "slug": "type-underprint",
+  "packageId": "mako.type-underprint",
+  "title": "双色套准",
+  "subtitle": "Underprint",
+  "summary": "两片专色底版从字身周围向内合拢，归位后只留下原来的描边和扫色。",
+  "category": "hybrid",
+  "tags": [
+    "换句",
+    "昭和流行",
+    "印刷拼贴"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "ink",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "昭和流行",
+    "印刷拼贴"
+  ],
+  "verifiedAt": "2027-01-01"
+}

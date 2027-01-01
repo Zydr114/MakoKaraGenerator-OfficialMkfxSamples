@@ -1,0 +1,91 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-proof-ring",
+  "name": "铅笔圈选",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceProofRing.cs",
+      "role": "csharp",
+      "sha256": "e6617e3ee26891813fd1e3d0ebc3b0612d852f95ea4c966d32dc30ebaa8b8f62"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "471835539a867a4e472b6346833d05d33b6aefab88a87ac6001e5029067550f4"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pen",
+      "type": "color",
+      "label": "铅笔颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.392,
+        "b": 0.337,
+        "a": 1
+      }
+    },
+    {
+      "id": "size",
+      "label": "外扩倍率",
+      "type": "number",
+      "default": 1.17,
+      "min": 0.94,
+      "max": 1.38
+    },
+    {
+      "id": "mix",
+      "label": "笔迹浓度",
+      "type": "number",
+      "default": 0.92,
+      "min": 0.28,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-proof-ring",
+      "kind": "controller",
+      "name": "铅笔圈选",
+      "entryType": "VoiceProofRing",
+      "parameters": [
+        "pen",
+        "size",
+        "mix"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

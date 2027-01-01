@@ -1,0 +1,127 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-window",
+  "name": "跟读视窗",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueWindow.cs",
+      "role": "csharp",
+      "sha256": "c63010185d561ce1a739b0888a41b3390a61325b501d440a83fc6904fa4e6707"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4283165efdcc63fe41d1bb1f4bb4f7001719482423b079161a789722a75d7cd1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ahead",
+      "type": "number",
+      "label": "前读范围",
+      "default": 510,
+      "min": 180,
+      "max": 1600,
+      "unit": "ms"
+    },
+    {
+      "id": "tail",
+      "type": "number",
+      "label": "回看范围",
+      "default": 215,
+      "min": 60,
+      "max": 820,
+      "unit": "ms"
+    },
+    {
+      "id": "floor",
+      "type": "number",
+      "label": "区外字面浓度",
+      "default": 77,
+      "min": 52,
+      "max": 97,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 26,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.957,
+        "b": 0.788,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-window",
+      "kind": "controller",
+      "name": "跟读视窗",
+      "entryType": "CueWindow",
+      "parameters": [
+        "ahead",
+        "tail",
+        "floor",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "attention",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "type-manuscript",
+  "packageId": "mako.type-manuscript",
+  "title": "原稿用纸",
+  "subtitle": "Manuscript",
+  "summary": "换句的一瞬，词元后浮出淡淡的稿纸格。正文从字框底部站起，格线随之退去。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "书信叙事",
+    "校园片尾"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "geometry",
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "书信叙事",
+    "校园片尾"
+  ],
+  "verifiedAt": "2027-01-01"
+}

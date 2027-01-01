@@ -1,0 +1,63 @@
+{
+  "graphVersion": 1,
+  "id": "press-airgap",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "slip",
+    "width",
+    "foil",
+    "density"
+  ],
+  "nodes": [
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "program": "shaders/graph.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "slip": "parameter:slip",
+        "width": "parameter:width",
+        "foil": "parameter:foil",
+        "density": "parameter:density",
+        "canvas": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 40,
+        "maxExpandPx": 40,
+        "maxSampleOffsetPx": 40
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 40
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

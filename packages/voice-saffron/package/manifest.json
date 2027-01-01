@@ -1,0 +1,91 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-saffron",
+  "name": "荧线摘录",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceSaffron.cs",
+      "role": "csharp",
+      "sha256": "5e702b8e58790202e5cd6798b9e8bf06f44d09ecbe56500398dd3a8b0c8d2670"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3bb425367077595940603b9e9e2ebc00c5028f554e541cde03a30211138187d8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "marker",
+      "type": "color",
+      "label": "笔迹颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.741,
+        "b": 0.282,
+        "a": 1
+      }
+    },
+    {
+      "id": "height",
+      "label": "笔迹高度",
+      "type": "number",
+      "default": 0.226,
+      "min": 0.12,
+      "max": 0.55
+    },
+    {
+      "id": "mix",
+      "label": "颜料浓度",
+      "type": "number",
+      "default": 0.66,
+      "min": 0.2,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-saffron",
+      "kind": "controller",
+      "name": "荧线摘录",
+      "entryType": "VoiceSaffron",
+      "parameters": [
+        "marker",
+        "height",
+        "mix"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "sweep.mask"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "visuals.dynamicPath",
+    "sweep.mask"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

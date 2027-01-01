@@ -1,0 +1,44 @@
+// Sumi · Ink Trapping
+uniform shader original;
+uniform shader letters;
+uniform shader stroke;
+uniform float spill;
+uniform float level;
+layout(color) uniform float4 deep;
+layout(color) uniform float4 bright;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+float4 inside(float2 q) {
+    return original.eval(q)*smoothstep(.69,.98,letters.eval(q).a);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float strip = stroke.eval(p).a*(1.-letters.eval(p).a);
+    if (strip < .01) return half4(base);
+    float2 h = float2(spill*s,0.);
+    float4 a = inside(p+h);
+    float4 b = inside(p-h);
+    float4 c = inside(p+h.yx);
+    float4 d = inside(p-h.yx);
+    float4 total = a+b+c+d;
+    float support = max(max(a.a,b.a),max(c.a,d.a));
+    float y = lum(total.rgb)/max(.0001,total.a);
+    float delta = y-lum(ink);
+    float sense = mix(smoothstep(.39,.57,y),smoothstep(-.14,.14,delta),smoothstep(.06,.26,abs(delta)));
+    float4 dye = mix(bright,deep,sense);
+    float loss = 1.-smoothstep(.09,.56,abs(y-lum(ink)));
+    return grade(base,dye.rgb,strip*support*dye.a*level*(.16+.84*loss));
+}

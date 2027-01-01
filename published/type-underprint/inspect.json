@@ -1,0 +1,173 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-underprint",
+  "name": "双色套准",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:b47ae30dcf3fc61cf22f8421263ae102b41492a3c820f308e7fe5227853f6ef9",
+  "archiveSizeBytes": 5826,
+  "archiveSha256": "c23f6744da39ed95d5f6d34b01c90c9d6c5de912bd6e01311067bf3dcbeabe0e",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-underprint",
+      "kind": "controller",
+      "name": "双色套准",
+      "entryType": "SumiUnderprint",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "spread",
+        "warmInk",
+        "coldInk",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-underprint-plate",
+      "kind": "graph",
+      "name": "双色套准 · 定格印版",
+      "graph": "graphs/plate.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "spread",
+        "warmInk",
+        "coldInk"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.086,
+      "id": "spread",
+      "label": "初始版距",
+      "max": 0.22,
+      "min": 0.025,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.34,
+        "g": 0.64,
+        "r": 0.96
+      },
+      "id": "warmInk",
+      "label": "暖色底版",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.56,
+        "g": 0.64,
+        "r": 0.27
+      },
+      "id": "coldInk",
+      "label": "冷色底版",
+      "type": "color"
+    },
+    {
+      "default": 490,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 315,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1251,
+      "sha256": "178ffdd033bf5ee6530eefa46a0dbcfc3255ff3f0318e8ddc1252e44b5b75091"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sizeBytes": 1411,
+      "sha256": "6a3024951b500e938912a4a877245274c28877a3ef28dff62aa11393879ac924"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 549,
+      "sha256": "54cfcdfeeb1fb1c699d0cf7a682742c9a7d5101ec334bb014c359eee34cda760"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sizeBytes": 1209,
+      "sha256": "f23463cb7a47f6d922c54facc49b407eac96193f928403b89c2eddb559f9ba98"
+    },
+    {
+      "path": "src/SumiUnderprint.cs",
+      "role": "csharp",
+      "sizeBytes": 5108,
+      "sha256": "090dd531487b1c790b193dba0519a422c440cc574bbe47a090b5b21ad834d9a1"
+    }
+  ],
+  "readme": "# 双色套准 · Underprint\n\n两片专色底版从字身周围向内合拢，归位后只留下原来的描边和扫色。\n\n纸上套印的轻微错位只发生在外轮廓。底版按原始透明度叠在正文背后，不拆分文字的 RGB 通道。\n\n## 适合用在昭和流行、印刷拼贴\n\n一深一浅的底版更容易跨背景使用。主字幕已有厚投影时，建议把版距控制在 0.10 以内。\n\n## 调节\n\n- **初始版距**（0.086）　占本行墨迹高度的比例，最大错位限制为 24 像素。\n- **暖色底版**（#f5a357）　向左上错位，透明度影响底版浓度。\n- **冷色底版**（#45a38f）　向右下错位，透明度影响底版浓度。\n- **显现时长**（490ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（315ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「双色套准」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。请选择主控制器。另一个「定格印版」图导出用于检查中间状态，不必同时挂载。图仅在转场时启用，不采样背景。\n"
+}

@@ -1,0 +1,63 @@
+{
+  "graphVersion": 1,
+  "id": "press-ticket",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "rim",
+    "card",
+    "lift",
+    "shade"
+  ],
+  "nodes": [
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "program": "shaders/graph.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "rim": "parameter:rim",
+        "card": "parameter:card",
+        "lift": "parameter:lift",
+        "shade": "parameter:shade",
+        "canvas": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 36,
+        "maxExpandPx": 36,
+        "maxSampleOffsetPx": 36
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 36
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

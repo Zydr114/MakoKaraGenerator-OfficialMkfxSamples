@@ -1,0 +1,104 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-hatch",
+  "name": "网版排线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "2827ebc3dec8d2e025e37ecdd5d7c0fd1c3379c6a6c922c69bde578274b523a9"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "baef03256a37d8a0f9bc91c85514626040dd4ac4ed37c6fd859490419c10a1fa"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "0f270262c307612d58dc6e9d0df811474e6905c891c8879450fb9a3e7701422a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7c33aacf1524fca33f4d0c23d233163d679bb9990a90b332936b38f7eea7a940"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "reach",
+      "type": "number",
+      "label": "排线长度",
+      "default": 8.8,
+      "min": 3,
+      "max": 16
+    },
+    {
+      "id": "pitch",
+      "type": "number",
+      "label": "排线间距",
+      "default": 8,
+      "min": 4.8,
+      "max": 12
+    },
+    {
+      "id": "dye",
+      "type": "color",
+      "label": "印刷色",
+      "default": {
+        "r": 0.26667,
+        "g": 0.34118,
+        "b": 0.50588,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "inkLoad",
+      "type": "number",
+      "label": "墨量",
+      "default": 0.87,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-hatch",
+      "kind": "graph",
+      "name": "网版排线",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "reach",
+        "pitch",
+        "dye",
+        "inkLoad"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

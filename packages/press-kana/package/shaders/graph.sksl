@@ -1,0 +1,49 @@
+// Sumi · Kana Mat
+uniform shader original;
+uniform shader face;
+uniform shader letters;
+uniform float radiusPx;
+layout(color) uniform float4 back;
+uniform float opacity;
+uniform float boost;
+uniform float2 canvas;
+
+// Add a backing with no change to opaque ink.
+half4 below(float4 source, float4 tint, float mask) {
+    float cover = clamp(mask * tint.a, 0.0, 1.0) * (1.0 - source.a);
+    return half4(source.rgb + cover * tint.rgb, source.a + cover);
+}
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+// Isolate the ruby silhouette before dilation. Use real opacity at the tap
+// so an outgoing family never leaves its backing behind.
+float rubyInk(float2 p) {
+    float mask = letters.eval(p).a-face.eval(p).a;
+    if (mask < .001) return 0.;
+    return mask * original.eval(p).a;
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float m = rubyInk(p);
+    float2 d = float2(radiusPx*s,0.);
+    float samples = rubyInk(p+d)+rubyInk(p-d)+rubyInk(p+d.yx)+rubyInk(p-d.yx);
+    float2 v = float2(.7071*radiusPx*s);
+    float2 w = float2(v.x,-v.y);
+    samples += rubyInk(p+v)+rubyInk(p-v)+rubyInk(p+w)+rubyInk(p-w);
+    // Smooth isolated needle points at small ruby sizes.
+    float support = clamp(samples*.41,0.,1.);
+    float4 text = grade(base,float3(1.),m*boost*(1.-lum(ink)));
+    return below(text,back,max(0.,support-base.a)*opacity);
+}

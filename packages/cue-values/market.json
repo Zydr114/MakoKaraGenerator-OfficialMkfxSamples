@@ -1,0 +1,34 @@
+{
+  "slug": "cue-values",
+  "packageId": "mako.cue-values",
+  "title": "音值短谱",
+  "subtitle": "Note Values",
+  "summary": "每个定时字下方的横画按音长伸展。未唱显示长度，正在唱的从左侧着色。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "字时",
+    "音长",
+    "速读"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "不等时歌词",
+    "教学副歌",
+    "节奏蓝调"
+  ],
+  "verifiedAt": "2027-01-01"
+}

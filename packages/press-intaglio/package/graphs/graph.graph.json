@@ -1,0 +1,81 @@
+{
+  "graphVersion": 1,
+  "id": "press-intaglio",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    },
+    {
+      "id": "face",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": false,
+        "includeStroke": false,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fill"
+      }
+    }
+  ],
+  "parameters": [
+    "cut",
+    "angle",
+    "dye",
+    "pressure"
+  ],
+  "nodes": [
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "program": "shaders/graph.program.json",
+      "children": {
+        "original": "input:original",
+        "face": "input:face"
+      },
+      "uniforms": {
+        "cut": "parameter:cut",
+        "angle": "parameter:angle",
+        "dye": "parameter:dye",
+        "pressure": "parameter:pressure",
+        "canvas": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 15
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

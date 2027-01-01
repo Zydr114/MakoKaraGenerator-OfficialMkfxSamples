@@ -1,0 +1,95 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-saffron",
+  "name": "荧线摘录",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3b1d251facf0b1eed00a4c617ec1861342b2968297610bec640e2b046a806736",
+  "archiveSizeBytes": 2376,
+  "archiveSha256": "3e6d9e99dffa57f7681927c5d54fac08c86a0da14b61aa01838ae80e07b09831",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "visuals.dynamicPath",
+    "sweep.mask"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-saffron",
+      "kind": "controller",
+      "name": "荧线摘录",
+      "entryType": "VoiceSaffron",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "marker",
+        "height",
+        "mix"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "sweep.mask"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.282,
+        "g": 0.741,
+        "r": 1
+      },
+      "id": "marker",
+      "label": "笔迹颜色",
+      "type": "color"
+    },
+    {
+      "default": 0.226,
+      "id": "height",
+      "label": "笔迹高度",
+      "max": 0.55,
+      "min": 0.12,
+      "type": "number"
+    },
+    {
+      "default": 0.66,
+      "id": "mix",
+      "label": "颜料浓度",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 570,
+      "sha256": "3bb425367077595940603b9e9e2ebc00c5028f554e541cde03a30211138187d8"
+    },
+    {
+      "path": "src/VoiceSaffron.cs",
+      "role": "csharp",
+      "sizeBytes": 2170,
+      "sha256": "5e702b8e58790202e5cd6798b9e8bf06f44d09ecbe56500398dd3a8b0c8d2670"
+    }
+  ],
+  "readme": "# 荧线摘录\n\n宽头记号笔从字脚掠过，留下低矮而略有斜度的笔迹。每段墨色的增长都由宿主扫字场裁切。\n\n适合口语歌词、轻快片尾。配合黑边白字，不需要额外阴影。字距极窄时降低底色浓度。\n\n## 调节建议\n\n- **笔迹颜色**　适合与当前已唱色形成冷暖差。\n- **笔迹高度**　控制它在正文后方的厚度。\n- **颜料浓度**　复杂背景上可略加深。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

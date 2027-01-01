@@ -1,0 +1,125 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-cast",
+  "name": "分唱签",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2c0f4bcbd7ec9a2dfc391df51e804ca52afea7c17970091f21211582f1acf8a7",
+  "archiveSizeBytes": 4261,
+  "archiveSha256": "9935c2cb68c68a0eb830c0e8a470a0e9b079b4fca82b59d8b79003290362603e",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-cast",
+      "kind": "controller",
+      "name": "分唱签",
+      "entryType": "CueCast",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "other",
+        "size",
+        "signal",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.914,
+        "g": 0.906,
+        "r": 0.541
+      },
+      "id": "other",
+      "label": "无标注偶行色",
+      "type": "color"
+    },
+    {
+      "default": 113,
+      "id": "size",
+      "label": "短签尺度",
+      "max": 132,
+      "min": 60,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 460,
+      "id": "signal",
+      "label": "换人预告",
+      "max": 1200,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 29,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.596,
+        "g": 0.835,
+        "r": 1
+      },
+      "id": "ink",
+      "label": "默认签与侧线",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1373,
+      "sha256": "890dacfbdeb4b5b0b3cedc59da2b69c4172c2861f85df386a794f3e49690e467"
+    },
+    {
+      "path": "src/CueCast.cs",
+      "role": "csharp",
+      "sizeBytes": 5746,
+      "sha256": "c8b212060293f1400856ff17fe0c02f395f9a541344e6b32b19bc592a1c7ffb7"
+    }
+  ],
+  "readme": "# 分唱签 · Cast Tags\n\n读取工程的演唱者配色，在行首和换人处放下叠色短签。多人同唱时并列显示各自的颜色。\n\n**适合角色歌、对唱、偶像组合。** 颜色沿用分支、行与字词继承结果。无演唱者标注时按分支中原始行序交替放两色行签，方便双人即兴接唱，把偶行色设成默认签颜色可统一。最多显示前四位的颜色，建议选择对比明确的演唱者颜色。预览展示无身份数据时的双色行签。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|无标注偶行色|#8AE7E9FF|无演唱者数据时，第二、四等偶数行改用此色。|\n|短签尺度|113%|控制色块与斜切的整体大小。|\n|换人预告|460ms|换人前，色签会略微伸长提醒。|\n|下沿留白|29%|以行身高度为基准，厚描边时适当增大。|\n|默认签与侧线|#FFD598FF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

@@ -1,0 +1,36 @@
+// Sumi · Practice Hatching
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform shader painted;
+uniform float pitch;
+uniform float duty;
+uniform float strength;
+uniform float saturation;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float f = face.eval(p).a;
+    float unpainted = max(0.,f-painted.eval(p).a);
+    if (unpainted < .001) return half4(base);
+    float phase = dot(mako.lineLocal,float2(.8,.6))/(pitch*s);
+    float aa = .55/(pitch*s);
+    float inkLine = 1.-smoothstep(.5*duty-aa,.5*duty+aa,abs(fract(phase)-.5));
+    float y = lum(ink);
+    float target = .91-.90*smoothstep(.21,.68,y);
+    float3 waiting = mix(float3(y),ink,saturation);
+    return grade(base,mix(waiting,float3(target),strength*inkLine),unpainted);
+}

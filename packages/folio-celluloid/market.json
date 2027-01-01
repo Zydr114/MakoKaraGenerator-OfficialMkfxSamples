@@ -1,0 +1,28 @@
+{
+  "title": "第七格",
+  "subtitle": "Celluloid",
+  "slug": "folio-celluloid",
+  "packageId": "mako.folio-celluloid",
+  "summary": "两排齿孔把一行词变成一小截正片。边缘的一格暖色片号随整句进度缓慢移位。",
+  "category": "controller",
+  "tags": [
+    "电影",
+    "版式装饰",
+    "透明输出"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电影剪辑",
+    "复古乐队"
+  ],
+  "verifiedAt": "2027-01-01"
+}

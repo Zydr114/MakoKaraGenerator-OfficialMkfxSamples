@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-dialogue",
+  "name": "台词括号",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2f9eb3624ed993e253ea0af2c3223ba3c7a59be0651bb194ee30d63f9c49d3af",
+  "archiveSizeBytes": 2953,
+  "archiveSha256": "09c98240f22db5da182cfd4c77fa22986c7d409da4ba243dac6806464f27bfc2",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-dialogue",
+      "kind": "controller",
+      "name": "台词括号",
+      "entryType": "FolioDialogue",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "size"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.831,
+        "g": 0.945,
+        "r": 1
+      },
+      "id": "main",
+      "label": "括号底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.388,
+        "g": 0.592,
+        "r": 1
+      },
+      "id": "accent",
+      "label": "传递色",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.28,
+      "id": "size",
+      "label": "括号边长",
+      "max": 0.41,
+      "min": 0.14,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 583,
+      "sha256": "09246851479dde1ca9919697390c64fc4217cb25c6839eba94f4110693dc1676"
+    },
+    {
+      "path": "src/FolioDialogue.cs",
+      "role": "csharp",
+      "sizeBytes": 3617,
+      "sha256": "52a11a720dda861b9f73ebcae33b8b218ea7de762f0eabb1dee58ed1dcdb582c"
+    }
+  ],
+  "readme": "# 台词括号\n\n把唱词当成一段对话。左上角的起括先有颜色，行末时视线由右下角的收括接住。\n\n适合对白插曲、双人问答。可分别给两个声部设色。左右各预留半个字，尤其是长行。\n\n## 调节建议\n\n- **括号底色**　和描边保持对比。\n- **传递色**　两端交接的强调色。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **括号边长**　相对正文墨迹高度。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

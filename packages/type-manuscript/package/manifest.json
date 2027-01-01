@@ -1,0 +1,138 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-manuscript",
+  "name": "原稿用纸",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiManuscript.cs",
+      "role": "csharp",
+      "sha256": "9f2bfa8341c4bc232f215163556964a55fe7c1b9ec28f559daf57fa367c1a176"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9133011072c0f8f8744428651f17a2d95befbfeb670cb7aeaae11a70fed4da4b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rise",
+      "type": "number",
+      "label": "格高",
+      "default": 0.686,
+      "min": 0.22,
+      "max": 1.0
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "label": "线宽",
+      "default": 0.027,
+      "min": 0.009,
+      "max": 0.062
+    },
+    {
+      "id": "mark",
+      "type": "color",
+      "label": "装饰色",
+      "default": {
+        "r": 0.49,
+        "g": 0.85,
+        "b": 0.74,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 620,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 390,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-manuscript",
+      "kind": "controller",
+      "name": "原稿用纸",
+      "entryType": "SumiManuscript",
+      "parameters": [
+        "rise",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

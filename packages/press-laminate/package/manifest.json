@@ -1,0 +1,110 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-laminate",
+  "name": "层压招牌",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "cd449e7db49b227882831852ef1c88ecfcd8660c0e180287537dad11bce6a306"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "b9900a28738b51f44b1fcf61d2984ad4bce3d6949959365ac33edb5a64622640"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "879f5319141679a9b13fa71f9687a548a23356a8b1f7733820c4c27422531fc4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "386da49f6a90dbbd60355e450721728b56e2d90c5b60b872e3b66befa3603cae"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "depth",
+      "type": "number",
+      "label": "侧面厚度",
+      "default": 7.2,
+      "min": 3,
+      "max": 13
+    },
+    {
+      "id": "edge",
+      "type": "color",
+      "label": "漆面色",
+      "default": {
+        "r": 0.81569,
+        "g": 0.34902,
+        "b": 0.24314,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "brass",
+      "type": "color",
+      "label": "夹心色",
+      "default": {
+        "r": 1.0,
+        "g": 0.85882,
+        "b": 0.57255,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "wood",
+      "type": "color",
+      "label": "衬板色",
+      "default": {
+        "r": 0.2549,
+        "g": 0.16078,
+        "b": 0.25098,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-laminate",
+      "kind": "graph",
+      "name": "层压招牌",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "depth",
+        "edge",
+        "brass",
+        "wood"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

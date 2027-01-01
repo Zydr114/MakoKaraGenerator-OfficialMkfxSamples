@@ -1,0 +1,118 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-sashiko",
+  "name": "交针",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:0151ad630386fe8aa6e3c29cf182cd75a959c1706e5c56b558ff515b3040b7e6",
+  "archiveSizeBytes": 3830,
+  "archiveSha256": "0fd4d64fadca3caa52bcc9c4c25fdc56688d67174f1b884b1e0414c92d8296cf",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-sashiko",
+      "kind": "controller",
+      "name": "交针",
+      "entryType": "SumiSashiko",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "gap",
+        "delay",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.214,
+      "id": "gap",
+      "label": "针距",
+      "max": 0.4,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 0.29,
+      "id": "delay",
+      "label": "编排时差",
+      "max": 0.58,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 480,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 330,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1077,
+      "sha256": "55c401c0b0c1d483b7a5573ee368f21049a3e79273a4cc1164440f8ba6766918"
+    },
+    {
+      "path": "src/SumiSashiko.cs",
+      "role": "csharp",
+      "sizeBytes": 5312,
+      "sha256": "700d3fc9348bec3993ddfdee2e5dfe9777a1736e83b2e99e638ed19dbcaedfc4"
+    }
+  ],
+  "readme": "# 交针 · Sashiko\n\n前后两排活字交错穿入一根基线，成对落位，退场由行尾抽开。\n\n借用刺子绣的上下针。按两个词元一组推进，组内有半针的时差。所有位移随字框缩放，细注音随整组移动。\n\n## 适合用在轻快日摇、双人对答\n\n在鼓点轻巧、歌词留白清楚的场合使用。密集双行先减小针距，短行则可以加大编排时差。\n\n## 调节\n\n- **针距**（0.214）　一针相对字框的抬升或下沉量。\n- **编排时差**（0.29）　整段中分给成对错峰的比例，行再长也不会累积超时。\n- **显现时长**（480ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（330ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「交针」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。宽连字按一个词元处理。两行间距较窄时把针距降至 0.16。\n"
+}

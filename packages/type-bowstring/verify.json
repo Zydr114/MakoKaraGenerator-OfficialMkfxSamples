@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "fontSizePx": 78,
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "type-bowstring",
+      "mount": "instance",
+      "binding": "project",
+      "timesMs": [
+        2090,
+        2180,
+        2300,
+        4630,
+        7540,
+        8000
+      ],
+      "preview": {
+        "background": "midnight-silk",
+        "startMs": 1840,
+        "durationMs": 3340,
+        "coverMs": 2280
+      },
+      "overrides": {}
+    }
+  ]
+}

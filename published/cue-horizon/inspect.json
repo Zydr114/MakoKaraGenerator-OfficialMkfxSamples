@@ -1,0 +1,134 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-horizon",
+  "name": "过拍窗",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4a5f62740636dcefd555423a7695dc9fe114162a5277d00adc97b51ff14e1e59",
+  "archiveSizeBytes": 4187,
+  "archiveSha256": "9735d7ff3451e557391345637e4482d654120311452550629396b9fa9f74f68d",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-horizon",
+      "kind": "controller",
+      "name": "过拍窗",
+      "entryType": "CueHorizon",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "view",
+        "rail",
+        "size",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1170,
+      "id": "view",
+      "label": "向前观察",
+      "max": 2240,
+      "min": 460,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.29,
+        "g": 0.204,
+        "r": 0.141
+      },
+      "id": "rail",
+      "label": "衬轨色",
+      "type": "color"
+    },
+    {
+      "default": 265,
+      "id": "size",
+      "label": "轨道长度",
+      "max": 440,
+      "min": 130,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 41,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.549,
+        "g": 0.878,
+        "r": 1
+      },
+      "id": "ink",
+      "label": "提示色",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1195,
+      "sha256": "fa1f30e977a84a75659127fbae3431eac9cd9c84dcdb9aaff7ad2a47b6acbb91"
+    },
+    {
+      "path": "src/CueHorizon.cs",
+      "role": "csharp",
+      "sizeBytes": 5919,
+      "sha256": "e980c6932f0f3b72fba0ae1ba57f92a0ad77607fd924e3bae5e9f1a46ebf0aad"
+    }
+  ],
+  "readme": "# 过拍窗 · Onset Rail\n\n未来一小段的音头从右侧滑入固定刻线。留白表示停顿，靠近的短竖表示连续咬字。\n\n**适合密集说唱、切分练习、连续短句。** 把演唱时刻标成小竖条，下一个字到达基准线时开口。长音与短音的线高不同。每句使用自己的时间窗，避免在换行时混淆。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|向前观察|1170ms|预览多少毫秒内的音头。|\n|衬轨色|#24344AFF|浅底保留深色，暗底可换成中灰。|\n|轨道长度|265%|按字身高度计，短句会缩短到可用宽度。|\n|下沿留白|41%|以行身高度为基准，厚描边时适当增大。|\n|提示色|#FFE08CFF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

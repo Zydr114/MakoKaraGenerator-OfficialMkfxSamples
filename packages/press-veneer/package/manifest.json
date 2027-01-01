@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-veneer",
+  "name": "弦木嵌片",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "59f53110c2edbb95b778927af273fbfeefd41a4bf0182a91466d353955d11ba7"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "7abf0d1e709690a47c8e9d6da090f36f2d9e83c346db5a1fe80d38f5a48a67f8"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "59af3059902d162bba0a3b1661aba53f114e50ec065ec266f0fe7e78a3fae2d1"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "e5bd517f17fe80a7b21e40accdc3b03df45d4729050b157ffc5b35eda5613f9b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "grain",
+      "type": "number",
+      "label": "年轮间距",
+      "default": 10.5,
+      "min": 5,
+      "max": 17
+    },
+    {
+      "id": "bow",
+      "type": "number",
+      "label": "纹路起伏",
+      "default": 0.85,
+      "min": 0,
+      "max": 1.5
+    },
+    {
+      "id": "tannin",
+      "type": "color",
+      "label": "木染色",
+      "default": {
+        "r": 0.48627,
+        "g": 0.23922,
+        "b": 0.13333,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "wash",
+      "type": "number",
+      "label": "木染浓度",
+      "default": 0.49,
+      "min": 0,
+      "max": 0.85
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-veneer",
+      "kind": "graph",
+      "name": "弦木嵌片",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "grain",
+        "bow",
+        "tannin",
+        "wash"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

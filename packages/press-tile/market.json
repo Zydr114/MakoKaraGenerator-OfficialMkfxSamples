@@ -1,0 +1,33 @@
+{
+  "slug": "press-tile",
+  "packageId": "mako.press-tile",
+  "title": "玻璃拼砖",
+  "subtitle": "Tesserae",
+  "summary": "把字芯切成一块块有微小倾角的琉璃砖，每块砖都带一面亮釉和一道窄缝，整行只借用一盏光源。",
+  "category": "graph",
+  "tags": [
+    "拼砖",
+    "琉璃",
+    "字面"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "glass",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "海滨爵士",
+    "明快合唱",
+    "城市水景"
+  ],
+  "verifiedAt": "2027-01-01"
+}

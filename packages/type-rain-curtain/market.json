@@ -1,0 +1,32 @@
+{
+  "slug": "type-rain-curtain",
+  "packageId": "mako.type-rain-curtain",
+  "title": "雨脚",
+  "subtitle": "Rain Curtain",
+  "summary": "长短不一的细雨在字面落下，经过的地方留下清晰的正文。退场时从雨幕里悄悄收走。",
+  "category": "hybrid",
+  "tags": [
+    "换句",
+    "雨景抒情",
+    "都市夜景"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "rain",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "雨景抒情",
+    "都市夜景"
+  ],
+  "verifiedAt": "2027-01-01"
+}

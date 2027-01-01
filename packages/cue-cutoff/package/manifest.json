@@ -1,0 +1,109 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-cutoff",
+  "name": "止音双线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueCutoff.cs",
+      "role": "csharp",
+      "sha256": "206920b97341bdcdafc720e87f69bd5cbed8c079c6606ebc77ddc2fb21656b2e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "03b58a63fd8dc98d7f4d2c9691a64656db59acd6d6fcae11003c440064329325"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "notice",
+      "type": "number",
+      "label": "收声预告",
+      "default": 1050,
+      "min": 420,
+      "max": 2400,
+      "unit": "ms"
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "label": "尺幅",
+      "default": 120,
+      "min": 60,
+      "max": 240,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 29,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.882,
+        "b": 0.655,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-cutoff",
+      "kind": "controller",
+      "name": "止音双线",
+      "entryType": "CueCutoff",
+      "parameters": [
+        "notice",
+        "width",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

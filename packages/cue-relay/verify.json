@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "cloud-sea",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-relay",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2140,
+        3550,
+        4080,
+        4230,
+        4440,
+        4560
+      ],
+      "preview": {
+        "background": "cloud-sea",
+        "coverMs": 4190,
+        "startMs": 1920,
+        "durationMs": 3640
+      },
+      "overrides": {}
+    }
+  ]
+}

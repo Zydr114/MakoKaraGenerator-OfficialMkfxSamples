@@ -1,0 +1,31 @@
+{
+  "slug": "press-veneer",
+  "packageId": "mako.press-veneer",
+  "title": "弦木嵌片",
+  "subtitle": "Veneer",
+  "summary": "让一条连贯的木纹穿过整行字面。纹路在木节处绕开，细年轮与浅磨痕交错，保留原字的主色。",
+  "category": "graph",
+  "tags": [
+    "木纹",
+    "嵌片",
+    "字面"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "民谣",
+    "日常系",
+    "ED",
+    "木质配器"
+  ],
+  "verifiedAt": "2027-01-01"
+}

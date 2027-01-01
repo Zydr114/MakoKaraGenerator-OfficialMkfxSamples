@@ -1,0 +1,63 @@
+{
+  "graphVersion": 1,
+  "id": "press-carbon",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "drag",
+    "tooth",
+    "carbon",
+    "pressure"
+  ],
+  "nodes": [
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "program": "shaders/graph.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "drag": "parameter:drag",
+        "tooth": "parameter:tooth",
+        "carbon": "parameter:carbon",
+        "pressure": "parameter:pressure",
+        "canvas": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 46,
+        "maxExpandPx": 46,
+        "maxSampleOffsetPx": 46
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 46
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

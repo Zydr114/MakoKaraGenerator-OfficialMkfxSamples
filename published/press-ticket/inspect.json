@@ -1,0 +1,113 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-ticket",
+  "name": "奶白刀模",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:9471633b5ee35f1b7edd9a6d6c6d36ea8128e5c79e1732ca9e34aa277118f8fd",
+  "archiveSizeBytes": 3326,
+  "archiveSha256": "11fa70ba76cd5c13d1b14ff119765414fd683128ea885dfe18f6a48d4727214c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-ticket",
+      "kind": "graph",
+      "name": "奶白刀模",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "rim",
+        "card",
+        "lift",
+        "shade"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 2.9,
+      "id": "rim",
+      "label": "纸边宽度",
+      "max": 6,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.85098,
+        "g": 0.95686,
+        "r": 1
+      },
+      "id": "card",
+      "label": "卡纸色",
+      "type": "color"
+    },
+    {
+      "default": 2.7,
+      "id": "lift",
+      "label": "离纸高度",
+      "max": 7,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.22745,
+        "g": 0.12941,
+        "r": 0.19608
+      },
+      "id": "shade",
+      "label": "投影色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1012,
+      "sha256": "9335e0739b56014208b523f39fae5dfb0ac5ebe0ec8df2b1a5060e96291c3801"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1347,
+      "sha256": "dc729a65b3061e04a01098505e5cd797696ed523acdd95d3004380fc6cb20a66"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 488,
+      "sha256": "3fd830ffdd528677fcf0822e87b40cde1ef053fe5a79a2fe46fc6bb57dda2b09"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1323,
+      "sha256": "7054400248cb22e6ba8362018d4332110e7a1725766fea139a33d5d5425203de"
+    }
+  ],
+  "readme": "# 奶白刀模 · Die Cut\n\n沿字与注音裁出窄窄的奶白纸边，再往纸边下方压一道茶褐色投影，像贴在手帐里的剪字。\n\n适合校园系、OP、日记短片、低反差夜景。搭配深色原描边可得到两道清楚的边线。若原样式已有厚重辉光，先减淡它，以免刀模跟着光晕变宽。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 纸边宽度 | 2.9（1～6） | 建议从原描边的一半起调，密排歌词适当收窄。 |\n| 卡纸色 | #FFF4D9 | 夜景里保留暖白，淡色画面可选更深的纸色。 |\n| 离纸高度 | 2.7（0～7） | 只控制落影位移，设为零可压平。 |\n| 投影色 | #32213A | 降低色板透明度可淡化落影。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

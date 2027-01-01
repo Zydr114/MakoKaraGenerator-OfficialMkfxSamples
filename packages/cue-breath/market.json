@@ -1,0 +1,34 @@
+{
+  "slug": "cue-breath",
+  "packageId": "mako.cue-breath",
+  "title": "换气逗点",
+  "subtitle": "Breath Signs",
+  "summary": "按歌词时间找能换气的缝隙。留给呼吸的时间越长，行下两笔逗点张得越开。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "换气",
+    "留白",
+    "句尾"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "连唱练习",
+    "合唱换气",
+    "长句"
+  ],
+  "verifiedAt": "2027-01-01"
+}

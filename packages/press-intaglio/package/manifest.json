@@ -1,0 +1,104 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-intaglio",
+  "name": "凹版压印",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "e784a427d8380e5510c838fffa6aa727495a80ef0f5e11c12864f8d866a61bdf"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "ef4283512644f2b4b59f71fb32110765895aaafae767430f8b9c13af128f76fb"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "ccd6ac6ddea3862f1fdfc77d6ff2d56a84647b346e3b091037e6c4e9cb7b6333"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4f25849c2772030e6409ef6d42508fa90f2ce7d022c287881c75698e247ec301"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "cut",
+      "type": "number",
+      "label": "压印宽度",
+      "default": 2.15,
+      "min": 0.8,
+      "max": 5.5
+    },
+    {
+      "id": "angle",
+      "type": "number",
+      "label": "入光角度",
+      "default": 53,
+      "min": -180,
+      "max": 180
+    },
+    {
+      "id": "dye",
+      "type": "color",
+      "label": "暗面色",
+      "default": {
+        "r": 0.2,
+        "g": 0.19216,
+        "b": 0.30196,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "pressure",
+      "type": "number",
+      "label": "压印深度",
+      "default": 0.52,
+      "min": 0,
+      "max": 0.85
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-intaglio",
+      "kind": "graph",
+      "name": "凹版压印",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "cut",
+        "angle",
+        "dye",
+        "pressure"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

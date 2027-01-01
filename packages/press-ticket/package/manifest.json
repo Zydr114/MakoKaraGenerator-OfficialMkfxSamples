@@ -1,0 +1,107 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-ticket",
+  "name": "奶白刀模",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "dc729a65b3061e04a01098505e5cd797696ed523acdd95d3004380fc6cb20a66"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "3fd830ffdd528677fcf0822e87b40cde1ef053fe5a79a2fe46fc6bb57dda2b09"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "7054400248cb22e6ba8362018d4332110e7a1725766fea139a33d5d5425203de"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9335e0739b56014208b523f39fae5dfb0ac5ebe0ec8df2b1a5060e96291c3801"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rim",
+      "type": "number",
+      "label": "纸边宽度",
+      "default": 2.9,
+      "min": 1,
+      "max": 6
+    },
+    {
+      "id": "card",
+      "type": "color",
+      "label": "卡纸色",
+      "default": {
+        "r": 1.0,
+        "g": 0.95686,
+        "b": 0.85098,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "lift",
+      "type": "number",
+      "label": "离纸高度",
+      "default": 2.7,
+      "min": 0,
+      "max": 7
+    },
+    {
+      "id": "shade",
+      "type": "color",
+      "label": "投影色",
+      "default": {
+        "r": 0.19608,
+        "g": 0.12941,
+        "b": 0.22745,
+        "a": 1.0
+      }
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-ticket",
+      "kind": "graph",
+      "name": "奶白刀模",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "rim",
+        "card",
+        "lift",
+        "shade"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

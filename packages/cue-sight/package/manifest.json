@@ -1,0 +1,121 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-sight",
+  "name": "对位游标",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueSight.cs",
+      "role": "csharp",
+      "sha256": "34bb71cc524a231da6c198f9214c77b7b3f4614feb2c52b283e029e0344b4fce"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3aa9e0513ab2307ed2077379e209eaa493c92fc16262b37855d0a07f5d6a2a29"
+    },
+    {
+      "path": "assets/mark.svg",
+      "role": "svg",
+      "sha256": "dba3fa022728ea9d914f836fad3f7dcf266135a752d60cb5953020b2549fe78e"
+    },
+    {
+      "path": "resources/mark.json",
+      "role": "svgResource",
+      "sha256": "15e33e2d7ab018ed8ff7987dbbd93a976e598b1e5a52736d7e18206f97963be8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "size",
+      "type": "number",
+      "label": "下楔大小",
+      "default": 34,
+      "min": 18,
+      "max": 52,
+      "unit": "%"
+    },
+    {
+      "id": "upper",
+      "type": "number",
+      "label": "上楔浓度",
+      "default": 92,
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 31,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.812,
+        "b": 0.533,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-sight",
+      "kind": "controller",
+      "name": "对位游标",
+      "entryType": "CueSight",
+      "parameters": [
+        "size",
+        "upper",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "signs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

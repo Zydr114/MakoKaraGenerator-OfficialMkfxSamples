@@ -1,0 +1,80 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-reeds",
+  "name": "簧片",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:dc577532cad8997419a99bc27ac13daaa9c10d7ff766105ae2af58f1a4107dd9",
+  "archiveSizeBytes": 1986,
+  "archiveSha256": "0a819fb9351b4514dc2fc42b1dd10d97d3996e688a9fb330df9921b32e0f6d3c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-reeds",
+      "kind": "controller",
+      "name": "簧片",
+      "entryType": "VoiceReeds",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "reach",
+        "release"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.16,
+      "id": "reach",
+      "label": "触键行程",
+      "max": 0.24,
+      "min": 0.025,
+      "type": "number"
+    },
+    {
+      "default": 235,
+      "id": "release",
+      "label": "释键时间",
+      "max": 340,
+      "min": 90,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 494,
+      "sha256": "7791ebe5d3af5d0df5f3425fc9c1e7356ce25530345195af7526b4545e242167"
+    },
+    {
+      "path": "src/VoiceReeds.cs",
+      "role": "csharp",
+      "sizeBytes": 1496,
+      "sha256": "4668e1f8ca0d16219f5d47c0f69a2225c544460dd0423378e53dac6106893ac5"
+    }
+  ],
+  "readme": "# 簧片\n\n一声短音带动一枚竖簧。字的顶部沿竖直方向迅速伸出，音节越长越接近原有字形，尾部不回弹。\n\n适合鼓组摇滚、快嘴段落。基线锁定，适合较宽的无衬线体。给上方注音留出约一成字高。\n\n## 调节建议\n\n- **触键行程**　仅改变纵向字高，适合横向空间紧的画面。\n- **释键时间**　经过这一段时间后恢复原始字形。\n\n使用原工程时间。建议挂在歌词分支或所选行上。\n"
+}

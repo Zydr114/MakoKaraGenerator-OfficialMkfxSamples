@@ -1,0 +1,32 @@
+{
+  "slug": "type-caesura",
+  "packageId": "mako.type-caesura",
+  "title": "句读短章",
+  "subtitle": "Caesura",
+  "summary": "从实际停顿与标点分出小节，各段像短句一样一起从倾斜校正到直立。整行退场再逐段让出位置。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "对白叙事",
+    "分句密集的快歌"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "geometry",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "对白叙事",
+    "分句密集的快歌"
+  ],
+  "verifiedAt": "2027-01-01"
+}

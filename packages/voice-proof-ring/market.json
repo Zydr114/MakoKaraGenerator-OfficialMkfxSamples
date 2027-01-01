@@ -1,0 +1,28 @@
+{
+  "title": "铅笔圈选",
+  "subtitle": "Proof Ring",
+  "slug": "voice-proof-ring",
+  "packageId": "mako.voice-proof-ring",
+  "summary": "像校对歌本时随手画下的红圈。在一个音内从细线起笔，沿字脚兜回，收尾故意错开一小截。",
+  "category": "controller",
+  "tags": [
+    "手绘圈",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "校园乐队",
+    "手账风 MV"
+  ],
+  "verifiedAt": "2027-01-01"
+}

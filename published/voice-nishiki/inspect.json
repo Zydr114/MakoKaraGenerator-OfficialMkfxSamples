@@ -1,0 +1,96 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-nishiki",
+  "name": "金线过墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:01e5518f8c045cabb4c85ffa98e409c94678697b3a1c02fed18028e413ae8053",
+  "archiveSizeBytes": 2538,
+  "archiveSha256": "37ff86297bc3c747187be8f7ed47a222c223c5c4737841d113eba3b12c5601fd",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "geometry.outline",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-nishiki",
+      "kind": "controller",
+      "name": "金线过墨",
+      "entryType": "VoiceNishiki",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "gold",
+        "weight",
+        "mix"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.329,
+        "g": 0.792,
+        "r": 1
+      },
+      "id": "gold",
+      "label": "嵌线颜色",
+      "type": "color"
+    },
+    {
+      "default": 0.059,
+      "id": "weight",
+      "label": "线宽占比",
+      "max": 0.105,
+      "min": 0.012,
+      "type": "number"
+    },
+    {
+      "default": 0.94,
+      "id": "mix",
+      "label": "线条浓度",
+      "max": 1,
+      "min": 0.3,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 558,
+      "sha256": "d66043ac67de580c1ff3b79709f00ea645fb8d1e549098d9b4a81fa7978647ce"
+    },
+    {
+      "path": "src/VoiceNishiki.cs",
+      "role": "csharp",
+      "sizeBytes": 2541,
+      "sha256": "9a03de55ebe8354cc65ca1f6bca1e8c7855d490fc3384dcd1a54fd702583b0f2"
+    }
+  ],
+  "readme": "# 金线过墨\n\n金色短线只停在扫色边界与实笔相交的位置。经过空白和字腔时自然断开，不另加光晕。\n\n适合和风器乐、深色字面。沿笔画观察演唱前沿。细字请用窄线，浅金填充可换成深铜。\n\n## 调节建议\n\n- **嵌线颜色**　建议与已唱填充拉开明度差。\n- **线宽占比**　相对正文排版高度。\n- **线条浓度**　保留底色的程度由此调节。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

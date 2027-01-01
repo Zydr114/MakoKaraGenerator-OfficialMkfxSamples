@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-clapper",
+  "name": "场记斜切",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d735dda3e4e5d56e13cfe5712066060427ebe2512dc1e3984e0f00b38358710c",
+  "archiveSizeBytes": 2729,
+  "archiveSha256": "ca76436f329dcd656ad0450b5d1079670ef0c6525ac9c1f8995ab63e31800bdb",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-clapper",
+      "kind": "controller",
+      "name": "场记斜切",
+      "entryType": "FolioClapper",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "size"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.267,
+        "g": 0.208,
+        "r": 0.11
+      },
+      "id": "main",
+      "label": "板色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.812,
+        "g": 0.886,
+        "r": 0.361
+      },
+      "id": "accent",
+      "label": "斜纹色",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.398,
+      "id": "size",
+      "label": "板宽",
+      "max": 0.7,
+      "min": 0.25,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 571,
+      "sha256": "11ad5fd1aa2788fe65d4c82186cf059915849a5252f1028dc7a755c2095d4ff0"
+    },
+    {
+      "path": "src/FolioClapper.cs",
+      "role": "csharp",
+      "sizeBytes": 3198,
+      "sha256": "c9e75edc72b5af094982463180d3847df9c660859f5384026dbcbf7246dfb6d9"
+    }
+  ],
+  "readme": "# 场记斜切\n\n顺着行高切出一块短短的场记板。黑色斜边留空，三道斜纹依次换墨，对应整句的三个时段。\n\n适合快剪 OP、片头标题。适合左对齐或居中行，左边要留约半字。\n\n## 调节建议\n\n- **板色**　作为三道印记的底。\n- **斜纹色**　唱到相应段落后变亮。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **板宽**　相对当前行的墨迹高度。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

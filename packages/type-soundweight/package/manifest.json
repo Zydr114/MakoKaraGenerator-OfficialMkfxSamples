@@ -1,0 +1,126 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-soundweight",
+  "name": "长音铅字",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiSoundweight.cs",
+      "role": "csharp",
+      "sha256": "bcb9b7d6c2ea60e6ebe937261b90bc3a0fa692b87ab5292f3979aefd3f0f651f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2ceb7ad0126ff1b18e99e061a154660e9fe9eedabedcb2f223501d6832ad8052"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "hinge",
+      "type": "number",
+      "label": "长音分界",
+      "default": 450,
+      "min": 120,
+      "max": 1200,
+      "unit": "ms"
+    },
+    {
+      "id": "delay",
+      "type": "number",
+      "label": "留音差",
+      "default": 0.33,
+      "min": 0.05,
+      "max": 0.62
+    },
+    {
+      "id": "ink",
+      "type": "number",
+      "label": "字宽收束",
+      "default": 0.35,
+      "min": 0,
+      "max": 0.68
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 565,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 440,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-soundweight",
+      "kind": "controller",
+      "name": "长音铅字",
+      "entryType": "SumiSoundweight",
+      "parameters": [
+        "hinge",
+        "delay",
+        "ink",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

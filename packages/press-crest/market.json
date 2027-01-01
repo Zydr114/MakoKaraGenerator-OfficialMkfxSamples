@@ -1,0 +1,33 @@
+{
+  "slug": "press-crest",
+  "packageId": "mako.press-crest",
+  "title": "潮汐扇纹",
+  "subtitle": "Tide Fans",
+  "summary": "用错开的双弧和细小的浪头留白，在字面铺一层青海波。每隔一层小扇面多蓄一点颜色。",
+  "category": "graph",
+  "tags": [
+    "和柄",
+    "波纹",
+    "青海波"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "water",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "海边场景",
+    "夏祭",
+    "夏日流行"
+  ],
+  "verifiedAt": "2027-01-01"
+}

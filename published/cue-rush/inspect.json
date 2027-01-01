@@ -1,0 +1,122 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-rush",
+  "name": "快嘴连弧",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:d662c486ec961aa73ca39198ad0a91314a1eab8adf8fccc444b3b992635f9abe",
+  "archiveSizeBytes": 4486,
+  "archiveSha256": "f08134b3df22b6ab6dd6516f87418ccbeca729aaf37768afb27a9439ce530d34",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-rush",
+      "kind": "controller",
+      "name": "快嘴连弧",
+      "entryType": "CueRush",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "threshold",
+        "depth",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 330,
+      "id": "threshold",
+      "label": "短音上限",
+      "max": 620,
+      "min": 130,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 14,
+      "id": "depth",
+      "label": "弧线深度",
+      "max": 19,
+      "min": 5,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 23,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.988,
+        "g": 0.906,
+        "r": 0.667
+      },
+      "id": "ink",
+      "label": "提示色",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1164,
+      "sha256": "0acebf79fd0f97e45168cc26f28400d05b1b45b8b941a2754cb3bdf0f8243c14"
+    },
+    {
+      "path": "src/CueRush.cs",
+      "role": "csharp",
+      "sizeBytes": 7309,
+      "sha256": "d1f1e3cd3175036dc2e668d6cf6b9a1282f60ad7676933559b6a7684076125af"
+    }
+  ],
+  "readme": "# 快嘴连弧 · Quick Phrases\n\n把接连的短音收进一条浅弧。长音和停顿自动断开，让快段的起落先于扫字可见。\n\n**适合快速主歌、绕口段、连唱。** 只连接相邻间隔不大于八十毫秒的短音。底部小点沿弧跟随播放头，无播放头时按这组短音的总时长移动。标记描述时间密度，不代表音高、重音或真实乐谱连线。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|短音上限|330ms|降低上限只提示特别密集的段落。|\n|弧线深度|14%|按行身高度调节弯曲程度。|\n|下沿留白|23%|以行身高度为基准，厚描边时适当增大。|\n|提示色|#AAE7FCFF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

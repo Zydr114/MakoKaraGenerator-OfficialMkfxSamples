@@ -1,0 +1,31 @@
+{
+  "title": "小字放大镜",
+  "subtitle": "Ruby Lens",
+  "slug": "voice-ruby-lens",
+  "packageId": "mako.voice-ruby-lens",
+  "summary": "唱到哪一个读音，就把那一枚假名向上展大。共享同一次打轴的注音按真实扫字位置接力，正文安静。",
+  "category": "controller",
+  "tags": [
+    "注音",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "ruby",
+    "scale"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日语学习",
+    "密集振假名"
+  ],
+  "verifiedAt": "2027-01-01"
+}

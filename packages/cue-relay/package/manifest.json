@@ -1,0 +1,109 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-relay",
+  "name": "双行交棒",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueRelay.cs",
+      "role": "csharp",
+      "sha256": "8c93afc0393b8ddb476d650cdd2d9f17de1e041e408fcd98f2ca4137477538f8"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "aa33552f48d68713975bc2445d486b169a4265d172f26a9018e0fd76afc4c328"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "handoff",
+      "type": "number",
+      "label": "交棒窗口",
+      "default": 720,
+      "min": 220,
+      "max": 1300,
+      "unit": "ms"
+    },
+    {
+      "id": "standby",
+      "type": "number",
+      "label": "常驻标记浓度",
+      "default": 62,
+      "min": 15,
+      "max": 80,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 29,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 0.682,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-relay",
+      "kind": "controller",
+      "name": "双行交棒",
+      "entryType": "CueRelay",
+      "parameters": [
+        "handoff",
+        "standby",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

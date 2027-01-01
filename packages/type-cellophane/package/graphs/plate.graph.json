@@ -1,0 +1,68 @@
+{
+  "graphVersion": 1,
+  "id": "type-cellophane-plate",
+  "inputs": [
+    {
+      "id": "letters",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "bend",
+    "density",
+    "tintInk"
+  ],
+  "nodes": [
+    {
+      "id": "plate",
+      "op": "RuntimeShader",
+      "program": "shaders/plate.program.json",
+      "children": {
+        "ink": "input:letters"
+      },
+      "uniforms": {
+        "openT": 0.52,
+        "early": 0.0,
+        "boxPx": [
+          0,
+          0,
+          960,
+          84
+        ],
+        "bend": "parameter:bend",
+        "density": "parameter:density",
+        "tintInk": "parameter:tintInk"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 13,
+        "maxExpandPx": 13,
+        "maxSampleOffsetPx": 13
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:plate",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 13
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

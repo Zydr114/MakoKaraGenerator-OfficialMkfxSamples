@@ -1,0 +1,162 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-rain-curtain",
+  "name": "雨脚",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiRainCurtain.cs",
+      "role": "csharp",
+      "sha256": "4a8d1dba44a2f195352c5df5bbc490d0b3596be1cd0468701eaf016d4456a8fe"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8486fb40357e57821c7bd59c3a479f520103d21fdb443988e791eea205731d17"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sha256": "9ec2d27969312fd9cd9d5ba4f302b22af277aadfb9e1d62a02ca2219c71220f2"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sha256": "8791f9beaaa0966de2be8828cb58f8e37121bb6fd76e7c2c333324681c335ed3"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sha256": "7225892cf180b39c4c19616ce63c94395a646a56d109a189fd8f6f0f6eef8c42"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "type": "number",
+      "label": "雨丝宽度",
+      "default": 0.075,
+      "min": 0.035,
+      "max": 0.15
+    },
+    {
+      "id": "depth",
+      "type": "number",
+      "label": "长短差",
+      "default": 0.308,
+      "min": 0.1,
+      "max": 0.5
+    },
+    {
+      "id": "baseInk",
+      "type": "number",
+      "label": "底字",
+      "default": 0.315,
+      "min": 0,
+      "max": 0.55
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 635,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 337,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-rain-curtain",
+      "kind": "controller",
+      "name": "雨脚",
+      "entryType": "SumiRainCurtain",
+      "parameters": [
+        "pitch",
+        "depth",
+        "baseInk",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "type-rain-curtain-plate",
+      "name": "雨脚 · 定格印版",
+      "kind": "graph",
+      "graph": "graphs/plate.graph.json",
+      "parameters": [
+        "pitch",
+        "depth",
+        "baseInk"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

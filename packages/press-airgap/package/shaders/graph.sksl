@@ -1,0 +1,24 @@
+// Sumi · Hollow Register
+uniform shader original;
+uniform float slip;
+uniform float width;
+layout(color) uniform float4 foil;
+uniform float density;
+uniform float2 canvas;
+
+// Add a backing with no change to opaque ink.
+half4 below(float4 source, float4 tint, float mask) {
+    float cover = clamp(mask * tint.a, 0.0, 1.0) * (1.0 - source.a);
+    return half4(source.rgb + cover * tint.rgb, source.a + cover);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float2 q = p - float2(.91,.42)*slip*s;
+    float2 h = float2(.5*width*s,0.);
+    float ax = original.eval(q+h).a-original.eval(q-h).a;
+    float ay = original.eval(q+h.yx).a-original.eval(q-h.yx).a;
+    float outline = min(length(float2(ax,ay)),1.);
+    return below(base,foil,max(0.,outline-base.a)*density);
+}

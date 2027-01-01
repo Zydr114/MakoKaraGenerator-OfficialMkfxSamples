@@ -1,0 +1,95 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-proof-ring",
+  "name": "铅笔圈选",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:f31a5ca4c094d13a7c0beac933728c225edc6ad6695b02518c4d897cd7b38373",
+  "archiveSizeBytes": 3108,
+  "archiveSha256": "a8945e08639dc9d629d7e214dc24260038f35dc1ff81eea3a3ada0c82b9dc957",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-proof-ring",
+      "kind": "controller",
+      "name": "铅笔圈选",
+      "entryType": "VoiceProofRing",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pen",
+        "size",
+        "mix"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.337,
+        "g": 0.392,
+        "r": 1
+      },
+      "id": "pen",
+      "label": "铅笔颜色",
+      "type": "color"
+    },
+    {
+      "default": 1.17,
+      "id": "size",
+      "label": "外扩倍率",
+      "max": 1.38,
+      "min": 0.94,
+      "type": "number"
+    },
+    {
+      "default": 0.92,
+      "id": "mix",
+      "label": "笔迹浓度",
+      "max": 1,
+      "min": 0.28,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 561,
+      "sha256": "471835539a867a4e472b6346833d05d33b6aefab88a87ac6001e5029067550f4"
+    },
+    {
+      "path": "src/VoiceProofRing.cs",
+      "role": "csharp",
+      "sizeBytes": 3720,
+      "sha256": "e6617e3ee26891813fd1e3d0ebc3b0612d852f95ea4c966d32dc30ebaa8b8f62"
+    }
+  ],
+  "readme": "# 铅笔圈选\n\n像校对歌本时随手画下的红圈。在一个音内从细线起笔，沿字脚兜回，收尾故意错开一小截。\n\n适合校园乐队、手账风 MV。只圈当下的字。大描边时略放宽笔圈，下沿要预留约一成字高。\n\n## 调节建议\n\n- **铅笔颜色**　可改为深靛色，配明亮底图。\n- **外扩倍率**　相对字宽和实笔高度。\n- **笔迹浓度**　与背景混合的分量。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

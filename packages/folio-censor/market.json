@@ -1,0 +1,28 @@
+{
+  "title": "黑纸撕边",
+  "subtitle": "Censor",
+  "slug": "folio-censor",
+  "packageId": "mako.folio-censor",
+  "summary": "一条略有斜度的手撕纸衬住正文，短短的胶带斜压一端。字幕和注音连续可读，纸边只在装载时舒展。",
+  "category": "controller",
+  "tags": [
+    "拼贴",
+    "版式装饰",
+    "透明输出"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "摇滚拼贴",
+    "信息密集的 MAD"
+  ],
+  "verifiedAt": "2027-01-01"
+}

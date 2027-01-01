@@ -1,0 +1,32 @@
+{
+  "slug": "type-sashiko",
+  "packageId": "mako.type-sashiko",
+  "title": "交针",
+  "subtitle": "Sashiko",
+  "summary": "前后两排活字交错穿入一根基线，成对落位，退场由行尾抽开。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "轻快日摇",
+    "双人对答"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "slide",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "轻快日摇",
+    "双人对答"
+  ],
+  "verifiedAt": "2027-01-01"
+}

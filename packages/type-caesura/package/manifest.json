@@ -1,0 +1,126 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-caesura",
+  "name": "句读短章",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiCaesura.cs",
+      "role": "csharp",
+      "sha256": "70b1c7397bdf844aeca9c9eef48fd09d4e58cd9a46c435ec7d5e0e0e84c9c513"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "0aa8876864744e4fe966688838dca33eba48c2d2c3c0dd990ba4eeef84c5f661"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "休止阈值",
+      "default": 145,
+      "min": 50,
+      "max": 460,
+      "unit": "ms"
+    },
+    {
+      "id": "length",
+      "type": "number",
+      "label": "参考节宽",
+      "default": 2.25,
+      "min": 1.5,
+      "max": 9.0
+    },
+    {
+      "id": "angle",
+      "type": "number",
+      "label": "校正倾角",
+      "default": 0.25,
+      "min": 0.08,
+      "max": 0.36
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 530,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 410,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-caesura",
+      "kind": "controller",
+      "name": "句读短章",
+      "entryType": "SumiCaesura",
+      "parameters": [
+        "gap",
+        "length",
+        "angle",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

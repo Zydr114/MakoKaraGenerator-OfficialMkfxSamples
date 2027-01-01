@@ -1,0 +1,80 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-white-space",
+  "name": "呼吸字距",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:52be0213f46b272df58cd447669f519d2004433035aece3420d59f9ea80776e7",
+  "archiveSizeBytes": 2045,
+  "archiveSha256": "2262e390fbe13880f903b196b6ed29fa65978719ec4cc0fb2f29625af21615a4",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sweep.ink",
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-white-space",
+      "kind": "controller",
+      "name": "呼吸字距",
+      "entryType": "VoiceWhiteSpace",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "room",
+        "spread"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.083,
+      "id": "room",
+      "label": "留白量",
+      "max": 0.13,
+      "min": 0.01,
+      "type": "number"
+    },
+    {
+      "default": 3,
+      "id": "spread",
+      "label": "扩散字数",
+      "max": 5,
+      "min": 1.5,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 458,
+      "sha256": "9c6b65b6a8c63bfe3316c36fc3d76cdf505e7bfbff3b62bc0782c45ea45f737a"
+    },
+    {
+      "path": "src/VoiceWhiteSpace.cs",
+      "role": "csharp",
+      "sizeBytes": 1877,
+      "sha256": "679457c7eecae33a5b179d2cb4f315211ef3469669031a0fb5858230b7ae0f89"
+    }
+  ],
+  "readme": "# 呼吸字距\n\n正在唱的字保持原大。左右字向外退让，空隙随着人声在行内传递，行首与行尾始终钉住。\n\n适合密排字幕、独唱近景。给正在演唱的字留一点纸白。避免同时套用强烈字距动画。\n\n## 调节建议\n\n- **留白量**　按字高设定单侧余量。\n- **扩散字数**　较大的值会将压缩量摊到更多字上。\n\n使用原工程时间。建议挂在歌词分支或所选行上。\n"
+}

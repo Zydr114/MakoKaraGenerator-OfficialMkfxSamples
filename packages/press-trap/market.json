@@ -1,0 +1,30 @@
+{
+  "slug": "press-trap",
+  "packageId": "mako.press-trap",
+  "title": "套色陷印",
+  "subtitle": "Ink Trapping",
+  "summary": "在字芯和描边的交界补一条反差细线。自动看邻近填色的亮度选择深线或浅线，防止相近的颜色粘在一起。",
+  "category": "graph",
+  "tags": [
+    "套印",
+    "描边",
+    "反差"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "渐变配色",
+    "低对比素材",
+    "细明朝体"
+  ],
+  "verifiedAt": "2027-01-01"
+}

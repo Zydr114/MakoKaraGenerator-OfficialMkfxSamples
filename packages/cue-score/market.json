@@ -1,0 +1,34 @@
+{
+  "slug": "cue-score",
+  "packageId": "mako.cue-score",
+  "title": "折叠时谱",
+  "subtitle": "Pocket Score",
+  "summary": "把整句压成一张微型时间谱。每横格对应一个字的实际时长，针尖匀速走过，停顿处自然留白。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "时长",
+    "乐句",
+    "预读"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "不均匀节奏",
+    "多语言字幕",
+    "练歌视频"
+  ],
+  "verifiedAt": "2027-01-01"
+}

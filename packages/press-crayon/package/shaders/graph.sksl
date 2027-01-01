@@ -1,0 +1,40 @@
+// Sumi · Side of a Crayon
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform float slant;
+uniform float tooth;
+layout(color) uniform float4 wax;
+uniform float pressure;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+// Deterministic paper registration. No new random phase on seek.
+float paper(float2 ij) {
+    float3 p = fract(ij.xyx * float3(.1031,.1030,.0973));
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float f = face.eval(p).a;
+    if (f<.001) return half4(base);
+    float ang = radians(slant);
+    float2 axis = float2(cos(ang),sin(ang));
+    float2 q = mako.lineLocal / (s*tooth);
+    float2 uv = float2(dot(q,axis),dot(q,float2(-axis.y,axis.x)));
+    float toothMask = paper(floor(q));
+    float rub = paper(floor(float2(uv.x*.10,uv.y+.16*sin(uv.x*.51))));
+    float block = paper(floor(uv*float2(.025,.18)));
+    float amount = .064 + .61*rub*rub + .25*block;
+    float broken = mix(.28,1.,smoothstep(.12,.35,toothMask));
+    return grade(base,mix(wax.rgb,ink*wax.rgb,.56),f*wax.a*pressure*broken*amount);
+}

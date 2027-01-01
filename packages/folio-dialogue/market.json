@@ -1,0 +1,28 @@
+{
+  "title": "台词括号",
+  "subtitle": "Dialogue",
+  "slug": "folio-dialogue",
+  "packageId": "mako.folio-dialogue",
+  "summary": "把唱词当成一段对话。左上角的起括先有颜色，行末时视线由右下角的收括接住。",
+  "category": "controller",
+  "tags": [
+    "对白",
+    "版式装饰",
+    "透明输出"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "对白插曲",
+    "双人问答"
+  ],
+  "verifiedAt": "2027-01-01"
+}

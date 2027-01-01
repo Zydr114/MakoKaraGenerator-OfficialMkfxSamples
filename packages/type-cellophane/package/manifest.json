@@ -1,0 +1,165 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-cellophane",
+  "name": "玻璃纸揭面",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiCellophane.cs",
+      "role": "csharp",
+      "sha256": "07e6e4fa96c6926f7978c4cd0d951e562d7b46a8755c412148f17bc7817d5290"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8d320213fab9506287e2efe9380b12bbb3ec4570275fcaeb5d32037009aaeb07"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sha256": "bce067fad5919b18a72c8afc652e8d3e1e2683a787d95a7e58d0988d5d20039c"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sha256": "26ca9e8aa516f5f8139c73c1693aeb42f20378c71665f989714a2e57d1c55ed7"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sha256": "970615a4be040274d1a4b46ba875ed2b40522535f3a1a643943495fc2fea9e5d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bend",
+      "type": "number",
+      "label": "折射距离",
+      "default": 0.048,
+      "min": 0.015,
+      "max": 0.13
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "反射浓度",
+      "default": 0.44,
+      "min": 0,
+      "max": 0.75
+    },
+    {
+      "id": "tintInk",
+      "type": "color",
+      "label": "反射色",
+      "default": {
+        "r": 0.65,
+        "g": 0.91,
+        "b": 0.95,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 615,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 321,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-cellophane",
+      "kind": "controller",
+      "name": "玻璃纸揭面",
+      "entryType": "SumiCellophane",
+      "parameters": [
+        "bend",
+        "density",
+        "tintInk",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "type-cellophane-plate",
+      "name": "玻璃纸揭面 · 定格印版",
+      "kind": "graph",
+      "graph": "graphs/plate.graph.json",
+      "parameters": [
+        "bend",
+        "density",
+        "tintInk"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

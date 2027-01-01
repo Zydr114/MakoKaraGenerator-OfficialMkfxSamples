@@ -1,0 +1,137 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-return",
+  "name": "换行回钩",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiReturn.cs",
+      "role": "csharp",
+      "sha256": "9bd6843dff8f31cb35d2ee49e546bb079ec5106a0d276050d3bd9c72c962f42c"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3f97f2b1ed1366c3e2a77d27d4bc080442da7c94b228bf74b4e3f5c157998dc8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "length",
+      "type": "number",
+      "label": "拖尾比例",
+      "default": 0.63,
+      "min": 0.28,
+      "max": 0.92
+    },
+    {
+      "id": "step",
+      "type": "number",
+      "label": "换行位移",
+      "default": 0.105,
+      "min": 0,
+      "max": 0.24
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "label": "线宽",
+      "default": 0.044,
+      "min": 0.009,
+      "max": 0.062
+    },
+    {
+      "id": "mark",
+      "type": "color",
+      "label": "装饰色",
+      "default": {
+        "r": 0.57,
+        "g": 0.91,
+        "b": 0.93,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 500,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 520,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-return",
+      "kind": "controller",
+      "name": "换行回钩",
+      "entryType": "SumiReturn",
+      "parameters": [
+        "length",
+        "step",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "line-move",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "line.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "line.affine",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

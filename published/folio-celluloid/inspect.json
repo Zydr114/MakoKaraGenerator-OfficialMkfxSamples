@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-celluloid",
+  "name": "第七格",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:6d1fda496697b888c64a967de147daa9dee9f4a73988ccfb78c62fb17841633c",
+  "archiveSizeBytes": 3103,
+  "archiveSha256": "d686ae1fbca76a073eda0380959fe9b5cf9929a31e5cf9b4c9321f89d4690142",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-celluloid",
+      "kind": "controller",
+      "name": "第七格",
+      "entryType": "FolioCelluloid",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "pitch"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.118,
+        "g": 0.09,
+        "r": 0.063
+      },
+      "id": "main",
+      "label": "胶片",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.4,
+        "g": 0.741,
+        "r": 1
+      },
+      "id": "accent",
+      "label": "片号",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.37,
+      "id": "pitch",
+      "label": "孔距",
+      "max": 0.6,
+      "min": 0.2,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 614,
+      "sha256": "9e186b3591ee73b2f48e6c7139edae38fbd608d66dd2ecfc00efebf998c821eb"
+    },
+    {
+      "path": "src/FolioCelluloid.cs",
+      "role": "csharp",
+      "sizeBytes": 3980,
+      "sha256": "e922e613f28b7b033c3fa4cd63de8d98fbb272e2f51ba9649d18a74568d87ba2"
+    }
+  ],
+  "readme": "# 第七格\n\n两排齿孔把一行词变成一小截正片。边缘的一格暖色片号随整句进度缓慢移位。\n\n适合电影剪辑、复古乐队。适合中长行。短句自动减少孔数，建议上下各留四分之一行高。\n\n## 调节建议\n\n- **胶片**　深色使半透明齿孔更清晰。\n- **片号**　仅在片尾一侧使用。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **孔距**　相对字高的间隔，密度限制在每侧 28 孔以内。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

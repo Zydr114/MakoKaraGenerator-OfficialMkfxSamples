@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-swallow",
+  "name": "双燕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3fcb3e67ea659f6261d2dc7e6ee69a488b3b7935a0f013ee248b090809e45f69",
+  "archiveSizeBytes": 2798,
+  "archiveSha256": "ae973df91304fe9c87d807c82794d0aab99ec5a56dba502d82a12d19019c18ba",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-swallow",
+      "kind": "controller",
+      "name": "双燕",
+      "entryType": "FolioSwallow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "size"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.4,
+        "g": 0.729,
+        "r": 0.976
+      },
+      "id": "main",
+      "label": "近燕",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.224,
+        "g": 0.286,
+        "r": 0.706
+      },
+      "id": "accent",
+      "label": "远燕",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.58,
+      "id": "size",
+      "label": "近燕翼展",
+      "max": 0.7,
+      "min": 0.26,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 628,
+      "sha256": "d5b819cd260712308679c57f9bddfed18ef08dc165568e1b2637a4353d8435de"
+    },
+    {
+      "path": "src/FolioSwallow.cs",
+      "role": "csharp",
+      "sizeBytes": 3236,
+      "sha256": "9738149f67439b62fff79e14677b8bf0a9fc3935dbff86581b673dfe4cec2941"
+    }
+  ],
+  "readme": "# 双燕\n\n在行尾留出一对剪纸飞燕。一只先沿斜线滑行，另一只慢一点跟上，句尾同时停笔。\n\n适合轻快片尾、青春群像。两只飞燕贴着最后一个字的右上方。请在右侧留一点空白。\n\n## 调节建议\n\n- **近燕**　暖色主体，底下带一层小小的深边。\n- **远燕**　也可用与近燕相同的颜色。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **近燕翼展**　选择相对字高的大小，远燕同步缩放。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

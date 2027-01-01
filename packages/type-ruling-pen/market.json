@@ -1,0 +1,32 @@
+{
+  "slug": "type-ruling-pen",
+  "packageId": "mako.type-ruling-pen",
+  "title": "鸭嘴笔",
+  "subtitle": "Ruling Pen",
+  "summary": "一道前粗后细、笔尖留有双刃的朱线从正文下方掠过，刻出轻微倾斜的字列，收尾由笔锋带走。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "和风摇滚",
+    "歌词版短片"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "ink",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风摇滚",
+    "歌词版短片"
+  ],
+  "verifiedAt": "2027-01-01"
+}

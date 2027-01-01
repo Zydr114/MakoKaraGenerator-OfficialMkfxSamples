@@ -1,0 +1,168 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-underprint",
+  "name": "双色套准",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiUnderprint.cs",
+      "role": "csharp",
+      "sha256": "090dd531487b1c790b193dba0519a422c440cc574bbe47a090b5b21ad834d9a1"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "178ffdd033bf5ee6530eefa46a0dbcfc3255ff3f0318e8ddc1252e44b5b75091"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sha256": "6a3024951b500e938912a4a877245274c28877a3ef28dff62aa11393879ac924"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sha256": "54cfcdfeeb1fb1c699d0cf7a682742c9a7d5101ec334bb014c359eee34cda760"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sha256": "f23463cb7a47f6d922c54facc49b407eac96193f928403b89c2eddb559f9ba98"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "spread",
+      "type": "number",
+      "label": "初始版距",
+      "default": 0.086,
+      "min": 0.025,
+      "max": 0.22
+    },
+    {
+      "id": "warmInk",
+      "type": "color",
+      "label": "暖色底版",
+      "default": {
+        "r": 0.96,
+        "g": 0.64,
+        "b": 0.34,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "coldInk",
+      "type": "color",
+      "label": "冷色底版",
+      "default": {
+        "r": 0.27,
+        "g": 0.64,
+        "b": 0.56,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 490,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 315,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-underprint",
+      "kind": "controller",
+      "name": "双色套准",
+      "entryType": "SumiUnderprint",
+      "parameters": [
+        "spread",
+        "warmInk",
+        "coldInk",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "type-underprint-plate",
+      "name": "双色套准 · 定格印版",
+      "kind": "graph",
+      "graph": "graphs/plate.graph.json",
+      "parameters": [
+        "spread",
+        "warmInk",
+        "coldInk"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

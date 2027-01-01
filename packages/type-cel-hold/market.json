@@ -1,0 +1,32 @@
+{
+  "slug": "type-cel-hold",
+  "packageId": "mako.type-cel-hold",
+  "title": "二拍原画",
+  "subtitle": "Held Cels",
+  "summary": "每组字只经过几张关键姿势。画面按原画的速度停格，透明度保持连续，最后一格安静落稳。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "动画片头",
+    "手绘 MAD"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "flip",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "动画片头",
+    "手绘 MAD"
+  ],
+  "verifiedAt": "2027-01-01"
+}

@@ -1,0 +1,102 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.folio-clapper",
+  "name": "场记斜切",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FolioClapper.cs",
+      "role": "csharp",
+      "sha256": "c9e75edc72b5af094982463180d3847df9c660859f5384026dbcbf7246dfb6d9"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "11ad5fd1aa2788fe65d4c82186cf059915849a5252f1028dc7a755c2095d4ff0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "main",
+      "type": "color",
+      "label": "板色",
+      "default": {
+        "r": 0.11,
+        "g": 0.208,
+        "b": 0.267,
+        "a": 1
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "斜纹色",
+      "default": {
+        "r": 0.361,
+        "g": 0.886,
+        "b": 0.812,
+        "a": 1
+      }
+    },
+    {
+      "id": "density",
+      "label": "整体浓度",
+      "type": "number",
+      "default": 0.93,
+      "min": 0.18,
+      "max": 1
+    },
+    {
+      "id": "size",
+      "label": "板宽",
+      "type": "number",
+      "default": 0.398,
+      "min": 0.25,
+      "max": 0.7
+    }
+  ],
+  "exports": [
+    {
+      "id": "folio-clapper",
+      "kind": "controller",
+      "name": "场记斜切",
+      "entryType": "FolioClapper",
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "size"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

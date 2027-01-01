@@ -1,0 +1,104 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-kana",
+  "name": "注音薄衬",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "aa95e0f19c98160b54460bf4bb4f2dafbf7002a52f50c083c56b334f4cef4125"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "ed2cfb2a0a27a376c1293e8d63fc09f817090d90454411cfc7a1ebddf51f7518"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "3064e6064856ec354d582be59622901583e70d171b2c7ea27db7412ffd6a521e"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7f785ee53baf8d731df2486ab59dd72d598972788b805064e0c1ec443d56bd63"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "radiusPx",
+      "type": "number",
+      "label": "小字衬宽",
+      "default": 4.7,
+      "min": 1,
+      "max": 8
+    },
+    {
+      "id": "back",
+      "type": "color",
+      "label": "注音衬色",
+      "default": {
+        "r": 0.26275,
+        "g": 0.18824,
+        "b": 0.32157,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "opacity",
+      "type": "number",
+      "label": "薄衬浓度",
+      "default": 0.87,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "boost",
+      "type": "number",
+      "label": "小字提亮",
+      "default": 0.29,
+      "min": 0,
+      "max": 0.7
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-kana",
+      "kind": "graph",
+      "name": "注音薄衬",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "radiusPx",
+        "back",
+        "opacity",
+        "boost"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

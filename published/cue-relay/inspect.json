@@ -1,0 +1,113 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cue-relay",
+  "name": "双行交棒",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:5ac1df452ed2b488062682535b343a164d916f4ad8013cbbf96eccf55ac10f93",
+  "archiveSizeBytes": 3932,
+  "archiveSha256": "7fa1fcf5d6c87fde633d4565c50c27a3d60479ca815c08756a5d05f183ce4bc1",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cue-relay",
+      "kind": "controller",
+      "name": "双行交棒",
+      "entryType": "CueRelay",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "handoff",
+        "standby",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 720,
+      "id": "handoff",
+      "label": "交棒窗口",
+      "max": 1300,
+      "min": 220,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 62,
+      "id": "standby",
+      "label": "常驻标记浓度",
+      "max": 80,
+      "min": 15,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": 29,
+      "id": "gap",
+      "label": "下沿留白",
+      "max": 65,
+      "min": 14,
+      "type": "number",
+      "unit": "%"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 1,
+        "r": 0.682
+      },
+      "id": "ink",
+      "label": "提示色",
+      "type": "color"
+    },
+    {
+      "default": 95,
+      "id": "density",
+      "label": "提示浓度",
+      "max": 100,
+      "min": 10,
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1099,
+      "sha256": "aa33552f48d68713975bc2445d486b169a4265d172f26a9018e0fd76afc4c328"
+    },
+    {
+      "path": "src/CueRelay.cs",
+      "role": "csharp",
+      "sizeBytes": 5063,
+      "sha256": "8c93afc0393b8ddb476d650cdd2d9f17de1e041e408fcd98f2ca4137477538f8"
+    }
+  ],
+  "readme": "# 双行交棒 · Relay\n\n出句末尾的斜切色片依次交给下一句行首。平时只留小小的斜切短签，指向当前行。\n\n**适合交错双行、两人接唱、连段副歌。** 左右两端分别代表开唱与交接。只依据每行自身的起止点，不推断两句的演唱者。单行缺少预读时，行首仍会接住起唱。\n\n## 调节\n\n|参数|默认值|建议|\n|---|---|---|\n|交棒窗口|720ms|设得短些，适合密集换行。|\n|常驻标记浓度|62%|控制行首定位记号。|\n|下沿留白|29%|以行身高度为基准，厚描边时适当增大。|\n|提示色|#AEFFFFFF|随画面色调调整。颜色透明度也控制深色衬边。|\n|提示浓度|95%|只影响提示图形，歌词与注音仍沿用原样式。|\n\n## 排版\n\n适合横排歌词。预留约半个字高的行下空间，避免与译文或其他提示重合。提示由当前装载和演唱时间直接计算，跳转后无需重播。建议先单用，再叠加材质或小幅文字动效。整行旋转、剧烈变形或强制裁剪可能使提示偏离字面。\n\nMakoKara Official · MIT\n"
+}

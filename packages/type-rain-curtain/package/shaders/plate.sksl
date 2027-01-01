@@ -1,0 +1,25 @@
+uniform shader ink;
+uniform float openT;
+uniform float4 boxPx;
+uniform float early;
+uniform float pitch;
+uniform float depth;
+uniform float baseInk;
+// 过渡期间对整行做一次局部合成。提前唱到的行左端先清晰。
+half4 main(float2 p) {
+    float2 uv = clamp((p - boxPx.xy) / max(float2(1.0), boxPx.zw), 0.0, 1.0);
+    float t = openT + (1.0 - openT) * early * (1.0 - smoothstep(0.08, 0.56, uv.x));
+    if (t >= 0.999) return ink.eval(p);
+    if (t <= 0.0001) return half4(0.0);
+    float pitchPx = clamp(boxPx.w * pitch, 3.0, 24.0);
+    float ray = (p.x - boxPx.x - 0.14 * (p.y - boxPx.y)) / pitchPx;
+    float n = floor(ray);
+    float lengthShift = .52 * sin(n * 1.77 + 1.4) + .32 * cos(n * .78) + .16 * sin(n * .28);
+    // 雨幕开始时下落更快，避免连唱段落过久停留在半字状态。
+    float descent = t + .68 * t * (1.0 - t);
+    float tip = (descent * 1.43 - .12 - .20 * uv.x) + depth * lengthShift;
+    tip -= .08 * abs(fract(ray) - .5);
+    float a = smoothstep(-.165, .165, tip - .79 * uv.y);
+    a = mix(a, 1.0, smoothstep(.73, 1.0, t));
+    return ink.eval(p) * half(mix(baseInk, 1.0, a) * smoothstep(0.0, .38, t));
+}

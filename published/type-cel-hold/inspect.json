@@ -1,0 +1,128 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-cel-hold",
+  "name": "二拍原画",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:72766bdbf48117d31388b980c4038e29ea8a078274648a2fbd15cd935d6a8419",
+  "archiveSizeBytes": 4084,
+  "archiveSha256": "8856e022f21c5c4f6771e700430432ab9bf0060833b9071a505c58e0b4c38892",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-cel-hold",
+      "kind": "controller",
+      "name": "二拍原画",
+      "entryType": "SumiCelHold",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "poses",
+        "slant",
+        "drop",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 5,
+      "id": "poses",
+      "label": "原画张数",
+      "max": 9,
+      "min": 3,
+      "type": "number"
+    },
+    {
+      "default": 11,
+      "id": "slant",
+      "label": "起笔角度",
+      "max": 21,
+      "min": 3,
+      "type": "number",
+      "unit": "°"
+    },
+    {
+      "default": 0.19,
+      "id": "drop",
+      "label": "悬空高度",
+      "max": 0.45,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 468,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 334,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1208,
+      "sha256": "394562bacf7b076d5e2652a1fa8632eceabae9084d58302974350655d5a444fa"
+    },
+    {
+      "path": "src/SumiCelHold.cs",
+      "role": "csharp",
+      "sizeBytes": 5811,
+      "sha256": "f63c5037c664088d12d660d4ee245eca50674edcb0b4cff6a9e68c3f937c5252"
+    }
+  ],
+  "readme": "# 二拍原画 · Held Cels\n\n每组字只经过几张关键姿势。画面按原画的速度停格，透明度保持连续，最后一格安静落稳。\n\n用短暂的姿势保持和间距变化表现手绘动画的节奏。每个姿势都往终点靠近，没有到位后的回弹；字尾的退场斜向收笔。\n\n## 适合用在动画片头、手绘 MAD\n\n镜头有手绘停顿时，选择三到五张原画。字幕移动太忙时先减少角度，再减少姿势数。\n\n## 调节\n\n- **原画张数**（5）　停格数，自动取整。只改变几何姿势，明暗连续。\n- **起笔角度**（11°）　每组三枚字的起笔角度各不相同。\n- **悬空高度**（0.19）　相对字框的高度。细字或明朝体可调小。\n- **显现时长**（468ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（334ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「二拍原画」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。建议关闭快门模糊，保留原画张数造成的停顿。\n"
+}

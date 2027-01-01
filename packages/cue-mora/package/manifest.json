@@ -1,0 +1,119 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-mora",
+  "name": "假名分读",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueMora.cs",
+      "role": "csharp",
+      "sha256": "4209b2a485f66b7f9cdd2135d914598132890db1f9fad23668ff97454c971fbf"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d4c03878d9dfe3893bc6d8dad42c4a8b8ca89807b4c21689a6447c243ca1b1b1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "standby",
+      "type": "number",
+      "label": "预读点浓度",
+      "default": 63,
+      "min": 15,
+      "max": 80,
+      "unit": "%"
+    },
+    {
+      "id": "size",
+      "type": "number",
+      "label": "分读点尺度",
+      "default": 100,
+      "min": 70,
+      "max": 135,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 32,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 1.0,
+        "g": 0.871,
+        "b": 0.694,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-mora",
+      "kind": "controller",
+      "name": "假名分读",
+      "entryType": "CueMora",
+      "parameters": [
+        "standby",
+        "size",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "points",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.dots"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

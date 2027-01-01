@@ -1,0 +1,29 @@
+// Sumi · Intaglio
+uniform shader original;
+uniform shader face;
+uniform float cut;
+uniform float angle;
+layout(color) uniform float4 dye;
+uniform float pressure;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float f = face.eval(p).a;
+    if (f < .001) return half4(base);
+    float2 d = float2(cos(radians(angle)),sin(radians(angle))) * (cut*s);
+    float outer = face.eval(p+d).a - face.eval(p-d).a;
+    float inner = face.eval(p+d*.41).a - face.eval(p-d*.41).a;
+    float tilt = .61*outer + .39*inner;
+    float3 dip = mix(ink,ink*dye.rgb,.88);
+    float3 target = tilt > 0. ? dip : float3(1.,.97,.92);
+    return grade(base,target,abs(tilt)*pressure*f*dye.a);
+}

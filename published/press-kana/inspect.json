@@ -1,0 +1,110 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-kana",
+  "name": "注音薄衬",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:61a366be2e039b2498266f1dc0399ef8a0b2f9c1e5bbbf9025e4101cf44274c3",
+  "archiveSizeBytes": 3664,
+  "archiveSha256": "1c11db4c09990a311cd2defeb95efb58a111037d9c4fcb43086713628ce057fc",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-kana",
+      "kind": "graph",
+      "name": "注音薄衬",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "radiusPx",
+        "back",
+        "opacity",
+        "boost"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 4.7,
+      "id": "radiusPx",
+      "label": "小字衬宽",
+      "max": 8,
+      "min": 1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.32157,
+        "g": 0.18824,
+        "r": 0.26275
+      },
+      "id": "back",
+      "label": "注音衬色",
+      "type": "color"
+    },
+    {
+      "default": 0.87,
+      "id": "opacity",
+      "label": "薄衬浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.29,
+      "id": "boost",
+      "label": "小字提亮",
+      "max": 0.7,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1070,
+      "sha256": "7f785ee53baf8d731df2486ab59dd72d598972788b805064e0c1ec443d56bd63"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 2329,
+      "sha256": "aa95e0f19c98160b54460bf4bb4f2dafbf7002a52f50c083c56b334f4cef4125"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 619,
+      "sha256": "ed2cfb2a0a27a376c1293e8d63fc09f817090d90454411cfc7a1ebddf51f7518"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1755,
+      "sha256": "3064e6064856ec354d582be59622901583e70d171b2c7ea27db7412ffd6a521e"
+    }
+  ],
+  "readme": "# 注音薄衬 · Kana Mat\n\n从含注音和不含注音的两张字模中取差，只给小字补一层薄衬，并提亮过暗的字芯。正文维持原来的配色与粗细。\n\n适合日语练唱、拼音注释、高亮外景。适合有分段或整词注音的字幕。明亮的小字可加深衬垫，深色小字可改用象牙白衬垫并降低提亮。没有注音时不添加装饰。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 小字衬宽 | 4.7（1～8） | 宽度从小字墨迹向外计算，需大于原描边才能露出。 |\n| 注音衬色 | #433052 | 与小字本身保留明度差。 |\n| 薄衬浓度 | 0.87（0～1） | 过密的假名间压暗太多时降低。 |\n| 小字提亮 | 0.29（0～0.7） | 只补小字暗部，设为零保留字芯原色。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

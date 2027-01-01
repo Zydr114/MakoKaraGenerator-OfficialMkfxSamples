@@ -1,0 +1,32 @@
+// Sumi · Spot Varnish
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform float speed;
+uniform float band;
+layout(color) uniform float4 ground;
+uniform float coat;
+uniform float2 canvas;
+uniform float clockSec;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float f = face.eval(p).a;
+    if (f < .001) return half4(base);
+    float2 q = mako.lineLocal/s;
+    float2 h = float2(-.72,-1.7)*s;
+    float rim = max(0.,face.eval(p-h).a-face.eval(p+h).a);
+    float cycle = fract((q.x-.38*q.y)/360.-clockSec*speed*.28);
+    float screen = 1.-smoothstep(band*.08,band,abs(cycle-.5));
+    float3 lac = mix(ink,ink*ground.rgb,.17*ground.a);
+    float3 shine = mix(lac,float3(1.,.995,.95),screen*(.15+.83*rim));
+    return grade(base,shine,f*coat);
+}

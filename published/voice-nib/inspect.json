@@ -1,0 +1,79 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-nib",
+  "name": "钢笔行书",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:42e959cea9491749cc34347868e5f27c6219a1c98b74b3fdc086a3a4605e6066",
+  "archiveSizeBytes": 2004,
+  "archiveSha256": "5d3df81b4805e7546dfc2685747765fd0cbfb3269bacae9d7e10493744946b4f",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-nib",
+      "kind": "controller",
+      "name": "钢笔行书",
+      "entryType": "VoiceNib",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "slant",
+        "turn"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.138,
+      "id": "slant",
+      "label": "运笔斜率",
+      "max": 0.26,
+      "min": 0.025,
+      "type": "number"
+    },
+    {
+      "default": 0.69,
+      "id": "turn",
+      "label": "回锋位置",
+      "max": 0.86,
+      "min": 0.4,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 481,
+      "sha256": "3b7d70068f4203f21f78bc846ea3867ed0ca5abab210ec0436963645e0ab412d"
+    },
+    {
+      "path": "src/VoiceNib.cs",
+      "role": "csharp",
+      "sizeBytes": 1638,
+      "sha256": "582e886e4ae044a6b449932e8609ed26d9ec8a9242001babfd0c12d2aa526a40"
+    }
+  ],
+  "readme": "# 钢笔行书\n\n用扫字进度带动笔画侧锋。字脚先压住纸面，字头向前送，收笔时留一个很小的反向回锋。\n\n适合都市流行、切分节奏。窄体或连字多的字体适当减斜度。和静态材质合用可以保留笔画细节。\n\n## 调节建议\n\n- **运笔斜率**　数值越大，笔锋送得越远。\n- **回锋位置**　设为 0.7 时，扫到七成才开始回锋。\n\n使用原工程时间。建议挂在歌词分支或所选行上。\n"
+}

@@ -1,0 +1,107 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-inline",
+  "name": "字中游丝",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "8d4f3d40c546ccf8bfaee7953312b3c7af28cbc3370d62d5a49c470b224dc1a2"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "da411908c81932aa0c87634aada4115f3c4e23945f9a7193cf736eb55a578f46"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "a40ca87111202d45df92db9ae547324344577f097e74794365614dd865f9185a"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2104d07dd3dde63dda3cda5eb61ec9331db1a04b68b5c5ffb0709e9f51a15db3"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "inset",
+      "type": "number",
+      "label": "游丝内缩",
+      "default": 3.65,
+      "min": 1.4,
+      "max": 7
+    },
+    {
+      "id": "strand",
+      "type": "number",
+      "label": "游丝粗细",
+      "default": 1.42,
+      "min": 0.6,
+      "max": 2.5
+    },
+    {
+      "id": "wire",
+      "type": "color",
+      "label": "游丝色",
+      "default": {
+        "r": 0.40784,
+        "g": 0.21176,
+        "b": 0.36471,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "weight",
+      "type": "number",
+      "label": "线版深度",
+      "default": 0.41,
+      "min": 0,
+      "max": 0.78
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-inline",
+      "kind": "graph",
+      "name": "字中游丝",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "inset",
+        "strand",
+        "wire",
+        "weight"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local",
+    "material.glyphSdf"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

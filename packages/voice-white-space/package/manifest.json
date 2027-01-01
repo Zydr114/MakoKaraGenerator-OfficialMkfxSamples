@@ -1,0 +1,76 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-white-space",
+  "name": "呼吸字距",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceWhiteSpace.cs",
+      "role": "csharp",
+      "sha256": "679457c7eecae33a5b179d2cb4f315211ef3469669031a0fb5858230b7ae0f89"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "9c6b65b6a8c63bfe3316c36fc3d76cdf505e7bfbff3b62bc0782c45ea45f737a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "room",
+      "label": "留白量",
+      "type": "number",
+      "default": 0.083,
+      "min": 0.01,
+      "max": 0.13
+    },
+    {
+      "id": "spread",
+      "label": "扩散字数",
+      "type": "number",
+      "default": 3.0,
+      "min": 1.5,
+      "max": 5.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-white-space",
+      "kind": "controller",
+      "name": "呼吸字距",
+      "entryType": "VoiceWhiteSpace",
+      "parameters": [
+        "room",
+        "spread"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sweep.ink",
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

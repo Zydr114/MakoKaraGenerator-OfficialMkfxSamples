@@ -1,0 +1,128 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-soundweight",
+  "name": "长音铅字",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:dd7e2985220f3227a6fc39144425946db98ac8c09fc5dcb11555fd67167556a9",
+  "archiveSizeBytes": 4041,
+  "archiveSha256": "7a82f8878796c3daf653ea1af12a245dae448e10151ef0889e9b1d2c865dc876",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-soundweight",
+      "kind": "controller",
+      "name": "长音铅字",
+      "entryType": "SumiSoundweight",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "hinge",
+        "delay",
+        "ink",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 450,
+      "id": "hinge",
+      "label": "长音分界",
+      "max": 1200,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 0.33,
+      "id": "delay",
+      "label": "留音差",
+      "max": 0.62,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 0.35,
+      "id": "ink",
+      "label": "字宽收束",
+      "max": 0.68,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 565,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 440,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1246,
+      "sha256": "2ceb7ad0126ff1b18e99e061a154660e9fe9eedabedcb2f223501d6832ad8052"
+    },
+    {
+      "path": "src/SumiSoundweight.cs",
+      "role": "csharp",
+      "sizeBytes": 5658,
+      "sha256": "bcb9b7d6c2ea60e6ebe937261b90bc3a0fa692b87ab5292f3979aefd3f0f651f"
+    }
+  ],
+  "readme": "# 长音铅字 · Long Vowels\n\n让长音先显、后留。短音从窄铅字慢慢展开，长音始终占据句子的视觉重心。\n\n定时越长，词元位置越稳定。时值用平滑饱和曲线换算，长达几秒的拖音也不会让短促音节失去显现时间。\n\n## 适合用在慢拍独唱、长音副歌\n\n适用于有逐字定时的曲子。连写的短促辅音太密时，调低「留音差」。全行只有一个时间时，收束为同时开合。\n\n## 调节\n\n- **长音分界**（450ms）　达到这个时值的两倍后，词元将最早显现、最迟消失。\n- **留音差**（0.33）　短音与最长音之间最大的显现时差，占全程的比例。\n- **字宽收束**（0.35）　收束只作用于过渡中的字面，字心不移动。\n- **显现时长**（565ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（440ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「长音铅字」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。适合叠加自定义扫边。缺少字时长时按分界值处理。\n"
+}

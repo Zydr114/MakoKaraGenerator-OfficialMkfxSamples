@@ -1,0 +1,106 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.folio-censor",
+  "name": "黑纸撕边",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:2db59dcbc0bfc5ffb3832c6cf37300afc5c663d696942508543c142a5d8b45b3",
+  "archiveSizeBytes": 3045,
+  "archiveSha256": "305203e59511c0036a60a3d1cfead1c3224067f4b98c2069008d58782c320974",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "folio-censor",
+      "kind": "controller",
+      "name": "黑纸撕边",
+      "entryType": "FolioCensor",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "pad"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.212,
+        "g": 0.137,
+        "r": 0.082
+      },
+      "id": "main",
+      "label": "纸色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.459,
+        "g": 0.796,
+        "r": 1
+      },
+      "id": "accent",
+      "label": "胶带",
+      "type": "color"
+    },
+    {
+      "default": 0.93,
+      "id": "density",
+      "label": "整体浓度",
+      "max": 1,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.24,
+      "id": "pad",
+      "label": "左右纸边",
+      "max": 0.39,
+      "min": 0.1,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 605,
+      "sha256": "d12839567b970c459817406b4580db5de4a5f95a8a284d836da1510181fc7f11"
+    },
+    {
+      "path": "src/FolioCensor.cs",
+      "role": "csharp",
+      "sizeBytes": 3772,
+      "sha256": "40b47b1a850d071c890636ef7f7706cec7b7e63a3adaa955c3445fd6921586eb"
+    }
+  ],
+  "readme": "# 黑纸撕边\n\n一条略有斜度的手撕纸衬住正文，短短的胶带斜压一端。字幕和注音连续可读，纸边只在装载时舒展。\n\n适合摇滚拼贴、信息密集的 MAD。白字黑边配低浓度黑纸。避免再加深色阴影。\n\n## 调节建议\n\n- **纸色**　宜选低明度、中低饱和色。\n- **胶带**　浅色或对比色压角。\n- **整体浓度**　同时调节两种颜色的不透明度。\n- **左右纸边**　左右各多留多少行高。\n\n使用原工程时间。建议挂在歌词分支或所选行上。需要支持 sdk.api.2.10.r1 的宿主与 Worker。\n"
+}

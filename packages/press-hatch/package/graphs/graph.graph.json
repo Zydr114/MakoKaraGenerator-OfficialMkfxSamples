@@ -1,0 +1,63 @@
+{
+  "graphVersion": 1,
+  "id": "press-hatch",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "reach",
+    "pitch",
+    "dye",
+    "inkLoad"
+  ],
+  "nodes": [
+    {
+      "id": "compose",
+      "op": "RuntimeShader",
+      "program": "shaders/graph.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "reach": "parameter:reach",
+        "pitch": "parameter:pitch",
+        "dye": "parameter:dye",
+        "inkLoad": "parameter:inkLoad",
+        "canvas": "host:canvasSize"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 42,
+        "maxExpandPx": 42,
+        "maxSampleOffsetPx": 42
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:compose",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 42
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

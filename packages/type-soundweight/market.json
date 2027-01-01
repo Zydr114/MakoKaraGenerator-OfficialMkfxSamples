@@ -1,0 +1,32 @@
+{
+  "slug": "type-soundweight",
+  "packageId": "mako.type-soundweight",
+  "title": "长音铅字",
+  "subtitle": "Long Vowels",
+  "summary": "让长音先显、后留。短音从窄铅字慢慢展开，长音始终占据句子的视觉重心。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "慢拍独唱",
+    "长音副歌"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "stretch",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "慢拍独唱",
+    "长音副歌"
+  ],
+  "verifiedAt": "2027-01-01"
+}

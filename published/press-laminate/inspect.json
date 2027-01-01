@@ -1,0 +1,116 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-laminate",
+  "name": "层压招牌",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:73527e19a910877a0ba4dd36907b20815a1fccc72f1ceda9d90a9ad0568f1008",
+  "archiveSizeBytes": 3176,
+  "archiveSha256": "a03d0a27a5a81497411d42ae554577f4f8fb5e14c2e9b94dd74e76c2fc1afe18",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-laminate",
+      "kind": "graph",
+      "name": "层压招牌",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "depth",
+        "edge",
+        "brass",
+        "wood"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 7.2,
+      "id": "depth",
+      "label": "侧面厚度",
+      "max": 13,
+      "min": 3,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.24314,
+        "g": 0.34902,
+        "r": 0.81569
+      },
+      "id": "edge",
+      "label": "漆面色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.57255,
+        "g": 0.85882,
+        "r": 1
+      },
+      "id": "brass",
+      "label": "夹心色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.25098,
+        "g": 0.16078,
+        "r": 0.2549
+      },
+      "id": "wood",
+      "label": "衬板色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 948,
+      "sha256": "386da49f6a90dbbd60355e450721728b56e2d90c5b60b872e3b66befa3603cae"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1355,
+      "sha256": "cd449e7db49b227882831852ef1c88ecfcd8660c0e180287537dad11bce6a306"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 490,
+      "sha256": "b9900a28738b51f44b1fcf61d2984ad4bce3d6949959365ac33edb5a64622640"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 970,
+      "sha256": "879f5319141679a9b13fa71f9687a548a23356a8b1f7733820c4c27422531fc4"
+    }
+  ],
+  "readme": "# 层压招牌 · Laminated Sign\n\n三层硬质板从字底依次露出，细亮线夹在两色侧面之间。借老式商店招牌的厚度衬住旋律。\n\n适合昭和流行、片头曲、复古广告。先减小原有投影，再决定侧面厚度。建议搭配粗圆字，让牌匾的窄夹层有足够空间。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 侧面厚度 | 7.2（3～13） | 压低后接近双色压边，字距紧时取较小值。 |\n| 漆面色 | #D0593E | 选与扫色同色系、稍深的颜色。 |\n| 夹心色 | #FFDB92 | 亮线需要比底层亮一档。 |\n| 衬板色 | #412940 | 调低色板透明度让底层透出背景。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

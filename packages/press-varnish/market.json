@@ -1,0 +1,32 @@
+{
+  "slug": "press-varnish",
+  "packageId": "mako.press-varnish",
+  "title": "局部上光",
+  "subtitle": "Spot Varnish",
+  "summary": "给字面加一层透明罩漆。只有笔画上沿靠近反光带时才露出短亮边，其余部位维持原字的颜色和轮廓。",
+  "category": "graph",
+  "tags": [
+    "薄漆",
+    "反光",
+    "局部"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "reflect"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "钢琴流行",
+    "晚场主歌",
+    "静物特写"
+  ],
+  "verifiedAt": "2027-01-01"
+}

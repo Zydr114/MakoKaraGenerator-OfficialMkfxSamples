@@ -1,0 +1,32 @@
+{
+  "slug": "press-hemp",
+  "packageId": "mako.press-hemp",
+  "title": "麻叶小纹",
+  "subtitle": "Asanoha",
+  "summary": "用等边三角和三向短线织出日式麻叶纹，折角收一粒小结。图案贯穿正文，细小注音维持原样。",
+  "category": "graph",
+  "tags": [
+    "和柄",
+    "麻叶",
+    "线纹"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风器乐",
+    "和服祭典",
+    "和纸插画"
+  ],
+  "verifiedAt": "2027-01-01"
+}

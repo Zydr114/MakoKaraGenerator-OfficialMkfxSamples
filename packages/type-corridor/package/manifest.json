@@ -1,0 +1,116 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-corridor",
+  "name": "站台纵深",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiCorridor.cs",
+      "role": "csharp",
+      "sha256": "096d7353cfe3a033be6b60b5a925531f7a5b0a08b0fe38614d8c98507cbc8248"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c053509790935bce1da4074b38685970d0583580ca6f816ff69ec897dfe527e5"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "depth",
+      "type": "number",
+      "label": "远端纵深",
+      "default": 0.39,
+      "min": 0.1,
+      "max": 0.82
+    },
+    {
+      "id": "horizon",
+      "type": "number",
+      "label": "视平线高度",
+      "default": 0.69,
+      "min": -0.7,
+      "max": 0.9
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 580,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 390,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-corridor",
+      "kind": "controller",
+      "name": "站台纵深",
+      "entryType": "SumiCorridor",
+      "parameters": [
+        "depth",
+        "horizon",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

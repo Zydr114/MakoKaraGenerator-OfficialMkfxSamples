@@ -1,0 +1,32 @@
+{
+  "slug": "type-ruby-proof",
+  "packageId": "mako.type-ruby-proof",
+  "title": "校样小笺",
+  "subtitle": "Ruby Proof",
+  "summary": "正文从基线立起，读音再沿字顶逐枚点清。收尾先撤小字，最后留一拍清楚的正文。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "日语注音",
+    "慢速跟唱"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "ruby",
+    "scale"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日语注音",
+    "慢速跟唱"
+  ],
+  "verifiedAt": "2027-01-01"
+}

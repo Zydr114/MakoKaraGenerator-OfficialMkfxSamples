@@ -1,0 +1,34 @@
+{
+  "slug": "cue-tempo",
+  "packageId": "mako.cue-tempo",
+  "title": "变速路标",
+  "subtitle": "Change of Pace",
+  "summary": "在相邻音节时值变化明显的位置提前举起折角。尖端向右表示即将加快，反向的浅蓝折角表示放慢。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "密度变化",
+    "预读",
+    "节奏"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "忽快忽慢的演唱",
+    "抒情转说唱",
+    "练声"
+  ],
+  "verifiedAt": "2027-01-01"
+}

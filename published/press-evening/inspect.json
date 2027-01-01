@@ -1,0 +1,110 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-evening",
+  "name": "夜场纸白",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bd6ae4556010a1aed2bee62682817f6cb4ce32d33ca766657dca83eb622c037a",
+  "archiveSizeBytes": 3340,
+  "archiveSha256": "808b7f286ef43f5948ff2063bf8475fbad158e5da6fd3e87f0c5d46144b443dd",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-evening",
+      "kind": "graph",
+      "name": "夜场纸白",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "knee",
+        "roll",
+        "paperTone",
+        "warmth"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.46,
+      "id": "knee",
+      "label": "压白起点",
+      "max": 0.78,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.38,
+      "id": "roll",
+      "label": "压白力度",
+      "max": 0.85,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.73333,
+        "g": 0.87451,
+        "r": 1
+      },
+      "id": "paperTone",
+      "label": "纸白色温",
+      "type": "color"
+    },
+    {
+      "default": 0.24,
+      "id": "warmth",
+      "label": "纸色占比",
+      "max": 0.75,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1033,
+      "sha256": "b76e36eca2c0cb53d88065d731bf5c980b6bb484e167d5d767beea0e941253af"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1812,
+      "sha256": "426d406c717747a736f0ebd9959c2ed04418aa24fdaf3511086322040e7bace0"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 498,
+      "sha256": "2a930def1c5e0c00e2781ff557c76c2572412d41d1e6da90f86b4174afc4358e"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1016,
+      "sha256": "2d83d24687e7e48638b4aac4c576ef698df0c693866ce020befa14ab00080439"
+    }
+  ],
+  "readme": "# 夜场纸白 · Paper White\n\n给耀眼的白字设一个柔和的亮度上限，暗描边保持原状。稍稍暖化高光，减少夜景中大面积白色的刺激。\n\n适合夜间练唱、低调片尾、深色实拍。建议与原有深描边搭配。先观察最亮的白字，再检查已唱字与未唱字的色差。纯暗色样式变化很轻。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 压白起点 | 0.46（0.18～0.78） | 只压缩高于此相对亮度的笔画。 |\n| 压白力度 | 0.38（0～0.85） | 增加后纯白更接近纸色，原有暗部几乎不动。 |\n| 纸白色温 | #FFDFBB | 可用偏蓝白搭配冷色夜景。 |\n| 纸色占比 | 0.24（0～0.75） | 控制高光中混入的色温，零为中性。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

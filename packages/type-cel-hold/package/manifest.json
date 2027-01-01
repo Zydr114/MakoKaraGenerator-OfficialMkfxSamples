@@ -1,0 +1,126 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-cel-hold",
+  "name": "二拍原画",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiCelHold.cs",
+      "role": "csharp",
+      "sha256": "f63c5037c664088d12d660d4ee245eca50674edcb0b4cff6a9e68c3f937c5252"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "394562bacf7b076d5e2652a1fa8632eceabae9084d58302974350655d5a444fa"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "poses",
+      "type": "number",
+      "label": "原画张数",
+      "default": 5,
+      "min": 3,
+      "max": 9
+    },
+    {
+      "id": "slant",
+      "type": "number",
+      "label": "起笔角度",
+      "default": 11,
+      "min": 3,
+      "max": 21,
+      "unit": "°"
+    },
+    {
+      "id": "drop",
+      "type": "number",
+      "label": "悬空高度",
+      "default": 0.19,
+      "min": 0,
+      "max": 0.45
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 468,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 334,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-cel-hold",
+      "kind": "controller",
+      "name": "二拍原画",
+      "entryType": "SumiCelHold",
+      "parameters": [
+        "poses",
+        "slant",
+        "drop",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

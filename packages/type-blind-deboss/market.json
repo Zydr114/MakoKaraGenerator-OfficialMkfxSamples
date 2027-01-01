@@ -1,0 +1,32 @@
+{
+  "slug": "type-blind-deboss",
+  "packageId": "mako.type-blind-deboss",
+  "title": "干压书脊",
+  "subtitle": "Blind Deboss",
+  "summary": "在原色显现前先看到一道压痕。侧光沿笔画一边亮起，另一边留出向下凹的纸影。",
+  "category": "hybrid",
+  "tags": [
+    "换句",
+    "和纸插画",
+    "室内乐"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "ink",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和纸插画",
+    "室内乐"
+  ],
+  "verifiedAt": "2027-01-01"
+}

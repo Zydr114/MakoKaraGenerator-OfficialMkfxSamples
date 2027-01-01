@@ -1,11 +1,11 @@
 {
 	"schemaVersion": 1,
-	"description": "官方 MKFX 效果市场查询与分面回归样本（SDK 2.10.0 · 126 款官方效果包，与 MakoKaraGenerator-App 共享同一规则契约）",
+	"description": "官方 MKFX 效果市场查询与分面回归样本（SDK 2.10.0 · 198 款官方效果包，与 MakoKaraGenerator-App 共享同一规则契约）",
 	"cases": [
 		{
 			"id": "ink-base",
 			"query": "水墨",
-			"expectedCount": 10,
+			"expectedCount": 15,
 			"mustIncludeSlugs": [
 				"ink-curtain-dissolve",
 				"outline-calligraphy-reveal",
@@ -18,9 +18,10 @@
 		{
 			"id": "ink-material-segmented",
 			"query": "水墨材质",
-			"expectedCount": 3,
+			"expectedCount": 4,
 			"expectedSlugsUnordered": [
 				"pine-soot-ink",
+				"press-crayon",
 				"sheen-fountain-ink",
 				"warm-washi-paper"
 			]
@@ -40,7 +41,7 @@
 		{
 			"id": "material-facet-all",
 			"filters": { "uses": ["material"] },
-			"expectedCount": 24,
+			"expectedCount": 35,
 			"mustIncludeSlugs": [
 				"liquid-glass-refraction",
 				"frosted-acrylic-glass",
@@ -71,11 +72,12 @@
 		{
 			"id": "material-and-glass",
 			"filters": { "uses": ["material"], "looks": ["glass"] },
-			"expectedCount": 5,
+			"expectedCount": 6,
 			"expectedSlugsUnordered": [
 				"celadon-jade-glow",
 				"frosted-acrylic-glass",
 				"liquid-glass-refraction",
+				"press-tile",
 				"rain-window-glass",
 				"stained-glass-caustics"
 			]
@@ -83,7 +85,7 @@
 		{
 			"id": "transition-facet-all",
 			"filters": { "uses": ["transition"] },
-			"expectedCount": 27,
+			"expectedCount": 47,
 			"mustIncludeSlugs": [
 				"directional-fade",
 				"baseline-mask-rise",
@@ -119,7 +121,7 @@
 		{
 			"id": "transform-facet-all",
 			"filters": { "uses": ["transform"] },
-			"expectedCount": 22,
+			"expectedCount": 31,
 			"mustIncludeSlugs": [
 				"pop-scale-emphasis",
 				"wave-scale-emphasis",
@@ -138,7 +140,7 @@
 		{
 			"id": "composite-facet-all",
 			"filters": { "uses": ["composite"] },
-			"expectedCount": 28,
+			"expectedCount": 60,
 			"mustIncludeSlugs": [
 				"soft-bloom-focus",
 				"backdrop-soft-ribbon",
@@ -156,15 +158,20 @@
 		{
 			"id": "ruby-look",
 			"filters": { "looks": ["ruby"] },
-			"expectedCount": 8,
+			"expectedCount": 13,
 			"expectedSlugsUnordered": [
 				"arch-lens-warp",
 				"contour-ink-tremor",
+				"cue-mora",
 				"elastic-spring-bounce",
 				"origami-flip-cascade",
 				"pop-scale-emphasis",
+				"press-kana",
 				"ruby-orbital-dance",
 				"squash-stretch-perspective",
+				"type-manuscript",
+				"type-ruby-proof",
+				"voice-ruby-lens",
 				"wave-scale-emphasis"
 			]
 		}

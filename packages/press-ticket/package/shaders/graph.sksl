@@ -1,0 +1,32 @@
+// Sumi · Die Cut
+uniform shader original;
+uniform float rim;
+layout(color) uniform float4 card;
+uniform float lift;
+layout(color) uniform float4 shade;
+uniform float2 canvas;
+
+// Octagonal support for both the knife edge and its cast shadow.
+float support(float2 p, float r) {
+    float2 h = float2(r,0.);
+    float2 d = float2(.7071*r);
+    float cardinals = max(max(original.eval(p+h).a, original.eval(p-h).a),
+                          max(original.eval(p+h.yx).a, original.eval(p-h.yx).a));
+    float diagonals = max(max(original.eval(p+d).a, original.eval(p-d).a),
+                          max(original.eval(p+float2(-d.x,d.y)).a, original.eval(p+float2(d.x,-d.y)).a));
+    return max(cardinals, diagonals);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float r = rim*s;
+    float shell = support(p, r);
+    float contact = support(p - float2(.42, 1.0) * lift*s, r);
+    // Add only the newly covered part of each mask. Using source-over here
+    // a second time would darken the antialiased seam and thicken fades.
+    float paperA = max(shell - base.a, 0.0) * card.a;
+    float4 cut = base + float4(card.rgb*paperA, paperA);
+    float shadowA = max(contact-cut.a, 0.0)*shade.a*.68;
+    return half4(cut + float4(shade.rgb*shadowA,shadowA));
+}

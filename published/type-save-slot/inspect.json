@@ -1,0 +1,157 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-save-slot",
+  "name": "存档像素",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:4acf6366a470fc4504666514df2f0306dee25d34df1b6a198ea68138db4e3ca1",
+  "archiveSizeBytes": 5668,
+  "archiveSha256": "80a0b1118ba41e589b3c56e0b8c493dffb63ed18aeb0feebfea38996c4479d8c",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-save-slot",
+      "kind": "controller",
+      "name": "存档像素",
+      "entryType": "SumiSaveSlot",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "side",
+        "ratio",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-save-slot-plate",
+      "kind": "graph",
+      "name": "存档像素 · 定格印版",
+      "graph": "graphs/plate.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "side",
+        "ratio"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.117,
+      "id": "side",
+      "label": "像素块尺寸",
+      "max": 0.24,
+      "min": 0.06,
+      "type": "number"
+    },
+    {
+      "default": 0.76,
+      "id": "ratio",
+      "label": "像素覆盖",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 553,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 303,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1144,
+      "sha256": "6d1a1644b259eefb61b5a528cff0f41acac7c5f89a3d11c0f25494badff09eb6"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sizeBytes": 1343,
+      "sha256": "c4abe7dd3396ff512e08d1ea9f2c1dd4b196d7b4b42ec17f350abd4dbdd85732"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 485,
+      "sha256": "c690c87547be4d08e51a1395fba81265dea404ba022f8fe84b6a4d0ab39ebae0"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sizeBytes": 1341,
+      "sha256": "7eb0538e8d82724f17bee07759af3f757d6b6eb175c5a46e66f12f0ab9bcaf3f"
+    },
+    {
+      "path": "src/SumiSaveSlot.cs",
+      "role": "csharp",
+      "sizeBytes": 4903,
+      "sha256": "7f759e5fe28f34f9f2cefc35e4f5d197d01b068314919ee814b781ecc94d8be5"
+    }
+  ],
+  "readme": "# 存档像素 · Save Slot\n\n字形从大块取样逐级回到清晰的原稿，上方注音提前细化。\n\n固定网格分三级采样，避免不断缩放网格产生游走的锯齿。用原图作保底，细描边不必和大色块一起消失。\n\n## 适合用在游戏 MAD、电子摇滚\n\n宽笔画字体可以提高像素覆盖。若歌曲有连续快切，缩短显现时长以减少局部闪动。\n\n## 调节\n\n- **像素块尺寸**（0.117）　最大方格占行高的比例，下两级分别减半。\n- **像素覆盖**（0.76）　原稿与像素色块之间的混合比例。\n- **显现时长**（553ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（303ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「存档像素」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。请选择主控制器。另一个「定格印版」图导出用于检查中间状态，不必同时挂载。图仅在转场时启用，不采样背景。\n"
+}

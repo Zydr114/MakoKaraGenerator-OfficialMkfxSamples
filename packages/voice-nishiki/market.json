@@ -1,0 +1,28 @@
+{
+  "title": "金线过墨",
+  "subtitle": "Nishiki",
+  "slug": "voice-nishiki",
+  "packageId": "mako.voice-nishiki",
+  "summary": "金色短线只停在扫色边界与实笔相交的位置。经过空白和字腔时自然断开，不另加光晕。",
+  "category": "controller",
+  "tags": [
+    "实笔交点",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "和风器乐",
+    "深色字面"
+  ],
+  "verifiedAt": "2027-01-01"
+}

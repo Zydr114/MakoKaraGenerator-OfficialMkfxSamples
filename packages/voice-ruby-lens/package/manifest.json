@@ -1,0 +1,77 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-ruby-lens",
+  "name": "小字放大镜",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceRubyLens.cs",
+      "role": "csharp",
+      "sha256": "8b73e830d7bb590004ac69b53eea6a991d6935ea5aa5dd0c0f55cbf84399ce12"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3d39fa3423366f9769253f15a8f92c516bfa8d9f0dda02d62a19a5731176b5a1"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "scale",
+      "label": "注音放大倍率",
+      "type": "number",
+      "default": 1.2,
+      "min": 1,
+      "max": 1.38
+    },
+    {
+      "id": "gap",
+      "label": "追加间距",
+      "type": "number",
+      "default": 0.115,
+      "min": 0,
+      "max": 0.38
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-ruby-lens",
+      "kind": "controller",
+      "name": "小字放大镜",
+      "entryType": "VoiceRubyLens",
+      "parameters": [
+        "scale",
+        "gap"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ruby",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "cluster.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

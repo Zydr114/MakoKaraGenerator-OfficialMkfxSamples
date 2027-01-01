@@ -1,0 +1,41 @@
+{
+  "programVersion": 1,
+  "source": "shaders/graph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "speed",
+      "type": "float"
+    },
+    {
+      "name": "band",
+      "type": "float"
+    },
+    {
+      "name": "ground",
+      "type": "color"
+    },
+    {
+      "name": "coat",
+      "type": "float"
+    },
+    {
+      "name": "canvas",
+      "type": "float2"
+    },
+    {
+      "name": "clockSec",
+      "type": "float"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    },
+    {
+      "name": "face",
+      "type": "coverage"
+    }
+  ]
+}

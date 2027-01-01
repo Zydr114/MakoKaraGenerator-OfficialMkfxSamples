@@ -1,0 +1,143 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-tempo",
+  "name": "变速路标",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueTempo.cs",
+      "role": "csharp",
+      "sha256": "d2ef85f04f986abebeba8b3f725ec3e67fc33d1c87fb0b5629938a06fd8c2c7d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "35d7b30fb6ddae515368882b36024561fdfd46095d959983413692f735128339"
+    },
+    {
+      "path": "assets/mark.svg",
+      "role": "svg",
+      "sha256": "22581109950ac06aab82891429a1993918b07c9aeb00808f7a932593bc840c4f"
+    },
+    {
+      "path": "resources/mark.json",
+      "role": "svgResource",
+      "sha256": "15e33e2d7ab018ed8ff7987dbbd93a976e598b1e5a52736d7e18206f97963be8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ratio",
+      "type": "number",
+      "label": "时长变化门槛",
+      "default": 165,
+      "min": 125,
+      "max": 310,
+      "unit": "%"
+    },
+    {
+      "id": "ahead",
+      "type": "number",
+      "label": "提前显示",
+      "default": 850,
+      "min": 260,
+      "max": 1600,
+      "unit": "ms"
+    },
+    {
+      "id": "slow",
+      "type": "color",
+      "label": "缓唱色",
+      "default": {
+        "r": 0.682,
+        "g": 0.918,
+        "b": 0.961,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "size",
+      "type": "number",
+      "label": "标记尺度",
+      "default": 37,
+      "min": 21,
+      "max": 47,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 34,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "加速色",
+      "default": {
+        "r": 1.0,
+        "g": 0.886,
+        "b": 0.545,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-tempo",
+      "kind": "controller",
+      "name": "变速路标",
+      "entryType": "CueTempo",
+      "parameters": [
+        "ratio",
+        "ahead",
+        "slow",
+        "size",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "signs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

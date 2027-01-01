@@ -1,0 +1,116 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-bowstring",
+  "name": "弦月归平",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiBowstring.cs",
+      "role": "csharp",
+      "sha256": "064b70677192f3c9714077cd46adbf758eaf3b9a2542277806fd49ee8a96346c"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "fd911f82c557bf3fb6a1f9bc7ae45ba9eb53c661a355a147a54573e4bfd2753c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "lift",
+      "type": "number",
+      "label": "弧高",
+      "default": 0.35,
+      "min": 0.08,
+      "max": 0.72
+    },
+    {
+      "id": "delay",
+      "type": "number",
+      "label": "端点时差",
+      "default": 0.18,
+      "min": 0,
+      "max": 0.46
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 630,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 430,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-bowstring",
+      "kind": "controller",
+      "name": "弦月归平",
+      "entryType": "SumiBowstring",
+      "parameters": [
+        "lift",
+        "delay",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

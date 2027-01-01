@@ -1,0 +1,28 @@
+{
+  "title": "双燕",
+  "subtitle": "Swallow",
+  "slug": "folio-swallow",
+  "packageId": "mako.folio-swallow",
+  "summary": "在行尾留出一对剪纸飞燕。一只先沿斜线滑行，另一只慢一点跟上，句尾同时停笔。",
+  "category": "controller",
+  "tags": [
+    "剪纸",
+    "版式装饰",
+    "透明输出"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "轻快片尾",
+    "青春群像"
+  ],
+  "verifiedAt": "2027-01-01"
+}

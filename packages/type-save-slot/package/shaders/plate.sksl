@@ -1,0 +1,25 @@
+uniform shader ink;
+uniform float openT;
+uniform float4 boxPx;
+uniform float early;
+uniform float side;
+uniform float ratio;
+// 过渡期间对整行做一次局部合成。提前唱到的行左端先清晰。
+half4 main(float2 p) {
+    float2 uv = clamp((p - boxPx.xy) / max(float2(1.0), boxPx.zw), 0.0, 1.0);
+    float t = openT + (1.0 - openT) * early * (1.0 - smoothstep(0.08, 0.56, uv.x));
+    if (t >= 0.999) return ink.eval(p);
+    if (t <= 0.0001) return half4(0.0);
+    // 让三级方格在同一条像素线上对齐，减少缩图后的半像素抖动。
+    float pitchPx = clamp(floor(boxPx.w * side * .25 + .5) * 4.0, 4.0, 24.0);
+    float2 coord = p - boxPx.xy;
+    float2 a = (floor(coord / pitchPx) + .5) * pitchPx + boxPx.xy;
+    float2 b = (floor(coord / (pitchPx * .5)) + .5) * (pitchPx * .5) + boxPx.xy;
+    float2 c = (floor(coord / (pitchPx * .25)) + .5) * (pitchPx * .25) + boxPx.xy;
+    float small = 1.0 - smoothstep(.05, .34, uv.y);
+    float stage = t + (1.0 - t) * .34 * small;
+    half4 current = mix(ink.eval(a), ink.eval(b), half(smoothstep(.15, .35, stage)));
+    current = mix(current, ink.eval(c), half(smoothstep(.4, .62, stage)));
+    float blocks = ratio * (1.0 - .34 * small) * (1.0 - smoothstep(.54, .84, stage));
+    return mix(ink.eval(p), current, half(blocks)) * half(smoothstep(0.0, .42, t));
+}

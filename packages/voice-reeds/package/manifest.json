@@ -1,0 +1,76 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-reeds",
+  "name": "簧片",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceReeds.cs",
+      "role": "csharp",
+      "sha256": "4668e1f8ca0d16219f5d47c0f69a2225c544460dd0423378e53dac6106893ac5"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "7791ebe5d3af5d0df5f3425fc9c1e7356ce25530345195af7526b4545e242167"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "reach",
+      "label": "触键行程",
+      "type": "number",
+      "default": 0.16,
+      "min": 0.025,
+      "max": 0.24
+    },
+    {
+      "id": "release",
+      "label": "释键时间",
+      "type": "number",
+      "default": 235,
+      "min": 90,
+      "max": 340,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-reeds",
+      "kind": "controller",
+      "name": "簧片",
+      "entryType": "VoiceReeds",
+      "parameters": [
+        "reach",
+        "release"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

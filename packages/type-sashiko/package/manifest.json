@@ -1,0 +1,116 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-sashiko",
+  "name": "交针",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiSashiko.cs",
+      "role": "csharp",
+      "sha256": "700d3fc9348bec3993ddfdee2e5dfe9777a1736e83b2e99e638ed19dbcaedfc4"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "55c401c0b0c1d483b7a5573ee368f21049a3e79273a4cc1164440f8ba6766918"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "针距",
+      "default": 0.214,
+      "min": 0.05,
+      "max": 0.4
+    },
+    {
+      "id": "delay",
+      "type": "number",
+      "label": "编排时差",
+      "default": 0.29,
+      "min": 0,
+      "max": 0.58
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 480,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 330,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-sashiko",
+      "kind": "controller",
+      "name": "交针",
+      "entryType": "SumiSashiko",
+      "parameters": [
+        "gap",
+        "delay",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

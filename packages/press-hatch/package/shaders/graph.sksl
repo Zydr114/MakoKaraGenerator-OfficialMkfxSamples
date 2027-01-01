@@ -1,0 +1,27 @@
+// Sumi · Screened Shadow
+uniform shader original;
+uniform float reach;
+uniform float pitch;
+layout(color) uniform float4 dye;
+uniform float inkLoad;
+uniform float2 canvas;
+
+// Add a backing with no change to opaque ink.
+half4 below(float4 source, float4 tint, float mask) {
+    float cover = clamp(mask * tint.a, 0.0, 1.0) * (1.0 - source.a);
+    return half4(source.rgb + cover * tint.rgb, source.a + cover);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float2 run = float2(.73,.72) * reach*s;
+    float join = original.eval(p - run*.22).a;
+    float mid = original.eval(p - run*.62).a;
+    float tail = original.eval(p - run).a;
+    float phase = dot(p, float2(.80,.60)) / (pitch*s);
+    float aa = .48 / (pitch*s);
+    float stripes = 1. - smoothstep(.19-aa,.19+aa,abs(fract(phase)-.5));
+    float mask = max(join*.54, max(mid,tail)*stripes);
+    return below(base, dye, max(0.,mask-base.a)*inkLoad);
+}

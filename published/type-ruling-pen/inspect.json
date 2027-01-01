@@ -1,0 +1,148 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-ruling-pen",
+  "name": "鸭嘴笔",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:190cb384dd4b08fdce610af606eb2956e37408d5659772727e1ac12ef55ced11",
+  "archiveSizeBytes": 5200,
+  "archiveSha256": "c22ff49747de6743f6dc65042ac27c1c58fd1e718a91c76b4f46a433c244bb12",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity",
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-ruling-pen",
+      "kind": "controller",
+      "name": "鸭嘴笔",
+      "entryType": "SumiRulingPen",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "trail",
+        "gap",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.44,
+      "id": "trail",
+      "label": "拖尾长度",
+      "max": 0.74,
+      "min": 0.17,
+      "type": "number"
+    },
+    {
+      "default": 0.12,
+      "id": "gap",
+      "label": "笔尖离字",
+      "max": 0.32,
+      "min": 0.04,
+      "type": "number"
+    },
+    {
+      "default": 0.056,
+      "id": "width",
+      "label": "线宽",
+      "max": 0.062,
+      "min": 0.009,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.39,
+        "g": 0.6,
+        "r": 0.99
+      },
+      "id": "mark",
+      "label": "装饰色",
+      "type": "color"
+    },
+    {
+      "default": 497,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 374,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1358,
+      "sha256": "3fffe2a2ada21dda4e66f84808661e7e526a76bc4d00611fef20a704c48a6538"
+    },
+    {
+      "path": "src/SumiRulingPen.cs",
+      "role": "csharp",
+      "sizeBytes": 9272,
+      "sha256": "6b4a35537b35ee43a5ab8f8e6990dbe69370a7e7a3fd3312125503e3156e273d"
+    }
+  ],
+  "readme": "# 鸭嘴笔 · Ruling Pen\n\n一道前粗后细、笔尖留有双刃的朱线从正文下方掠过，刻出轻微倾斜的字列，收尾由笔锋带走。\n\n朱线只领写整行，不充当扫字进度。笔尖压入时较粗，尾部顺势抽细。上方字面按横坐标轻斜进入，不跳动。\n\n## 适合用在和风摇滚、歌词版短片\n\n快歌可缩短显现，在长片尾可放大拖尾。若字幕下方紧贴翻译行，适当减小笔尖离字距离。\n\n## 调节\n\n- **拖尾长度**（0.44）　笔迹最多占整行宽度的比例。\n- **笔尖离字**（0.12）　笔锋和墨迹下缘的间距，以行高计。\n- **线宽**（0.056）　以当前行墨迹高度为单位。缩小输出时至少保留一像素。\n- **装饰色**（#fc9963）　只影响短暂的辅助图形，透明度可用来减弱存在感。\n- **显现时长**（497ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（374ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「鸭嘴笔」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。描画以最终行框为参考，放在字后并在稳定期消失。行边距太窄时可降低装饰色的不透明度。\n"
+}

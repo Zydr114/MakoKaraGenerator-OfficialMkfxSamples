@@ -1,0 +1,111 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.folio-duplex",
+  "name": "双纸页",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FolioDuplex.cs",
+      "role": "csharp",
+      "sha256": "986059fe3e819a5c5b4e9209eb83d1861fe3559df7c4fec3ec1c0a2f617e11c6"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ff98129131f4b46ed677b0d0ed1adfb43a28d1a8b915f3bc9e601166159399f0"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "main",
+      "type": "color",
+      "label": "纸面",
+      "default": {
+        "r": 0.973,
+        "g": 0.851,
+        "b": 0.624,
+        "a": 1
+      }
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "纸背",
+      "default": {
+        "r": 0.922,
+        "g": 0.443,
+        "b": 0.357,
+        "a": 1
+      }
+    },
+    {
+      "id": "density",
+      "label": "整体浓度",
+      "type": "number",
+      "default": 0.93,
+      "min": 0.18,
+      "max": 1
+    },
+    {
+      "id": "depth",
+      "label": "错页深度",
+      "type": "number",
+      "default": 0.098,
+      "min": 0.02,
+      "max": 0.19
+    },
+    {
+      "id": "height",
+      "label": "正文衬幅",
+      "type": "number",
+      "default": 0.61,
+      "min": 0.32,
+      "max": 1.14
+    }
+  ],
+  "exports": [
+    {
+      "id": "folio-duplex",
+      "kind": "controller",
+      "name": "双纸页",
+      "entryType": "FolioDuplex",
+      "parameters": [
+        "main",
+        "accent",
+        "density",
+        "depth",
+        "height"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

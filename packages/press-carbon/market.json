@@ -1,0 +1,32 @@
+{
+  "slug": "press-carbon",
+  "packageId": "mako.press-carbon",
+  "title": "复写压痕",
+  "subtitle": "Carbon Copy",
+  "summary": "笔画右侧留下短短的复写纸拖痕。横向纸纤维让印迹自然断开，紧挨着原字的部分压得更实。",
+  "category": "graph",
+  "tags": [
+    "复写",
+    "印迹",
+    "纸纤维"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "ink"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "手写日记",
+    "旧信件",
+    "叙事摇滚"
+  ],
+  "verifiedAt": "2027-01-01"
+}

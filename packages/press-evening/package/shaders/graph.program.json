@@ -1,0 +1,33 @@
+{
+  "programVersion": 1,
+  "source": "shaders/graph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "knee",
+      "type": "float"
+    },
+    {
+      "name": "roll",
+      "type": "float"
+    },
+    {
+      "name": "paperTone",
+      "type": "color"
+    },
+    {
+      "name": "warmth",
+      "type": "float"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    },
+    {
+      "name": "letters",
+      "type": "coverage"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "呼吸字距",
+  "subtitle": "White Space",
+  "slug": "voice-white-space",
+  "packageId": "mako.voice-white-space",
+  "summary": "正在唱的字保持原大。左右字向外退让，空隙随着人声在行内传递，行首与行尾始终钉住。",
+  "category": "controller",
+  "tags": [
+    "负空间",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "密排字幕",
+    "独唱近景"
+  ],
+  "verifiedAt": "2027-01-01"
+}

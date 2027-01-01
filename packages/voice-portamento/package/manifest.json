@@ -1,0 +1,76 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-portamento",
+  "name": "连音弓",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoicePortamento.cs",
+      "role": "csharp",
+      "sha256": "ac9ddd28614a5791403321620b1016353b97d2a9a619708f2cebf740d06d18bc"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6c3acff0a084e52baa80e4da061f59d54c78d1b030111d2d3fc5ee9e725aa81d"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rise",
+      "label": "抬升比例",
+      "type": "number",
+      "default": 0.071,
+      "min": 0.01,
+      "max": 0.18
+    },
+    {
+      "id": "overlap",
+      "label": "相邻音过渡",
+      "type": "number",
+      "default": 254,
+      "min": 70,
+      "max": 365,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-portamento",
+      "kind": "controller",
+      "name": "连音弓",
+      "entryType": "VoicePortamento",
+      "parameters": [
+        "rise",
+        "overlap"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

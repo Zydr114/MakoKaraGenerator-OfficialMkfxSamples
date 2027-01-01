@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "rain-pond",
+    "font": "embedded",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cue-mora",
+      "mount": "instance",
+      "binding": "project",
+      "subscription": "project",
+      "timesMs": [
+        2280,
+        3410,
+        3740,
+        4560,
+        4780,
+        5020
+      ],
+      "preview": {
+        "background": "rain-pond",
+        "coverMs": 4680,
+        "startMs": 1920,
+        "durationMs": 3640
+      },
+      "overrides": {}
+    }
+  ]
+}

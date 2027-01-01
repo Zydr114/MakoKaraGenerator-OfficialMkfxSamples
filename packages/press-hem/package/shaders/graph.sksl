@@ -1,0 +1,45 @@
+// Sumi · Blanket Stitch
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform shader letters;
+uniform shader stroke;
+uniform float stitch;
+uniform float lengthPx;
+layout(color) uniform float4 thread;
+uniform float load;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+float lum(float3 col) {
+    return dot(col, float3(.2126, .7152, .0722));
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float strip = stroke.eval(p).a*(1.-letters.eval(p).a);
+    if (strip < .005) return half4(base);
+    float2 h = float2(lengthPx*s,0.);
+    float ax = abs(face.eval(p+h).a-face.eval(p-h).a);
+    float ay = abs(face.eval(p+h.yx).a-face.eval(p-h.yx).a);
+    float2 b = h*.46;
+    float stripX = max(face.eval(p+h).a,face.eval(p-h).a);
+    float stripY = max(face.eval(p+h.yx).a,face.eval(p-h.yx).a);
+    float guardX = max(face.eval(p+b).a,face.eval(p-b).a);
+    float guardY = max(face.eval(p+b.yx).a,face.eval(p-b.yx).a);
+    float loose = max(0.,max(stripX,stripY)-max(guardX,guardY));
+    float2 v = mako.lineLocal/(stitch*s);
+    float2 u = abs(fract(v + .09*v.yx + .5)-.5);
+    float aa = .5/(stitch*s);
+    float2 line = 1.-smoothstep(float2(.23-aa),float2(.23+aa),u);
+    float mask = mix(ay*line.x,ax*line.y,smoothstep(-.32,.32,ax-ay));
+    float3 yarn = thread.rgb*(1.-.68*smoothstep(.5,.9,lum(ink)));
+    return grade(base,yarn,thread.a*strip*mask*loose*load);
+}

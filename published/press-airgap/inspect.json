@@ -1,0 +1,110 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-airgap",
+  "name": "镂版副线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e73c3220a6b75eb03d0e5565b3cb5cb4424d4bb620e02849ef0769920cf0a355",
+  "archiveSizeBytes": 3194,
+  "archiveSha256": "4541ad5620f34a571b63cdee385904e762c921b8cf35b86f797c7482677eadc7",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-airgap",
+      "kind": "graph",
+      "name": "镂版副线",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "slip",
+        "width",
+        "foil",
+        "density"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 6.6,
+      "id": "slip",
+      "label": "错版距离",
+      "max": 14,
+      "min": 2,
+      "type": "number"
+    },
+    {
+      "default": 1.45,
+      "id": "width",
+      "label": "线版厚度",
+      "max": 3.5,
+      "min": 0.7,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.55686,
+        "g": 0.77255,
+        "r": 0.96471
+      },
+      "id": "foil",
+      "label": "专色",
+      "type": "color"
+    },
+    {
+      "default": 0.77,
+      "id": "density",
+      "label": "线版浓度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1005,
+      "sha256": "b2daa26f734b77145dbc36b3b3ce316f63249626cf46f05a83fb70b6efd6fc16"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 1359,
+      "sha256": "3de649db7ad36c19c40b418a58ae4bdc707e8985d64d5dc03406259cac4f9c08"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 492,
+      "sha256": "b6c3a5e607f06377905b583f408bec9df6052e4a2df20c651c388802d25964e8"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 839,
+      "sha256": "bd7f40e7b85f4a0ce1413f87e8af1ddf89f32923da764bcc048dc44dd49e4309"
+    }
+  ],
+  "readme": "# 镂版副线 · Hollow Register\n\n将第二块印版挪开少许，只保留空心轮廓。细线从原字旁边露出，像海报校样里还没完全压齐的一层专色。\n\n适合都市流行、平面海报、电子乐。用静态粗体搭配对比度稍低的背景。留白越窄，建议越靠近原字。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 错版距离 | 6.6（2～14） | 向右下挪动空版，避开原字最厚的描边。 |\n| 线版厚度 | 1.45（0.7～3.5） | 窄线适合高分辨率输出，小尺寸可稍加粗。 |\n| 专色 | #F6C58E | 深色底图可用亮色，淡色底图试靛蓝。 |\n| 线版浓度 | 0.77（0～1） | 金属感来自细线与深底之间的明暗差。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

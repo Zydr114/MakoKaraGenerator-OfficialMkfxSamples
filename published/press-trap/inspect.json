@@ -1,0 +1,113 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.press-trap",
+  "name": "套色陷印",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:580d41d1aeb85c7d28737e1693f4331c946096c6c31c7b480099a14358cce2a9",
+  "archiveSizeBytes": 3532,
+  "archiveSha256": "870d989da953ee8218b9855ca5c4f238298ca9f876dceb016c8c06ea6424924d",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "press-trap",
+      "kind": "graph",
+      "name": "套色陷印",
+      "graph": "graphs/graph.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "spill",
+        "level",
+        "deep",
+        "bright"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.85,
+      "id": "spill",
+      "label": "陷印宽度",
+      "max": 3.8,
+      "min": 0.85,
+      "type": "number"
+    },
+    {
+      "default": 0.85,
+      "id": "level",
+      "label": "陷印量",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.18431,
+        "g": 0.07843,
+        "r": 0.12549
+      },
+      "id": "deep",
+      "label": "暗线色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.87843,
+        "g": 0.94118,
+        "r": 1
+      },
+      "id": "bright",
+      "label": "明线色",
+      "type": "color"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1046,
+      "sha256": "1e84c3431b6ffa20776a64016127625c74ca7ad67d00bd9cea986ccd4f78de82"
+    },
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sizeBytes": 2321,
+      "sha256": "198951b22701f5a67ff4727875d6851c64527ae0c7e29f1b6c2aab8452b1941d"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 617,
+      "sha256": "c91b49da5390d8d72ba7fd9c41aa79b14cf6ee338d4ff65a81a1b3e8ce712fe2"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sizeBytes": 1518,
+      "sha256": "2f276f579a4736ef32328b1ac627ad1e3cc396dccb97abe99856be8b8a4b98fe"
+    }
+  ],
+  "readme": "# 套色陷印 · Ink Trapping\n\n在字芯和描边的交界补一条反差细线。自动看邻近填色的亮度选择深线或浅线，防止相近的颜色粘在一起。\n\n适合渐变配色、低对比素材、细明朝体。保留现有描边，建议第一层描边不小于字高 3%。原样式反差强时，降低陷印量即可。没有描边时不改变字形。\n\n## 使用方式\n\n在工程或所选歌词行上添加图效果。沿用宿主排版与扫色时序，直接读取当前行的预乘颜色，无需背景采样。建议先预览最密的一句，再决定是否提高强度。\n\n| 调整项 | 默认值及范围 | 调法 |\n| --- | --- | --- |\n| 陷印宽度 | 1.85（0.85～3.8） | 从字芯向描边方向扩张，最多到原描边的外缘。 |\n| 陷印量 | 0.85（0～1） | 控制暗线和明线强度，密字从一半起调。 |\n| 暗线色 | #20142F | 当周围是亮笔画时，暗线整理字边。 |\n| 明线色 | #FFF0E0 | 暗字会从明线取得亮度反差。 |\n\nMakoKara Official · MIT · MKFX SDK 2.10.0\n"
+}

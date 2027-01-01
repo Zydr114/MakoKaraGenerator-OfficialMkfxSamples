@@ -1,0 +1,40 @@
+// Sumi · Tesserae
+#include <mako/math>
+uniform shader original;
+uniform shader face;
+uniform float pitch;
+uniform float joint;
+layout(color) uniform float4 mortar;
+uniform float facet;
+uniform float2 canvas;
+
+// The mask modulates color only. Keep the antialiased edge alpha intact.
+half4 grade(float4 source, float3 target, float mask) {
+    float3 result = mix(source.rgb, source.a * clamp(target, 0.0, 1.0), clamp(mask, 0.0, 1.0));
+    return half4(result, source.a);
+}
+
+// Deterministic paper registration. No new random phase on seek.
+float paper(float2 ij) {
+    float3 p = fract(ij.xyx * float3(.1031,.1030,.0973));
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float3 ink = base.rgb / max(0.0001, base.a);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float f = face.eval(p).a;
+    if (f < .001) return half4(base);
+    float2 q = mako.lineLocal/(pitch*s);
+    float2 u = fract(q);
+    float2 d = min(u,1.-u)*(pitch*s);
+    float bevel = min(d.x,d.y);
+    float seam = 1.-smoothstep(.5*joint*s-.45,.5*joint*s+.45,bevel);
+    float tilt = paper(floor(q));
+    float glint = 1.-smoothstep(.02,.29,abs(u.x+u.y-.68-tilt*.67));
+    float3 glaze = mix(ink*(.75+.33*tilt),float3(1.),glint*.34);
+    float3 faceColor = mix(glaze,mortar.rgb,seam*mortar.a);
+    return grade(base,faceColor,f*facet);
+}

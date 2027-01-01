@@ -1,0 +1,92 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.voice-nishiki",
+  "name": "金线过墨",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/VoiceNishiki.cs",
+      "role": "csharp",
+      "sha256": "9a03de55ebe8354cc65ca1f6bca1e8c7855d490fc3384dcd1a54fd702583b0f2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "d66043ac67de580c1ff3b79709f00ea645fb8d1e549098d9b4a81fa7978647ce"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "gold",
+      "type": "color",
+      "label": "嵌线颜色",
+      "default": {
+        "r": 1.0,
+        "g": 0.792,
+        "b": 0.329,
+        "a": 1
+      }
+    },
+    {
+      "id": "weight",
+      "label": "线宽占比",
+      "type": "number",
+      "default": 0.059,
+      "min": 0.012,
+      "max": 0.105
+    },
+    {
+      "id": "mix",
+      "label": "线条浓度",
+      "type": "number",
+      "default": 0.94,
+      "min": 0.3,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "voice-nishiki",
+      "kind": "controller",
+      "name": "金线过墨",
+      "entryType": "VoiceNishiki",
+      "parameters": [
+        "gold",
+        "weight",
+        "mix"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "ink",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "sweep.ink",
+    "geometry.outline",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

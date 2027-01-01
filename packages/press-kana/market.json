@@ -1,0 +1,32 @@
+{
+  "slug": "press-kana",
+  "packageId": "mako.press-kana",
+  "title": "注音薄衬",
+  "subtitle": "Kana Mat",
+  "summary": "从含注音和不含注音的两张字模中取差，只给小字补一层薄衬，并提亮过暗的字芯。正文维持原来的配色与粗细。",
+  "category": "graph",
+  "tags": [
+    "注音",
+    "小字",
+    "辨识度"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "ruby"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "日语练唱",
+    "拼音注释",
+    "高亮外景"
+  ],
+  "verifiedAt": "2027-01-01"
+}

@@ -1,0 +1,121 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-scroll-edge",
+  "name": "展卷边",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:556565e08b294fd33740d23f5f6c8ba8effea17a9fa0c2cc0865dc08bdd9e34b",
+  "archiveSizeBytes": 4705,
+  "archiveSha256": "3e8de7af3741a3296e98487fa2f677b7b9d4e5eda1f21731496f8941af85724c",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-scroll-edge",
+      "kind": "controller",
+      "name": "展卷边",
+      "entryType": "SumiScrollEdge",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pinch",
+        "length",
+        "pad",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "mesh",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.53,
+      "id": "pinch",
+      "label": "卷曲强度",
+      "max": 0.87,
+      "min": 0.18,
+      "type": "number"
+    },
+    {
+      "default": 0.37,
+      "id": "length",
+      "label": "过渡宽度",
+      "max": 0.56,
+      "min": 0.16,
+      "type": "number"
+    },
+    {
+      "default": 52,
+      "id": "pad",
+      "label": "样式留边",
+      "max": 180,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 610,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 450,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1336,
+      "sha256": "4d9cf52ba21ebb9a09d91dc86d98453b2c9fddaac3b095bdd892031df9f68245"
+    },
+    {
+      "path": "src/SumiScrollEdge.cs",
+      "role": "csharp",
+      "sizeBytes": 7762,
+      "sha256": "c3174bdf636c0c14d387f48c23199f9b6acb6eb40d89f4304fdac22febbfb24d"
+    }
+  ],
+  "readme": "# 展卷边 · Scroll Edge\n\n从首字起铺开柔软纸卷。行首已经平展，行尾仍有轻卷的厚度，收卷时折边移向另一端。\n\n以折边为界将字面细分为多条相连的窄带。每条都用相邻端点计算斜率，卷内字距压缩、外侧保持原宽，折面越偏离正面，明度越轻。\n\n## 适合用在和风乐器、长句片尾\n\n用在有提前揭示的宽行效果最完整。若字幕密度高，降低卷曲强度即可让更多文字同时可读。\n\n## 调节\n\n- **卷曲强度**（0.53）　压缩卷中尚未摊开的部分。\n- **过渡宽度**（0.37）　折边到平坦纸面所占行宽的比例。\n- **样式留边**（52px）　厚描边或投影超出字身时可增加采样留白。\n- **显现时长**（610ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（450ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「展卷边」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。使用 SDK 2.10 留边切片临时接管字面。演唱稳定后归还给宿主。避免与另一款申请本体替换的效果叠加，描边、投影和辉光特别宽时请增加样式留边。\n"
+}

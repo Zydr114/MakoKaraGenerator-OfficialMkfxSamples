@@ -1,0 +1,32 @@
+{
+  "slug": "press-crayon",
+  "packageId": "mako.press-crayon",
+  "title": "蜡笔侧锋",
+  "subtitle": "Side of a Crayon",
+  "summary": "宽阔的斜擦里保留细碎纸齿。重叠两次的地方颜色更实，笔触断开处仍透出原字的亮度。",
+  "category": "graph",
+  "tags": [
+    "手绘",
+    "蜡笔",
+    "笔触"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "ink"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "绘本风",
+    "成长主题",
+    "校园民谣"
+  ],
+  "verifiedAt": "2027-01-01"
+}

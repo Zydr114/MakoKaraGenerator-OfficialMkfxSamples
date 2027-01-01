@@ -1,0 +1,139 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-return",
+  "name": "换行回钩",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:548550c4b02fc8ddfbb7baae8f09cd7c9d101f9d90e897e92097d6c8ec576715",
+  "archiveSizeBytes": 5161,
+  "archiveSha256": "3040e1f56d76f175455bbf34a71ba8e6ffcde76441fc366e840beb5e5984fbf2",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "line.affine",
+    "visuals.segments"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-return",
+      "kind": "controller",
+      "name": "换行回钩",
+      "entryType": "SumiReturn",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "length",
+        "step",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "line-move",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "line.affine"
+          ]
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.63,
+      "id": "length",
+      "label": "拖尾比例",
+      "max": 0.92,
+      "min": 0.28,
+      "type": "number"
+    },
+    {
+      "default": 0.105,
+      "id": "step",
+      "label": "换行位移",
+      "max": 0.24,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.044,
+      "id": "width",
+      "label": "线宽",
+      "max": 0.062,
+      "min": 0.009,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.93,
+        "g": 0.91,
+        "r": 0.57
+      },
+      "id": "mark",
+      "label": "装饰色",
+      "type": "color"
+    },
+    {
+      "default": 500,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 520,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1442,
+      "sha256": "3f97f2b1ed1366c3e2a77d27d4bc080442da7c94b228bf74b4e3f5c157998dc8"
+    },
+    {
+      "path": "src/SumiReturn.cs",
+      "role": "csharp",
+      "sizeBytes": 9863,
+      "sha256": "9bd6843dff8f31cb35d2ee49e546bb079ec5106a0d276050d3bd9c72c962f42c"
+    }
+  ],
+  "readme": "# 换行回钩 · Carriage Return\n\n行尾收笔时，一段细弯线在行间把视线交给下一句。单行则只在左缘落下一枚回钩。\n\n从实际同行分支里寻找仍可见的下一行。只有留白足够时才安排交接弯线，直线段走在两行之间，尽量避开新句的注音。\n\n## 适合用在双行接唱、长篇叙事\n\n建议工程或分支挂载。行距过紧时会自动退回边钩。多声部最好分支挂载，避免将不同歌词当作接句。\n\n## 调节\n\n- **拖尾比例**（0.63）　交接轨迹同时可见的部分。\n- **换行位移**（0.105）　换行时旧句回收、新句就位的距离相对字高的比例。\n- **线宽**（0.044）　以当前行墨迹高度为单位。缩小输出时至少保留一像素。\n- **装饰色**（#91e8ed）　只影响短暂的辅助图形，透明度可用来减弱存在感。\n- **显现时长**（500ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（520ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「换行回钩」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。只在同分支的两行间绘制回钩。描画以最终行框为参考，放在字后并在稳定期消失。行边距太窄时可降低装饰色的不透明度。\n"
+}

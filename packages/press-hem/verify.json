@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "ember",
+    "font": "embedded",
+    "audioAnalysis": "none",
+    "fontSizePx": 78
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "press-hem",
+      "mount": "instance",
+      "binding": "project",
+      "preview": {
+        "background": "ember",
+        "startMs": 1850,
+        "durationMs": 3850,
+        "coverMs": 3470
+      },
+      "overrides": {},
+      "timesMs": [
+        2260,
+        3050,
+        3470,
+        3520,
+        4410,
+        4810
+      ]
+    }
+  ]
+}

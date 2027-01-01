@@ -1,0 +1,34 @@
+{
+  "slug": "cue-turn",
+  "packageId": "mako.cue-turn",
+  "title": "重唱书签",
+  "subtitle": "Reprise",
+  "summary": "在行下标明同一句是第几次出现。书签旁的标记数显示总次数，轮到的那颗在起唱前伸展成短横。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "副歌",
+    "反复",
+    "标记"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "多轮反复",
+    "副歌排练",
+    "对唱应答"
+  ],
+  "verifiedAt": "2027-01-01"
+}

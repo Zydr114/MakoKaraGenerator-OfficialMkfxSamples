@@ -1,0 +1,29 @@
+uniform shader ink;
+uniform float openT;
+uniform float4 boxPx;
+uniform float early;
+uniform float bend;
+uniform float density;
+layout(color) uniform float4 tintInk;
+// 过渡期间对整行做一次局部合成。提前唱到的行左端先清晰。
+half4 main(float2 p) {
+    float2 uv = clamp((p - boxPx.xy) / max(float2(1.0), boxPx.zw), 0.0, 1.0);
+    float t = openT + (1.0 - openT) * early * (1.0 - smoothstep(0.08, 0.56, uv.x));
+    if (t >= 0.999) return ink.eval(p);
+    if (t <= 0.0001) return half4(0.0);
+    float x = uv.x + .09 * (uv.y - .5) + .22 * (uv.y - .5) * (uv.y - .5);
+    float travel = t + .32 * t * (1.0 - t);
+    float gap = (x - (1.46 * travel - .21)) * max(1.0, boxPx.z / max(1.0, boxPx.w));
+    float stack = smoothstep(-.01, .18, gap);
+    float crease = 1.0 - smoothstep(0.0, .21, abs(gap - .05));
+    // 对很短的行也确保折边在最后一帧前完全消失。上缘仅轻折射，保住假名。
+    float clearFilm = 1.0 - smoothstep(.78, .995, t);
+    crease *= clearFilm;
+    stack *= clearFilm;
+    float dy = min(12.0, bend * boxPx.w) * crease * (.5 + .5 * smoothstep(.0, .32, uv.y));
+    half4 src = ink.eval(p + float2(.37, .89) * dy);
+    float amount = min(1.0, density * tintInk.a * (.63 * stack + 1.17 * crease));
+    half3 rgb = mix(src.rgb, half3(tintInk.rgb) * src.a, half(amount));
+    float alpha = (1.0 - stack * .455) * smoothstep(.0, .235, t);
+    return half4(rgb, src.a) * half(alpha);
+}

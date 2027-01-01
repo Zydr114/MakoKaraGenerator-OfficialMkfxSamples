@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-carbon",
+  "name": "复写压痕",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "c5f8418283e0da3ef47e6373464071052418b0dfb3f9bfeb3a04c1c5e79ae78c"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "f7ae8faba05e55add790837f84ebf08f48f3d0c42185679d7f3f95f57ddd8b2f"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "7a7c452397eb38096fc23ca3a2a51f3da679d9ecf56dc0dcd2904b507591d483"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ab222e2323811469b0d7678d31a888ce50b5a6521fb3af96db082da38693781a"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "drag",
+      "type": "number",
+      "label": "拖纸距离",
+      "default": 9,
+      "min": 3,
+      "max": 18
+    },
+    {
+      "id": "tooth",
+      "type": "number",
+      "label": "纸纤维高度",
+      "default": 1.9,
+      "min": 1,
+      "max": 3.5
+    },
+    {
+      "id": "carbon",
+      "type": "color",
+      "label": "复写颜料",
+      "default": {
+        "r": 0.20392,
+        "g": 0.23137,
+        "b": 0.47059,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "pressure",
+      "type": "number",
+      "label": "复写压力",
+      "default": 0.79,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-carbon",
+      "kind": "graph",
+      "name": "复写压痕",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "drag",
+        "tooth",
+        "carbon",
+        "pressure"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

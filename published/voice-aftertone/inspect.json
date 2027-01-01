@@ -1,0 +1,98 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.voice-aftertone",
+  "name": "沉入纸背",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:33062dc024b7fce3b17331438a2f577fca900ca5f3d82bcc4c1a4d8715e12f2a",
+  "archiveSizeBytes": 2079,
+  "archiveSha256": "4b8eaf0b49c438c6b7e2cd035aa7579dd7dfd5b86f8a0fdf78b48c381b9d32d0",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "token.affine",
+    "token.opacity"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "voice-aftertone",
+      "kind": "controller",
+      "name": "沉入纸背",
+      "entryType": "VoiceAftertone",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "scale",
+        "opacity",
+        "wait"
+      ],
+      "outputs": [
+        {
+          "id": "move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        },
+        {
+          "id": "dim",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.89,
+      "id": "scale",
+      "label": "尾注大小",
+      "max": 0.98,
+      "min": 0.72,
+      "type": "number"
+    },
+    {
+      "default": 0.78,
+      "id": "opacity",
+      "label": "余字亮度",
+      "max": 1,
+      "min": 0.45,
+      "type": "number"
+    },
+    {
+      "default": 110,
+      "id": "wait",
+      "label": "保留时长",
+      "max": 500,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 534,
+      "sha256": "0289cee82b44a930b9889866daf3ef130b339b90c1c682e8a833095dcd611596"
+    },
+    {
+      "path": "src/VoiceAftertone.cs",
+      "role": "csharp",
+      "sizeBytes": 1529,
+      "sha256": "704b04e3d99d1a462d0846c2c5a925ebba42b825b6b780fd7ee7f638b4f4e484"
+    }
+  ],
+  "readme": "# 沉入纸背\n\n唱完的文字缓慢缩成小一号的尾注，仍留在原字位。视线自然移到后半句，便于阅读密集长行。\n\n适合叙事歌、快速说唱。收缩中心贴近基线。与纯色描边搭配，疲劳时把余字亮度调高。\n\n## 调节建议\n\n- **尾注大小**　保留原大小的比例，注音一起缩放。\n- **余字亮度**　乘在字族当前不透明度上。\n- **保留时长**　唱完后保留一小段供回看。\n\n使用原工程时间。建议挂在歌词分支或所选行上。\n"
+}

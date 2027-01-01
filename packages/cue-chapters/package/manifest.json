@@ -1,0 +1,131 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cue-chapters",
+  "name": "连句页码",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CueChapters.cs",
+      "role": "csharp",
+      "sha256": "762ac65a4df0e6c3f6a68ca3956dde2f2b9e41ae5507e83ee706b8b728747190"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "4844d9ff4fc165ed1019024445214baacdda38e4eb9212203bdb1de412d1a54d"
+    },
+    {
+      "path": "assets/mark.svg",
+      "role": "svg",
+      "sha256": "2c0aa6da74b180cc3fdf5995d505731bec542a4ed864985767217be9c164c2c1"
+    },
+    {
+      "path": "resources/mark.json",
+      "role": "svgResource",
+      "sha256": "15e33e2d7ab018ed8ff7987dbbd93a976e598b1e5a52736d7e18206f97963be8"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "rest",
+      "type": "number",
+      "label": "另起一段的空隙",
+      "default": 720,
+      "min": 220,
+      "max": 2500,
+      "unit": "ms"
+    },
+    {
+      "id": "size",
+      "type": "number",
+      "label": "页签宽度",
+      "default": 27,
+      "min": 17,
+      "max": 36,
+      "unit": "%"
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "下沿留白",
+      "default": 35,
+      "min": 14,
+      "max": 65,
+      "unit": "%"
+    },
+    {
+      "id": "ink",
+      "type": "color",
+      "label": "提示色",
+      "default": {
+        "r": 0.914,
+        "g": 0.824,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "density",
+      "type": "number",
+      "label": "提示浓度",
+      "default": 95,
+      "min": 10,
+      "max": 100,
+      "unit": "%"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cue-chapters",
+      "kind": "controller",
+      "name": "连句页码",
+      "entryType": "CueChapters",
+      "parameters": [
+        "rest",
+        "size",
+        "gap",
+        "ink",
+        "density"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "bars",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "signs",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "visuals.segments",
+    "visuals.paths",
+    "resources.svg.vector"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

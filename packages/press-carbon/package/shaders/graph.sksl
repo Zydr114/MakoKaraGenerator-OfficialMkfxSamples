@@ -1,0 +1,37 @@
+// Sumi · Carbon Copy
+#include <mako/math>
+uniform shader original;
+uniform float drag;
+uniform float tooth;
+layout(color) uniform float4 carbon;
+uniform float pressure;
+uniform float2 canvas;
+
+// Add a backing with no change to opaque ink.
+half4 below(float4 source, float4 tint, float mask) {
+    float cover = clamp(mask * tint.a, 0.0, 1.0) * (1.0 - source.a);
+    return half4(source.rgb + cover * tint.rgb, source.a + cover);
+}
+
+// Deterministic paper registration. No new random phase on seek.
+float paper(float2 ij) {
+    float3 p = fract(ij.xyx * float3(.1031,.1030,.0973));
+    p += dot(p, p.yzx + 33.33);
+    return fract((p.x + p.y) * p.z);
+}
+
+half4 main(float2 p) {
+    float4 base = original.eval(p);
+    float s = clamp(canvas.y / 720.0, 0.5, 2.5);
+    float2 q = mako.lineLocal/s;
+    float2 patch = floor(float2(q.x/13.,q.y/tooth));
+    float toothMask = paper(patch);
+    float reach = drag*s*(.23+.77*toothMask);
+    float2 dir = float2(.97,.18)*reach;
+    float nearInk = original.eval(p-dir*.44).a;
+    float ghost = original.eval(p-dir).a;
+    float touch = original.eval(p-dir*.18).a;
+    float grain = paper(floor(q/float2(2.1,1.3)));
+    float impression = max(touch*.54,max(nearInk*.93,ghost*.61)*toothMask);
+    return below(base,carbon,max(0.,impression-base.a)*pressure*(.61+.39*grain));
+}

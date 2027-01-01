@@ -1,0 +1,28 @@
+{
+  "title": "连音弓",
+  "subtitle": "Portamento",
+  "slug": "voice-portamento",
+  "packageId": "mako.voice-portamento",
+  "summary": "提前托住下一个音，唱过的字慢半拍落回基线。连续的长音中间留一段平稳的悬停。",
+  "category": "controller",
+  "tags": [
+    "连奏",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "弦乐副歌",
+    "长句独白"
+  ],
+  "verifiedAt": "2027-01-01"
+}

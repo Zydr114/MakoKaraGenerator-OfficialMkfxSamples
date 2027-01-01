@@ -1,0 +1,32 @@
+{
+  "slug": "type-bowstring",
+  "packageId": "mako.type-bowstring",
+  "title": "弦月归平",
+  "subtitle": "Bowstring",
+  "summary": "整行排成一弯浅弧，沿各自的切线回到水平。散场时弦的两端先松开。",
+  "category": "controller",
+  "tags": [
+    "换句",
+    "抒情片尾",
+    "夜景 MV"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "wave",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "抒情片尾",
+    "夜景 MV"
+  ],
+  "verifiedAt": "2027-01-01"
+}

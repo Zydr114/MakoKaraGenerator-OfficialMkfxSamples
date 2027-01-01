@@ -1,0 +1,121 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.type-split-flap",
+  "name": "候车翻牌",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:80ed9d91c536f16612545b426de2869b1805d4d8813fa23027545984f3309dc7",
+  "archiveSizeBytes": 4598,
+  "archiveSha256": "a3a8e8064e2f1dca4df42acaed8664537fca790f4a7decece5600ffbb731c97c",
+  "lineExitDurationUs": 720000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "visuals.textSurface",
+    "visuals.replacement"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "type-split-flap",
+      "kind": "controller",
+      "name": "候车翻牌",
+      "entryType": "SumiSplitFlap",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "lag",
+        "offset",
+        "pad",
+        "enterMs",
+        "exitMs"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "mesh",
+          "kind": "VisualTransform",
+          "target": "line",
+          "requires": [
+            "visuals.textSurface",
+            "visuals.replacement"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.16,
+      "id": "lag",
+      "label": "上下片时差",
+      "max": 0.35,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 0.15,
+      "id": "offset",
+      "label": "翻牌斜量",
+      "max": 0.4,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 52,
+      "id": "pad",
+      "label": "样式留边",
+      "max": 180,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 490,
+      "id": "enterMs",
+      "label": "显现时长",
+      "max": 1100,
+      "min": 120,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 375,
+      "id": "exitMs",
+      "label": "收尾时长",
+      "max": 720,
+      "min": 0,
+      "type": "number",
+      "unit": "ms"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1323,
+      "sha256": "9832b10906a412ba9df2d7cedba95d64dd7abecd4b49443edf2123b7ab3a1937"
+    },
+    {
+      "path": "src/SumiSplitFlap.cs",
+      "role": "csharp",
+      "sizeBytes": 7232,
+      "sha256": "4768208a50695be896a98a244baac72600b6a5d4fac6dbb19aadab30db91369b"
+    }
+  ],
+  "readme": "# 候车翻牌 · Split Flap\n\n仿候车厅翻牌，字行上下两半围绕同一根水平轴先后打开。末字唱完，近轴的一折抢先叠起。\n\n上片先把读音带到位，下片像有一点惯性，比上片晚锁定。两片只绕中线展开，竖向运动留在原有字高里。\n\n## 适合用在列车主题、节拍切镜\n\n用于拍点分明的剪辑。短歌词和歌词卡可适当加长两片之间的空隙，密集段落宜收小。\n\n## 调节\n\n- **上下片时差**（0.16）　上下片展开相差的时间比例。\n- **翻牌斜量**（0.15）　折叠时的微小水平斜量，用来表现纸片厚度。\n- **样式留边**（52px）　厚描边或投影超出字身时可增加采样留白。\n- **显现时长**（490ms）　从装载时刻计算。短句自动压缩，当前要唱的字优先显现。\n- **收尾时长**（375ms）　旧句隐藏后保留的动作。连续同位换句会让位，调至 0 可硬切。\n\n## 组合与限制\n\n以工程、分支或完整行挂载「候车翻牌」。不改变歌词时间、排版或扫色来源。建议每层歌词只挂一个入退场效果。使用 SDK 2.10 留边切片临时接管字面。演唱稳定后归还给宿主。避免与另一款申请本体替换的效果叠加，描边、投影和辉光特别宽时请增加样式留边。\n"
+}

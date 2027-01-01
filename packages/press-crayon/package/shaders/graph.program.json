@@ -1,0 +1,37 @@
+{
+  "programVersion": 1,
+  "source": "shaders/graph.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    {
+      "name": "slant",
+      "type": "float"
+    },
+    {
+      "name": "tooth",
+      "type": "float"
+    },
+    {
+      "name": "wax",
+      "type": "color"
+    },
+    {
+      "name": "pressure",
+      "type": "float"
+    },
+    {
+      "name": "canvas",
+      "type": "float2"
+    }
+  ],
+  "children": [
+    {
+      "name": "original",
+      "type": "color"
+    },
+    {
+      "name": "face",
+      "type": "coverage"
+    }
+  ]
+}

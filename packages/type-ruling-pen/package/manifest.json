@@ -1,0 +1,147 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-ruling-pen",
+  "name": "鸭嘴笔",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiRulingPen.cs",
+      "role": "csharp",
+      "sha256": "6b4a35537b35ee43a5ab8f8e6990dbe69370a7e7a3fd3312125503e3156e273d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "3fffe2a2ada21dda4e66f84808661e7e526a76bc4d00611fef20a704c48a6538"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "trail",
+      "type": "number",
+      "label": "拖尾长度",
+      "default": 0.44,
+      "min": 0.17,
+      "max": 0.74
+    },
+    {
+      "id": "gap",
+      "type": "number",
+      "label": "笔尖离字",
+      "default": 0.12,
+      "min": 0.04,
+      "max": 0.32
+    },
+    {
+      "id": "width",
+      "type": "number",
+      "label": "线宽",
+      "default": 0.056,
+      "min": 0.009,
+      "max": 0.062
+    },
+    {
+      "id": "mark",
+      "type": "color",
+      "label": "装饰色",
+      "default": {
+        "r": 0.99,
+        "g": 0.6,
+        "b": 0.39,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 497,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 374,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-ruling-pen",
+      "kind": "controller",
+      "name": "鸭嘴笔",
+      "entryType": "SumiRulingPen",
+      "parameters": [
+        "trail",
+        "gap",
+        "width",
+        "mark",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-move",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "family-shade",
+          "kind": "StyleModulation",
+          "target": "tokenFamily",
+          "requires": [
+            "token.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "marks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.segments"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "token.affine",
+    "token.opacity",
+    "visuals.segments"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

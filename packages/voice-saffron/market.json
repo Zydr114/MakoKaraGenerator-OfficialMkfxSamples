@@ -1,0 +1,28 @@
+{
+  "title": "荧线摘录",
+  "subtitle": "Saffron",
+  "slug": "voice-saffron",
+  "packageId": "mako.voice-saffron",
+  "summary": "宽头记号笔从字脚掠过，留下低矮而略有斜度的笔迹。每段墨色的增长都由宿主扫字场裁切。",
+  "category": "controller",
+  "tags": [
+    "记号笔",
+    "逐字演唱",
+    "透明输出"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "口语歌词",
+    "轻快片尾"
+  ],
+  "verifiedAt": "2027-01-01"
+}

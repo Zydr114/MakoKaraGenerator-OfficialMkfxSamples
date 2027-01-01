@@ -1,0 +1,30 @@
+{
+  "slug": "press-laminate",
+  "packageId": "mako.press-laminate",
+  "title": "层压招牌",
+  "subtitle": "Laminated Sign",
+  "summary": "三层硬质板从字底依次露出，细亮线夹在两色侧面之间。借老式商店招牌的厚度衬住旋律。",
+  "category": "graph",
+  "tags": [
+    "招牌",
+    "夹色",
+    "立体"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "昭和流行",
+    "片头曲",
+    "复古广告"
+  ],
+  "verifiedAt": "2027-01-01"
+}

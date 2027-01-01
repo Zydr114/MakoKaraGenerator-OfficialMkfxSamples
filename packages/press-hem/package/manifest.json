@@ -1,0 +1,106 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.press-hem",
+  "name": "毡边锁线",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/graph.graph.json",
+      "role": "graph",
+      "sha256": "4808de6434cbacd1b4ead66e688b96a850f77556b7702e89265a30a65d19ed81"
+    },
+    {
+      "path": "shaders/graph.program.json",
+      "role": "shaderProgram",
+      "sha256": "948efcb20d93600879acfbbdc76687fa72ab790217d53feb66240c783a32fccb"
+    },
+    {
+      "path": "shaders/graph.sksl",
+      "role": "shader",
+      "sha256": "e5d416fbcdcb3297c5b25f48189d4233491c0d96307b9b054fd1942d122e3c0d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "999a17bbe0a2b2850b81b36418d9b972550d553b53f8d58e785556a55ebb8117"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "stitch",
+      "type": "number",
+      "label": "针距",
+      "default": 8.8,
+      "min": 6,
+      "max": 18
+    },
+    {
+      "id": "lengthPx",
+      "type": "number",
+      "label": "针线外沿",
+      "default": 2.9,
+      "min": 1.2,
+      "max": 7
+    },
+    {
+      "id": "thread",
+      "type": "color",
+      "label": "线色",
+      "default": {
+        "r": 1.0,
+        "g": 0.87059,
+        "b": 0.66667,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "load",
+      "type": "number",
+      "label": "针线浓度",
+      "default": 0.59,
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "exports": [
+    {
+      "id": "press-hem",
+      "kind": "graph",
+      "name": "毡边锁线",
+      "graph": "graphs/graph.graph.json",
+      "parameters": [
+        "stitch",
+        "lengthPx",
+        "thread",
+        "load"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "shader.stdlib.v1",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

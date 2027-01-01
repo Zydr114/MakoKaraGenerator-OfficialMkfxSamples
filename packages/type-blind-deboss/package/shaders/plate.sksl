@@ -1,0 +1,25 @@
+uniform shader ink;
+uniform float openT;
+uniform float4 boxPx;
+uniform float early;
+uniform float radius;
+layout(color) uniform float4 faceInk;
+layout(color) uniform float4 shadeInk;
+// 过渡期间对整行做一次局部合成。提前唱到的行左端先清晰。
+half4 main(float2 p) {
+    float2 uv = clamp((p - boxPx.xy) / max(float2(1.0), boxPx.zw), 0.0, 1.0);
+    float t = openT + (1.0 - openT) * early * (1.0 - smoothstep(0.08, 0.56, uv.x));
+    if (t >= 0.999) return ink.eval(p);
+    if (t <= 0.0001) return half4(0.0);
+    float2 off = float2(.62, .79) * clamp(radius * boxPx.w, 1.0, 6.0);
+    half4 original = ink.eval(p);
+    float4 a = float4(ink.eval(p + off)), b = float4(ink.eval(p - off));
+    float slope = (a.a - b.a) * .58 + dot(a.rgb - b.rgb, float3(.20, .60, .20)) * .72;
+    float4 tone = mix(shadeInk, faceInk, smoothstep(-.13, .13, slope));
+    float amount = min(1.0, abs(slope) * 1.28) * tone.a;
+    float stamp = smoothstep(.0, .22, t);
+    // 透明底和浅底都保留一层薄墨，不让压痕阶段的短笔画完全断开。
+    float reveal = .18 * smoothstep(.0, .205, t) + .82 * smoothstep(.135, .654, t);
+    half4 relief = half4(tone.rgb * amount, amount);
+    return mix(relief, original, half(reveal)) * half(stamp);
+}

@@ -1,0 +1,163 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-print-screen",
+  "name": "斜网显字",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiPrintScreen.cs",
+      "role": "csharp",
+      "sha256": "a20ad3e02604faa3e6861013221278b2d0caa153952b697098bf7932ac49f27d"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "58ec5256d2ac8e193f18fb777679aa3794c3c43811be757e468af4413542eb74"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sha256": "76cc1bb90679b68859e478070ae26456b029330d2a094535741f4a1e82ffc3ee"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sha256": "bd5b38217a86294c7a1835a2dbafff5ed758944f9cb9e824adcb5115c1a3e834"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sha256": "6307b1e1fd91b955898ce84ce6cada633dc81eac2313a66b39b9639f9596df6e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "pitch",
+      "type": "number",
+      "label": "网距",
+      "default": 0.108,
+      "min": 0.045,
+      "max": 0.19
+    },
+    {
+      "id": "slope",
+      "type": "number",
+      "label": "斜网角",
+      "default": 25,
+      "min": 0,
+      "max": 60,
+      "unit": "°"
+    },
+    {
+      "id": "retained",
+      "type": "number",
+      "label": "底墨",
+      "default": 0.295,
+      "min": 0,
+      "max": 0.6
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 540,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 329,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-print-screen",
+      "kind": "controller",
+      "name": "斜网显字",
+      "entryType": "SumiPrintScreen",
+      "parameters": [
+        "pitch",
+        "slope",
+        "retained",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "type-print-screen-plate",
+      "name": "斜网显字 · 定格印版",
+      "kind": "graph",
+      "graph": "graphs/plate.graph.json",
+      "parameters": [
+        "pitch",
+        "slope",
+        "retained"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}

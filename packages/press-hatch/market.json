@@ -1,0 +1,32 @@
+{
+  "slug": "press-hatch",
+  "packageId": "mako.press-hatch",
+  "title": "网版排线",
+  "subtitle": "Screened Shadow",
+  "summary": "把投影拆成等距斜线，透出镜头本身的颜色和纹理。靠字的位置留一层实墨，让排线与细小假名分开。",
+  "category": "graph",
+  "tags": [
+    "版画",
+    "排线",
+    "实墨"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "乐队插画",
+    "动漫短片",
+    "黑白漫画"
+  ],
+  "verifiedAt": "2027-01-01"
+}

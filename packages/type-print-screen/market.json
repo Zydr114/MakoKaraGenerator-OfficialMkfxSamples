@@ -1,0 +1,32 @@
+{
+  "slug": "type-print-screen",
+  "packageId": "mako.type-print-screen",
+  "title": "斜网显字",
+  "subtitle": "Screen Proof",
+  "summary": "一行字先细如印刷网点，再在倾斜的网版上渐渐合成整块实色。",
+  "category": "hybrid",
+  "tags": [
+    "换句",
+    "漫画片头",
+    "轻快舞曲"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "halftone",
+    "dissolve"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "漫画片头",
+    "轻快舞曲"
+  ],
+  "verifiedAt": "2027-01-01"
+}

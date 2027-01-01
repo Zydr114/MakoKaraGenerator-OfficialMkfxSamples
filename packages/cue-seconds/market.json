@@ -1,0 +1,34 @@
+{
+  "slug": "cue-seconds",
+  "packageId": "mako.cue-seconds",
+  "title": "句尾秒签",
+  "subtitle": "Seconds Left",
+  "summary": "行尾显示这句还剩几秒。秒签旁只用一枚小数点大小的光标，走完一秒回到起点。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "倒计时",
+    "句尾",
+    "读秒"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "台词配唱",
+    "计时练习",
+    "超长音"
+  ],
+  "verifiedAt": "2027-01-01"
+}

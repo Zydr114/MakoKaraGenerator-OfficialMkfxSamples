@@ -1,0 +1,34 @@
+{
+  "slug": "cue-chapters",
+  "packageId": "mako.cue-chapters",
+  "title": "连句页码",
+  "subtitle": "Phrase Index",
+  "summary": "按句间空隙自动划分连唱段，在行下列出还要接唱几句。当前页下方划出句内时间进度，最后一页留有折角。",
+  "category": "controller",
+  "tags": [
+    "跟唱",
+    "段落",
+    "预读",
+    "连唱"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "geometry",
+    "slide"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "连续换行",
+    "副歌合唱",
+    "段落练习"
+  ],
+  "verifiedAt": "2027-01-01"
+}

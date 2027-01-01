@@ -1,0 +1,152 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.type-save-slot",
+  "name": "存档像素",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/SumiSaveSlot.cs",
+      "role": "csharp",
+      "sha256": "7f759e5fe28f34f9f2cefc35e4f5d197d01b068314919ee814b781ecc94d8be5"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6d1a1644b259eefb61b5a528cff0f41acac7c5f89a3d11c0f25494badff09eb6"
+    },
+    {
+      "path": "graphs/plate.graph.json",
+      "role": "graph",
+      "sha256": "c4abe7dd3396ff512e08d1ea9f2c1dd4b196d7b4b42ec17f350abd4dbdd85732"
+    },
+    {
+      "path": "shaders/plate.program.json",
+      "role": "shaderProgram",
+      "sha256": "c690c87547be4d08e51a1395fba81265dea404ba022f8fe84b6a4d0ab39ebae0"
+    },
+    {
+      "path": "shaders/plate.sksl",
+      "role": "shader",
+      "sha256": "7eb0538e8d82724f17bee07759af3f757d6b6eb175c5a46e66f12f0ab9bcaf3f"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "side",
+      "type": "number",
+      "label": "像素块尺寸",
+      "default": 0.117,
+      "min": 0.06,
+      "max": 0.24
+    },
+    {
+      "id": "ratio",
+      "type": "number",
+      "label": "像素覆盖",
+      "default": 0.76,
+      "min": 0.2,
+      "max": 1
+    },
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "显现时长",
+      "default": 553,
+      "min": 120,
+      "max": 1100,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "收尾时长",
+      "default": 303,
+      "min": 0,
+      "max": 720,
+      "unit": "ms"
+    }
+  ],
+  "exports": [
+    {
+      "id": "type-save-slot",
+      "kind": "controller",
+      "name": "存档像素",
+      "entryType": "SumiSaveSlot",
+      "parameters": [
+        "side",
+        "ratio",
+        "enterMs",
+        "exitMs"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "type-save-slot-plate",
+      "name": "存档像素 · 定格印版",
+      "kind": "graph",
+      "graph": "graphs/plate.graph.json",
+      "parameters": [
+        "side",
+        "ratio"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "plate",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 720000
+  },
+  "emitters": []
+}
