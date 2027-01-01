@@ -1,0 +1,138 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.cat-paw-beat-shadow",
+  "name": "猫爪背后虚影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:ad7e4ff86fd7f11ac7cb212977a9308cc5d8a9a407e859a4b39c5febd237eb52",
+  "archiveSizeBytes": 6169,
+  "archiveSha256": "324e479314583ec6c786e575030920ee5957c095c669d09b09896bac45c664f8",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.paths",
+    "resources.svg.vector",
+    "visuals.attachment",
+    "audio.rhythm"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "cat-paw-beat-shadow",
+      "kind": "controller",
+      "name": "猫爪背后虚影",
+      "entryType": "CatPawBeatShadow",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "shadowColor",
+        "shadowOpacity",
+        "pawScale",
+        "triggerMode",
+        "fallbackBpm"
+      ],
+      "outputs": [
+        {
+          "id": "pawShadows",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.86,
+        "g": 0.72,
+        "r": 0.96
+      },
+      "id": "shadowColor",
+      "label": "虚影颜色",
+      "type": "color"
+    },
+    {
+      "default": 0.68,
+      "id": "shadowOpacity",
+      "label": "虚影透明度",
+      "max": 1,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 1.22,
+      "id": "pawScale",
+      "label": "爪印尺寸",
+      "max": 2,
+      "min": 0.6,
+      "type": "number",
+      "unit": "×"
+    },
+    {
+      "default": "onsetAndBeat",
+      "id": "triggerMode",
+      "label": "触发模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "仅起唱点拍",
+          "value": "onset"
+        },
+        {
+          "label": "起唱与节拍共振",
+          "value": "onsetAndBeat"
+        }
+      ]
+    },
+    {
+      "default": 120,
+      "id": "fallbackBpm",
+      "label": "默认节拍速度",
+      "max": 200,
+      "min": 60,
+      "type": "number",
+      "unit": "BPM"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 773,
+      "sha256": "ae41e157797fec81fdf9149cdcc10231c10ddd361367a97a20f7f18d4fbd0e2e"
+    },
+    {
+      "path": "assets/cat-paw.svg",
+      "role": "svg",
+      "sizeBytes": 2717,
+      "sha256": "9666ff8fc02fb5be3cea601f2c0b927b31614ae5c17583cd4052c46fc91b98e5"
+    },
+    {
+      "path": "resources/cat-paw.json",
+      "role": "svgResource",
+      "sizeBytes": 225,
+      "sha256": "8f3c30a00784a0cb82444c9e55c03f1ce3d087a4e37b10924ba72c193e7b0751"
+    },
+    {
+      "path": "src/CatPawBeatShadow.cs",
+      "role": "csharp",
+      "sizeBytes": 9161,
+      "sha256": "1fabeaab6781ad6ffb4f27bed435c21b08702d77a921126ac97fdd5eef3d23d7"
+    }
+  ],
+  "readme": "# 猫爪背后虚影 · Cat Paw Beat Shadow\n\n面向 **MakoKaraGenerator SDK 2.10.0**（`sdk.api.2.10.r1`）创作的软萌节奏装饰控制器：\n\n- **纯背后层绘制**：通过 `VisualLayer.BehindText`（`OverlayLayer.BehindText`）与 `DrawAttachedVector` 将猫爪印精确锚定在每个字词的正背后，绝不遮挡前景字幕笔画。\n- **柔雾半透明肉垫**：矢量猫爪采用径向柔雾渐变构建 1 枚圆润掌心肉垫与 4 枚扇形小肉趾，自然呈现柔和虚影质感，普通背景与透明通道下均无硬边黑块。\n- **起唱按压与节拍共振**：起唱瞬间按压微弹并略微偏向左/右随机小倾角，随后缓缓扩散消散；支持仅起唱或叠加 `Audio.Rhythm` / `BeatClock` 强拍触发二次轻盈爪印。\n"
+}

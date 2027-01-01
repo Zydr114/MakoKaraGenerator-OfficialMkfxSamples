@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "classic-liquid-chrome",
+      "mount": "material",
+      "binding": "project",
+      "materialSlots": ["unsungFill", "sungFill", "stroke", "sungStroke"],
+      "preview": { "background": "midnight-silk" },
+      "overrides": {}
+    },
+    {
+      "name": "cool-studio-washi",
+      "exportId": "classic-liquid-chrome",
+      "mount": "material",
+      "binding": "project",
+      "layout": "single",
+      "background": "washi",
+      "materialSlots": ["unsungFill", "sungFill", "stroke", "sungStroke"],
+      "preview": { "background": "washi" },
+      "overrides": {
+        "retroSynthSky": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.classic-liquid-chrome",
+  "name": "经典流光镀铬",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:8a3885aaaf2bf657291c1d4fbf532c4098522433a9656d7702ce37128f537139",
+  "archiveSizeBytes": 5388,
+  "archiveSha256": "7c3cf3256e1dbdfb4e279c5ac57bc858015881eb38bc08fd8e699d2c33eaf73c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "classic-liquid-chrome",
+      "kind": "material",
+      "name": "经典流光镀铬",
+      "graph": "graphs/classic-liquid-chrome.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Unmasked",
+      "parameters": [
+        "retroSynthSky",
+        "skyColor",
+        "neonAccent",
+        "bevelDepth",
+        "liquidFlow",
+        "sweepBoost"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": true,
+      "id": "retroSynthSky",
+      "label": "复古蓝粉天际",
+      "type": "boolean"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.84,
+        "r": 0.34
+      },
+      "id": "skyColor",
+      "label": "天际冷蓝",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.72,
+        "g": 0.28,
+        "r": 1
+      },
+      "id": "neonAccent",
+      "label": "紫红高光",
+      "type": "color"
+    },
+    {
+      "default": 1.15,
+      "id": "bevelDepth",
+      "label": "倒角立体度",
+      "max": 2,
+      "min": 0.3,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "liquidFlow",
+      "label": "液态流光",
+      "max": 2,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.1,
+      "id": "sweepBoost",
+      "label": "已唱冲激",
+      "max": 1.8,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 921,
+      "sha256": "55c1b7bd222274e9925f0450120c972ff5fb55f84de870897ea3b633dff93dca"
+    },
+    {
+      "path": "graphs/classic-liquid-chrome.graph.json",
+      "role": "graph",
+      "sizeBytes": 1495,
+      "sha256": "e36a11863d69967277cfe72912cdda521fcd45a369b09a8fc38015d513dbaebc"
+    },
+    {
+      "path": "shaders/classic-liquid-chrome.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 434,
+      "sha256": "54f4c421ad4cf5cc292442b980c2e72c9d3a905d95459971f7a7b55da250bfd1"
+    },
+    {
+      "path": "shaders/classic-liquid-chrome.sksl",
+      "role": "shader",
+      "sizeBytes": 5943,
+      "sha256": "6e1b919373d9223f654eede4e2883c64dc6fadc8b6726f346314a999acef82e0"
+    }
+  ],
+  "readme": "# 经典流光镀铬（Classic Liquid Chrome）\n\n80 年代复古合成波与液态电镀铬金属文字材质。无需依赖背景媒体即可在普通、高亮及纯透明通道下稳定呈现镜面级电镀反光。\n\n## 核心特点\n\n- **SDF 立体倒角与液态球面**：基于 `mako.glyphDistance` 与 `mako.glyphNormal` 构建饱满的镜面倒角与水银表面微起伏，让金属地平线随笔画弯折。\n- **双色天际反射带**：默认「复古蓝粉天际」反射冷蓝天际、锐利深靛地平线与霓虹紫红地面映光；关闭开关可切换为干净冷冽的「冷银工作室」影棚金属质感。\n- **水银流光与唱字冲激**：沿 `mako.lineLocal` 持续流动的水银高光条带，配合未唱冷银至已唱高光冲激的明暗跃迁。\n- **100% 透明安全**：无背景采样依赖，覆盖 `fill` 与 `stroke` 全槽位，兼容透明导出与线性金属渐变兜底。\n"
+}

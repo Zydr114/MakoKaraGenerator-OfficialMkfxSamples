@@ -1,0 +1,144 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.inverse-grunge-patina",
+  "name": "反相斑驳做旧",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:c8b180d6b0fb3c8145caaae7b4dc84edb3d7c2b34dd37bf67f97ae29c467924e",
+  "archiveSizeBytes": 5037,
+  "archiveSha256": "25e437509707417bfe2ce52d1590340b2c886df074e31383d63b58a95c956e7c",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "inverse-grunge-patina",
+      "kind": "material",
+      "name": "反相斑驳做旧",
+      "graph": "graphs/inverse-grunge-patina.graph.json",
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "Masked",
+      "parameters": [
+        "baseColor",
+        "contrastColor",
+        "patinaAccent",
+        "patinaScale",
+        "edgeErosion",
+        "grainAmount",
+        "invertShift"
+      ],
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.15,
+        "g": 0.12,
+        "r": 0.11
+      },
+      "id": "baseColor",
+      "label": "主底色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.87,
+        "g": 0.93,
+        "r": 0.96
+      },
+      "id": "contrastColor",
+      "label": "反相斑点色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.24,
+        "g": 0.18,
+        "r": 0.78
+      },
+      "id": "patinaAccent",
+      "label": "氧化蚀痕色",
+      "type": "color"
+    },
+    {
+      "default": 1,
+      "id": "patinaScale",
+      "label": "斑驳尺度",
+      "max": 2.5,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.72,
+      "id": "edgeErosion",
+      "label": "边缘风化",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 0.65,
+      "id": "grainAmount",
+      "label": "颗粒肌理",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "invertShift",
+      "label": "扫字反相强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 831,
+      "sha256": "ec12e9e591aacf67a3828448b88cdc21bc5d6269f486b87f71b66cf024658198"
+    },
+    {
+      "path": "graphs/inverse-grunge-patina.graph.json",
+      "role": "graph",
+      "sizeBytes": 2089,
+      "sha256": "6b171225b0354eafc8cdc6033a0193ea082f4024d34f1e3f6e07455007a97fd3"
+    },
+    {
+      "path": "shaders/inverse-grunge-patina.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 540,
+      "sha256": "bec9c1fd4a5dac0021ab24de0f2e86fda8475fe9b97daf5eb60f19692da235eb"
+    },
+    {
+      "path": "shaders/inverse-grunge-patina.sksl",
+      "role": "shader",
+      "sizeBytes": 4858,
+      "sha256": "739e598a1498be3b340a0a8cdf05cad8c3d31d8a3dbf1b287e32bb7fd4f48620"
+    }
+  ],
+  "readme": "# 反相斑驳做旧（Inverse Grunge Patina）\n\n暗房反相斑驳做旧与蚀刻颗粒文字材质。结合多尺度分形 FBM 噪声、Voronoi 细胞裂纹飞溅点及字形距离场边缘风化侵蚀，无需背景媒体即可在任意背景与透明通道下呈现高张力斑驳质感。\n\n## 核心特点\n\n- **暗房反相斑驳**：高反差底色与反相冲撞色块交织，边缘附带绯红氧化蚀痕与 Voronoi 裂纹墨点。\n- **扫字明暗翻转**：随歌词唱进，斑驳色块的明暗极性在扫字前后发生戏剧性反相翻转，并在扫字锋线处迸发暗房曝光闪光。\n- **SDF 边缘风化侵蚀**：利用 `mako.glyphDistance` 在笔画外缘咬合出自然磨损缺口与微细纸张/金属颗粒肌理。\n- **100% 透明安全**：覆盖 `fill` 与 `stroke` 全槽位，零背景依赖。\n"
+}

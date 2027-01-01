@@ -1,0 +1,118 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform shader coverage;
+layout(color) uniform float4 baseColor;
+layout(color) uniform float4 contrastColor;
+layout(color) uniform float4 patinaAccent;
+uniform float patinaScale;
+uniform float edgeErosion;
+uniform float grainAmount;
+uniform float invertShift;
+
+float2 hash22(float2 p) {
+    float3 p3 = fract(float3(p.xyx) * float3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+// Returns (cellF1, cellEdgeDelta = F2 - F1)
+float2 voronoiCell(float2 p) {
+    float2 n = floor(p);
+    float2 f = fract(p);
+    float d1 = 8.0;
+    float d2 = 8.0;
+
+    for (int j = -1; j <= 1; j++) {
+        for (int i = -1; i <= 1; i++) {
+            float2 g = float2(float(i), float(j));
+            float2 o = 0.12 + 0.76 * hash22(n + g);
+            float2 r = g + o - f;
+            float d = dot(r, r);
+            if (d < d1) {
+                d2 = d1;
+                d1 = d;
+            } else if (d < d2) {
+                d2 = d;
+            }
+        }
+    }
+    return float2(sqrt(d1), sqrt(d2) - sqrt(d1));
+}
+
+half4 main(float2 coord) {
+    half cov = coverage.eval(coord).a;
+    if (cov <= 0.001) {
+        return half4(0.0);
+    }
+
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.08, age);
+    float frontier = exp(-pow(abs(age) * 4.8, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float pScale = clamp(patinaScale, 0.4, 2.5);
+    float erodeAmt = clamp(edgeErosion, 0.0, 1.5);
+    float gAmt = clamp(grainAmount, 0.0, 1.5);
+    float shift = clamp(invertShift, 0.0, 1.0);
+
+    // Multi-scale domain-warped FBM blotches (bold macro patches + crisp detail)
+    float2 warp = float2(
+        fbm(lp * 0.011 * pScale),
+        fbm(lp * 0.011 * pScale + float2(11.3, 4.7))
+    );
+    float2 q = lp * 0.013 * pScale + (warp - 0.5) * 1.45;
+    float fbmMacro = fbm(q);
+    float fbmFine = fbm(lp * 0.055 * pScale + float2(3.1, 8.9));
+    float blotchRaw = fbmMacro * 0.80 + fbmFine * 0.20;
+
+    // Voronoi cracks & ink splatter droplets
+    float2 vPrimary = voronoiCell(lp * 0.032 * pScale + (warp - 0.5) * 0.55);
+    float2 vSplatter = voronoiCell(lp * 0.095 * pScale + float2(7.4, 2.1));
+    float cracks = 1.0 - smoothstep(0.02, 0.11, vPrimary.y);
+    float splatterDots = 1.0 - smoothstep(0.14, 0.26, vSplatter.x);
+    float microFlecks = smoothstep(0.76, 0.88, noise(lp * 0.34 * pScale));
+
+    // Crisp darkroom inverse blotch mask: ~38% bold contrast patches on dark base, flipping cleanly when sung
+    float combined = blotchRaw + splatterDots * 0.22 - cracks * 0.14 + microFlecks * 0.12;
+    float patinaField = saturate01(smoothstep(0.49, 0.59, combined));
+    float borderMask = 4.0 * patinaField * (1.0 - patinaField);
+
+    // Weathering & edge erosion along outer glyph silhouette using mako.glyphDistance
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float chipNoise = fbm(lp * 0.15 * pScale + float2(1.7, 9.2)) * 0.60
+        + (1.0 - vSplatter.x) * 0.40;
+    float edgeBand = 1.0 - smoothstep(0.3, 4.2 * max(0.05, erodeAmt), edgeDist);
+    float chipScore = chipNoise * edgeBand + (1.0 - smoothstep(0.0, 1.4, edgeDist)) * (chipNoise - 0.35) * 0.65;
+    float bite = smoothstep(0.55, 0.68, chipScore) * clamp(erodeAmt, 0.0, 1.0);
+    float erosionAlpha = 1.0 - bite * 0.85;
+    float notchBurn = edgeBand * smoothstep(0.32, 0.62, chipNoise) * clamp(erodeAmt, 0.0, 1.0);
+
+    // Darkroom polarity flip across karaoke sweep
+    float polarity = mix(patinaField, 1.0 - patinaField, sungMask * shift);
+
+    float3 col = mix(baseColor.rgb, contrastColor.rgb, polarity);
+
+    // Chemical oxidation / safelight crimson patina along blotch borders, Voronoi cracks, and weathered rim
+    float accentMix = saturate01(borderMask * 0.58 + cracks * 0.62 + notchBurn * 0.48);
+    col = mix(col, patinaAccent.rgb, accentMix * 0.72);
+
+    // Fine darkroom paper fiber & etched metal micro-grain
+    float paperGrain = (noise(lp * 1.15) - 0.5) * 0.22 + (noise(lp * 2.7 + 17.3) - 0.5) * 0.13;
+    float metalScratch = (noise(float2(lp.x * 0.075, lp.y * 0.90)) - 0.5) * 0.11;
+    col += float3(paperGrain + metalScratch) * gAmt;
+
+    // Subtle SDF plate bevel shading for depth on bright & dark backgrounds
+    float bevelRim = 1.0 - smoothstep(0.0, 5.5, edgeDist);
+    float rimShade = dot(mako.glyphNormal.xy, float2(-0.55, -0.72)) * bevelRim * 0.16;
+    col += float3(rimShade);
+
+    // Solarized exposure flash at the sweep frontier
+    float3 flashCol = mix(contrastColor.rgb, float3(1.0), 0.32);
+    col = mix(col, flashCol, frontier * (0.38 + 0.48 * saturate01(borderMask + cracks)));
+
+    col = clamp(col, 0.0, 1.0);
+    half outA = clamp(cov * half(erosionAlpha), 0.0, 1.0);
+    return half4(half3(col) * outA, outA);
+}

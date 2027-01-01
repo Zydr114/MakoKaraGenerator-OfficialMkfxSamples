@@ -1,0 +1,152 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.freeform-font-transform",
+  "name": "任意自由字形变换",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/FreeformFontTransform.cs",
+      "role": "csharp",
+      "sha256": "507dadc9a0585bb49125a2489f54b08515434f7d43e0aa87fc5e8920666b83ef"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "2f7a4d5a8eebd90a87660299af0bf0a8d8fb196a1cfcb751d7cbe6108843247b"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "scaleX",
+      "type": "number",
+      "label": "水平缩放",
+      "default": 1.18,
+      "min": 0.35,
+      "max": 2.2
+    },
+    {
+      "id": "scaleY",
+      "type": "number",
+      "label": "垂直缩放",
+      "default": 0.88,
+      "min": 0.35,
+      "max": 2.2
+    },
+    {
+      "id": "skewXDeg",
+      "type": "number",
+      "label": "水平斜切角度",
+      "default": -16.0,
+      "min": -45.0,
+      "max": 45.0,
+      "unit": "deg"
+    },
+    {
+      "id": "skewYDeg",
+      "type": "number",
+      "label": "垂直错切角度",
+      "default": 0.0,
+      "min": -30.0,
+      "max": 30.0,
+      "unit": "deg"
+    },
+    {
+      "id": "rotateDeg",
+      "type": "number",
+      "label": "字心旋转角",
+      "default": 0.0,
+      "min": -180.0,
+      "max": 180.0,
+      "unit": "deg"
+    },
+    {
+      "id": "trackingPx",
+      "type": "number",
+      "label": "额外字距位移",
+      "default": 4.0,
+      "min": -20.0,
+      "max": 40.0,
+      "unit": "px"
+    },
+    {
+      "id": "singBoost",
+      "type": "number",
+      "label": "起唱动态增强",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "targetMode",
+      "type": "enum",
+      "label": "作用对象",
+      "default": "cluster",
+      "values": [
+        {
+          "value": "cluster",
+          "label": "仅底字字簇"
+        },
+        {
+          "value": "family",
+          "label": "整词元（含注音）"
+        }
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "id": "freeform-font-transform",
+      "kind": "controller",
+      "name": "任意自由字形变换",
+      "entryType": "FreeformFontTransform",
+      "parameters": [
+        "scaleX",
+        "scaleY",
+        "skewXDeg",
+        "skewYDeg",
+        "rotateDeg",
+        "trackingPx",
+        "singBoost",
+        "targetMode"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "familyTransform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "cluster.affine",
+    "token.affine"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

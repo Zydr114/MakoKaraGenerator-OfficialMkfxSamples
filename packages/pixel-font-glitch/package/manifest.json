@@ -1,0 +1,145 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.pixel-font-glitch",
+  "name": "像素字形故障抖动",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PixelFontGlitch.cs",
+      "role": "csharp",
+      "sha256": "ab0f28c93e14adc41149105e337fd91ce832c848b8aa588bc92735e4e21424f8"
+    },
+    {
+      "path": "fonts/DotGothic16-Regular.ttf",
+      "role": "font",
+      "sha256": "3ad9af88726d42b40f7f365f0dcac785af73cf20ea6f1d5b44e57cc21150b8f1"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "role": "asset",
+      "sha256": "b6630c61ea078cacd7fabe37d14ffe557a0b45b06683374a9aa9e24262993e33"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "21ca143aae118b624786e30c82fbeac4ece574787c9ef132bb5ece33289ff342"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "triggerMode",
+      "type": "enum",
+      "label": "触发范围",
+      "default": "singing",
+      "values": [
+        {
+          "value": "singing",
+          "label": "演唱脉冲"
+        },
+        {
+          "value": "always",
+          "label": "全程故障"
+        }
+      ]
+    },
+    {
+      "id": "rateHz",
+      "type": "number",
+      "label": "故障频率",
+      "default": 18.0,
+      "min": 4.0,
+      "max": 45.0,
+      "unit": "Hz"
+    },
+    {
+      "id": "pixelChance",
+      "type": "number",
+      "label": "像素换字率",
+      "default": 0.68,
+      "min": 0.1,
+      "max": 1.0
+    },
+    {
+      "id": "jitterPx",
+      "type": "number",
+      "label": "抖动幅度",
+      "default": 7.5,
+      "min": 0.0,
+      "max": 28.0,
+      "unit": "px"
+    },
+    {
+      "id": "stretchAmount",
+      "type": "number",
+      "label": "拉伸畸变",
+      "default": 0.24,
+      "min": 0.0,
+      "max": 0.65
+    },
+    {
+      "id": "glitchColor",
+      "type": "boolean",
+      "label": "故障闪色",
+      "default": true
+    }
+  ],
+  "exports": [
+    {
+      "id": "pixel-font-glitch",
+      "kind": "controller",
+      "name": "像素字形故障抖动",
+      "entryType": "PixelFontGlitch",
+      "parameters": [
+        "triggerMode",
+        "rateHz",
+        "pixelChance",
+        "jitterPx",
+        "stretchAmount",
+        "glitchColor"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "clusterStyle",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.font",
+            "cluster.style"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "resources.fontHandle",
+    "cluster.font",
+    "cluster.style",
+    "cluster.affine",
+    "typography.read"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

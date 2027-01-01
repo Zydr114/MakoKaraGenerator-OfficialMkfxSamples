@@ -1,0 +1,65 @@
+{
+  "graphVersion": 1,
+  "id": "analog-grain-noise-graph",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "strength",
+    "grainSize",
+    "chromaAmount",
+    "stepFps"
+  ],
+  "nodes": [
+    {
+      "id": "noise",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/analog-grain-noise.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "modeIndex": 1,
+        "strength": "parameter:strength",
+        "grainSize": "parameter:grainSize",
+        "chromaAmount": "parameter:chromaAmount",
+        "stepFps": "parameter:stepFps",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 4,
+        "maxExpandPx": 4,
+        "maxSampleOffsetPx": 6
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:noise",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 4
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

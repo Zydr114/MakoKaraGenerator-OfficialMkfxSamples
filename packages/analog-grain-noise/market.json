@@ -1,0 +1,38 @@
+{
+  "slug": "analog-grain-noise",
+  "packageId": "mako.analog-grain-noise",
+  "title": "模拟噪点滤镜",
+  "subtitle": "Analog Grain Noise",
+  "summary": "支持单色颗粒、RGB 彩色噪点与电视雪花横纹三模式的模拟信号滤镜，按步进帧率刷新并严格贴合文字轮廓。",
+  "category": "hybrid",
+  "tags": [
+    "模拟噪点",
+    "彩色颗粒",
+    "电视雪花",
+    "高ISO",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "pixel",
+    "glitch",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 322,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "复古电台",
+    "Lo-Fi抒情",
+    "粗颗粒印刷风",
+    "蒸汽波电子"
+  ],
+  "verifiedAt": "2027-01-01"
+}

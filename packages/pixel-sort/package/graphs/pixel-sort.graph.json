@@ -1,0 +1,66 @@
+{
+  "graphVersion": 1,
+  "id": "pixel-sort",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "threshold",
+    "sortLengthPx",
+    "angleDeg",
+    "contrast",
+    "pulseSpeed"
+  ],
+  "nodes": [
+    {
+      "id": "pixelsort",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/pixel-sort.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "threshold": "parameter:threshold",
+        "sortLengthPx": "parameter:sortLengthPx",
+        "angleDeg": "parameter:angleDeg",
+        "contrast": "parameter:contrast",
+        "pulseSpeed": "parameter:pulseSpeed",
+        "timeSeconds": "host:timeSeconds"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": "ceil(1 * parameter:sortLengthPx)",
+        "maxExpandPx": 32,
+        "maxSampleOffsetPx": 32
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:pixelsort",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 32
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

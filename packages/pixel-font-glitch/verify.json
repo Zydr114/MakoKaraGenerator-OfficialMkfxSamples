@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pixel-font-glitch",
+      "mount": "instance",
+      "binding": "project",
+      "timesMs": [
+        2080,
+        2320,
+        2820,
+        3360,
+        4960,
+        5680
+      ],
+      "preview": {
+        "background": "midnight-silk",
+        "startMs": 1850,
+        "durationMs": 4200,
+        "coverMs": 2820
+      },
+      "overrides": {}
+    }
+  ]
+}

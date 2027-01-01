@@ -1,0 +1,167 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.melody-notes-band",
+  "name": "旋律音符行带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a78e724810c44e1854b48b4f7fe77f4b385db57fa1619662d0c2e73d7a3af859",
+  "archiveSizeBytes": 7615,
+  "archiveSha256": "bbce28c51b68f7dedee14d1c5d64aa1320ea55462b9c7332d0026ea00f56f3b4",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.mesh2d",
+    "visuals.dynamicPath",
+    "visuals.attachment",
+    "particles.burst",
+    "visuals.dots",
+    "timeline.index"
+  ],
+  "emitters": [
+    {
+      "id": "noteSparks",
+      "kind": "burst",
+      "maxLifetimeUs": 900000
+    }
+  ],
+  "exports": [
+    {
+      "id": "melody-notes-band",
+      "kind": "controller",
+      "name": "旋律音符行带",
+      "entryType": "MelodyNotesBand",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "bandColor",
+        "bandOpacity",
+        "notePrimaryColor",
+        "noteSecondaryColor",
+        "noteSize",
+        "bounceAmp",
+        "featherX"
+      ],
+      "outputs": [
+        {
+          "id": "01-band",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.attachment"
+          ]
+        },
+        {
+          "id": "02-melody",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        },
+        {
+          "id": "noteSparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "visuals.dots"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.22,
+        "g": 0.1,
+        "r": 0.11
+      },
+      "id": "bandColor",
+      "label": "衬带主色",
+      "type": "color"
+    },
+    {
+      "default": 0.64,
+      "id": "bandOpacity",
+      "label": "衬带不透明度",
+      "max": 0.95,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.92,
+        "r": 0.42
+      },
+      "id": "notePrimaryColor",
+      "label": "音符主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.84,
+        "g": 0.56,
+        "r": 1
+      },
+      "id": "noteSecondaryColor",
+      "label": "音符副色",
+      "type": "color"
+    },
+    {
+      "default": 24,
+      "id": "noteSize",
+      "label": "音符尺寸",
+      "max": 42,
+      "min": 12,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 26,
+      "id": "bounceAmp",
+      "label": "跃动幅度",
+      "max": 60,
+      "min": 8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 72,
+      "id": "featherX",
+      "label": "左右羽化宽度",
+      "max": 160,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 406,
+      "sha256": "99247b8f54149f4516c5d6512f6cbf96681ffdafa55443ddb219402faa8a5e34"
+    },
+    {
+      "path": "src/MelodyNotesBand.cs",
+      "role": "csharp",
+      "sizeBytes": 24907,
+      "sha256": "7c867549a1a2f505984789f400295763359e7284561679000456044596d1cf2f"
+    }
+  ],
+  "readme": "# 旋律音符行带（Melody Notes Band）\n\n在歌词行正后方铺设两端羽化的轻柔渐变衬带，合并字族与上方注音边界确保不遮挡平假名；贯穿衬带的轻细旋律波动折线随扫字点亮，每当逐字起唱时在对应横向位置从文字上下沿跃起可爱的八分音符（♪）与双十六分音符（♬）剪影，伴随起唱粒子星点微光摇曳渐隐。\n"
+}

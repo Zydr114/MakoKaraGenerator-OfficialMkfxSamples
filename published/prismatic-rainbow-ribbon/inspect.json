@@ -1,0 +1,120 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.prismatic-rainbow-ribbon",
+  "name": "彩虹丝带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:5a1656296a141dd0b03293b5f891ad033b466e464f56d913cfd917ff8f757194",
+  "archiveSizeBytes": 4768,
+  "archiveSha256": "fa8c6785c3043689a4d5d133e0e7d13d2dc48a1141dab49fc06bd7c5190bb120",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.mesh2d",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "prismatic-rainbow-ribbon",
+      "kind": "controller",
+      "name": "彩虹丝带",
+      "entryType": "PrismaticRainbowRibbon",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "saturation",
+        "brightness",
+        "ribbonOpacity",
+        "flowSpeed",
+        "waveAmp",
+        "featherPx"
+      ],
+      "outputs": [
+        {
+          "id": "rainbow",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.72,
+      "id": "saturation",
+      "label": "丝带饱和度",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 0.88,
+      "id": "brightness",
+      "label": "丝带亮度",
+      "max": 1,
+      "min": 0.4,
+      "type": "number"
+    },
+    {
+      "default": 0.56,
+      "id": "ribbonOpacity",
+      "label": "丝带不透明度",
+      "max": 0.9,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 1,
+      "id": "flowSpeed",
+      "label": "光谱流动速度",
+      "max": 3,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 8,
+      "id": "waveAmp",
+      "label": "波纹摆幅",
+      "max": 24,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 60,
+      "id": "featherPx",
+      "label": "羽化范围",
+      "max": 140,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 372,
+      "sha256": "454f783ca9027fab1b2442b0fc84096522ef4d5a3d0095fda721b6e038b87f89"
+    },
+    {
+      "path": "src/PrismaticRainbowRibbon.cs",
+      "role": "csharp",
+      "sizeBytes": 11956,
+      "sha256": "3cd37a3514aa3ad895fa1f4d39f8e7d04eaa5d6f90a3a9c932781d5efcf6bdc2"
+    }
+  ],
+  "readme": "# 彩虹丝带（Prismatic Rainbow Ribbon）\n\n使用 56×8 高细分 `Mesh2D` 在歌词正后方铺展通透梦幻的七彩光谱丝带，合并字族与上方平假名注音边界避免切边遮挡；沿行宽方向计算连续平滑的 HSV 虹彩光谱并随时间缓缓流动，上下左右四向柔和羽化至透明，在当前扫字位置泛起晶莹聚光光晕。\n"
+}

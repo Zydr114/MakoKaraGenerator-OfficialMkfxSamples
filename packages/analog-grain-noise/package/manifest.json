@@ -1,0 +1,160 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.analog-grain-noise",
+  "name": "模拟噪点滤镜",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/AnalogGrainNoise.cs",
+      "role": "csharp",
+      "sha256": "c4e15ae9dab64550b64f725b60f0aa86294c456922aaca9f981aee1a4d9a7886"
+    },
+    {
+      "path": "graphs/analog-grain-noise.graph.json",
+      "role": "graph",
+      "sha256": "6a04c5e80ccd4cfce16b36b92a2c55ceed58c08b72d045040c6d3e23e2ecd1fc"
+    },
+    {
+      "path": "shaders/analog-grain-noise.program.json",
+      "role": "shaderProgram",
+      "sha256": "f7e93894771b959da0732bf9f8aee89e724a9dc840216a10ec7b0cc2cc2815eb"
+    },
+    {
+      "path": "shaders/analog-grain-noise.sksl",
+      "role": "shader",
+      "sha256": "57a7a6c380d296bffe1f91bd9153d1b56c868f5fa7803474f7c7e60c4bd58770"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "6f63fd8350fd2a226cd60b1fc1e3f0acde632a71a27027fcef60b3e294f99cad"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "noiseMode",
+      "type": "enum",
+      "label": "噪点模式",
+      "default": "chroma",
+      "values": [
+        {
+          "value": "mono",
+          "label": "单色颗粒"
+        },
+        {
+          "value": "chroma",
+          "label": "RGB 彩色噪点"
+        },
+        {
+          "value": "static",
+          "label": "电视雪花横纹"
+        }
+      ]
+    },
+    {
+      "id": "strength",
+      "type": "number",
+      "label": "噪点强度",
+      "default": 0.48,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "grainSize",
+      "type": "number",
+      "label": "颗粒尺寸",
+      "default": 1.8,
+      "min": 0.8,
+      "max": 6.0,
+      "unit": "px"
+    },
+    {
+      "id": "chromaAmount",
+      "type": "number",
+      "label": "彩色偏移",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "stepFps",
+      "type": "number",
+      "label": "刷新率",
+      "default": 18.0,
+      "min": 2.0,
+      "max": 30.0,
+      "unit": "fps"
+    }
+  ],
+  "exports": [
+    {
+      "id": "analog-grain-noise",
+      "kind": "controller",
+      "name": "模拟噪点滤镜",
+      "entryType": "AnalogGrainNoise",
+      "parameters": [
+        "noiseMode",
+        "strength",
+        "grainSize",
+        "chromaAmount",
+        "stepFps"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "analog-grain-noise-graph",
+      "kind": "graph",
+      "name": "模拟噪点图",
+      "graph": "graphs/analog-grain-noise.graph.json",
+      "parameters": [
+        "strength",
+        "grainSize",
+        "chromaAmount",
+        "stepFps"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

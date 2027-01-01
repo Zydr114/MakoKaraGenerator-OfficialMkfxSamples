@@ -1,0 +1,138 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.staff-score-ribbon",
+  "name": "五线谱行带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:78b49d0540d8e3e5d1a1263b867d0f92863f0c91a173a47caff7640d648b389b",
+  "archiveSizeBytes": 8174,
+  "archiveSha256": "916a3ae17c1f8f26207796e9712ed23a7282e32b94eff8c2e9f88aea68ee2d03",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.mesh2d",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "staff-score-ribbon",
+      "kind": "controller",
+      "name": "五线谱行带",
+      "entryType": "StaffScoreRibbon",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "bandColor",
+        "bandOpacity",
+        "staffColor",
+        "highlightColor",
+        "staffScale",
+        "padX"
+      ],
+      "outputs": [
+        {
+          "id": "01-band",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.attachment"
+          ]
+        },
+        {
+          "id": "02-staff",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.14,
+        "g": 0.11,
+        "r": 0.13
+      },
+      "id": "bandColor",
+      "label": "乐谱衬带色",
+      "type": "color"
+    },
+    {
+      "default": 0.68,
+      "id": "bandOpacity",
+      "label": "衬带透明度",
+      "max": 0.95,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": {
+        "a": 0.62,
+        "b": 0.68,
+        "g": 0.84,
+        "r": 0.91
+      },
+      "id": "staffColor",
+      "label": "谱线默认色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 0.36,
+        "g": 0.82,
+        "r": 1
+      },
+      "id": "highlightColor",
+      "label": "谱号与音符高亮色",
+      "type": "color"
+    },
+    {
+      "default": 1,
+      "id": "staffScale",
+      "label": "谱线间距缩放",
+      "max": 1.5,
+      "min": 0.6,
+      "type": "number"
+    },
+    {
+      "default": 42,
+      "id": "padX",
+      "label": "横向留白",
+      "max": 120,
+      "min": 16,
+      "type": "number",
+      "unit": "px"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 342,
+      "sha256": "c34d3e6f6daf92b8757542895f4338d395d47ce97af8e433bf5fb9d85ac5036c"
+    },
+    {
+      "path": "src/StaffScoreRibbon.cs",
+      "role": "csharp",
+      "sizeBytes": 28165,
+      "sha256": "b2a965ea0280d08865671fd10b99541b538fa33dd332e6418e07b684780fcaa2"
+    }
+  ],
+  "readme": "# 五线谱行带（Staff Score Ribbon）\n\n在歌词行正后方铺展羽化柔光乐谱衬带，合并字族与上方平假名注音边界避免裁切遮挡；行首绘制矢量高音谱号与双小节线，行内铺展五条平行谱线，并随逐字演唱进度在谱线上点亮错落排列的八分/四分音符与已唱高亮线谱。\n"
+}

@@ -1,0 +1,63 @@
+{
+  "graphVersion": 1,
+  "id": "oil-paint-strokes",
+  "inputs": [
+    {
+      "id": "original",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "brushRadius",
+    "sharpness",
+    "canvasTexture",
+    "impasto"
+  ],
+  "nodes": [
+    {
+      "id": "oilpaint",
+      "op": "RuntimeShader",
+      "format": "RGBA16F",
+      "program": "shaders/oil-paint-strokes.program.json",
+      "children": {
+        "original": "input:original"
+      },
+      "uniforms": {
+        "brushRadius": "parameter:brushRadius",
+        "sharpness": "parameter:sharpness",
+        "canvasTexture": "parameter:canvasTexture",
+        "impasto": "parameter:impasto"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 16
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:oilpaint",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

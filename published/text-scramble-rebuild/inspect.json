@@ -1,0 +1,179 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.text-scramble-rebuild",
+  "name": "乱码重组",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:807df448bbe8603e15caae067ec334c25977bdb7e7cfcb4abb4cf8f91e653875",
+  "archiveSizeBytes": 7267,
+  "archiveSha256": "e27952aaf597dceab3bdee4c66551e149e8c1e63cb736fdf066965f4415e7203",
+  "lineExitDurationUs": 850000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "cluster.affine",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "text-scramble-rebuild",
+      "kind": "controller",
+      "name": "乱码重组",
+      "entryType": "TextScrambleRebuild",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterMs",
+        "exitMs",
+        "scrambleDensity",
+        "jitterStrength",
+        "scanGlow"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "cluster-transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ]
+        },
+        {
+          "id": "scramble-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-scramble-rebuild-graph",
+      "kind": "graph",
+      "name": "乱码重组 · 编码滤镜",
+      "graph": "graphs/scramble.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "scrambleDensity",
+        "jitterStrength",
+        "scanGlow"
+      ],
+      "outputs": [
+        {
+          "id": "scramble-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 680,
+      "id": "enterMs",
+      "label": "入场时长",
+      "max": 1400,
+      "min": 180,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 480,
+      "id": "exitMs",
+      "label": "退场时长",
+      "max": 850,
+      "min": 100,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 0.78,
+      "id": "scrambleDensity",
+      "label": "乱码密度",
+      "max": 1,
+      "min": 0.2,
+      "type": "number"
+    },
+    {
+      "default": 14,
+      "id": "jitterStrength",
+      "label": "抖动强度",
+      "max": 32,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.85,
+      "id": "scanGlow",
+      "label": "解码扫光亮度",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 800,
+      "sha256": "8f40da9e6b3b9124f09b4470344521b95a7404bbe98173a51236b50acdce3b88"
+    },
+    {
+      "path": "graphs/scramble.graph.json",
+      "role": "graph",
+      "sizeBytes": 1455,
+      "sha256": "5ae53cbd43368b277d8caf3b9d4ae9357d6d3afd458c7acacd1a33c243e3df73"
+    },
+    {
+      "path": "shaders/scramble.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 489,
+      "sha256": "145ee70bc369acbf8e3b419d9e781e9f2781bb707839a8d96372ffd850b55553"
+    },
+    {
+      "path": "shaders/scramble.sksl",
+      "role": "shader",
+      "sizeBytes": 4522,
+      "sha256": "9355464d064ab5377263ed921137c20608c7ddc00e05e999b8b6e56b67b71771"
+    },
+    {
+      "path": "src/TextScrambleRebuild.cs",
+      "role": "csharp",
+      "sizeBytes": 6792,
+      "sha256": "83098ae05b3015e979f46e9f0a600341f1e527280ac67a325fc86bfed8782690"
+    }
+  ],
+  "readme": "# 乱码重组 · Scramble Rebuild\n\n文字入场与退场的数码乱码解码转场特效。入场时沿 `RevealTimeUs` 从左向右逐字错峰展开，初期文字呈现方块切片重排、RGB 微偏与扫光闪烁，随进度稳步锁定为清晰原字（完成后零接管）；退场时进入反向失真解构并淡出至全透明。\n\n## 参数说明\n\n| 参数 | 说明 | 默认值 |\n| :--- | :--- | :--- |\n| 入场时长 | 整行从乱码解码定格的过渡时间 | 680 ms |\n| 退场时长 | 退场副本反向失真解构并淡出的时间 | 480 ms |\n| 乱码密度 | 方块切分重排与闪烁网格的覆盖密度 | 0.78 |\n| 抖动强度 | 横向切片撕裂、字簇微抖与 RGB 色偏幅度 | 14.0 px |\n| 解码扫光亮度 | 解码前沿青白/洋红扫描线高光强度 | 0.85 |\n"
+}

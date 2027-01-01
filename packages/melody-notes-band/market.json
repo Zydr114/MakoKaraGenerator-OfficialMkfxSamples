@@ -1,0 +1,39 @@
+{
+  "slug": "melody-notes-band",
+  "packageId": "mako.melody-notes-band",
+  "title": "旋律音符行带",
+  "subtitle": "Melody Notes Band",
+  "summary": "以旋律律动为主角，在羽化渐变衬带与贯穿旋律折线间，随逐字起唱从文字上下沿跃出摇曳浮动的八分与双十六分音符。",
+  "category": "controller",
+  "tags": [
+    "音符",
+    "律动",
+    "粒子",
+    "行背景带",
+    "透明安全"
+  ],
+  "uses": [
+    "composite",
+    "particle"
+  ],
+  "looks": [
+    "note",
+    "rhythm",
+    "ribbon"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 31,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "流行轻快",
+    "动漫OP",
+    "电子流行",
+    "偶像舞曲"
+  ],
+  "verifiedAt": "2027-01-01"
+}

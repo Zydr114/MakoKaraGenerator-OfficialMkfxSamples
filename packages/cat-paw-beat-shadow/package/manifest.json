@@ -1,0 +1,132 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.cat-paw-beat-shadow",
+  "name": "猫爪背后虚影",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/CatPawBeatShadow.cs",
+      "role": "csharp",
+      "sha256": "1fabeaab6781ad6ffb4f27bed435c21b08702d77a921126ac97fdd5eef3d23d7"
+    },
+    {
+      "path": "assets/cat-paw.svg",
+      "role": "svg",
+      "sha256": "9666ff8fc02fb5be3cea601f2c0b927b31614ae5c17583cd4052c46fc91b98e5"
+    },
+    {
+      "path": "resources/cat-paw.json",
+      "role": "svgResource",
+      "sha256": "8f3c30a00784a0cb82444c9e55c03f1ce3d087a4e37b10924ba72c193e7b0751"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ae41e157797fec81fdf9149cdcc10231c10ddd361367a97a20f7f18d4fbd0e2e"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "shadowColor",
+      "type": "color",
+      "label": "虚影颜色",
+      "default": {
+        "r": 0.96,
+        "g": 0.72,
+        "b": 0.86,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "shadowOpacity",
+      "type": "number",
+      "label": "虚影透明度",
+      "default": 0.68,
+      "min": 0.15,
+      "max": 1.0
+    },
+    {
+      "id": "pawScale",
+      "type": "number",
+      "label": "爪印尺寸",
+      "default": 1.22,
+      "min": 0.6,
+      "max": 2.0,
+      "unit": "×"
+    },
+    {
+      "id": "triggerMode",
+      "type": "enum",
+      "label": "触发模式",
+      "default": "onsetAndBeat",
+      "values": [
+        {
+          "value": "onset",
+          "label": "仅起唱点拍"
+        },
+        {
+          "value": "onsetAndBeat",
+          "label": "起唱与节拍共振"
+        }
+      ]
+    },
+    {
+      "id": "fallbackBpm",
+      "type": "number",
+      "label": "默认节拍速度",
+      "default": 120,
+      "min": 60,
+      "max": 200,
+      "unit": "BPM"
+    }
+  ],
+  "exports": [
+    {
+      "id": "cat-paw-beat-shadow",
+      "kind": "controller",
+      "name": "猫爪背后虚影",
+      "entryType": "CatPawBeatShadow",
+      "parameters": [
+        "shadowColor",
+        "shadowOpacity",
+        "pawScale",
+        "triggerMode",
+        "fallbackBpm"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "pawShadows",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.paths",
+            "resources.svg.vector",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.paths",
+    "resources.svg.vector",
+    "visuals.attachment",
+    "audio.rhythm"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

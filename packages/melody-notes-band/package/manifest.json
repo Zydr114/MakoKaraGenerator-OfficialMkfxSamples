@@ -1,0 +1,165 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.melody-notes-band",
+  "name": "旋律音符行带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/MelodyNotesBand.cs",
+      "role": "csharp",
+      "sha256": "7c867549a1a2f505984789f400295763359e7284561679000456044596d1cf2f"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "99247b8f54149f4516c5d6512f6cbf96681ffdafa55443ddb219402faa8a5e34"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bandColor",
+      "type": "color",
+      "label": "衬带主色",
+      "default": {
+        "r": 0.11,
+        "g": 0.10,
+        "b": 0.22,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bandOpacity",
+      "type": "number",
+      "label": "衬带不透明度",
+      "default": 0.64,
+      "min": 0.1,
+      "max": 0.95
+    },
+    {
+      "id": "notePrimaryColor",
+      "type": "color",
+      "label": "音符主色",
+      "default": {
+        "r": 0.42,
+        "g": 0.92,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "noteSecondaryColor",
+      "type": "color",
+      "label": "音符副色",
+      "default": {
+        "r": 1.0,
+        "g": 0.56,
+        "b": 0.84,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "noteSize",
+      "type": "number",
+      "label": "音符尺寸",
+      "default": 24.0,
+      "min": 12.0,
+      "max": 42.0,
+      "unit": "px"
+    },
+    {
+      "id": "bounceAmp",
+      "type": "number",
+      "label": "跃动幅度",
+      "default": 26.0,
+      "min": 8.0,
+      "max": 60.0,
+      "unit": "px"
+    },
+    {
+      "id": "featherX",
+      "type": "number",
+      "label": "左右羽化宽度",
+      "default": 72.0,
+      "min": 16.0,
+      "max": 160.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "melody-notes-band",
+      "kind": "controller",
+      "name": "旋律音符行带",
+      "entryType": "MelodyNotesBand",
+      "parameters": [
+        "bandColor",
+        "bandOpacity",
+        "notePrimaryColor",
+        "noteSecondaryColor",
+        "noteSize",
+        "bounceAmp",
+        "featherX"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "01-band",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "02-melody",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "noteSparks",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "particles.burst",
+            "visuals.dots"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.mesh2d",
+    "visuals.dynamicPath",
+    "visuals.attachment",
+    "particles.burst",
+    "visuals.dots",
+    "timeline.index"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": [
+    {
+      "id": "noteSparks",
+      "kind": "burst",
+      "maxLifetimeUs": 900000
+    }
+  ]
+}

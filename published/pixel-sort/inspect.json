@@ -1,0 +1,121 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.pixel-sort",
+  "name": "像素排序",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:042e448a788278f8e490d76670c3181c81757d306740c6800b12d974e745f9ef",
+  "archiveSizeBytes": 4651,
+  "archiveSha256": "b7ab8748dc20ce36ead1e29fee74d580e98ff5732b99bcb3eaa6e6cd604eb7bd",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pixel-sort",
+      "kind": "graph",
+      "name": "像素排序",
+      "graph": "graphs/pixel-sort.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "threshold",
+        "sortLengthPx",
+        "angleDeg",
+        "contrast",
+        "pulseSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 0.38,
+      "id": "threshold",
+      "label": "亮度阈值",
+      "max": 0.9,
+      "min": 0.05,
+      "type": "number"
+    },
+    {
+      "default": 18,
+      "id": "sortLengthPx",
+      "label": "排序长度",
+      "max": 32,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0,
+      "id": "angleDeg",
+      "label": "方向角",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0.78,
+      "id": "contrast",
+      "label": "色带锐度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.2,
+      "id": "pulseSpeed",
+      "label": "动态抖动",
+      "max": 4,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1057,
+      "sha256": "c8792221445a78b851f4d9ceea76a9116308528605656b90020ef40dc0bf0bdf"
+    },
+    {
+      "path": "graphs/pixel-sort.graph.json",
+      "role": "graph",
+      "sizeBytes": 1542,
+      "sha256": "92d72bca210363d3b28029ccb4a979c991f87643af8273573a3b9b631f820762"
+    },
+    {
+      "path": "shaders/pixel-sort.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 469,
+      "sha256": "db4b8ee65b084a871b4b6e575164e1c50f5b210b3937055480df4b662cb967b0"
+    },
+    {
+      "path": "shaders/pixel-sort.sksl",
+      "role": "shader",
+      "sizeBytes": 4832,
+      "sha256": "66c039b4d708fb4787865fa4c8278b1d3346d339066e34f5f6c0c6fae21a00f7"
+    }
+  ],
+  "readme": "# 像素排序（Pixel Sort）\n\n经典故障艺术像素排序后期图滤镜。\n\n## 效果特点\n\n- **可调方向扫描条带**：沿着 `angleDeg` 指定方向切分细腻的 2px 扫描丝线，在字形亮部与色彩饱和区之间进行比较与跨步拖拽采样。\n- **动态抖动与脉动长度**：各扫描丝线随时间步进脉冲与演唱进度呈现出参差错落的拖尾长度，兼顾字形可读性与故障张力。\n- **安全外扩边界**：图与着色器边界自动扩展至 `32 px`（与 `sortLengthPx` 上限同步），丝线拖尾不被裁切，透明输出零黑边。\n\n## 参数说明\n\n| 参数 | 说明 | 默认值 | 范围 |\n| --- | --- | --- | --- |\n| `threshold` | 触发像素排序的亮度阈值 | `0.38` | `0.05 ~ 0.90` |\n| `sortLengthPx` | 拖拽丝线最大长度（px） | `18.0` | `4.0 ~ 32.0` |\n| `angleDeg` | 排序拖拽方向角（度） | `0.0` | `-180.0 ~ 180.0` |\n| `contrast` | 拖尾色带锐度与饱和对比 | `0.78` | `0.0 ~ 1.0` |\n| `pulseSpeed` | 动态脉冲抖动速率 | `1.2` | `0.0 ~ 4.0` |\n"
+}

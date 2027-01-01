@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/rebuild.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "progress", "type": "float" },
+    { "name": "mode", "type": "float" },
+    { "name": "timeSec", "type": "float" },
+    { "name": "boxPx", "type": "float4" },
+    { "name": "pixelSizePx", "type": "float" },
+    { "name": "scatterPx", "type": "float" },
+    { "name": "edgeSparkle", "type": "float" }
+  ],
+  "children": [
+    { "name": "ink", "type": "color" }
+  ]
+}

@@ -1,0 +1,116 @@
+#include <mako/math>
+#include <mako/noise>
+#include <mako/lighting>
+
+uniform int retroSynthSky;
+layout(color) uniform float4 skyColor;
+layout(color) uniform float4 neonAccent;
+uniform float bevelDepth;
+uniform float liquidFlow;
+uniform float sweepBoost;
+
+half4 main(float2 coord) {
+    float age = mako.sweepAge;
+    float progress = saturate01(mako.sweepProgress);
+    float sungMask = smoothstep(-0.04, 0.08, age);
+    float frontier = exp(-pow(abs(age) * 4.4, 2.0)) * (1.0 - smoothstep(0.95, 1.0, progress) * 0.65);
+
+    float2 lp = mako.lineLocal;
+    float t = mako.time * 1.1;
+    float bDepth = clamp(bevelDepth, 0.3, 2.0);
+    float flow = clamp(liquidFlow, 0.0, 2.0);
+    float boost = clamp(sweepBoost, 0.0, 1.8);
+
+    // 3D mirror bevel normal (tight perimeter bevel + subtle liquid mercury curvature)
+    float edgeDist = max(0.0, -mako.glyphDistance);
+    float bevelSlope = 1.0 - smoothstep(0.0, 5.2, edgeDist);
+    float innerDome = 1.0 - smoothstep(0.0, 14.0, edgeDist);
+
+    float2 flowUv = lp * 0.017 + float2(-t * 0.22, t * 0.11);
+    float fC = fbm(flowUv);
+    float fX = fbm(flowUv + float2(0.14, 0.0));
+    float fY = fbm(flowUv + float2(0.0, 0.14));
+    float2 liqGrad = float2(fX - fC, fY - fC) * (1.8 * flow);
+
+    float waveRibbon = sin(lp.x * 0.028 - t * 1.65 + lp.y * 0.012) * 0.55 + (fC - 0.5) * 1.10;
+    float2 nXY = mako.glyphNormal.xy * ((0.82 * bevelSlope + 0.18 * innerDome) * clamp(0.60 + 0.40 * bDepth, 0.35, 1.5))
+        + liqGrad * 0.36;
+    float nLenSq = dot(nXY, nXY);
+    if (nLenSq > 0.90) {
+        nXY *= inversesqrt(nLenSq / 0.90);
+        nLenSq = 0.90;
+    }
+    float3 N = float3(nXY, sqrt(max(0.10, 1.0 - nLenSq)));
+
+    float3 V = float3(0.0, 0.0, 1.0);
+    float3 R = reflect(-V, N);
+
+    // Per-glyph vertical horizon coordinate [-1, +1] centered at glyph mid-height + SDF bevel bend + liquid wave
+    float glyphSpanY = (mako.glyphUV.y - 0.50) * 1.55;
+    float horizon = clamp(glyphSpanY + R.y * 0.72 + R.x * 0.16 + waveRibbon * 0.15 * flow, -1.35, 1.35);
+
+    float retro = (retroSynthSky != 0) ? 1.0 : 0.0;
+
+    // 1) Upper sky hemisphere (horizon < 0): deep cobalt zenith -> electric skyColor -> razor white-cyan sky lip
+    float skyT = saturate01(-horizon * 1.25);
+    float3 retroSky = mix(skyColor.rgb * 0.88, float3(0.04, 0.12, 0.42), smoothstep(0.14, 0.85, skyT));
+    float3 studioSky = mix(mix(float3(0.54, 0.68, 0.84), skyColor.rgb * 0.72, 0.25), float3(0.10, 0.16, 0.28), smoothstep(0.16, 0.88, skyT));
+    float3 skyHemi = mix(studioSky, retroSky, retro);
+
+    float skyLip = exp(-pow((horizon + 0.11) * 13.0, 2.0));
+    float skyUpperHighlight = exp(-pow((horizon + 0.62) * 7.0, 2.0));
+    skyHemi = mix(skyHemi, float3(0.95, 0.99, 1.0), clamp(skyLip * 0.82 + skyUpperHighlight * 0.28, 0.0, 0.90));
+
+    // 2) Lower hemisphere (horizon > 0): neon magenta horizon bounce -> deep plum/gunmetal -> bottom rim
+    float groundT = saturate01(horizon * 1.25);
+    float3 retroGround = mix(neonAccent.rgb * 0.92, float3(0.09, 0.04, 0.22), smoothstep(0.12, 0.58, groundT));
+    retroGround += mix(neonAccent.rgb, skyColor.rgb, 0.52) * smoothstep(0.58, 1.0, groundT) * 0.55;
+
+    float3 studioGround = mix(mix(float3(0.42, 0.50, 0.62), neonAccent.rgb * 0.45, 0.10), float3(0.08, 0.11, 0.18), smoothstep(0.10, 0.55, groundT));
+    studioGround += float3(0.56, 0.66, 0.78) * smoothstep(0.56, 1.0, groundT) * 0.52;
+
+    float3 groundHemi = mix(studioGround, retroGround, retro);
+    float groundLip = exp(-pow((horizon - 0.14) * 12.0, 2.0));
+    groundHemi = mix(groundHemi, mix(float3(0.76, 0.84, 0.94), mix(neonAccent.rgb, float3(1.0), 0.30), retro), groundLip * 0.52);
+
+    float skyWeight = smoothstep(0.03, -0.04, horizon);
+    float3 envCol = mix(groundHemi, skyHemi, skyWeight);
+
+    // 3) Unmistakable razor-sharp dark obsidian horizon cut across middle of glyphs
+    float darkCut = exp(-pow((horizon - 0.005) * 9.5, 2.0));
+    float3 horizonDark = mix(float3(0.04, 0.06, 0.11), float3(0.03, 0.02, 0.12), retro);
+    envCol = mix(envCol, horizonDark, darkCut * 0.94);
+
+    // Unsung cool silver-steel vs Sung high-voltage chrome
+    float envLuma = dot(envCol, float3(0.299, 0.587, 0.114));
+    float3 unsungChrome = mix(float3(envLuma) * float3(0.84, 0.91, 1.02), envCol, 0.45) * 0.85;
+    float3 sungChrome = envCol * (1.03 + 0.08 * boost);
+    float3 chromeRgb = mix(unsungChrome, sungChrome, sungMask);
+
+    // Flowing liquid mercury sweep ribbon along lineLocal
+    float sweepPhase = lp.x * 0.0095 - lp.y * 0.0050 - t * 1.30 + N.x * 0.65;
+    float mercuryStreak = pow(saturate01(0.5 + 0.5 * cos(sweepPhase)), 12.0) * (0.35 + 0.55 * flow);
+    float mercuryRim = pow(saturate01(0.5 + 0.5 * cos(sweepPhase + 0.45)), 22.0) * (0.30 + 0.45 * flow);
+
+    // Tight perimeter bevel specular + grazing Fresnel rim (stays strictly on bevels)
+    float3 keyDir = normalize(float3(-0.46, -0.78, 0.42));
+    float bevelSpec = pow(saturate01(dot(N, normalize(keyDir + V))), 34.0) * bevelSlope;
+    float grazing = smoothstep(0.35, 0.90, 1.0 - N.z);
+    float fres = fresnel(N, V, 3.0) * bevelSlope * grazing;
+
+    float3 streakTint = mix(float3(0.88, 0.94, 1.0), mix(skyColor.rgb, float3(1.0), 0.45), 0.45);
+    float3 pulseTint = mix(float3(0.90, 0.96, 1.0), mix(neonAccent.rgb, float3(1.0), 0.35), retro * 0.60);
+
+    float cutKeep = 1.0 - darkCut * 0.68;
+    chromeRgb += streakTint * (mercuryStreak * (0.30 + 0.25 * sungMask) * cutKeep + bevelSpec * 0.65);
+    chromeRgb += pulseTint * (mercuryRim * 0.26 * cutKeep + fres * 0.42 + frontier * 0.58 * boost);
+
+    // Crisp outer dark anodized bezel rim so glyphs stay sharp & high-contrast on bright paper (washi) AND dark stages
+    float outerMicroRim = 1.0 - smoothstep(0.0, 2.0, edgeDist);
+    chromeRgb = mix(chromeRgb, horizonDark * 1.15, outerMicroRim * 0.72);
+
+    chromeRgb = chromeRgb / (1.0 + 0.22 * max(chromeRgb - 0.70, 0.0));
+    chromeRgb = clamp(chromeRgb, 0.0, 1.0);
+
+    return half4(half3(chromeRgb), 1.0);
+}

@@ -1,0 +1,64 @@
+{
+  "graphVersion": 1,
+  "id": "text-scramble-rebuild-graph",
+  "inputs": [
+    {
+      "id": "letters",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "scrambleDensity",
+    "jitterStrength",
+    "scanGlow"
+  ],
+  "nodes": [
+    {
+      "id": "scramble",
+      "op": "RuntimeShader",
+      "program": "shaders/scramble.program.json",
+      "children": {
+        "ink": "input:letters"
+      },
+      "uniforms": {
+        "progress": 0.42,
+        "mode": 0.0,
+        "timeSec": "host:timeSeconds",
+        "boxPx": [0, 0, 960, 100],
+        "density": "parameter:scrambleDensity",
+        "jitterPx": "parameter:jitterStrength",
+        "scanGlow": "parameter:scanGlow"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 44,
+        "maxExpandPx": 44,
+        "maxSampleOffsetPx": 44
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:scramble",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 44
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

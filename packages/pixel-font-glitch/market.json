@@ -1,0 +1,36 @@
+{
+  "slug": "pixel-font-glitch",
+  "packageId": "mako.pixel-font-glitch",
+  "title": "像素字形故障抖动",
+  "subtitle": "Pixel Font Glitch",
+  "summary": "演唱瞬间在原字体与 DotGothic16 像素字体间高频切字抖动，并伴随拉伸畸变与青洋红故障闪色。",
+  "category": "controller",
+  "tags": [
+    "像素字体",
+    "故障风",
+    "点阵抖动",
+    "赛博朋克"
+  ],
+  "uses": [
+    "transform",
+    "experimental"
+  ],
+  "looks": [
+    "glitch",
+    "pixel",
+    "burst"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子摇滚",
+    "赛博电音",
+    "术力口快歌"
+  ],
+  "verifiedAt": "2027-01-01"
+}

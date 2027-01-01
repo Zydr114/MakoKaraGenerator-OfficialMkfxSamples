@@ -1,0 +1,38 @@
+{
+  "slug": "pixel-sort",
+  "packageId": "mako.pixel-sort",
+  "title": "像素排序",
+  "subtitle": "Pixel Sort",
+  "summary": "沿可调方向对满足亮度阈值的字形像素进行多步长比较拖拽，拉出凌厉色带拖尾丝线，透明导出无裁切黑边。",
+  "category": "graph",
+  "tags": [
+    "故障艺术",
+    "像素排序",
+    "拖尾拉丝",
+    "赛博",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "glitch",
+    "pixel",
+    "stretch"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 321,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子舞曲",
+    "赛博朋克",
+    "虚拟偶像Live",
+    "节奏摇滚"
+  ],
+  "verifiedAt": "2027-01-01"
+}

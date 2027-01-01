@@ -1,0 +1,155 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.freeform-font-transform",
+  "name": "任意自由字形变换",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:611a4f8b062105ecef2f4ba11294ddc181fa406ea3fd447b359f4779223b093b",
+  "archiveSizeBytes": 4255,
+  "archiveSha256": "d04ff73d12da4a402137df9e8a44b5b0cc7c5b702b59e985fb04a6ed92aa2cc8",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "cluster.affine",
+    "token.affine"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "freeform-font-transform",
+      "kind": "controller",
+      "name": "任意自由字形变换",
+      "entryType": "FreeformFontTransform",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "scaleX",
+        "scaleY",
+        "skewXDeg",
+        "skewYDeg",
+        "rotateDeg",
+        "trackingPx",
+        "singBoost",
+        "targetMode"
+      ],
+      "outputs": [
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ]
+        },
+        {
+          "id": "familyTransform",
+          "kind": "VisualTransform",
+          "target": "tokenFamily",
+          "requires": [
+            "token.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 1.18,
+      "id": "scaleX",
+      "label": "水平缩放",
+      "max": 2.2,
+      "min": 0.35,
+      "type": "number"
+    },
+    {
+      "default": 0.88,
+      "id": "scaleY",
+      "label": "垂直缩放",
+      "max": 2.2,
+      "min": 0.35,
+      "type": "number"
+    },
+    {
+      "default": -16,
+      "id": "skewXDeg",
+      "label": "水平斜切角度",
+      "max": 45,
+      "min": -45,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0,
+      "id": "skewYDeg",
+      "label": "垂直错切角度",
+      "max": 30,
+      "min": -30,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 0,
+      "id": "rotateDeg",
+      "label": "字心旋转角",
+      "max": 180,
+      "min": -180,
+      "type": "number",
+      "unit": "deg"
+    },
+    {
+      "default": 4,
+      "id": "trackingPx",
+      "label": "额外字距位移",
+      "max": 40,
+      "min": -20,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.35,
+      "id": "singBoost",
+      "label": "起唱动态增强",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": "cluster",
+      "id": "targetMode",
+      "label": "作用对象",
+      "type": "enum",
+      "values": [
+        {
+          "label": "仅底字字簇",
+          "value": "cluster"
+        },
+        {
+          "label": "整词元（含注音）",
+          "value": "family"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1391,
+      "sha256": "2f7a4d5a8eebd90a87660299af0bf0a8d8fb196a1cfcb751d7cbe6108843247b"
+    },
+    {
+      "path": "src/FreeformFontTransform.cs",
+      "role": "csharp",
+      "sizeBytes": 7142,
+      "sha256": "507dadc9a0585bb49125a2489f54b08515434f7d43e0aa87fc5e8920666b83ef"
+    }
+  ],
+  "readme": "# 任意自由字形变换 · Freeform Font Transform\n\n面向日常排版造型与动感字幕的常驻字形仿射变换控制器。支持水平/垂直拉伸压缩、动感斜切、垂直错切、字心旋转与对称字距追踪，并可叠加起唱瞬间呼吸强化与“仅底字字簇 / 整词元含注音”两种粒度切换。\n\n## 核心特点\n\n- **绕字心精准变换**：严格围绕每个目标自身的 `AdvanceBounds.Center` 构造组合仿射矩阵，保证可逆下限，长行行尾字绝不漂移或越界撞字。\n- **对称字距展开**：按行内视觉顺序相对中心对称偏移，拉宽或紧凑字距时歌词始终居中对齐。\n- **起唱动态呼吸**：唱到当前字时略微叠加缩放脉冲与倾角前倾，静态造型也能随节拍轻盈呼吸。\n\n## 参数说明\n\n| 参数 | 说明 | 默认值 |\n| :--- | :--- | :--- |\n| 水平缩放 | 字形横向拉伸比例 | 1.18 |\n| 垂直缩放 | 字形纵向比例 | 0.88 |\n| 水平斜切角度 | 动感斜体倾角（负值向右前倾） | -16° |\n| 垂直错切角度 | 上下阶梯错切倾角 | 0° |\n| 字心旋转角 | 绕单个字心的自转角度 | 0° |\n| 额外字距位移 | 沿行视觉中心的对称字距增量 | 4 px |\n| 起唱动态增强 | 演唱当前字时叠加的呼吸与倾角倍率 | 0.35 |\n| 作用对象 | `仅底字字簇` 或 `整词元（含注音）` | 仅底字字簇 |\n"
+}

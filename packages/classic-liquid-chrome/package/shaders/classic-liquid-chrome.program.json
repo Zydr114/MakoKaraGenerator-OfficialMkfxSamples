@@ -1,0 +1,14 @@
+{
+  "programVersion": 1,
+  "source": "shaders/classic-liquid-chrome.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "retroSynthSky", "type": "int" },
+    { "name": "skyColor", "type": "color" },
+    { "name": "neonAccent", "type": "color" },
+    { "name": "bevelDepth", "type": "float" },
+    { "name": "liquidFlow", "type": "float" },
+    { "name": "sweepBoost", "type": "float" }
+  ],
+  "children": []
+}

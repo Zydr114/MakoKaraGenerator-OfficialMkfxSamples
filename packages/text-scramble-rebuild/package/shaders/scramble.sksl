@@ -1,0 +1,106 @@
+uniform shader ink;
+uniform float progress;
+uniform float mode;
+uniform float timeSec;
+uniform float4 boxPx;
+uniform float density;
+uniform float jitterPx;
+uniform float scanGlow;
+
+float hash21(float2 n) {
+    return fract(sin(dot(n, float2(127.1, 311.7))) * 43758.5453123);
+}
+
+half4 main(float2 p) {
+    float isExit = step(0.5, mode);
+    float2 size = max(float2(16.0, 16.0), boxPx.zw);
+    float2 local = p - boxPx.xy;
+    float2 uv = local / size;
+
+    // 按字高划分近似字列槽，形成左到右错峰解码/解构节奏
+    float charPitch = clamp(size.y * 0.68, 28.0, 110.0);
+    float numCols = max(1.0, floor(size.x / charPitch + 0.5));
+    float colIdx = floor(clamp(local.x, 0.0, size.x - 1.0) / (size.x / numCols));
+    float colFrac = clamp((colIdx + 0.5) / numCols, 0.0, 1.0);
+
+    // 入场：左先右后逐步解码定格；退场：反向失真闪烁解构
+    float stagger = mix(colFrac * 0.44, (1.0 - colFrac) * 0.36, isExit);
+    float span = mix(0.56, 0.64, isExit);
+    float localT = clamp((progress - stagger) / span, 0.0, 1.0);
+
+    if (isExit < 0.5) {
+        if (localT >= 0.999) return ink.eval(p);
+        if (localT <= 0.001) return half4(0.0);
+    } else {
+        if (localT <= 0.001) return ink.eval(p);
+        if (localT >= 0.999) return half4(0.0);
+    }
+
+    // 乱码活跃度：入场由 1 -> 0，退场由 0 -> 1
+    float chaos = mix(1.0 - smoothstep(0.18, 0.92, localT), smoothstep(0.0, 0.72, localT), isExit);
+    float fadeAlpha = mix(smoothstep(0.0, 0.32, localT), 1.0 - smoothstep(0.42, 0.98, localT), isExit);
+
+    // 量化闪烁步频（20 Hz）
+    float tick = floor(timeSec * 20.0);
+
+    // 1) 横向片状切片错位（模拟数字扫描撕裂）
+    float sliceH = clamp(floor(size.y / 11.0), 4.0, 12.0);
+    float sliceIdx = floor(local.y / sliceH);
+    float rSlice = hash21(float2(sliceIdx, tick + colIdx * 7.0));
+    float sliceActive = step(1.0 - density * 0.75 * chaos, rSlice);
+    float sliceShift = (hash21(float2(sliceIdx + 31.0, tick)) * 2.0 - 1.0) * jitterPx * 1.15 * chaos * sliceActive;
+
+    // 2) 数字/片假名式方块切分重排栅格
+    float cellSize = clamp(floor(size.y * 0.14), 6.0, 16.0);
+    float2 cellCoord = floor((local + float2(sliceShift, 0.0)) / cellSize);
+    float rCell = hash21(cellCoord + float2(tick * 1.37, tick * 0.71));
+    float scrambleMask = step(1.0 - density * 0.88 * chaos, rCell);
+
+    // 被选中的方块从附近同高笔画区随机抽样，制造离散片假名/数码乱码感
+    float2 swapOffset = float2(
+        (floor(hash21(cellCoord + float2(tick, 11.0)) * 5.0) - 2.0) * cellSize * 0.85,
+        (floor(hash21(cellCoord + float2(23.0, tick)) * 3.0) - 1.0) * cellSize * 0.75
+    );
+    float2 cellCenter = (cellCoord + 0.5) * cellSize + boxPx.xy;
+    float2 sampleBase = mix(
+        p + float2(sliceShift, 0.0),
+        cellCenter + swapOffset * scrambleMask,
+        scrambleMask * step(0.12, chaos)
+    );
+
+    // 3) RGB 微偏（严格保证 premultiplied alpha 安全，不溢出色值）
+    float chromaOffset = jitterPx * 0.34 * chaos * (0.45 + 0.55 * scrambleMask);
+    half4 cG = ink.eval(sampleBase);
+    half4 cR = ink.eval(sampleBase + float2(chromaOffset, 0.0));
+    half4 cB = ink.eval(sampleBase - float2(chromaOffset, 0.0));
+
+    half aR = cR.a;
+    half aG = cG.a;
+    half aB = cB.a;
+    half maxA = max(aG, max(aR, aB));
+
+    // 当处于强乱码闪烁网格时，偶发方块局部微闪烁（反相或高对比栅格点）
+    float blockBlink = step(0.84, hash21(cellCoord + float2(tick * 2.3, 5.0))) * chaos;
+    half baseAlpha = mix(cG.a, maxA, half(0.65 * chaos));
+
+    half3 rgb = half3(
+        mix(cG.r, max(cR.r, cG.r * 0.75), half(0.85 * chaos)),
+        cG.g,
+        mix(cG.b, max(cB.b, cG.b * 0.75), half(0.85 * chaos))
+    );
+
+    // 青白扫光解码带：入场扫过解锁位置，退场在解构前沿闪烁
+    float scanFront = mix(localT, 1.0 - localT, isExit);
+    float uvY = clamp(uv.y, 0.0, 1.0);
+    float bandDist = abs(uvY - scanFront);
+    float band = (1.0 - smoothstep(0.0, 0.22, bandDist)) * smoothstep(0.05, 0.35, chaos) * scanGlow;
+
+    half3 scanTint = mix(half3(0.32, 0.96, 1.0), half3(1.0, 0.38, 0.78), half(isExit));
+    rgb = mix(rgb, scanTint * baseAlpha, half(clamp(band * 0.72 + blockBlink * 0.48, 0.0, 0.88)));
+
+    // 严格保持 premultiplied alpha：rgb <= alpha
+    half outA = clamp(baseAlpha * half(fadeAlpha), half(0.0), half(1.0));
+    rgb = min(rgb * half(fadeAlpha), half3(outA));
+
+    return half4(rgb, outA);
+}

@@ -1,0 +1,171 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.pixel-rebuild",
+  "name": "像素重构",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:e4eb8ca496d7dbb4f0fb346222c40ca866fef6b73ef92da46c267a7c5df1ece2",
+  "archiveSizeBytes": 6857,
+  "archiveSha256": "699d3faad948a0f6543f9c059be7f1d5182be70c9a79479f3202b1e9680d4822",
+  "lineExitDurationUs": 850000,
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pixel-rebuild",
+      "kind": "controller",
+      "name": "像素重构",
+      "entryType": "PixelRebuild",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "enterMs",
+        "exitMs",
+        "pixelSizePx",
+        "scatterPx",
+        "edgeSparkle"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ]
+        },
+        {
+          "id": "rebuild-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-rebuild-graph",
+      "kind": "graph",
+      "name": "像素重构 · 栅格着色器",
+      "graph": "graphs/rebuild.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "pixelSizePx",
+        "scatterPx",
+        "edgeSparkle"
+      ],
+      "outputs": [
+        {
+          "id": "rebuild-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": 640,
+      "id": "enterMs",
+      "label": "重构时长",
+      "max": 1400,
+      "min": 180,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 520,
+      "id": "exitMs",
+      "label": "瓦解时长",
+      "max": 850,
+      "min": 100,
+      "type": "number",
+      "unit": "ms"
+    },
+    {
+      "default": 10,
+      "id": "pixelSizePx",
+      "label": "栅格粒度",
+      "max": 24,
+      "min": 4,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 22,
+      "id": "scatterPx",
+      "label": "飞散偏移",
+      "max": 44,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.78,
+      "id": "edgeSparkle",
+      "label": "边缘闪烁",
+      "max": 1.5,
+      "min": 0,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 783,
+      "sha256": "dc3749db769afea91717759df2af70b8145f9a9b575361dac0f13ce124edbdda"
+    },
+    {
+      "path": "graphs/rebuild.graph.json",
+      "role": "graph",
+      "sizeBytes": 1440,
+      "sha256": "799d7d6bce3233db4db8fa00092da422b51b26d23af03131df141df5dfedf6f0"
+    },
+    {
+      "path": "shaders/rebuild.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 496,
+      "sha256": "e20036f78ed271e35635e218622a94d3dd335f3f5839226aad60b9f95c77d21e"
+    },
+    {
+      "path": "shaders/rebuild.sksl",
+      "role": "shader",
+      "sizeBytes": 5735,
+      "sha256": "0e5b86aba563f4be5ee90d5cdf69e274feaac0333025c787fe9daed8d7af6a54"
+    },
+    {
+      "path": "src/PixelRebuild.cs",
+      "role": "csharp",
+      "sizeBytes": 5489,
+      "sha256": "6f10ba4c05ffecbbf40d4abdaf579a641e648b9a308ecb1caeec308bd813fbfc"
+    }
+  ],
+  "readme": "# 像素重构 · Pixel Rebuild\n\n离散像素栅格分裂与尘粒凝聚的出入场转场特效。入场时字形从离散粗大像素块（伴随微亮边缘与飞落汇聚感）逐阶细分对齐像素栅格并凝实为清晰原字；退场时笔画按像素栅格瓦解为跳跃离散像素尘粒并闪烁消散。\n\n## 参数说明\n\n| 参数 | 说明 | 默认值 |\n| :--- | :--- | :--- |\n| 重构时长 | 入场从离散像素块汇聚凝实的时间 | 640 ms |\n| 瓦解时长 | 退场笔画裂解为离散尘粒并消散的时间 | 520 ms |\n| 栅格粒度 | 基准离散像素方块尺寸（注音区自动细化） | 10.0 px |\n| 飞散偏移 | 入场飞落与退场扬散的最大空间偏移 | 22.0 px |\n| 边缘闪烁 | 像素重构前沿边缘的微亮闪烁强度 | 0.78 |\n"
+}

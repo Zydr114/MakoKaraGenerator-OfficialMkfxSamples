@@ -1,0 +1,64 @@
+{
+  "graphVersion": 1,
+  "id": "pixel-rebuild-graph",
+  "inputs": [
+    {
+      "id": "letters",
+      "source": "TargetColor",
+      "type": "color",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "line",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": true,
+        "includeGlow": true,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "pixelSizePx",
+    "scatterPx",
+    "edgeSparkle"
+  ],
+  "nodes": [
+    {
+      "id": "rebuild",
+      "op": "RuntimeShader",
+      "program": "shaders/rebuild.program.json",
+      "children": {
+        "ink": "input:letters"
+      },
+      "uniforms": {
+        "progress": 0.45,
+        "mode": 0.0,
+        "timeSec": "host:timeSeconds",
+        "boxPx": [0, 0, 960, 100],
+        "pixelSizePx": "parameter:pixelSizePx",
+        "scatterPx": "parameter:scatterPx",
+        "edgeSparkle": "parameter:edgeSparkle"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 48,
+        "maxExpandPx": 48,
+        "maxSampleOffsetPx": 48
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:rebuild",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "line",
+    "source": "targetRegion",
+    "maxExpandPx": 48
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}

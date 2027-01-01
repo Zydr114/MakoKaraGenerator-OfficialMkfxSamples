@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "halftone",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "analog-grain-noise",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "halftone" }
+    },
+    {
+      "name": "mono-print",
+      "exportId": "analog-grain-noise",
+      "mount": "instance",
+      "binding": "project",
+      "background": "washi",
+      "overrides": {
+        "noiseMode": "mono",
+        "strength": 0.60,
+        "grainSize": 2.4,
+        "stepFps": 12.0
+      },
+      "preview": { "background": "washi" }
+    },
+    {
+      "name": "tv-static",
+      "exportId": "analog-grain-noise",
+      "mount": "instance",
+      "binding": "project",
+      "background": "midnight-silk",
+      "overrides": {
+        "noiseMode": "static",
+        "strength": 0.68,
+        "grainSize": 2.0,
+        "chromaAmount": 0.75,
+        "stepFps": 24.0
+      },
+      "preview": { "background": "midnight-silk" }
+    }
+  ]
+}

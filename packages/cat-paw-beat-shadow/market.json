@@ -1,0 +1,37 @@
+{
+  "slug": "cat-paw-beat-shadow",
+  "packageId": "mako.cat-paw-beat-shadow",
+  "title": "猫爪背后虚影",
+  "subtitle": "Cat Paw Beat Shadow",
+  "summary": "词元起唱与强拍瞬间，在文字正背后悄然印出软萌半透明猫爪虚影，伴随轻微按压回弹与斜角偏转后柔雾扩散淡去，绝不遮挡前景文字。",
+  "category": "controller",
+  "tags": [
+    "猫爪",
+    "背后虚影",
+    "节拍点拍",
+    "透明安全"
+  ],
+  "uses": [
+    "particle",
+    "composite"
+  ],
+  "looks": [
+    "bounce",
+    "rhythm",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 41,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "萌系流行",
+    "轻快节奏",
+    "透明软萌字幕"
+  ],
+  "verifiedAt": "2027-01-01"
+}

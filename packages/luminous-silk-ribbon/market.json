@@ -1,0 +1,38 @@
+{
+  "slug": "luminous-silk-ribbon",
+  "packageId": "mako.luminous-silk-ribbon",
+  "title": "流光丝带",
+  "subtitle": "Luminous Silk Ribbon",
+  "summary": "使用高细分 Mesh2D 在歌词正后方绘制双层交织流光丝带，展现柔羽金属丝绸质感、优雅 S 型波浪与扫字前沿流光波峰。",
+  "category": "controller",
+  "tags": [
+    "丝带",
+    "流光",
+    "绸缎",
+    "波浪",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "silk",
+    "ribbon",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 32,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "古风国风",
+    "唯美抒情",
+    "弦乐合唱",
+    "梦幻舞台"
+  ],
+  "verifiedAt": "2027-01-01"
+}

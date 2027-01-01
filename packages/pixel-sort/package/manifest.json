@@ -1,0 +1,115 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.pixel-sort",
+  "name": "像素排序",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/pixel-sort.graph.json",
+      "role": "graph",
+      "sha256": "92d72bca210363d3b28029ccb4a979c991f87643af8273573a3b9b631f820762"
+    },
+    {
+      "path": "shaders/pixel-sort.program.json",
+      "role": "shaderProgram",
+      "sha256": "db4b8ee65b084a871b4b6e575164e1c50f5b210b3937055480df4b662cb967b0"
+    },
+    {
+      "path": "shaders/pixel-sort.sksl",
+      "role": "shader",
+      "sha256": "66c039b4d708fb4787865fa4c8278b1d3346d339066e34f5f6c0c6fae21a00f7"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c8792221445a78b851f4d9ceea76a9116308528605656b90020ef40dc0bf0bdf"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "threshold",
+      "type": "number",
+      "label": "亮度阈值",
+      "default": 0.38,
+      "min": 0.05,
+      "max": 0.90
+    },
+    {
+      "id": "sortLengthPx",
+      "type": "number",
+      "label": "排序长度",
+      "default": 18.0,
+      "min": 4.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "angleDeg",
+      "type": "number",
+      "label": "方向角",
+      "default": 0.0,
+      "min": -180.0,
+      "max": 180.0,
+      "unit": "deg"
+    },
+    {
+      "id": "contrast",
+      "type": "number",
+      "label": "色带锐度",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "id": "pulseSpeed",
+      "type": "number",
+      "label": "动态抖动",
+      "default": 1.2,
+      "min": 0.0,
+      "max": 4.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "pixel-sort",
+      "kind": "graph",
+      "name": "像素排序",
+      "graph": "graphs/pixel-sort.graph.json",
+      "parameters": [
+        "threshold",
+        "sortLengthPx",
+        "angleDeg",
+        "contrast",
+        "pulseSpeed"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

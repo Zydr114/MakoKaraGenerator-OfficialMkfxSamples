@@ -1,0 +1,39 @@
+{
+  "slug": "classic-liquid-chrome",
+  "packageId": "mako.classic-liquid-chrome",
+  "title": "经典流光镀铬",
+  "subtitle": "Classic Liquid Chrome",
+  "summary": "80 年代复古合成波液态镀铬金属材质，立体镜面倒角反射冷蓝天际、锐利地平带与霓虹高光，100% 透明安全。",
+  "description": "纯 Shader 零背景依赖的经典电镀金属材质：利用 SDF 倒角法线与水银微起伏构造镜面曲率，在复古蓝粉天际与冷银工作室两种模式间切换，并沿行坐标流动液态镀铬扫光条带，兼顾未唱冷银与已唱高光冲激。",
+  "category": "material",
+  "tags": [
+    "镀铬",
+    "合成波",
+    "液态金属",
+    "镜面反光",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "metal",
+    "reflect",
+    "neon"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "复古合成波与 CityPop",
+    "电子舞曲与霓虹夜场舞台",
+    "硬核摇滚与科技感标题字幕"
+  ],
+  "previewNotes": "默认展示复古蓝粉天际镀铬效果，可在参数中切换为冷银工作室模式。",
+  "verifiedAt": "2027-01-01"
+}

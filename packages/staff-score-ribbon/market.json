@@ -1,0 +1,38 @@
+{
+  "slug": "staff-score-ribbon",
+  "packageId": "mako.staff-score-ribbon",
+  "title": "五线谱行带",
+  "subtitle": "Staff Score Ribbon",
+  "summary": "贴合歌词行宽高绘制柔羽乐谱衬带、五条平行谱线与高音谱号，并随演唱进度沿着谱线点亮错落起伏的音符符号。",
+  "category": "controller",
+  "tags": [
+    "五线谱",
+    "音符",
+    "行背景带",
+    "高音谱号",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "note",
+    "ribbon",
+    "geometry"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 30,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "音乐MV",
+    "钢琴抒情",
+    "合唱演出",
+    "古典与日系动漫"
+  ],
+  "verifiedAt": "2027-01-01"
+}

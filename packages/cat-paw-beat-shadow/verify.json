@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "halftone",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "cat-paw-beat-shadow",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "seed": 7,
+      "timesMs": [
+        2120,
+        2650,
+        3220,
+        4080,
+        4720,
+        5980
+      ],
+      "preview": {
+        "background": "halftone",
+        "startMs": 1800,
+        "durationMs": 5750,
+        "coverMs": 3220
+      }
+    },
+    {
+      "name": "beat-rhythm",
+      "exportId": "cat-paw-beat-shadow",
+      "mount": "instance",
+      "binding": "project",
+      "audioAnalysis": "synthetic-120bpm",
+      "overrides": {
+        "triggerMode": "onsetAndBeat"
+      },
+      "seed": 11,
+      "timesMs": [
+        2050,
+        2520,
+        3050,
+        3550,
+        4550,
+        5550
+      ]
+    }
+  ]
+}

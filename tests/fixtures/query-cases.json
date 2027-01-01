@@ -1,11 +1,11 @@
 {
 	"schemaVersion": 1,
-	"description": "官方 MKFX 效果市场查询与分面回归样本（SDK 2.10.0 · 198 款官方效果包，与 MakoKaraGenerator-App 共享同一规则契约）",
+	"description": "官方 MKFX 效果市场查询与分面回归样本（SDK 2.10.0 · 212 款官方效果包，与 MakoKaraGenerator-App 共享同一规则契约）",
 	"cases": [
 		{
 			"id": "ink-base",
 			"query": "水墨",
-			"expectedCount": 15,
+			"expectedCount": 17,
 			"mustIncludeSlugs": [
 				"ink-curtain-dissolve",
 				"outline-calligraphy-reveal",
@@ -18,8 +18,9 @@
 		{
 			"id": "ink-material-segmented",
 			"query": "水墨材质",
-			"expectedCount": 4,
+			"expectedCount": 5,
 			"expectedSlugsUnordered": [
+				"inverse-grunge-patina",
 				"pine-soot-ink",
 				"press-crayon",
 				"sheen-fountain-ink",
@@ -35,13 +36,13 @@
 		{
 			"id": "experimental-facet-empty",
 			"filters": { "uses": ["experimental"] },
-			"expectedCount": 0,
-			"expectedSlugs": []
+			"expectedCount": 1,
+			"expectedSlugs": ["pixel-font-glitch"]
 		},
 		{
 			"id": "material-facet-all",
 			"filters": { "uses": ["material"] },
-			"expectedCount": 35,
+			"expectedCount": 37,
 			"mustIncludeSlugs": [
 				"liquid-glass-refraction",
 				"frosted-acrylic-glass",
@@ -60,10 +61,12 @@
 		{
 			"id": "material-and-metal",
 			"filters": { "uses": ["material"], "looks": ["metal"] },
-			"expectedCount": 5,
+			"expectedCount": 7,
 			"expectedSlugsUnordered": [
 				"ambient-metallic-foil",
+				"classic-liquid-chrome",
 				"holographic-foil-uv",
+				"inverse-grunge-patina",
 				"kintsugi-porcelain-uv",
 				"liquid-mercury-uv",
 				"warm-brushed-gold"
@@ -85,7 +88,7 @@
 		{
 			"id": "transition-facet-all",
 			"filters": { "uses": ["transition"] },
-			"expectedCount": 47,
+			"expectedCount": 49,
 			"mustIncludeSlugs": [
 				"directional-fade",
 				"baseline-mask-rise",
@@ -103,7 +106,7 @@
 		{
 			"id": "particle-facet-all",
 			"filters": { "uses": ["particle"] },
-			"expectedCount": 26,
+			"expectedCount": 28,
 			"mustIncludeSlugs": [
 				"scanline-star",
 				"scanline-sakura",
@@ -121,7 +124,7 @@
 		{
 			"id": "transform-facet-all",
 			"filters": { "uses": ["transform"] },
-			"expectedCount": 31,
+			"expectedCount": 33,
 			"mustIncludeSlugs": [
 				"pop-scale-emphasis",
 				"wave-scale-emphasis",
@@ -140,7 +143,7 @@
 		{
 			"id": "composite-facet-all",
 			"filters": { "uses": ["composite"] },
-			"expectedCount": 60,
+			"expectedCount": 68,
 			"mustIncludeSlugs": [
 				"soft-bloom-focus",
 				"backdrop-soft-ribbon",

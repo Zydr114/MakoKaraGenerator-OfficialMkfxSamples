@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "freeform-font-transform",
+      "mount": "instance",
+      "binding": "project",
+      "timesMs": [
+        2150,
+        2820,
+        3450,
+        4720,
+        5480,
+        6800
+      ],
+      "preview": {
+        "background": "midnight-silk",
+        "startMs": 1850,
+        "durationMs": 4200,
+        "coverMs": 2820
+      },
+      "overrides": {}
+    }
+  ]
+}

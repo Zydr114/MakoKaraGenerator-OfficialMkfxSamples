@@ -1,0 +1,175 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.text-scramble-rebuild",
+  "name": "乱码重组",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/TextScrambleRebuild.cs",
+      "role": "csharp",
+      "sha256": "83098ae05b3015e979f46e9f0a600341f1e527280ac67a325fc86bfed8782690"
+    },
+    {
+      "path": "graphs/scramble.graph.json",
+      "role": "graph",
+      "sha256": "5ae53cbd43368b277d8caf3b9d4ae9357d6d3afd458c7acacd1a33c243e3df73"
+    },
+    {
+      "path": "shaders/scramble.program.json",
+      "role": "shaderProgram",
+      "sha256": "145ee70bc369acbf8e3b419d9e781e9f2781bb707839a8d96372ffd850b55553"
+    },
+    {
+      "path": "shaders/scramble.sksl",
+      "role": "shader",
+      "sha256": "9355464d064ab5377263ed921137c20608c7ddc00e05e999b8b6e56b67b71771"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "8f40da9e6b3b9124f09b4470344521b95a7404bbe98173a51236b50acdce3b88"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "入场时长",
+      "default": 680.0,
+      "min": 180.0,
+      "max": 1400.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "退场时长",
+      "default": 480.0,
+      "min": 100.0,
+      "max": 850.0,
+      "unit": "ms"
+    },
+    {
+      "id": "scrambleDensity",
+      "type": "number",
+      "label": "乱码密度",
+      "default": 0.78,
+      "min": 0.2,
+      "max": 1.0
+    },
+    {
+      "id": "jitterStrength",
+      "type": "number",
+      "label": "抖动强度",
+      "default": 14.0,
+      "min": 0.0,
+      "max": 32.0,
+      "unit": "px"
+    },
+    {
+      "id": "scanGlow",
+      "type": "number",
+      "label": "解码扫光亮度",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "text-scramble-rebuild",
+      "kind": "controller",
+      "name": "乱码重组",
+      "entryType": "TextScrambleRebuild",
+      "parameters": [
+        "enterMs",
+        "exitMs",
+        "scrambleDensity",
+        "jitterStrength",
+        "scanGlow"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "cluster-transform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "scramble-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "text-scramble-rebuild-graph",
+      "kind": "graph",
+      "name": "乱码重组 · 编码滤镜",
+      "graph": "graphs/scramble.graph.json",
+      "parameters": [
+        "scrambleDensity",
+        "jitterStrength",
+        "scanGlow"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "scramble-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "cluster.affine",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 850000
+  },
+  "emitters": []
+}

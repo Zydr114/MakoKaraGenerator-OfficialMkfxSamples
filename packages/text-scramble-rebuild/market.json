@@ -1,0 +1,35 @@
+{
+  "slug": "text-scramble-rebuild",
+  "packageId": "mako.text-scramble-rebuild",
+  "title": "乱码重组",
+  "subtitle": "Scramble Rebuild",
+  "summary": "入场逐字错峰由方块切片乱码与扫光解码为原字，退场反向失真闪烁解构淡出。",
+  "category": "hybrid",
+  "tags": [
+    "出入场",
+    "乱码解码",
+    "故障转场",
+    "赛博电子"
+  ],
+  "uses": [
+    "transition"
+  ],
+  "looks": [
+    "glitch",
+    "pixel",
+    "fade"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "电子舞曲",
+    "赛博朋克",
+    "游戏主题曲"
+  ],
+  "verifiedAt": "2027-01-01"
+}

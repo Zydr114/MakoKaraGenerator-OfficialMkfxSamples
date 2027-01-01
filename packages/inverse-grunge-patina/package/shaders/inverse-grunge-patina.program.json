@@ -1,0 +1,17 @@
+{
+  "programVersion": 1,
+  "source": "shaders/inverse-grunge-patina.sksl",
+  "profile": "skia-raster-3.119.4-v1",
+  "uniforms": [
+    { "name": "baseColor", "type": "color" },
+    { "name": "contrastColor", "type": "color" },
+    { "name": "patinaAccent", "type": "color" },
+    { "name": "patinaScale", "type": "float" },
+    { "name": "edgeErosion", "type": "float" },
+    { "name": "grainAmount", "type": "float" },
+    { "name": "invertShift", "type": "float" }
+  ],
+  "children": [
+    { "name": "coverage", "type": "coverage" }
+  ]
+}

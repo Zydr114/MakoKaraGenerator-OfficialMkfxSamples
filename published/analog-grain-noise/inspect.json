@@ -1,0 +1,166 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.analog-grain-noise",
+  "name": "模拟噪点滤镜",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:a164f8bf64267ce9b61437bc8c48b69e965106037feafd772799f85f53ee829b",
+  "archiveSizeBytes": 5766,
+  "archiveSha256": "8d830cb61dc87228737291b69a4f3b6228c74a8e4b7bcaa3c201b4bd90222b30",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "image.graph",
+    "graph.surface.float",
+    "graph.space.local",
+    "shader.stdlib.v1"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "analog-grain-noise",
+      "kind": "controller",
+      "name": "模拟噪点滤镜",
+      "entryType": "AnalogGrainNoise",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "noiseMode",
+        "strength",
+        "grainSize",
+        "chromaAmount",
+        "stepFps"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "analog-grain-noise-graph",
+      "kind": "graph",
+      "name": "模拟噪点图",
+      "graph": "graphs/analog-grain-noise.graph.json",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "strength",
+        "grainSize",
+        "chromaAmount",
+        "stepFps"
+      ],
+      "outputs": [
+        {
+          "id": "line-color",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "chroma",
+      "id": "noiseMode",
+      "label": "噪点模式",
+      "type": "enum",
+      "values": [
+        {
+          "label": "单色颗粒",
+          "value": "mono"
+        },
+        {
+          "label": "RGB 彩色噪点",
+          "value": "chroma"
+        },
+        {
+          "label": "电视雪花横纹",
+          "value": "static"
+        }
+      ]
+    },
+    {
+      "default": 0.48,
+      "id": "strength",
+      "label": "噪点强度",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 1.8,
+      "id": "grainSize",
+      "label": "颗粒尺寸",
+      "max": 6,
+      "min": 0.8,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.78,
+      "id": "chromaAmount",
+      "label": "彩色偏移",
+      "max": 1,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": 18,
+      "id": "stepFps",
+      "label": "刷新率",
+      "max": 30,
+      "min": 2,
+      "type": "number",
+      "unit": "fps"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1266,
+      "sha256": "6f63fd8350fd2a226cd60b1fc1e3f0acde632a71a27027fcef60b3e294f99cad"
+    },
+    {
+      "path": "graphs/analog-grain-noise.graph.json",
+      "role": "graph",
+      "sizeBytes": 1477,
+      "sha256": "6a04c5e80ccd4cfce16b36b92a2c55ceed58c08b72d045040c6d3e23e2ecd1fc"
+    },
+    {
+      "path": "shaders/analog-grain-noise.program.json",
+      "role": "shaderProgram",
+      "sizeBytes": 473,
+      "sha256": "f7e93894771b959da0732bf9f8aee89e724a9dc840216a10ec7b0cc2cc2815eb"
+    },
+    {
+      "path": "shaders/analog-grain-noise.sksl",
+      "role": "shader",
+      "sizeBytes": 4658,
+      "sha256": "57a7a6c380d296bffe1f91bd9153d1b56c868f5fa7803474f7c7e60c4bd58770"
+    },
+    {
+      "path": "src/AnalogGrainNoise.cs",
+      "role": "csharp",
+      "sizeBytes": 1813,
+      "sha256": "c4e15ae9dab64550b64f725b60f0aa86294c456922aaca9f981aee1a4d9a7886"
+    }
+  ],
+  "readme": "# 模拟噪点滤镜（Analog Grain Noise）\n\n纯粹且富有表现力的多模式模拟噪点后期滤镜，营造复古电视信号、粗颗粒印刷或高 ISO 摄影噪点效果。\n\n## 效果特点\n\n- **三种独立噪点模式（`noiseMode`）**：\n  - `mono`（单色颗粒）：高对比银盐/粗印刷质感单色颗粒，在暗部描边与亮部填充上均具明晰分布。\n  - `chroma`（RGB 彩色噪点）：独立三通道高 ISO 彩色感光颗粒与微弱 R/B 色度错位。\n  - `static`（电视雪花横纹）：高频雪花点阵叠加横向信号撕裂干扰条带。\n- **步进帧率刷新（`stepFps`）**：按固定时间步进同步刷新多尺度噪点矩阵，避免无序闪烁粘连。\n- **轮廓 Alpha 贴合**：严格保留文字与注音外缘透明通道，无脏边溢出。\n\n## 参数说明\n\n| 参数 | 说明 | 默认值 | 范围 |\n| --- | --- | --- | --- |\n| `noiseMode` | 噪点模式（`mono` / `chroma` / `static`） | `chroma` | 枚举 |\n| `strength` | 噪点整体混合强度 | `0.48` | `0.0 ~ 1.0` |\n| `grainSize` | 基础噪点颗粒尺寸（px） | `1.8` | `0.8 ~ 6.0` |\n| `chromaAmount` | 彩色通道噪点与微偏移强度 | `0.78` | `0.0 ~ 1.0` |\n| `stepFps` | 噪点步进刷新帧率 | `18.0` | `2.0 ~ 30.0` |\n"
+}

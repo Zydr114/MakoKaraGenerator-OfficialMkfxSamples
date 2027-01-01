@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pixel-sort",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "midnight-silk" }
+    },
+    {
+      "name": "diagonal-long",
+      "exportId": "pixel-sort",
+      "mount": "instance",
+      "binding": "project",
+      "background": "optics",
+      "overrides": {
+        "threshold": 0.25,
+        "sortLengthPx": 30.0,
+        "angleDeg": -22.0,
+        "contrast": 0.90,
+        "pulseSpeed": 2.0
+      },
+      "preview": { "background": "optics" }
+    }
+  ]
+}

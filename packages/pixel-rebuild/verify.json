@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "midnight-silk",
+    "font": "embedded",
+    "fontSizePx": 104,
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "pixel-rebuild",
+      "mount": "instance",
+      "binding": "project",
+      "timesMs": [
+        2090,
+        2240,
+        2440,
+        4540,
+        4720,
+        7580
+      ],
+      "preview": {
+        "background": "midnight-silk",
+        "startMs": 1850,
+        "durationMs": 3600,
+        "coverMs": 2340
+      },
+      "overrides": {}
+    }
+  ]
+}

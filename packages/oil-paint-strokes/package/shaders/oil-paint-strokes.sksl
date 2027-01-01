@@ -1,0 +1,130 @@
+#include <mako/math>
+#include <mako/noise>
+
+uniform shader original;
+uniform float brushRadius;
+uniform float sharpness;
+uniform float canvasTexture;
+uniform float impasto;
+
+float sampleStraightLuma(float2 pos) {
+    half4 c = original.eval(pos);
+    float a = float(c.a);
+    if (a <= 0.01) {
+        return 0.0;
+    }
+    float3 rgb = clamp(float3(c.rgb) / a, 0.0, 1.0);
+    return dot(rgb, float3(0.2126, 0.7152, 0.0722));
+}
+
+half4 main(float2 coord) {
+    half4 base = original.eval(coord);
+    float a = clamp(float(base.a), 0.0, 1.0);
+    if (a <= 0.001) {
+        return half4(0.0);
+    }
+
+    float3 baseRgb = clamp(float3(base.rgb) / a, 0.0, 1.0);
+    float r = clamp(brushRadius, 2.0, 8.0);
+    float sharp = clamp(sharpness, 0.0, 1.0);
+    float texAmt = clamp(canvasTexture, 0.0, 1.0);
+    float impAmt = clamp(impasto, 0.0, 1.0);
+
+    // Smooth painterly brush angle field locked to line-local coordinates
+    float2 linePos = mako.lineLocal;
+    float angle = 0.48 + (noise(linePos * 0.022) - 0.5) * 0.56;
+    float cosA = cos(angle);
+    float sinA = sin(angle);
+
+    // 4-sector anisotropic Kuwahara filter (4 quadrants x 3x3 taps)
+    float3 accColor = float3(0.0);
+    float accWeight = 0.0;
+    float sharpPow = 1.5 + sharp * 5.0;
+
+    for (int qy = 0; qy < 2; qy++) {
+        float sy = (qy == 0) ? -1.0 : 1.0;
+        for (int qx = 0; qx < 2; qx++) {
+            float sx = (qx == 0) ? -1.0 : 1.0;
+
+            float3 sumCol = float3(0.0);
+            float sumLum = 0.0;
+            float sumLum2 = 0.0;
+            float wSum = 0.0;
+
+            for (int iy = 0; iy < 3; iy++) {
+                float v = sy * (float(iy) * 0.5) * r * 0.85;
+                for (int ix = 0; ix < 3; ix++) {
+                    float u = sx * (float(ix) * 0.5) * r * 1.15;
+                    float2 offset = float2(u * cosA - v * sinA, u * sinA + v * cosA);
+                    half4 tap = original.eval(coord + offset);
+                    float ta = clamp(float(tap.a), 0.0, 1.0);
+                    if (ta > 0.01) {
+                        float3 tc = clamp(float3(tap.rgb) / ta, 0.0, 1.0);
+                        float tl = dot(tc, float3(0.2126, 0.7152, 0.0722));
+                        sumCol += tc * ta;
+                        sumLum += tl * ta;
+                        sumLum2 += tl * tl * ta;
+                        wSum += ta;
+                    }
+                }
+            }
+
+            float invW = 1.0 / max(wSum, 0.001);
+            float3 meanCol = (wSum > 0.05) ? (sumCol * invW) : baseRgb;
+            float meanLum = sumLum * invW;
+            float varLum = max(0.0, sumLum2 * invW - meanLum * meanLum);
+
+            // Penalize mostly-transparent quadrants outside glyph edges so empty space never wins
+            float coverageFrac = wSum / 9.0;
+            float emptyPenalty = (1.0 - smoothstep(0.18, 0.70, coverageFrac)) * 1.6;
+            float effVar = varLum + emptyPenalty;
+
+            float w = 1.0 / (0.00020 + pow(effVar, sharpPow));
+            accColor += meanCol * w;
+            accWeight += w;
+        }
+    }
+
+    float3 kuwaharaRgb = clamp(accColor / max(accWeight, 0.0001), 0.0, 1.0);
+    float3 paintedRgb = mix(baseRgb, kuwaharaRgb, 0.92);
+
+    // Directional hog-bristle streaks & subtle linen canvas weave in brush space
+    float bu = linePos.x * cosA + linePos.y * sinA;
+    float bv = -linePos.x * sinA + linePos.y * cosA;
+    float bristleA = noise(float2(bu * 0.13, bv * 1.45));
+    float bristleB = noise(float2(bu * 0.27 + 19.3, bv * 2.85 + 7.1));
+    float bristleCenter = bristleA * 0.62 + bristleB * 0.38;
+    float weave = sin(linePos.x * 1.35) * sin(linePos.y * 1.35) * 0.5 + 0.5;
+    float texHeight = (bristleCenter - 0.5) * 0.82 + (weave - 0.5) * 0.18;
+
+    // Slight headroom on bright paint so titanium-white impasto ridges pop instead of clipping flat
+    float headroom = 1.0 - 0.09 * impAmt - 0.05 * texAmt;
+    float3 warmCoolTint = float3(0.030, 0.015, -0.028) * texHeight * texAmt;
+    float3 pigmentRgb = clamp(paintedRgb * headroom + float3(texHeight * texAmt * 0.28) + warmCoolTint, 0.0, 1.0);
+
+    // Impasto normal specular highlight along brush ridges and stroke edges
+    float bristleDx = noise(float2((bu + 1.4) * 0.13, bv * 1.45)) * 0.62
+                    + noise(float2((bu + 1.4) * 0.27 + 19.3, bv * 2.85 + 7.1)) * 0.38;
+    float bristleDy = noise(float2(bu * 0.13, (bv + 1.4) * 1.45)) * 0.62
+                    + noise(float2(bu * 0.27 + 19.3, (bv + 1.4) * 2.85 + 7.1)) * 0.38;
+
+    float lumaL = sampleStraightLuma(coord - float2(1.5, 0.0));
+    float lumaR = sampleStraightLuma(coord + float2(1.5, 0.0));
+    float lumaT = sampleStraightLuma(coord - float2(0.0, 1.5));
+    float lumaB = sampleStraightLuma(coord + float2(0.0, 1.5));
+
+    float dhdu = (bristleDx - bristleCenter) * 2.0;
+    float dhdv = (bristleDy - bristleCenter) * 2.0;
+    float dhdx = (dhdu * cosA - dhdv * sinA) + (lumaR - lumaL) * 0.45;
+    float dhdy = (dhdu * sinA + dhdv * cosA) + (lumaB - lumaT) * 0.45;
+
+    float3 normal = normalize(float3(-dhdx * impAmt * 2.9, -dhdy * impAmt * 2.9, 1.0));
+    float3 lightDir = normalize(float3(-0.52, -0.68, 0.52));
+    float3 halfVec = normalize(lightDir + float3(0.0, 0.0, 1.0));
+
+    float diff = (dot(normal, lightDir) - 0.52) * 0.28 * impAmt;
+    float spec = pow(max(dot(normal, halfVec), 0.0), 14.0) * 0.48 * impAmt;
+
+    float3 outRgb = clamp(pigmentRgb * (1.0 + diff) + float3(1.0, 0.97, 0.91) * spec, 0.0, 1.0);
+    return half4(half3(outRgb * a), half(a));
+}

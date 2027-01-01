@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 1280, "height": 720, "fps": 30 },
+  "fixture": {
+    "preset": "tori",
+    "layout": "double",
+    "background": "ember",
+    "font": "embedded",
+    "audioAnalysis": "none"
+  },
+  "variants": [
+    {
+      "name": "default",
+      "exportId": "oil-paint-strokes",
+      "mount": "instance",
+      "binding": "project",
+      "overrides": {},
+      "preview": { "background": "ember" }
+    },
+    {
+      "name": "heavy-impasto",
+      "exportId": "oil-paint-strokes",
+      "mount": "instance",
+      "binding": "project",
+      "background": "washi",
+      "overrides": {
+        "brushRadius": 7.0,
+        "sharpness": 0.88,
+        "canvasTexture": 0.72,
+        "impasto": 0.80
+      },
+      "preview": { "background": "washi" }
+    }
+  ]
+}

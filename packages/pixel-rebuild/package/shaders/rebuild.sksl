@@ -1,0 +1,132 @@
+uniform shader ink;
+uniform float progress;
+uniform float mode;
+uniform float timeSec;
+uniform float4 boxPx;
+uniform float pixelSizePx;
+uniform float scatterPx;
+uniform float edgeSparkle;
+
+float hash21(float2 n) {
+    return fract(sin(dot(n, float2(127.1, 311.7))) * 43758.5453123);
+}
+
+half4 main(float2 p) {
+    float isExit = step(0.5, mode);
+    float2 size = max(float2(16.0, 16.0), boxPx.zw);
+    float2 local = p - boxPx.xy;
+    float2 uv = clamp(local / size, 0.0, 1.0);
+
+    if (isExit < 0.5) {
+        if (progress >= 0.999) return ink.eval(p);
+        if (progress <= 0.001) return half4(0.0);
+    } else {
+        if (progress <= 0.001) return ink.eval(p);
+        if (progress >= 0.999) return half4(0.0);
+    }
+
+    // 阶梯化栅格细分：入场 2x -> 1x -> 0.5x -> 原字；退场 0.5x -> 1x -> 1.5x 飞散尘粒
+    // 注音区（上方 28% 区间）采用固定两段分界（避免连续渐变导致坐标除数压缩横纹伪影）
+    float inRuby = step(uv.y, 0.28);
+    float zoneScale = mix(1.0, 0.6, inRuby);
+    float stepTier = mix(
+        mix(1.8, 0.5, smoothstep(0.25, 0.85, progress)),
+        mix(0.6, 1.3, smoothstep(0.10, 0.75, progress)),
+        isExit
+    );
+    float pitch = max(3.0, floor(clamp(pixelSizePx, 4.0, 24.0) * zoneScale * stepTier + 0.5));
+    float2 gridLocal = local - float2(0.0, mix(size.y * 0.28, 0.0, inRuby));
+
+    float2 cellIdx = floor(gridLocal / pitch);
+    float2 cellUv = fract(gridLocal / pitch);
+    float rCell = hash21(cellIdx + float2(3.1, 7.7));
+    float rDir = hash21(cellIdx + float2(19.3, 41.9));
+    float tick = floor(timeSec * 16.0);
+    float rFlicker = hash21(cellIdx + float2(tick * 1.13, tick * 0.47));
+
+    // 每个栅格单元拥有独立错峰（横向主序 + 随机微差）
+    float sweepBias = mix(uv.x * 0.34, uv.x * 0.25, isExit);
+    float cellDelay = sweepBias + rCell * 0.26;
+    float localT = clamp((progress - cellDelay) / 0.46, 0.0, 1.0);
+
+    // 退场模式 vs 入场模式计算位置漂移与尘粒收缩率
+    if (isExit < 0.5) {
+        if (localT >= 0.995) return ink.eval(p);
+        if (localT <= 0.005) return half4(0.0);
+
+        float inv = 1.0 - localT;
+        float easeInv = inv * inv;
+
+        // 离散错位下落汇聚偏移
+        float2 flyOffset = float2(
+            (rDir - 0.5) * scatterPx * 0.7 * easeInv,
+            -(0.35 + rCell * 0.85) * scatterPx * easeInv
+        );
+
+        float2 shiftedGrid = gridLocal - flyOffset;
+        float2 shiftedCell = floor(shiftedGrid / pitch);
+        float2 originOffset = float2(0.0, mix(size.y * 0.28, 0.0, inRuby));
+        float2 sampleCenter = (shiftedCell + 0.5) * pitch + originOffset + boxPx.xy;
+        half4 cBlock = ink.eval(sampleCenter);
+        half4 cExact = ink.eval(p);
+
+        // 在网格交界处做离散像素方块轮廓（避免糊成马赛克，强调栅格感）
+        float2 shUv = fract(shiftedGrid / pitch);
+        float fillBox = mix(0.68, 1.0, smoothstep(0.15, 0.78, localT));
+        float pad = 0.5 * (1.0 - fillBox);
+        float inSquare = step(pad, shUv.x) * step(shUv.x, 1.0 - pad) * step(pad, shUv.y) * step(shUv.y, 1.0 - pad);
+
+        // 边缘像素微亮闪烁
+        float edgeDist = max(abs(shUv.x - 0.5), abs(shUv.y - 0.5));
+        float borderBand = smoothstep(fillBox * 0.32, fillBox * 0.5, edgeDist) * inSquare;
+        float sparkle = borderBand * step(0.42, rFlicker) * (1.0 - localT) * edgeSparkle;
+
+        float blendToOrig = smoothstep(0.72, 0.98, localT);
+        half4 blockCol = cBlock * half(inSquare * smoothstep(0.0, 0.30, localT));
+        half4 outCol = mix(blockCol, cExact, half(blendToOrig));
+
+        half3 glowTint = half3(0.58, 0.95, 1.0);
+        half a = outCol.a;
+        half3 rgb = mix(outCol.rgb, glowTint * a, half(clamp(sparkle * 0.85, 0.0, 0.9)));
+        rgb = min(rgb, half3(a));
+        return half4(rgb, a);
+    } else {
+        // 退场：笔画沿像素栅格裂解为跳跃离散像素尘粒并消散
+        if (localT <= 0.005) return ink.eval(p);
+        if (localT >= 0.995) return half4(0.0);
+
+        float easeP = localT * localT;
+        // 像素尘粒向上/斜向跳跃飞散
+        float2 burstOffset = float2(
+            (rDir - 0.5) * scatterPx * 1.15 * easeP,
+            -(0.30 + rCell * 0.95) * scatterPx * easeP
+        );
+
+        float2 srcGrid = gridLocal - burstOffset;
+        float2 srcCell = floor(srcGrid / pitch);
+        float2 originOffset = float2(0.0, mix(size.y * 0.28, 0.0, inRuby));
+        float2 srcCenter = (srcCell + 0.5) * pitch + originOffset + boxPx.xy;
+        half4 cSrc = ink.eval(srcCenter);
+        half4 cOrig = ink.eval(p);
+
+        // 随着退场推进，方块收缩成跳跃的离散正方形尘粒
+        float2 srcUv = fract(srcGrid / pitch);
+        float dotScale = mix(0.98, 0.24, smoothstep(0.08, 0.92, localT));
+        float pad = 0.5 * (1.0 - dotScale);
+        float inDot = step(pad, srcUv.x) * step(srcUv.x, 1.0 - pad) * step(pad, srcUv.y) * step(srcUv.y, 1.0 - pad);
+
+        float flickerAlpha = mix(1.0, 0.45 + 0.55 * step(0.32, rFlicker), smoothstep(0.2, 0.7, localT));
+        float fadeOut = 1.0 - smoothstep(0.45, 0.98, localT);
+
+        half4 particleCol = cSrc * half(inDot * flickerAlpha * fadeOut);
+        half4 outCol = mix(cOrig, particleCol, half(smoothstep(0.0, 0.22, localT)));
+
+        // 瓦解前沿粒子带微亮青金闪烁
+        float sparkle = step(0.62, rFlicker) * smoothstep(0.1, 0.55, localT) * (1.0 - localT) * edgeSparkle * inDot;
+        half a = outCol.a;
+        half3 sparkTint = half3(0.48, 0.94, 1.0);
+        half3 rgb = mix(outCol.rgb, sparkTint * a, half(clamp(sparkle * 0.9, 0.0, 0.92)));
+        rgb = min(rgb, half3(a));
+        return half4(rgb, a);
+    }
+}

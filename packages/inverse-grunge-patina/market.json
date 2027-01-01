@@ -1,0 +1,39 @@
+{
+  "slug": "inverse-grunge-patina",
+  "packageId": "mako.inverse-grunge-patina",
+  "title": "反相斑驳做旧",
+  "subtitle": "Inverse Grunge Patina",
+  "summary": "暗房反相斑驳做旧质感，融合 FBM 斑块、Voronoi 裂纹飞溅与 SDF 边缘风化磨损，扫字前后明暗反相翻转。",
+  "description": "纯 Shader 零背景依赖的高张力做旧材质：结合多尺度 FBM 噪点、细胞裂纹、墨点飞溅与字形外缘磨损缺口，打造黑底白斑或暖灰绯红斑的视觉冲击；唱字扫过瞬间触发正负反相翻转与微细纸张/金属颗粒肌理。",
+  "category": "material",
+  "tags": [
+    "斑驳做旧",
+    "暗房反相",
+    "颗粒蚀刻",
+    "边缘风化",
+    "透明安全"
+  ],
+  "uses": [
+    "material"
+  ],
+  "looks": [
+    "ink",
+    "dissolve",
+    "metal"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 999,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "朋克摇滚与暗黑工业电子",
+    "说唱街拍与暗房摄影 MV",
+    "实验视觉与独立音乐字幕"
+  ],
+  "previewNotes": "默认展示暗房黑底象牙白反相斑驳效果，也可搭配暖灰底与绯红斑点打造胶片蚀刻风。",
+  "verifiedAt": "2027-01-01"
+}

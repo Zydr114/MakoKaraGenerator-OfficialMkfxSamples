@@ -1,0 +1,125 @@
+#include <mako/math>
+
+uniform shader original;
+uniform float threshold;
+uniform float sortLengthPx;
+uniform float angleDeg;
+uniform float contrast;
+uniform float pulseSpeed;
+uniform float timeSeconds;
+
+float hash11(float p) {
+    p = fract(p * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
+float hash21(float2 p) {
+    p = fract(p * float2(127.1, 311.7));
+    p += dot(p, p + 37.91);
+    return fract(p.x * p.y);
+}
+
+half4 main(float2 coord) {
+    float thresh = clamp(threshold, 0.05, 0.90);
+    float maxLen = clamp(sortLengthPx, 4.0, 32.0);
+    float sharp = clamp(contrast, 0.0, 1.0);
+    float pSpeed = clamp(pulseSpeed, 0.0, 4.0);
+
+    float rad = radians(angleDeg);
+    float2 dir = float2(cos(rad), sin(rad));
+    float2 perp = float2(-dir.y, dir.x);
+
+    // Quantize orthogonal scan-strips in line-local space for crisp pixel-sort threads
+    float perpCoord = dot(mako.lineLocal, perp);
+    float stripIdx = floor(perpCoord * 0.5);
+    float subStripIdx = floor(perpCoord);
+
+    float stripHash = hash11(stripIdx * 17.31 + 3.7);
+    float subHash = hash11(subStripIdx * 29.13 + 7.1);
+
+    // Rhythmic stepped pulse + smooth undulation modulated by singing activity
+    float wave = 0.65 + 0.35 * sin(timeSeconds * (0.8 + pSpeed * 2.4) + stripHash * 6.28318);
+    float tick = floor(timeSeconds * (2.5 + pSpeed * 4.5));
+    float burst = (pSpeed > 0.02) ? step(0.68, hash21(float2(stripIdx, tick))) : 0.0;
+    float singBoost = 0.85 + 0.30 * clamp(mako.singingProgress, 0.0, 1.0);
+
+    // Keep roughly 75% of strips visibly sorting with staggered lengths
+    float stripGate = smoothstep(0.16, 0.36, stripHash * 0.7 + subHash * 0.3);
+    float stripReach = clamp(maxLen * (0.32 + 0.68 * stripHash) * wave * (1.0 + 0.25 * burst) * singBoost, 0.0, 32.0);
+
+    half4 base = original.eval(coord);
+    float baseA = clamp(float(base.a), 0.0, 1.0);
+    float3 baseRgb = (baseA > 0.005) ? clamp(float3(base.rgb) / baseA, 0.0, 1.0) : float3(0.0);
+    float3 lumaW = float3(0.2126, 0.7152, 0.0722);
+    float baseLuma = dot(baseRgb, lumaW);
+
+    // Walk upstream (-dir) to pull high-luminance / chromatic glyph pixels into sorted streaks
+    float bestScore = -1.0;
+    float3 bestRgb = baseRgb;
+    float bestAlpha = 0.0;
+    float bestFrac = 1.0;
+
+    if (stripReach > 0.5 && stripGate > 0.05) {
+        for (int i = 1; i <= 16; i++) {
+            float frac = float(i) / 16.0;
+            float dist = frac * stripReach;
+            half4 s = original.eval(coord - dir * dist);
+            float sa = clamp(float(s.a), 0.0, 1.0);
+
+            if (sa > 0.22) {
+                float3 sRgb = clamp(float3(s.rgb) / sa, 0.0, 1.0);
+                float sLuma = dot(sRgb, lumaW);
+                float windowMask = smoothstep(thresh - 0.05, thresh + 0.05, sLuma);
+
+                if (windowMask > 0.01) {
+                    float chroma = max(sRgb.r, max(sRgb.g, sRgb.b)) - min(sRgb.r, min(sRgb.g, sRgb.b));
+                    float distPenalty = (1.0 - sharp * 0.65) * frac * 0.36;
+                    float score = (sLuma * 0.85 + chroma * 0.45) * windowMask - distPenalty;
+
+                    if (score > bestScore) {
+                        bestScore = score;
+                        bestRgb = sRgb;
+                        bestAlpha = sa;
+                        bestFrac = frac;
+                    }
+                }
+            }
+        }
+    }
+
+    if (baseA <= 0.005 && bestScore <= 0.0) {
+        return half4(0.0);
+    }
+
+    // Crisp filament modulation inside each sorted strip
+    float threadPattern = mix(0.75, 1.0, subHash);
+    float tailFade = pow(clamp(1.0 - bestFrac, 0.0, 1.0), 0.55 + (1.0 - sharp) * 1.15);
+    float streakMask = clamp(stripGate * tailFade * threadPattern, 0.0, 1.0);
+
+    // Subtle color contrast snap on sorted ribbons
+    float3 sortedRgb = clamp(mix(bestRgb, pow(max(bestRgb, float3(0.001)), float3(0.88)) * 1.06, sharp * 0.40), 0.0, 1.0);
+
+    if (baseA < 0.18) {
+        if (bestScore <= 0.0) {
+            return half4(0.0);
+        }
+        float streakAlpha = clamp(bestAlpha * streakMask * (0.60 + 0.40 * sharp), 0.0, 1.0);
+        float outA = max(baseA, streakAlpha);
+        if (outA <= 0.002) {
+            return half4(0.0);
+        }
+        float3 outRgb = (baseA > 0.02) ? mix(sortedRgb, baseRgb, baseA / outA * 0.4) : sortedRgb;
+        return half4(half3(outRgb * outA), half(outA));
+    }
+
+    // Inside solid glyph/stroke: preserve dark stroke legibility while slicing bright interiors
+    float inWindow = smoothstep(thresh - 0.08, thresh + 0.08, baseLuma);
+    float interiorMix = (bestScore > 0.0)
+        ? clamp(streakMask * (0.28 + 0.62 * inWindow) * (0.55 + 0.45 * sharp), 0.0, 0.92)
+        : 0.0;
+    float3 finalRgb = clamp(mix(baseRgb, sortedRgb, interiorMix), 0.0, 1.0);
+
+    return half4(half3(finalRgb * baseA), half(baseA));
+}

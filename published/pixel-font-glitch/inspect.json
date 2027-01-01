@@ -1,0 +1,150 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.pixel-font-glitch",
+  "name": "像素字形故障抖动",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:bbd72e7d17b96d30e117caafcde530f3621dafb73f53e8fe687177af403a8dfb",
+  "archiveSizeBytes": 825371,
+  "archiveSha256": "bc16dede5cefc7b2481ef2dc6858acfd119a0959f020c7e1e733a859891da18d",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "resources.fontHandle",
+    "cluster.font",
+    "cluster.style",
+    "cluster.affine",
+    "typography.read"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "pixel-font-glitch",
+      "kind": "controller",
+      "name": "像素字形故障抖动",
+      "entryType": "PixelFontGlitch",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "tokens",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "triggerMode",
+        "rateHz",
+        "pixelChance",
+        "jitterPx",
+        "stretchAmount",
+        "glitchColor"
+      ],
+      "outputs": [
+        {
+          "id": "clusterStyle",
+          "kind": "StyleModulation",
+          "target": "cluster",
+          "requires": [
+            "cluster.font",
+            "cluster.style"
+          ]
+        },
+        {
+          "id": "clusterTransform",
+          "kind": "VisualTransform",
+          "target": "cluster",
+          "requires": [
+            "cluster.affine"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": "singing",
+      "id": "triggerMode",
+      "label": "触发范围",
+      "type": "enum",
+      "values": [
+        {
+          "label": "演唱脉冲",
+          "value": "singing"
+        },
+        {
+          "label": "全程故障",
+          "value": "always"
+        }
+      ]
+    },
+    {
+      "default": 18,
+      "id": "rateHz",
+      "label": "故障频率",
+      "max": 45,
+      "min": 4,
+      "type": "number",
+      "unit": "Hz"
+    },
+    {
+      "default": 0.68,
+      "id": "pixelChance",
+      "label": "像素换字率",
+      "max": 1,
+      "min": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 7.5,
+      "id": "jitterPx",
+      "label": "抖动幅度",
+      "max": 28,
+      "min": 0,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 0.24,
+      "id": "stretchAmount",
+      "label": "拉伸畸变",
+      "max": 0.65,
+      "min": 0,
+      "type": "number"
+    },
+    {
+      "default": true,
+      "id": "glitchColor",
+      "label": "故障闪色",
+      "type": "boolean"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 1168,
+      "sha256": "21ca143aae118b624786e30c82fbeac4ece574787c9ef132bb5ece33289ff342"
+    },
+    {
+      "path": "fonts/DotGothic16-Regular.ttf",
+      "role": "font",
+      "sizeBytes": 2069236,
+      "sha256": "3ad9af88726d42b40f7f365f0dcac785af73cf20ea6f1d5b44e57cc21150b8f1"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "role": "asset",
+      "sizeBytes": 4492,
+      "sha256": "b6630c61ea078cacd7fabe37d14ffe557a0b45b06683374a9aa9e24262993e33"
+    },
+    {
+      "path": "src/PixelFontGlitch.cs",
+      "role": "csharp",
+      "sizeBytes": 7041,
+      "sha256": "ab0f28c93e14adc41149105e337fd91ce832c848b8aa588bc92735e4e21424f8"
+    }
+  ],
+  "readme": "# 像素字形故障抖动 · Pixel Font Glitch\n\n利用 SDK 2.10.0 字簇级字体句柄与样式调制能力，在演唱脉冲瞬间将独立底字在原字体与内置 `DotGothic16` 像素字体之间高频切换闪烁，同时叠加水平/垂直错位抖动、偶发拉伸畸变与青/洋红赛博故障闪色。\n\n## 适用场景\n\n- 电子摇滚、VOCALOID、赛博朋克与 Glitch 风格歌曲\n- 需要突出“字形瞬间崩坏为点阵像素”的冲击力，且不破坏原排版字位与注音锚点\n\n## 可调参数\n\n| 参数 | 说明 | 默认值 |\n| :--- | :--- | :--- |\n| 触发范围 | `演唱脉冲`（跟随当前演唱及余震）或 `全程故障` | 演唱脉冲 |\n| 故障频率 | 点阵切换与抖动的采样步频 | 18 Hz |\n| 像素换字率 | 故障窗内切换到 DotGothic16 的概率 | 0.68 |\n| 抖动幅度 | 字簇水平与垂直的最大像素偏移 | 7.5 px |\n| 拉伸畸变 | 故障脉冲时的偶发挤压/拉宽比例 | 0.24 |\n| 故障闪色 | 切换至像素字瞬间是否闪出青/洋红霓虹色 | 开启 |\n\n## 字体致谢\n\n内嵌开源点阵字体 **DotGothic16**（SIL Open Font License 1.1，详见包内 `fonts/OFL.txt`）。\n"
+}

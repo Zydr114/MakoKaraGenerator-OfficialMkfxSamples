@@ -1,0 +1,135 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.staff-score-ribbon",
+  "name": "五线谱行带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/StaffScoreRibbon.cs",
+      "role": "csharp",
+      "sha256": "b2a965ea0280d08865671fd10b99541b538fa33dd332e6418e07b684780fcaa2"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "c34d3e6f6daf92b8757542895f4338d395d47ce97af8e433bf5fb9d85ac5036c"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bandColor",
+      "type": "color",
+      "label": "乐谱衬带色",
+      "default": {
+        "r": 0.13,
+        "g": 0.11,
+        "b": 0.14,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "bandOpacity",
+      "type": "number",
+      "label": "衬带透明度",
+      "default": 0.68,
+      "min": 0.1,
+      "max": 0.95
+    },
+    {
+      "id": "staffColor",
+      "type": "color",
+      "label": "谱线默认色",
+      "default": {
+        "r": 0.91,
+        "g": 0.84,
+        "b": 0.68,
+        "a": 0.62
+      }
+    },
+    {
+      "id": "highlightColor",
+      "type": "color",
+      "label": "谱号与音符高亮色",
+      "default": {
+        "r": 1.0,
+        "g": 0.82,
+        "b": 0.36,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "staffScale",
+      "type": "number",
+      "label": "谱线间距缩放",
+      "default": 1.0,
+      "min": 0.6,
+      "max": 1.5
+    },
+    {
+      "id": "padX",
+      "type": "number",
+      "label": "横向留白",
+      "default": 42.0,
+      "min": 16.0,
+      "max": 120.0,
+      "unit": "px"
+    }
+  ],
+  "exports": [
+    {
+      "id": "staff-score-ribbon",
+      "kind": "controller",
+      "name": "五线谱行带",
+      "entryType": "StaffScoreRibbon",
+      "parameters": [
+        "bandColor",
+        "bandOpacity",
+        "staffColor",
+        "highlightColor",
+        "staffScale",
+        "padX"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "01-band",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "02-staff",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.dynamicPath",
+            "visuals.attachment"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.mesh2d",
+    "visuals.dynamicPath",
+    "visuals.attachment"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

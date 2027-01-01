@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="pawAura" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+    <radialGradient id="mainPadSoft" cx="0.5" cy="0.46" r="0.52" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+      <stop offset="64%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+    <radialGradient id="toeBeanSoft" cx="0.5" cy="0.48" r="0.50" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="66%" stop-color="#FFFFFF" stop-opacity="0.76"/>
+      <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+    <radialGradient id="padInnerGlow" cx="0.45" cy="0.40" r="0.48" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 柔雾外晕 -->
+  <ellipse cx="50" cy="54" rx="46" ry="43" fill="url(#pawAura)"/>
+
+  <!-- 掌心肉垫：圆润三叶弧底造型 -->
+  <path d="M50,43 C62,43 74,54 75,67 C76,77 69,85 60,84 C55,83.5 53,80 50,80 C47,80 45,83.5 40,84 C31,85 24,77 25,67 C26,54 38,43 50,43 Z"
+        fill="url(#mainPadSoft)"/>
+  <ellipse cx="48" cy="60" rx="14" ry="10" fill="url(#padInnerGlow)"/>
+
+  <!-- 4 枚扇形分布软萌肉趾垫 -->
+  <g transform="translate(20,42) rotate(-28)">
+    <ellipse cx="0" cy="0" rx="9.2" ry="12.6" fill="url(#toeBeanSoft)"/>
+    <ellipse cx="-1" cy="-2" rx="4.5" ry="6.2" fill="url(#padInnerGlow)"/>
+  </g>
+  <g transform="translate(38,24) rotate(-10)">
+    <ellipse cx="0" cy="0" rx="9.6" ry="13.4" fill="url(#toeBeanSoft)"/>
+    <ellipse cx="-1" cy="-2" rx="4.8" ry="6.6" fill="url(#padInnerGlow)"/>
+  </g>
+  <g transform="translate(62,24) rotate(10)">
+    <ellipse cx="0" cy="0" rx="9.6" ry="13.4" fill="url(#toeBeanSoft)"/>
+    <ellipse cx="-1" cy="-2" rx="4.8" ry="6.6" fill="url(#padInnerGlow)"/>
+  </g>
+  <g transform="translate(80,42) rotate(28)">
+    <ellipse cx="0" cy="0" rx="9.2" ry="12.6" fill="url(#toeBeanSoft)"/>
+    <ellipse cx="-1" cy="-2" rx="4.5" ry="6.2" fill="url(#padInnerGlow)"/>
+  </g>
+</svg>

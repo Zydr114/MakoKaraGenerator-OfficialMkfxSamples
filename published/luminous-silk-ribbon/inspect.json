@@ -1,0 +1,126 @@
+{
+  "sourceKind": "archive",
+  "packageVersion": 3,
+  "packageId": "mako.luminous-silk-ribbon",
+  "name": "流光丝带",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "revision": "sha256:3c69e15a7ea81c5c96e038174ee27bf393e6bc8a4ec71f2e17184b647fc87f55",
+  "archiveSizeBytes": 5069,
+  "archiveSha256": "47a6baf91f16c92066109205dbf30bdd111cc9356734b5ee122f20df360c0be2",
+  "lineExitDurationUs": 0,
+  "requires": [
+    "sdk.api.2.10.r1",
+    "visuals.mesh2d",
+    "visuals.attachment"
+  ],
+  "emitters": [],
+  "exports": [
+    {
+      "id": "luminous-silk-ribbon",
+      "kind": "controller",
+      "name": "流光丝带",
+      "entryType": "LuminousSilkRibbon",
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "parameters": [
+        "ribbonColor",
+        "highlightColor",
+        "ribbonOpacity",
+        "waveAmp",
+        "ribbonPadY",
+        "flowSpeed"
+      ],
+      "outputs": [
+        {
+          "id": "silk",
+          "kind": "Overlay",
+          "target": "canvas",
+          "requires": [
+            "visuals.mesh2d",
+            "visuals.attachment"
+          ]
+        }
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "default": {
+        "a": 1,
+        "b": 0.78,
+        "g": 0.34,
+        "r": 0.16
+      },
+      "id": "ribbonColor",
+      "label": "丝带主色",
+      "type": "color"
+    },
+    {
+      "default": {
+        "a": 1,
+        "b": 1,
+        "g": 0.94,
+        "r": 0.76
+      },
+      "id": "highlightColor",
+      "label": "流光高光色",
+      "type": "color"
+    },
+    {
+      "default": 0.74,
+      "id": "ribbonOpacity",
+      "label": "丝带不透明度",
+      "max": 0.95,
+      "min": 0.15,
+      "type": "number"
+    },
+    {
+      "default": 14,
+      "id": "waveAmp",
+      "label": "波浪振幅",
+      "max": 36,
+      "min": 2,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 22,
+      "id": "ribbonPadY",
+      "label": "丝带纵向延展",
+      "max": 52,
+      "min": 6,
+      "type": "number",
+      "unit": "px"
+    },
+    {
+      "default": 1.2,
+      "id": "flowSpeed",
+      "label": "流动速度",
+      "max": 3,
+      "min": 0.2,
+      "type": "number"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sizeBytes": 336,
+      "sha256": "002c870d57336485a2c90ebfeea39c65b8ad0d2f2ea6cf4f83bff53abbce77fd"
+    },
+    {
+      "path": "src/LuminousSilkRibbon.cs",
+      "role": "csharp",
+      "sizeBytes": 13508,
+      "sha256": "7d3dcc5527df4d4879505c57d41d97e9bc0be189e358cd435315af410ef9b0e3"
+    }
+  ],
+  "readme": "# 流光丝带（Luminous Silk Ribbon）\n\n使用 52×8 高细分双层 `Mesh2D` 在歌词行正后方织出交错起伏的 S 型丝绸飘带，合并字族与上方注音边界保护平假名清晰不被裁切；丝带内部带有柔和高光缎面折痕与四向柔羽渐隐边缘，并在当前扫字前沿涌现一抹流光波峰。\n"
+}

@@ -1,0 +1,166 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.pixel-rebuild",
+  "name": "像素重构",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "src/PixelRebuild.cs",
+      "role": "csharp",
+      "sha256": "6f10ba4c05ffecbbf40d4abdaf579a641e648b9a308ecb1caeec308bd813fbfc"
+    },
+    {
+      "path": "graphs/rebuild.graph.json",
+      "role": "graph",
+      "sha256": "799d7d6bce3233db4db8fa00092da422b51b26d23af03131df141df5dfedf6f0"
+    },
+    {
+      "path": "shaders/rebuild.program.json",
+      "role": "shaderProgram",
+      "sha256": "e20036f78ed271e35635e218622a94d3dd335f3f5839226aad60b9f95c77d21e"
+    },
+    {
+      "path": "shaders/rebuild.sksl",
+      "role": "shader",
+      "sha256": "0e5b86aba563f4be5ee90d5cdf69e274feaac0333025c787fe9daed8d7af6a54"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "dc3749db769afea91717759df2af70b8145f9a9b575361dac0f13ce124edbdda"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "enterMs",
+      "type": "number",
+      "label": "重构时长",
+      "default": 640.0,
+      "min": 180.0,
+      "max": 1400.0,
+      "unit": "ms"
+    },
+    {
+      "id": "exitMs",
+      "type": "number",
+      "label": "瓦解时长",
+      "default": 520.0,
+      "min": 100.0,
+      "max": 850.0,
+      "unit": "ms"
+    },
+    {
+      "id": "pixelSizePx",
+      "type": "number",
+      "label": "栅格粒度",
+      "default": 10.0,
+      "min": 4.0,
+      "max": 24.0,
+      "unit": "px"
+    },
+    {
+      "id": "scatterPx",
+      "type": "number",
+      "label": "飞散偏移",
+      "default": 22.0,
+      "min": 0.0,
+      "max": 44.0,
+      "unit": "px"
+    },
+    {
+      "id": "edgeSparkle",
+      "type": "number",
+      "label": "边缘闪烁",
+      "default": 0.78,
+      "min": 0.0,
+      "max": 1.5
+    }
+  ],
+  "exports": [
+    {
+      "id": "pixel-rebuild",
+      "kind": "controller",
+      "name": "像素重构",
+      "entryType": "PixelRebuild",
+      "parameters": [
+        "enterMs",
+        "exitMs",
+        "pixelSizePx",
+        "scatterPx",
+        "edgeSparkle"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "line-opacity",
+          "kind": "StyleModulation",
+          "target": "line",
+          "requires": [
+            "line.opacity"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "rebuild-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph",
+            "image.graph.weight",
+            "graph.params.dynamic"
+          ],
+          "dependsOn": []
+        }
+      ]
+    },
+    {
+      "id": "pixel-rebuild-graph",
+      "kind": "graph",
+      "name": "像素重构 · 栅格着色器",
+      "graph": "graphs/rebuild.graph.json",
+      "parameters": [
+        "pixelSizePx",
+        "scatterPx",
+        "edgeSparkle"
+      ],
+      "bindingKinds": [
+        "project",
+        "branch",
+        "lines",
+        "clips",
+        "node"
+      ],
+      "outputs": [
+        {
+          "id": "rebuild-graph",
+          "kind": "ImageGraph",
+          "target": "line",
+          "requires": [
+            "image.graph"
+          ],
+          "dependsOn": []
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "line.exit",
+    "line.opacity",
+    "image.graph",
+    "image.graph.weight",
+    "graph.params.dynamic",
+    "graph.space.local"
+  ],
+  "lineExit": {
+    "durationUs": 850000
+  },
+  "emitters": []
+}

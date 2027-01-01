@@ -1,0 +1,37 @@
+{
+  "slug": "oil-paint-strokes",
+  "packageId": "mako.oil-paint-strokes",
+  "title": "油画笔触",
+  "subtitle": "Oil Paint Strokes",
+  "summary": "方向性 Kuwahara 块面笔触结合斜向刷痕与厚涂浮雕高光，零黑边还原细腻油画手绘字幕质感。",
+  "category": "graph",
+  "tags": [
+    "油画",
+    "厚涂",
+    "笔触",
+    "手绘",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "ink",
+    "blur"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "featuredOrder": 320,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "艺术抒情",
+    "民谣故事",
+    "剧场配乐",
+    "复古文艺MV"
+  ],
+  "verifiedAt": "2027-01-01"
+}

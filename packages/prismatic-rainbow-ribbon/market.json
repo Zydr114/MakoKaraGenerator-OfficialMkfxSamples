@@ -1,0 +1,38 @@
+{
+  "slug": "prismatic-rainbow-ribbon",
+  "packageId": "mako.prismatic-rainbow-ribbon",
+  "title": "彩虹丝带",
+  "subtitle": "Prismatic Rainbow Ribbon",
+  "summary": "使用高细分 Mesh2D 在歌词后方绘制四向柔羽七彩光谱丝带，连续流动 HSV 虹彩并在当前扫字处呈现晶莹聚光光晕。",
+  "category": "controller",
+  "tags": [
+    "彩虹",
+    "光谱",
+    "色散",
+    "行背景带",
+    "透明安全"
+  ],
+  "uses": [
+    "composite"
+  ],
+  "looks": [
+    "prism",
+    "ribbon",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": true,
+  "featuredOrder": 33,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "清新流行",
+    "青春治愈",
+    "轻快合唱",
+    "彩虹舞台"
+  ],
+  "verifiedAt": "2027-01-01"
+}

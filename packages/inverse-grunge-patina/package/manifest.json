@@ -1,0 +1,174 @@
+{
+  "packageVersion": 3,
+  "packageId": "mako.inverse-grunge-patina",
+  "name": "反相斑驳做旧",
+  "version": "1.0.0",
+  "sdkVersion": "2.10.0",
+  "shaderProfile": "skia-ganesh-3.119.4-v2",
+  "files": [
+    {
+      "path": "graphs/inverse-grunge-patina.graph.json",
+      "role": "graph",
+      "sha256": "6b171225b0354eafc8cdc6033a0193ea082f4024d34f1e3f6e07455007a97fd3"
+    },
+    {
+      "path": "shaders/inverse-grunge-patina.program.json",
+      "role": "shaderProgram",
+      "sha256": "bec9c1fd4a5dac0021ab24de0f2e86fda8475fe9b97daf5eb60f19692da235eb"
+    },
+    {
+      "path": "shaders/inverse-grunge-patina.sksl",
+      "role": "shader",
+      "sha256": "739e598a1498be3b340a0a8cdf05cad8c3d31d8a3dbf1b287e32bb7fd4f48620"
+    },
+    {
+      "path": "README.md",
+      "role": "asset",
+      "sha256": "ec12e9e591aacf67a3828448b88cdc21bc5d6269f486b87f71b66cf024658198"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "baseColor",
+      "type": "color",
+      "label": "主底色",
+      "default": {
+        "r": 0.11,
+        "g": 0.12,
+        "b": 0.15,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "contrastColor",
+      "type": "color",
+      "label": "反相斑点色",
+      "default": {
+        "r": 0.96,
+        "g": 0.93,
+        "b": 0.87,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "patinaAccent",
+      "type": "color",
+      "label": "氧化蚀痕色",
+      "default": {
+        "r": 0.78,
+        "g": 0.18,
+        "b": 0.24,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "patinaScale",
+      "type": "number",
+      "label": "斑驳尺度",
+      "default": 1.0,
+      "min": 0.4,
+      "max": 2.5
+    },
+    {
+      "id": "edgeErosion",
+      "type": "number",
+      "label": "边缘风化",
+      "default": 0.72,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "grainAmount",
+      "type": "number",
+      "label": "颗粒肌理",
+      "default": 0.65,
+      "min": 0.0,
+      "max": 1.5
+    },
+    {
+      "id": "invertShift",
+      "type": "number",
+      "label": "扫字反相强度",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 1.0
+    }
+  ],
+  "exports": [
+    {
+      "id": "inverse-grunge-patina",
+      "kind": "material",
+      "name": "反相斑驳做旧",
+      "graph": "graphs/inverse-grunge-patina.graph.json",
+      "parameters": [
+        "baseColor",
+        "contrastColor",
+        "patinaAccent",
+        "patinaScale",
+        "edgeErosion",
+        "grainAmount",
+        "invertShift"
+      ],
+      "regions": [
+        "fill",
+        "stroke"
+      ],
+      "coverageMode": "masked",
+      "fallback": {
+        "kind": "gradient",
+        "gradient": {
+          "kind": "Linear",
+          "angleDegrees": 135,
+          "centerX": 0.5,
+          "centerY": 0.5,
+          "radiusX": 0.5,
+          "radiusY": 0.5,
+          "coordinateSpace": "Line",
+          "colorSpace": "LinearRgb",
+          "huePath": "Shorter",
+          "stops": [
+            {
+              "offset": 0,
+              "color": "#1C1F26FF"
+            },
+            {
+              "offset": 0.48,
+              "color": "#5C2229FF"
+            },
+            {
+              "offset": 0.56,
+              "color": "#F5EDE0FF"
+            },
+            {
+              "offset": 1,
+              "color": "#2C303AFF"
+            }
+          ]
+        }
+      },
+      "outputs": [
+        {
+          "id": "color",
+          "kind": "ImageGraph",
+          "target": "region",
+          "requires": [],
+          "dependsOn": [],
+          "bypass": {
+            "kind": "materialFallback",
+            "mapping": "identity"
+          }
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "material.localUV",
+    "material.glyphSdf",
+    "sweep.ink",
+    "shader.stdlib.v1"
+  ],
+  "lineExit": {
+    "durationUs": 0
+  },
+  "emitters": []
+}

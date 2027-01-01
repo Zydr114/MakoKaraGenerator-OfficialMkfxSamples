@@ -1,0 +1,36 @@
+{
+  "slug": "freeform-font-transform",
+  "packageId": "mako.freeform-font-transform",
+  "title": "任意自由字形变换",
+  "subtitle": "Freeform Font Transform",
+  "summary": "自由调控字体横向拉伸、垂直缩放、动感斜切、旋转与对称字距，并附带起唱动态增强。",
+  "category": "controller",
+  "tags": [
+    "字形变换",
+    "动感斜体",
+    "字距调节",
+    "常驻造型"
+  ],
+  "uses": [
+    "transform"
+  ],
+  "looks": [
+    "stretch",
+    "scale",
+    "flip",
+    "wave"
+  ],
+  "author": {
+    "name": "MakoKara Official"
+  },
+  "license": "MIT",
+  "featured": false,
+  "verified": true,
+  "transparentSafe": true,
+  "recommendedFor": [
+    "流行舞曲",
+    "疾走摇滚",
+    "MV造型字幕"
+  ],
+  "verifiedAt": "2027-01-01"
+}

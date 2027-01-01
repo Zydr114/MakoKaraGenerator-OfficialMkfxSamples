@@ -1,0 +1,64 @@
+{
+  "graphVersion": 1,
+  "id": "classic-liquid-chrome",
+  "inputs": [
+    {
+      "id": "glyphCov",
+      "source": "GlyphCoverage",
+      "type": "coverage",
+      "availability": "required",
+      "backgroundRequirement": "none",
+      "space": "canvas",
+      "capture": {
+        "includeRuby": true,
+        "includeStroke": true,
+        "includeShadow": false,
+        "includeGlow": false,
+        "includeDescendantGroups": false,
+        "includeOwnedOverlay": false,
+        "region": "fillAndStroke"
+      }
+    }
+  ],
+  "parameters": [
+    "retroSynthSky",
+    "skyColor",
+    "neonAccent",
+    "bevelDepth",
+    "liquidFlow",
+    "sweepBoost"
+  ],
+  "nodes": [
+    {
+      "id": "chrome",
+      "op": "RuntimeShader",
+      "program": "shaders/classic-liquid-chrome.program.json",
+      "children": {},
+      "uniforms": {
+        "retroSynthSky": "parameter:retroSynthSky",
+        "skyColor": "parameter:skyColor",
+        "neonAccent": "parameter:neonAccent",
+        "bevelDepth": "parameter:bevelDepth",
+        "liquidFlow": "parameter:liquidFlow",
+        "sweepBoost": "parameter:sweepBoost"
+      },
+      "outputType": "color",
+      "bounds": {
+        "expandPx": 0,
+        "maxExpandPx": 0,
+        "maxSampleOffsetPx": 0
+      },
+      "edge": "transparent"
+    }
+  ],
+  "output": "node:chrome",
+  "anchorMode": "ColorOnly",
+  "bounds": {
+    "space": "canvas",
+    "source": "targetRegion",
+    "maxExpandPx": 0
+  },
+  "composite": {
+    "mode": "sourceOver"
+  }
+}
